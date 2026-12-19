@@ -37,6 +37,31 @@
     });
   });
 
+  // Video Demo Tabs
+  const demoTabs = document.querySelectorAll('[data-demo-tab]');
+  const demoPanes = document.querySelectorAll('[data-demo-pane]');
+  if (demoTabs.length && demoPanes.length) {
+    demoTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-demo-tab');
+        demoTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        demoPanes.forEach((pane) => {
+          const match = pane.getAttribute('data-demo-pane') === key;
+          pane.classList.toggle('is-active', match);
+          pane.hidden = !match;
+          if (!match) {
+            const vid = pane.querySelector('video');
+            if (vid && !vid.paused) vid.pause();
+          }
+        });
+      });
+    });
+  }
+
   // Interactive DIY Lego Configurator
   const legoOutput = document.getElementById('lego-commands');
   const legoTree = document.getElementById('lego-tree');

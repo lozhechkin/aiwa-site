@@ -64,7 +64,7 @@
       "kicker": "07 / MIT DIY LEGO",
       "headline": "Zero dependencies. Zero telemetry. MIT.",
       "terminal": "git clone https://github.com/lozhechkin/aiw.git   # aiwa.build",
-      "narration": "Pure Python 3.9 standard library, six modular DIY bricks, MIT licensed. Own your AI memory at aiwa dot diy."
+      "narration": "Pure Python 3.9 standard library, six modular DIY bricks, MIT licensed. Own your AI memory at aiwa dot build."
     }
   ]
 }

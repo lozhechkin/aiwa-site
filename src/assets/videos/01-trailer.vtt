@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:08.316
+Meet AIWA: an open-source workspace where you own the memory, and every AI model is a swappable engine.
+
+2
+00:00:08.716 --> 00:00:16.864
+If your AI provider suspends your account or slashes quotas tomorrow, months of project decisions vanish with it.
+
+3
+00:00:17.264 --> 00:00:27.476
+AIWA flips the stack. Project passports, tasks, skills, and verified handoffs live in plain Markdown and Git on your own storage.
+
+4
+00:00:27.876 --> 00:00:36.936
+Close a step in one assistant with aiwa close, then open a different model and run aiwa start. Zero copy-paste archaeology.
+
+5
+00:00:37.336 --> 00:00:47.836
+Route drafts and private docs to free local Ollama nodes, protect paid subscriptions with a 92 percent fuse, and audit real monthly TCO.
+
+6
+00:00:48.236 --> 00:00:57.776
+Add a privacy-tiered Second Brain wiki, a Telegram voice inbox, or a scoped GitHub MCP proxy only when your workflow asks for them.
+
+7
+00:00:58.176 --> 00:01:06.918
+Zero dependencies, zero telemetry, MIT licensed. Own your AI memory at aiwa dot build.
