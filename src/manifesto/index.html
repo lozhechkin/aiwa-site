@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PR/FAQ Manifesto — AIWA Open AI Workspace</title>
+  <meta name="description" content="Amazon Working Backwards PR/FAQ for AIWA: why AI memory belongs in plain Markdown and Git, and why LLM providers should be swappable modules.">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/aiwa-quince-mark.svg" alt="AIWA quince mark">
+        <span>AIWA</span>
+        <span class="brand-tag">PR/FAQ</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#lego">Lego Builder</a>
+        <a href="/docs/">Docs</a>
+        <a href="/manifesto/" aria-current="page">PR/FAQ</a>
+        <a href="/ru/">RU</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap prose">
+        <div class="eyebrow">Working Backwards · Press Release &amp; External FAQ</div>
+        <h1>AIWA 1.0: An Open Operating System for AI Work Where You Own the Memory and Swap the Models</h1>
+        <p class="lead">
+          A free MIT-licensed DIY toolkit turns ordinary Markdown files, Git repositories, and your preferred sync folder into one portable workspace for Claude, ChatGPT, Gemini, local Ollama models, and opt-in autonomous workers.
+        </p>
+
+        <h2>The Problem</h2>
+        <p>
+          Over the past two years, AI assistants became a daily tool for power users, solo builders, founders, executives, and creators. Yet nearly all project decisions, drafts, instructions, and memory ended up locked inside closed chat silos. When a provider unexpectedly suspends an account, tightens rate limits, or falls behind a rival model, moving your work becomes a painful manual salvage operation. Paying for multiple subscriptions splits your projects across disconnected chats on desktop and mobile while costs drift out of sight.
+        </p>
+
+        <h2>The Inversion</h2>
+        <p>
+          AIWA flips the architecture. Instead of storing memory inside an LLM vendor, your canonical state lives on your own storage in human-readable Markdown (<code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, portable <code>SKILL.md</code> bundles, and an optional Second Brain Wiki) paired with Git repositories outside synced folders. Every model becomes a swappable engine.
+        </p>
+        <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
+          “We got used to treating AI like an app we visit as guests. When your books, code, research, and decisions live inside those chats, being a guest is dangerous. In AIWA, the brain and memory belong to you in plain text and Git. Claude, ChatGPT, Gemini, or a local model on your Mac are interchangeable engines you can swap in five minutes without losing a single line of context.” — <strong>Alexander Lozhechkin</strong>
+        </blockquote>
+
+        <h2>External FAQ</h2>
+
+        <h3>1. How is AIWA different from agent frameworks like LangChain, CrewAI, or AutoGPT?</h3>
+        <p>Agent frameworks introduce a new runtime, SDK, and database. AIWA is a file-and-Git protocol that works <em>across</em> the assistants you already use (Claude Code, Codex, ChatGPT, Gemini, Antigravity, local Ollama). You can run it with zero servers or snap on opt-in Workers later without changing your files.</p>
+
+        <h3>2. How is AIWA different from Lovable, Bolt, or Cursor?</h3>
+        <p>Cursor is an IDE; Lovable generates quick prototypes. Neither manages durable cross-project memory across writing, research, knowledge bases, and code across multiple providers. AIWA pairs directly with Cursor, Claude Code, Codex, and Antigravity as interchangeable workers.</p>
+
+        <h3>3. Do I need to be a software engineer?</h3>
+        <p>No. For the core workflow, running <code>aiwa setup</code> creates a clean project folder and you interact in plain language (or voice) using <code>aiwa-start</code> and <code>aiwa-close</code>. Power users and engineers can layer on GitHub PR queues, dynamic LLM routing, Cloudflare Workers, and OpenSSH-signed releases.</p>
+
+        <h3>4. What is the catch? How is this monetized?</h3>
+        <p>There is no catch and no SaaS upsell. AIWA is released under the MIT license to share a battle-tested personal workflow. You pay only the AI providers you already choose (or $0 with local models).</p>
+
+        <h3>5. Do I have to use Google Drive and GitHub?</h3>
+        <p>No. Google Drive + GitHub is the reference setup, but AIWA Core works completely locally and includes multi-host sync recipes for Syncthing, iCloud Drive, Dropbox, and Obsidian + Working Copy on iOS.</p>
+
+        <h3>6. Why pure Python standard library with zero external dependencies?</h3>
+        <p>A personal operating layer meant to outlive AI hype cycles should still run cleanly in five years on macOS, Linux, Windows, or CI without breaking on 140 transitive packages.</p>
+
+        <h3>7. Is AIWA affiliated with <code>aiwa.codes</code> or Aiwa electronics?</h3>
+        <p>No. AIWA stands for <em>Artificial Intelligence Workspace Assistant</em> (and borrows its quince fruit emblem from the Russian word <em>айва / Cydonia</em>). It is an independent, non-commercial MIT open-source project.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>AIWA</strong> · MIT License · <a href="/">Home</a></div>
+      <div class="nav">
+        <a href="/docs/">Docs</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIWA — Own Your AI Memory. Swap Any Model.</title>
+  <meta name="description" content="Free MIT open-source DIY workspace CLI and 6 composable modules. Keep your AI memory in plain Markdown and Git, and switch Claude, ChatGPT, Gemini, or local Ollama models mid-task.">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/aiwa-quince-mark.svg" alt="AIWA quince mark">
+        <span>AIWA</span>
+        <span class="brand-tag">MIT · DIY</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#lego">Lego Builder</a>
+        <a href="/docs/">Docs</a>
+        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/ru/">RU</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Cydonia / Quince · Open AI Workspace · Zero Dependencies</div>
+          <h1>Own your AI memory.<br>Swap any model.</h1>
+          <p class="lead">
+            <strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) is a free, MIT-licensed DIY toolkit that stores your project context, decisions, skills, and verified handoffs in plain <strong>Markdown + Git</strong>. Plug in Claude, ChatGPT, Gemini, Antigravity, or a <code>$0</code> local Ollama node as interchangeable engines.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#lego">Build your AIWA stack</a>
+            <a class="btn btn-secondary" href="/docs/">60-second quick start</a>
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">View source on GitHub</a>
+          </div>
+          <div class="meta-strip">
+            <span>Python 3.9+ stdlib only</span>
+            <span>49 CLI commands</span>
+            <span>6 optional DIY modules</span>
+            <span>Zero telemetry · No vendor</span>
+          </div>
+        </div>
+
+        <div class="term" aria-label="60-second quick start terminal">
+          <div class="term-bar">
+            <span>60-second local pilot · no cloud keys needed</span>
+            <button class="copy-btn" type="button" data-copy-target="hero-code">Copy</button>
+          </div>
+          <pre id="hero-code"><span class="c-prompt">$</span> git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+<span class="c-prompt">$</span> python3 aiworkspace.py setup ~/AIWorkspace demo
+<span class="c-ok">Workspace created: ~/AIWorkspace</span>
+<span class="c-ok">Project created: ~/AIWorkspace/10 Projects/demo</span>
+
+<span class="c-dim"># Finish a step in Chat A (e.g. Claude / Antigravity)</span>
+<span class="c-prompt">$</span> python3 aiworkspace.py close ~/AIWorkspace demo \
+  --task "Draft architecture" --task-owner "me" --task-status "Done" \
+  --result "Spec verified" --evidence "10 Projects/demo/TASKS.md" \
+  --next-action "Review in Chat B (ChatGPT or local Ollama)"
+
+<span class="c-dim"># Pick up from the exact verified state in any other model</span>
+<span class="c-prompt">$</span> python3 aiworkspace.py start ~/AIWorkspace demo
+<span class="c-ok">HANDOFF verified · ready for next model</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Paradigm shift</div>
+            <h2>Models are replaceable engines. Your files are the OS.</h2>
+          </div>
+        </div>
+        <div class="arch-box">
+          <div class="arch-lanes">
+            <div class="arch-col">
+              <h3>01 · Devices &amp; Inputs</h3>
+              <ul class="arch-list">
+                <li>Desktop CLI / IDE (macOS, Linux, Windows)</li>
+                <li>Mobile Voice &amp; Status Cards (iPhone / Android)</li>
+                <li>Telegram Inbox Worker (text + Whisper voice)</li>
+                <li>Obsidian + Working Copy / Drive / Syncthing</li>
+              </ul>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">⇄</div>
+            <div class="arch-col arch-col-core">
+              <h3>02 · Your Local-First Canon (AIWA)</h3>
+              <ul class="arch-list">
+                <li><strong>AGENTS.md</strong> — portable rules &amp; session commands</li>
+                <li><strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — exact state</li>
+                <li><strong>SKILL.md bundles</strong> — SHA-256 verified workflows</li>
+                <li><strong>Second Brain Wiki</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code></li>
+                <li><strong>Sensitivity classes</strong> — public / personal / confidential / secret</li>
+              </ul>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">⇄</div>
+            <div class="arch-col">
+              <h3>03 · Swappable Engines</h3>
+              <ul class="arch-list">
+                <li>Claude / Claude Code</li>
+                <li>ChatGPT / Codex CLI</li>
+                <li>Gemini / Antigravity (via scoped MCP proxy)</li>
+                <li><strong>$0 Local Ollama</strong> (confidential &amp; fast lanes)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Pains -> 8 Solutions -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Eight core principles</div>
+            <h2>Built to solve real daily friction, not hype.</h2>
+          </div>
+          <a class="btn btn-secondary" href="/manifesto/">Read full PR/FAQ →</a>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-num">01 / ANTI-LOCK-IN</div>
+            <h3>Survive account bans</h3>
+            <p>If a provider suspends your account or slashes quotas tomorrow, your entire project memory stays untouched in plain Markdown and Git.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">02 / MULTI-AGENT</div>
+            <h3>Switch models mid-task</h3>
+            <p>Close a step with <code>aiwa-close</code> in one assistant and resume from the exact verified SHA and next action with <code>aiwa-start</code> in another.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">03 / FINOPS</div>
+            <h3>Smart routing &amp; $0 local</h3>
+            <p>Route routine or confidential tasks to local Ollama nodes with a 92% quota circuit-breaker and an auditable pricing/TCO registry.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">04 / MULTI-DEVICE</div>
+            <h3>Desktop to pocket</h3>
+            <p>Sync via Google Drive, Syncthing, iCloud, or Obsidian + Working Copy while keeping Git clones strictly outside synced folders.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">05 / AUTONOMY</div>
+            <h3>Opt-in event workers</h3>
+            <p>Start with zero servers. Snap on a Cloudflare Telegram inbox worker, scoped GitHub MCP proxy, or scheduled reports only when needed.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">06 / FACTORY</div>
+            <h3>Software 3.0 discipline</h3>
+            <p>Turn rough ideas into long-lived repos via Project Constitution, branches, tests, independent review, and preview-before-production gates.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">07 / AUDIT</div>
+            <h3>Guardrails by default</h3>
+            <p>Read-only diagnostics (<code>doctor --hints</code>), <code>--dry-run</code> previews, revision guards, OpenSSH-signed releases, and <code>gitleaks</code> secret scanning.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">08 / OPEN SOURCE</div>
+            <h3>True MIT DIY Lego</h3>
+            <p>Zero paid tiers, zero telemetry, zero forced updates. Take only the stdlib CLI or compose all 6 modules for your exact hardware.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lego Configurator -->
+    <section class="section" id="lego">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Interactive DIY Configurator</div>
+            <h2>Snap together only the Lego bricks you need.</h2>
+          </div>
+        </div>
+        <div class="lego-grid">
+          <div class="lego-list" role="group" aria-label="Optional AIWA modules">
+            <label class="lego-item">
+              <input type="checkbox" checked disabled>
+              <div class="lego-meta">
+                <div class="lego-title"><span>AIWA Core CLI</span><span class="lego-badge">Required · Python stdlib</span></div>
+                <div class="lego-desc">49 commands: setup, doctor, start/close handoffs, tasks, status cards, skills bundles, static deploy gate.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="llm-router" checked>
+              <div class="lego-meta">
+                <div class="lego-title"><span>01 · Dynamic &amp; Local LLM Router</span><span class="lego-badge">Python stdlib</span></div>
+                <div class="lego-desc">Multi-factor routing across $0 local Ollama nodes, prepaid APIs, and CLI lanes with sensitivity gates &amp; 92% quota fuse.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="finops-registry">
+              <div class="lego-meta">
+                <div class="lego-title"><span>02 · FinOps &amp; Pricing Registry</span><span class="lego-badge">Python stdlib</span></div>
+                <div class="lego-desc">Source-cited vendor pricing/limit validator and monthly/annual AI TCO calculator.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="second-brain-wiki" checked>
+              <div class="lego-meta">
+                <div class="lego-title"><span>03 · Second Brain Wiki</span><span class="lego-badge">Python stdlib</span></div>
+                <div class="lego-desc"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> with auto-backlinks, linter, and fail-closed agent context slicing.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="telegram-inbox-worker">
+              <div class="lego-meta">
+                <div class="lego-title"><span>04 · Telegram Inbox Worker</span><span class="lego-badge">CF Workers Free</span></div>
+                <div class="lego-desc">Capture text, Whisper voice notes, and forwarded tasks straight into <code>00 Inbox</code> with secret scrubbing.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="github-mcp-proxy">
+              <div class="lego-meta">
+                <div class="lego-title"><span>05 · GitHub MCP Proxy</span><span class="lego-badge">CF Workers Free</span></div>
+                <div class="lego-desc">OAuth 2.1 + PKCE scoped branch/PR proxy that blocks direct pushes to <code>main</code>, merges, and deletions.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="sync-and-factory">
+              <div class="lego-meta">
+                <div class="lego-title"><span>06 · Sync Recipes &amp; Software Factory</span><span class="lego-badge">Markdown + SKILL.md</span></div>
+                <div class="lego-desc">Drive, Syncthing, iCloud, and Obsidian + Working Copy recipes plus portable <code>aiwa-build</code> skill.</div>
+              </div>
+            </label>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="term">
+              <div class="term-bar">
+                <span>Your generated setup commands</span>
+                <button class="copy-btn" type="button" data-copy-target="lego-commands">Copy</button>
+              </div>
+              <pre id="lego-commands"></pre>
+            </div>
+            <div class="term">
+              <div class="term-bar">
+                <span>Resulting workspace footprint</span>
+              </div>
+              <pre id="lego-tree"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Comparison -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Honest positioning</div>
+            <h2>When AIWA fits — and when you do not need it.</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Approach</th>
+                <th>Where memory lives</th>
+                <th>Switch AI provider</th>
+                <th>Audit &amp; guardrails</th>
+                <th>Best fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vendor web chats</strong><br><span style="color:var(--ink-muted)">Claude / ChatGPT / Gemini</span></td>
+                <td>Vendor cloud silo</td>
+                <td>Manual copy-paste</td>
+                <td>Minimal</td>
+                <td>One-off questions and quick brainstorming</td>
+              </tr>
+              <tr>
+                <td><strong>Closed AI app builders</strong><br><span style="color:var(--ink-muted)">Lovable / proprietary SaaS</span></td>
+                <td>Hosted platform</td>
+                <td>Export &amp; rewrite</td>
+                <td>Platform-controlled</td>
+                <td>Rapid throwaway UI prototypes</td>
+              </tr>
+              <tr>
+                <td><strong>Agent frameworks</strong><br><span style="color:var(--ink-muted)">LangChain / CrewAI / etc.</span></td>
+                <td>Custom DB / runtime</td>
+                <td>Code rewrite per SDK</td>
+                <td>Build it yourself</td>
+                <td>Custom backend agent services</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA (MIT DIY)</strong></td>
+                <td><strong>Your Markdown + Git</strong></td>
+                <td><strong>Instant (<code>aiwa-start</code>)</strong></td>
+                <td><strong>Built-in (PR, SHA, gitleaks)</strong></td>
+                <td><strong>Long-lived multi-project work across models &amp; devices</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Pipeline / Demos -->
+    <section class="section" id="videos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Video Walkthroughs (Video-as-Code)</div>
+            <h2>Reproducible terminal demos &amp; architecture tours.</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">EP 01 · 90 SEC TRAILER</div>
+            <h3>Banned tomorrow, zero context lost</h3>
+            <p>Why keeping memory inside one chat vendor fails — and how plain Markdown + Git turns every LLM into a swappable module.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">EP 02 · 3 MIN QUICKSTART</div>
+            <h3>Two models, one task</h3>
+            <p>Live VHS terminal walkthrough: <code>aiwa setup</code>, verified <code>aiwa close</code>, and seamless continuation via <code>aiwa start</code> in a second model.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">EP 03 · 4 MIN FINOPS</div>
+            <h3>$0 local Ollama + quota circuit-breaker</h3>
+            <p>Inspecting live routing scores with <code>llm_router.py</code>, confidential data gates, node pause failover, and TCO tracking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.
+      </div>
+      <div class="nav">
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core Repo</a>
+        <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Site Source</a>
+        <a href="/docs/">Docs</a>
+        <a href="/manifesto/">PR/FAQ</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

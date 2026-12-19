@@ -1,0 +1,12 @@
+title = "AIWA public site gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+paths = [
+  '''^tests/''',
+]
+regexes = [
+  '''example\.invalid''',
+]
