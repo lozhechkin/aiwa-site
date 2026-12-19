@@ -36,6 +36,7 @@
         <span class="brand-tag">MIT · DIY</span>
       </a>
       <nav class="nav" aria-label="Primary">
+        <a href="/#demos">Demos</a>
         <a href="/#lego">Lego Builder</a>
         <a href="/docs/">Docs</a>
         <a href="/manifesto/">PR/FAQ</a>
@@ -57,9 +58,9 @@
             <strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) is a free, MIT-licensed DIY toolkit that stores your project context, decisions, skills, and verified handoffs in plain <strong>Markdown + Git</strong>. Plug in Claude, ChatGPT, Gemini, Antigravity, or a <code>$0</code> local Ollama node as interchangeable engines.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#lego">Build your AIWA stack</a>
-            <a class="btn btn-secondary" href="/docs/">60-second quick start</a>
-            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">View source on GitHub</a>
+            <a class="btn btn-primary" href="#demos">Watch 60s trailer &amp; demos</a>
+            <a class="btn btn-secondary" href="#lego">Build your AIWA stack</a>
+            <a class="btn btn-secondary" href="/docs/">Quick start</a>
           </div>
           <div class="meta-strip">
             <span>Python 3.9+ stdlib only</span>
@@ -88,6 +89,83 @@
 <span class="c-dim"># Pick up from the exact verified state in any other model</span>
 <span class="c-prompt">$</span> python3 aiworkspace.py start ~/AIWorkspace demo
 <span class="c-ok">HANDOFF verified · ready for next model</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video & Live CLI Demos -->
+    <section id="demos" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Product Trailer &amp; Verbatim CLI Demos</div>
+            <h2>Watch AIWA in action.</h2>
+          </div>
+          <div class="demo-actions">
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-9x16.mp4" target="_blank" rel="noopener">Download 9:16 Short (MP4)</a>
+          </div>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="AIWA video demos">
+          <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo-tab="trailer">
+            <span class="demo-tab-num">01 · 1:07</span>
+            <span class="demo-tab-title">Product Trailer</span>
+            <span class="demo-tab-sub">Why Markdown + Git beats closed chat silos</span>
+          </button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="quickstart">
+            <span class="demo-tab-num">02 · 0:45</span>
+            <span class="demo-tab-title">Live CLI: Cross-Model Handoff</span>
+            <span class="demo-tab-sub">Real aiwa 1.0.0rc1 setup → close → start → check</span>
+          </button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="router">
+            <span class="demo-tab-num">03 · 0:52</span>
+            <span class="demo-tab-title">Live Module: $0 Ollama &amp; FinOps</span>
+            <span class="demo-tab-sub">Local routing, fail-closed secrets, real TCO audit</span>
+          </button>
+        </div>
+
+        <div class="demo-stage">
+          <div class="demo-pane is-active" data-demo-pane="trailer">
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
+                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4" type="video/mp4">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>01 · AIWA Product Trailer (1080p, voiced EN + CC)</strong> — Own your AI memory, swap Claude / ChatGPT / Gemini / Ollama, and pick only the Lego bricks you need.</span>
+              <a href="https://github.com/lozhechkin/aiwa-site/releases/tag/media-v1" target="_blank" rel="noopener">All formats &amp; VTT</a>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-demo-pane="quickstart" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/02-quickstart-16x9-poster.webp">
+                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4" type="video/mp4">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>02 · 60-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output from <code>aiwa 1.0.0rc1</code>: initialize workspace, close a step in Model A, and resume cleanly in Model B.</span>
+              <a href="/docs/">Read CLI guide</a>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-demo-pane="router" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/03-llm-router-16x9-poster.webp">
+                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4" type="video/mp4">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>03 · Dynamic $0 Local Ollama Router &amp; FinOps TCO</strong> — Verbatim output from <code>modules/llm-router</code> and <code>modules/finops-registry</code>: local Qwen3 first, paused laptop skipped, secrets fail-closed.</span>
+              <a href="#lego">Configure modules</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
