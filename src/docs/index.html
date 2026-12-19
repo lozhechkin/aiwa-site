@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — AIWA Open AI Workspace</title>
+  <meta name="description" content="Two-level documentation for AIWA Core CLI and all 6 modular DIY building blocks.">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/aiwa-quince-mark.svg" alt="AIWA quince mark">
+        <span>AIWA</span>
+        <span class="brand-tag">DOCS</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#lego">Lego Builder</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/ru/">RU</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap prose">
+        <div class="eyebrow">Level 2 Documentation · Verified against lozhechkin/aiw main</div>
+        <h1>AIWA Architecture &amp; Module Guide</h1>
+        <p class="lead">
+          AIWA Core is a single pure-Python 3.9+ standard-library CLI (<code>aiworkspace.py</code> / installed as <code>aiwa</code>) with 49 commands and zero third-party dependencies. All six optional modules live under <code>modules/</code> in <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
+        </p>
+
+        <h2>1. Workspace Layout</h2>
+        <div class="term" style="margin-bottom:24px;">
+          <div class="term-bar"><span>Portable document tree (Git clones live strictly outside)</span></div>
+          <pre>AIWorkspace/
+├── AGENTS.md              # Portable rules &amp; session commands (aiwa-start / aiwa-close)
+├── 00 Inbox/              # Incoming notes, clips, and status reports
+├── 10 Projects/&lt;slug&gt;/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json
+├── 20 Library/            # Reference material
+├── 30 Templates/          # Project templates
+├── 90 Archive/            # Dated handoff and project snapshots
+└── 99 System/             # ACTIVE_PROJECT pointer</pre>
+        </div>
+
+        <h2>2. Install &amp; Core Commands</h2>
+        <div class="term" style="margin-bottom:24px;">
+          <div class="term-bar">
+            <span>Zero-dependency install</span>
+            <button class="copy-btn" type="button" data-copy-target="doc-install">Copy</button>
+          </div>
+          <pre id="doc-install">git clone https://github.com/lozhechkin/aiw.git
+cd aiw
+python3 -m pip install --no-deps .
+
+aiwa setup ~/AIWorkspace demo --github https://github.com/you/demo --checkout ~/Projects/demo
+aiwa doctor --root ~/AIWorkspace --hints
+aiwa check ~/AIWorkspace</pre>
+        </div>
+        <p>Full 49-command inventory: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Frozen v1 schemas: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Signed release verification: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a>.</p>
+
+        <h2>3. All Six DIY Modules</h2>
+        <div class="table-wrap" style="margin:20px 0 28px;">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Purpose</th><th>Source in lozhechkin/aiw</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Dynamic &amp; Local LLM Router</strong></td>
+                <td>Multi-objective scoring across <code>$0</code> local Ollama nodes, prepaid subscriptions, and CLI lanes with fail-closed sensitivity gates and 92% quota fuse.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener"><code>modules/llm-router/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>2. FinOps &amp; Pricing Registry</strong></td>
+                <td>Source-cited pricing/limit YAML validator (requires <code>https://</code> source, verbatim quote, and non-expired date) + monthly/annual TCO rollup.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener"><code>modules/finops-registry/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>3. Second Brain Wiki</strong></td>
+                <td><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> with automatic backlinks, deterministic <code>index.md</code>, secret linter, and fail-closed agent context slicing.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener"><code>modules/second-brain-wiki/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>4. Telegram Inbox Worker</strong></td>
+                <td>Cloudflare Worker (Workers Free) capturing private text, optional Whisper voice notes, and <code>/task</code> forwards into <code>00 Inbox</code> with KV idempotency and secret scrubbing.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener"><code>modules/telegram-inbox-worker/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>5. GitHub MCP Proxy</strong></td>
+                <td>OAuth 2.1 + PKCE Cloudflare Worker giving assistants strictly scoped branch &amp; PR writes while blocking <code>main</code> pushes, merges, and deletions.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener"><code>modules/github-mcp-proxy/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>6. Sync Recipes &amp; Software Factory</strong></td>
+                <td>Step-by-step sync recipes (Drive, Syncthing, iCloud, Obsidian + Working Copy) and portable <code>aiwa-build</code> skill (<code>SKILL.md</code> + Project Constitution).</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener"><code>modules/sync-and-factory/</code></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Security, Data Classes &amp; Autonomy Levels</h2>
+        <ul>
+          <li><strong>Sensitivity classes:</strong> <code>public</code>, <code>personal</code>, <code>confidential</code>, <code>secret</code>. Unknown or <code>secret</code> inputs fail closed in both the LLM router and the wiki slicer.</li>
+          <li><strong>Autonomy A / B / C:</strong> Level <strong>A</strong> (autonomous on feature branches: code, tests, docs, PRs), Level <strong>B</strong> (ask owner first: money, external integrations, security/CI rules), Level <strong>C</strong> (owner only: registrar purchases, billing, OAuth consent, production secrets).</li>
+          <li><strong>Preview-before-production:</strong> Static sites verify exact SHA-256 build digests via <code>aiwa deploy-preview</code> before <code>aiwa deploy-promote</code> unlocks production.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>AIWA</strong> · MIT License · <a href="/">Home</a></div>
+      <div class="nav">
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core Repo</a>
+        <a href="/manifesto/">PR/FAQ</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

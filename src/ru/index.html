@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIWA (Айва) — Открытая персональная AI OS из кубиков Lego</title>
+  <meta name="description" content="Бесплатный open-source конструктор (MIT) для работы с Claude, ChatGPT, Gemini и локальными LLM без vendor lock-in. Вся память в Markdown и Git.">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/aiwa-quince-mark.svg" alt="Знак айвы AIWA">
+        <span>AIWA · АЙВА</span>
+        <span class="brand-tag">MIT · DIY</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="/#lego">Конструктор</a>
+        <a href="/docs/">Документация (EN)</a>
+        <a href="/manifesto/">PR/FAQ (EN)</a>
+        <a href="/ru/" aria-current="page">RU</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap prose">
+        <div class="eyebrow">Artificial Intelligence Workspace Assistant · Cydonia / Айва</div>
+        <h1>Память — ваша.<br>Нейросети — сменные двигатели.</h1>
+        <p class="lead">
+          <strong>Айва (AIWA)</strong> — бесплатный open-source инструмент под лицензией MIT для пауэр-юзеров, разработчиков, фаундеров и авторов. Вся память проектов, решения, задачи, навыки и проверенные handoff лежат в обычном <strong>Markdown и Git</strong> у вас на диске, а Claude, ChatGPT, Gemini, Antigravity или локальная модель Ollama подключаются как съёмные модули.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#lego">Собрать свой набор Lego</a>
+          <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Открыть код на GitHub</a>
+        </div>
+
+        <h2>8 задач, которые решает Айва</h2>
+        <ol>
+          <li><strong>Защита от банов и vendor lock-in:</strong> блокировка аккаунта любого провайдера больше не уничтожает ваш контекст — переезд занимает 5 минут.</li>
+          <li><strong>Непрерывная мультиагентность:</strong> начали задачу в Claude, закрыли шаг командой <code>aiwa-close</code> (или голосом «Айва, закрыть») и продолжили в ChatGPT/Gemini с того же SHA командой <code>aiwa-start</code>.</li>
+          <li><strong>FinOps и $0 локальные модели:</strong> динамический роутер <code>modules/llm-router/</code> отправляет рутину и <code>confidential</code> на локальный Ollama, страхует квоты предохранителем 92% и не проксирует чужие OAuth-токены.</li>
+          <li><strong>Работа с нескольких устройств:</strong> десктоп, телефон (Telegram-бот, статусные карточки, голос), Google Drive, Syncthing, iCloud или Obsidian + Working Copy.</li>
+          <li><strong>Опциональная автономность:</strong> начните без серверов; подключайте Cloudflare Workers (Telegram Inbox, scoped GitHub MCP Proxy) и плановые отчёты только по мере необходимости.</li>
+          <li><strong>AI Software Factory:</strong> дисциплина «Конституция проекта → ветка → PR → тесты → критик → preview-проверка → prod» через навык <code>aiwa-build</code>.</li>
+          <li><strong>Прозрачность и аудит:</strong> <code>doctor --hints</code>, <code>--dry-run</code>, классы чувствительности, OpenSSH-подписи релизов и автоматический <code>gitleaks</code>.</li>
+          <li><strong>Честный Open Source (MIT):</strong> ноль телеметрии, ноль внешних зависимостей Python в ядре, 6 независимых DIY-модулей.</li>
+        </ol>
+
+        <h2>Старт за 60 секунд</h2>
+        <div class="term">
+          <div class="term-bar">
+            <span>Только Python 3.9+ и Git</span>
+            <button class="copy-btn" type="button" data-copy-target="ru-start">Copy</button>
+          </div>
+          <pre id="ru-start">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py setup ~/AIWorkspace demo
+python3 aiworkspace.py check ~/AIWorkspace</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>AIWA (Айва)</strong> · Лицензия MIT · <a href="/">English Home</a></div>
+      <div class="nav">
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Репозиторий ядра</a>
+        <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Исходники сайта</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

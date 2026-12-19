@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 128" fill="none" role="img" aria-label="AIWA — Open AI Workspace">
+  <g transform="translate(8, 4) scale(0.94)">
+    <path d="M62 34 C62 27 64 21 67 17 C69 17 72 19 72 21 C69 24 68 29 68 35 Z" fill="#3A3631" stroke="#181816" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M64 34 C53 31 40 27 30 37 C18 49 14 67 18 82 C23 98 37 110 50 110 C56 110 60 107 64 106 C68 107 72 110 78 110 C91 110 105 98 110 82 C114 67 110 49 98 37 C88 27 75 31 64 34 Z" fill="#C89B2B" stroke="#181816" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M48 34 L48 76" stroke="#181816" stroke-width="2.6" stroke-linecap="square"/>
+    <path d="M18 76 L64 76" stroke="#181816" stroke-width="2.6" stroke-linecap="square"/>
+    <path d="M64 96 L64 59 L84 59 L84 32" stroke="#181816" stroke-width="2.6" stroke-linejoin="miter"/>
+    <path d="M77 59 L77 76 L110 76" stroke="#181816" stroke-width="2.6" stroke-linejoin="miter"/>
+    <path d="M58 29 C46 19 25 22 18 41 C29 50 49 48 58 29 Z" fill="#2F4F3E" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M21 40 C33 34 45 31 57 29" stroke="#181816" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M64 90 L69 101 L80 97 L73 108 C69 107 66 105 64 105 C62 105 59 107 55 108 L48 97 L59 101 Z" fill="#2F4F3E" stroke="#181816" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <text x="142" y="74" fill="#181816" font-family="'Space Grotesk', 'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="58" font-weight="700" letter-spacing="4">AIWA</text>
+  <text x="144" y="100" fill="#5B5A52" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="500" letter-spacing="3.2">OPEN AI WORKSPACE</text>
+</svg>
