@@ -5,18 +5,18 @@
   <path d="M67 28 C72 15 86 11 96 16 C94 28 81 35 67 28 Z" fill="#537357" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
   <path d="M68 27 C76 23 84 20 92 18" stroke="#181816" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- 4 clean sculpted golden-yellow quince blocks (#E6C229) separated by crisp OPEN cross gaps -->
-  <!-- Top-left knobby sculpted block -->
-  <path d="M60 34 C55 33 50 32 46 35 C42 38 41 44 37 47 C32 51 28 57 27 65 L60 65 Z"
+  <!-- 4 staggered Bauhaus blocks with crisp OPEN negative-space gaps forming a sculpted golden quince (#E6C229) -->
+  <!-- Top-left TALL knobby sculpted block (horizontal cut lower, at y=79) -->
+  <path d="M60 34 C55 33 50 32 46 35 C42 38 41 44 37 47 C30 53 26 65 27 79 L60 79 Z"
         fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
-  <!-- Top-right knobby sculpted block -->
-  <path d="M68 34 C72 34 77 33 81 37 C84 40 85 45 90 48 C96 52 100 58 101 65 L68 65 Z"
+  <!-- Bottom-left COMPACT lower wedge (below y=85) -->
+  <path d="M29 85 C33 93 38 101 44 106 C49 110 55 111 60 107 L60 85 Z"
         fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
-  <!-- Bottom-left undulating lower block -->
-  <path d="M27 72 C27 83 34 96 42 105 C47 110 54 111 60 107 L60 72 Z"
+  <!-- Top-right COMPACT knobby upper block (horizontal cut higher, at y=60) -->
+  <path d="M68 34 C72 34 77 33 81 37 C84 40 85 45 90 48 C95 51 98 55 100 60 L68 60 Z"
         fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
-  <!-- Bottom-right undulating lower block -->
-  <path d="M68 72 L101 72 C101 83 94 96 86 105 C81 110 74 111 68 107 Z"
+  <!-- Bottom-right TALL lower block (below y=66) -->
+  <path d="M68 66 L101 66 C102 79 95 95 86 105 C81 110 74 111 68 107 Z"
         fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
 
   <!-- 5-pointed sage calyx resting cleanly at the bottom rim -->
