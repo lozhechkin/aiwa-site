@@ -1,0 +1,70 @@
+{
+  "schema": "aiwa-video-script-v1",
+  "slug": "01-trailer",
+  "title": "AIWA: Own Your AI Memory. Swap Any Model.",
+  "language": "en",
+  "theme": {
+    "bg_hex": "141513",
+    "ink_hex": "EFECE4",
+    "accent_hex": "E6C229",
+    "sage_hex": "6E9B7D"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "duration_sec": 8,
+      "kicker": "01 / THE PROBLEM",
+      "headline": "Banned tomorrow. Context gone.",
+      "terminal": "403 Account Suspended — 14 months of chat history locked.",
+      "narration": "If your AI provider bans your account or slashes quotas tomorrow, how many months of project memory vanish with it?"
+    },
+    {
+      "id": "b02",
+      "duration_sec": 9,
+      "kicker": "02 / THE INVERSION",
+      "headline": "Your files are the OS. Models are swappable.",
+      "terminal": "AIWorkspace/ -> AGENTS.md + PROJECT.md + TASKS.md + HANDOFF.md",
+      "narration": "AIWA flips the model. Your decisions, tasks, skills, and verified handoffs live in plain Markdown and Git on your own storage."
+    },
+    {
+      "id": "b03",
+      "duration_sec": 10,
+      "kicker": "03 / SEAMLESS HANDOFF",
+      "headline": "Start in Claude. Finish in ChatGPT or Gemini.",
+      "terminal": "$ aiwa close ~/AIWorkspace demo   -->   $ aiwa start ~/AIWorkspace demo",
+      "narration": "Close a step with aiwa-close in one assistant, then open a different model and run aiwa-start. Zero copy-paste, exact verified SHA."
+    },
+    {
+      "id": "b04",
+      "duration_sec": 10,
+      "kicker": "04 / FINOPS & LOCAL LLM",
+      "headline": "$0 local Ollama + 92% quota circuit-breaker.",
+      "terminal": "1. local-fast (qwen3:14b) score=0.9475 | Rejected: node-b=paused",
+      "narration": "Route routine and confidential tasks to free local Ollama nodes, protect paid subscriptions with a 92 percent fuse, and audit your real TCO."
+    },
+    {
+      "id": "b05",
+      "duration_sec": 9,
+      "kicker": "05 / SECOND BRAIN WIKI",
+      "headline": "One knowledge base. Fail-closed context slices.",
+      "terminal": "$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/wiki --max-sensitivity personal",
+      "narration": "Build a Git-backed Second Brain with automatic backlinks and export safe, sensitivity-filtered slices without ever leaking raw or secret files."
+    },
+    {
+      "id": "b06",
+      "duration_sec": 9,
+      "kicker": "06 / MULTI-DEVICE & WORKERS",
+      "headline": "From pocket to Cloudflare Workers Free.",
+      "terminal": "Telegram text/voice -> 00 Inbox | Scoped OAuth GitHub MCP -> PR only",
+      "narration": "Sync via Drive, Syncthing, iCloud, or Obsidian. Snap on a Telegram voice inbox or a scoped GitHub MCP proxy only when you need them."
+    },
+    {
+      "id": "b07",
+      "duration_sec": 8,
+      "kicker": "07 / MIT DIY LEGO",
+      "headline": "Zero dependencies. Zero telemetry. MIT.",
+      "terminal": "git clone https://github.com/lozhechkin/aiw.git   # aiwa.diy",
+      "narration": "Pure Python 3.9 standard library, six modular DIY bricks, MIT licensed. Own your AI memory at aiwa dot diy."
+    }
+  ]
+}

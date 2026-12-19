@@ -1,11 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="AIWA modular golden quince mark">
-  <path d="M62 34 C62 27 64 21 67 17 C69 17 72 19 72 21 C69 24 68 29 68 35 Z" fill="#3A3631" stroke="#181816" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M64 34 C53 31 40 27 30 37 C18 49 14 67 18 82 C23 98 37 110 50 110 C56 110 60 107 64 106 C68 107 72 110 78 110 C91 110 105 98 110 82 C114 67 110 49 98 37 C88 27 75 31 64 34 Z" fill="#C89B2B" stroke="#181816" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M48 34 L48 76" stroke="#181816" stroke-width="2.6" stroke-linecap="square"/>
-  <path d="M18 76 L64 76" stroke="#181816" stroke-width="2.6" stroke-linecap="square"/>
-  <path d="M64 96 L64 59 L84 59 L84 32" stroke="#181816" stroke-width="2.6" stroke-linejoin="miter"/>
-  <path d="M77 59 L77 76 L110 76" stroke="#181816" stroke-width="2.6" stroke-linejoin="miter"/>
-  <path d="M58 29 C46 19 25 22 18 41 C29 50 49 48 58 29 Z" fill="#2F4F3E" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
-  <path d="M21 40 C33 34 45 31 57 29" stroke="#181816" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M64 90 L69 101 L80 97 L73 108 C69 107 66 105 64 105 C62 105 59 107 55 108 L48 97 L59 101 Z" fill="#2F4F3E" stroke="#181816" stroke-width="2.5" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="AIWA modular golden quince mark (Cydonia oblonga)">
+  <!-- Short woody stub stem -->
+  <path d="M58 22 C60 19 64 18 66 20 L65 31 L59 31 Z" fill="#4A453B" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Broad oval botanical sage leaf -->
+  <path d="M67 27 C74 14 91 12 98 18 C94 31 79 35 67 27 Z" fill="#3D5E49" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M69 26 C77 22 86 20 94 19" stroke="#181816" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 4 separate modular blocks with crisp OPEN negative-space gaps forming an asymmetric knobby golden quince (#E6C229) -->
+  <!-- Block 1: Top-left knobby sculpted shoulder -->
+  <path d="M59 34 C51 32 45 35 42 42 C39 48 33 50 30 58 C28 63 27 67 27 71 L59 71 Z"
+        fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Block 2: Top-right offset upper lobe -->
+  <path d="M67 34 C74 33 80 35 84 42 C87 48 93 50 96 57 L67 57 Z"
+        fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Block 3: Bottom-left broad undulating belly -->
+  <path d="M27 78 C28 89 36 101 44 108 C49 112 54 111 59 108 L59 78 Z"
+        fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Block 4: Bottom-right offset tall belly lobe -->
+  <path d="M67 64 L98 64 C101 76 96 92 86 104 C80 111 73 111 67 108 Z"
+        fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Prominent 5-point floral sage calyx recessed at bottom -->
+  <path d="M63 90 L67 99 L76 98 L69 105 L72 114 L63 108 L54 114 L57 105 L50 98 L59 99 Z"
+        fill="#3D5E49" stroke="#181816" stroke-width="2.4" stroke-linejoin="round"/>
 </svg>
