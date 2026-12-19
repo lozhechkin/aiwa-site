@@ -1,36 +1,23 @@
-# Deploying and Launching `aiwa.diy`
+# Deploying and Launching `aiwa.build` (AIWAlanding)
 
-This repository builds a zero-dependency deterministic static site into `dist/` (`python3 build.py`) and deploys cleanly to Cloudflare Pages under a Zero Blast-Radius model (per-repo scoped token, never shared with private workspaces).
+This repository builds a zero-dependency deterministic static site (`src/` -> `dist/` via `python3 build.py`) and deploys to Cloudflare Pages project `aiwa-site` (`aiwa-site-elg.pages.dev`, custom domain `aiwa.build`).
 
 ## 1. Domain Registration (Cloudflare Registrar)
 
-1. Register `aiwa.diy` (primary) and `aiwa.build` (301 redirect alias) in Cloudflare Registrar.
-2. Confirm both zones appear under your Cloudflare account with DNSSEC enabled.
+1. Register `aiwa.build` in Cloudflare Registrar.
+2. Confirm the `aiwa.build` zone is active in Cloudflare DNS with DNSSEC enabled.
 
-## 2. Bind Custom Domains to Cloudflare Pages (`aiwa-site`)
+## 2. Bind `aiwa.build` to Cloudflare Pages (`aiwa-site`)
 
-1. Open **Cloudflare Dashboard → Workers & Pages → `aiwa-site` → Custom domains**.
-2. Add `aiwa.diy` (and optionally `www.aiwa.diy`). Cloudflare automatically creates the proxied CNAME to `aiwa-site-elg.pages.dev` and issues TLS certificates.
-3. Under the `aiwa.build` zone, add a **Single Redirect** rule:
-   - Match: all incoming requests (`http.host eq "aiwa.build"` or `http.host eq "www.aiwa.build"`).
-   - Target URL (Dynamic): `concat("https://aiwa.diy", http.request.uri.path)`
-   - Status code: `301` (Preserve query string: enabled).
+1. Open **Cloudflare Dashboard → Workers & Pages → `aiwa-site` → Custom domains** (or call `POST /accounts/{accountId}/pages/projects/aiwa-site/domains` with `{"name": "aiwa.build"}`).
+2. Add `aiwa.build` (and optionally `www.aiwa.build`). Cloudflare creates the proxied CNAME to `aiwa-site-elg.pages.dev` and issues TLS certificates automatically.
 
-## 3. Configure Isolated GitHub Actions Deployment (Zero Blast-Radius)
+## 3. Deploying Updates
 
-Never reuse a personal global API token or a private Deploy Hub token in a public repository.
+Two supported deployment paths:
 
-1. In Cloudflare Dashboard → **My Profile → API Tokens → Create Token**:
-   - Permission: `Account → Cloudflare Pages → Edit` (and nothing else).
-   - Account Resources: Include only your target Cloudflare account.
-2. In GitHub (`lozhechkin/aiwa-site`) → **Settings → Environments → `production`**:
-   - Set **Deployment branches and tags** to `Selected branches and tags → main`.
-   - Add two environment secrets:
-     - `CLOUDFLARE_API_TOKEN` = the scoped Pages-only token above
-     - `CLOUDFLARE_ACCOUNT_ID` = your Cloudflare Account ID
-3. Trigger **Actions → Deploy Cloudflare Pages → Run workflow** (`pages_branch: main`) or merge any PR to `main`.
-
-> Until those two secrets are set in `environment: production`, `.github/workflows/deploy-pages.yml` builds and tests `dist/` and exits cleanly with a notice so public forks never fail.
+- **Option A — Central AIWA Deploy Hub (`aiwa-cf-deploy`):** Target `aiwa-site` (`kind: pages`, `dist_dir: src`, `pages_project: aiwa-site`) deploys directly from verified green `main` via `/opt/aiwa-deploy` without storing any Cloudflare token in GitHub.
+- **Option B — Isolated GitHub Actions workflow (`deploy-pages.yml`):** For standalone forks, add a scoped `Account → Cloudflare Pages → Edit` token as `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` in GitHub `Settings → Environments → production` (restricted to `main`).
 
 ## 4. Social Preview & Press Assets
 
@@ -38,7 +25,7 @@ Never reuse a personal global API token or a private Deploy Hub token in a publi
 - Square icon (512×512): `src/assets/aiwa-icon-512.png`
 - Vector mark & lockup: `src/assets/aiwa-quince-mark.svg`, `src/assets/aiwa-quince-lockup.svg`
 
-Upload `src/assets/og-aiwa.png` as the **Social Preview** image in GitHub Repository Settings for both `lozhechkin/aiw` and `lozhechkin/aiwa-site`.
+Upload `src/assets/og-aiwa.png` as the **Social Preview** image in GitHub Repository Settings → General → Social preview for both `lozhechkin/aiw` and `lozhechkin/aiwa-site`.
 
 ## 5. Video-as-Code Pipeline (`videos/`)
 
@@ -51,4 +38,4 @@ vhs videos/01-quickstart/demo.tape
 vhs videos/02-llm-router/demo.tape
 ```
 
-Upload generated MP4/WebP files to a public Cloudflare R2 bucket (e.g., `media.aiwa.diy`) rather than committing large binaries to Git.
+Upload generated MP4/WebP files to a public Cloudflare R2 bucket (e.g., `media.aiwa.build`) rather than committing large binaries to Git.

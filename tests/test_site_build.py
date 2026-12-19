@@ -46,7 +46,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
             for html_file in sorted(dist1.rglob("*.html")):
                 text = html_file.read_text(encoding="utf-8")
                 self.assertIn(
-                    'property="og:image" content="https://aiwa.diy/assets/og-aiwa.png"',
+                    'property="og:image" content="https://aiwa.build/assets/og-aiwa.png"',
                     text,
                     f"Missing og:image in {html_file.relative_to(dist1)}",
                 )
@@ -56,7 +56,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     f"Missing twitter:card in {html_file.relative_to(dist1)}",
                 )
                 self.assertIn(
-                    'rel="canonical" href="https://aiwa.diy/',
+                    'rel="canonical" href="https://aiwa.build/',
                     text,
                     f"Missing canonical URL in {html_file.relative_to(dist1)}",
                 )
@@ -73,10 +73,10 @@ class TestAiwaSiteBuild(unittest.TestCase):
 
             sitemap = (dist1 / "sitemap.xml").read_text(encoding="utf-8")
             for url in (
-                "https://aiwa.diy/",
-                "https://aiwa.diy/docs/",
-                "https://aiwa.diy/manifesto/",
-                "https://aiwa.diy/ru/",
+                "https://aiwa.build/",
+                "https://aiwa.build/docs/",
+                "https://aiwa.build/manifesto/",
+                "https://aiwa.build/ru/",
             ):
                 self.assertIn(f"<loc>{url}</loc>", sitemap)
 

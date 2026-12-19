@@ -1,4 +1,4 @@
-# AIWA Site (`aiwa.diy` / `aiwa.build`)
+# AIWAlanding (`aiwa.build`)
 
 Official open-source website, interactive DIY Lego configurator, PR/FAQ manifesto, and documentation portal for **[AIWA](https://github.com/lozhechkin/aiw)** (*Artificial Intelligence Workspace Assistant*, named after **quince** — *Cydonia oblonga*).
 
