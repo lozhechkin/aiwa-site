@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 128" fill="none" role="img" aria-label="AIWA — Open AI Workspace">
   <g transform="translate(8, 3) scale(0.95)">
-    <path d="M58 22 C60 19 64 18 66 20 L65 31 L59 31 Z" fill="#4A453B" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M67 27 C74 14 91 12 98 18 C94 31 79 35 67 27 Z" fill="#3D5E49" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M69 26 C77 22 86 20 94 19" stroke="#181816" stroke-width="2" stroke-linecap="round"/>
-    <path d="M59 34 C51 32 45 35 42 42 C39 48 33 50 30 58 C28 63 27 67 27 71 L59 71 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M67 34 C74 33 80 35 84 42 C87 48 93 50 96 57 L67 57 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M27 78 C28 89 36 101 44 108 C49 112 54 111 59 108 L59 78 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M67 64 L98 64 C101 76 96 92 86 104 C80 111 73 111 67 108 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M63 90 L67 99 L76 98 L69 105 L72 114 L63 108 L54 114 L57 105 L50 98 L59 99 Z" fill="#3D5E49" stroke="#181816" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M57 22 C59 20 62 19 64 21 L65 33 L60 33 Z" fill="#4A453B" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M67 28 C72 15 86 11 96 16 C94 28 81 35 67 28 Z" fill="#537357" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M68 27 C76 23 84 20 92 18" stroke="#181816" stroke-width="2" stroke-linecap="round"/>
+    <path d="M60 34 C55 33 50 32 46 35 C42 38 41 44 37 47 C32 51 28 57 27 65 L60 65 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M68 34 C72 34 77 33 81 37 C84 40 85 45 90 48 C96 52 100 58 101 65 L68 65 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M27 72 C27 83 34 96 42 105 C47 110 54 111 60 107 L60 72 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M68 72 L101 72 C101 83 94 96 86 105 C81 110 74 111 68 107 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M64 100 L67.5 107 L75 106.5 L70 112 L71.5 119 L64 115.5 L56.5 119 L58 112 L53 106.5 L60.5 107 Z" fill="#537357" stroke="#181816" stroke-width="2.4" stroke-linejoin="round"/>
   </g>
   <text x="138" y="74" fill="#181816" font-family="'Space Grotesk', 'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="58" font-weight="700" letter-spacing="4">AIWA</text>
   <text x="140" y="100" fill="#58564E" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="500" letter-spacing="3.2">OPEN AI WORKSPACE</text>
