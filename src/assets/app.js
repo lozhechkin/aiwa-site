@@ -62,6 +62,82 @@
     });
   }
 
+  // Toggleable WebVTT Subtitles (CC ON / OFF) across all demo videos
+  const demoVideos = document.querySelectorAll('#demos video');
+  const ccButtons = document.querySelectorAll('[data-cc-toggle]');
+  if (demoVideos.length && ccButtons.length) {
+    let ccEnabled = localStorage.getItem('aiwa-cc') !== 'off';
+
+    const applyCC = (enabled) => {
+      ccEnabled = Boolean(enabled);
+      localStorage.setItem('aiwa-cc', ccEnabled ? 'on' : 'off');
+      demoVideos.forEach((vid) => {
+        for (let i = 0; i < vid.textTracks.length; i += 1) {
+          vid.textTracks[i].mode = ccEnabled ? 'showing' : 'hidden';
+        }
+      });
+      ccButtons.forEach((btn) => {
+        btn.classList.toggle('is-on', ccEnabled);
+        btn.setAttribute('aria-pressed', ccEnabled ? 'true' : 'false');
+        btn.textContent = ccEnabled ? 'CC: ON' : 'CC: OFF';
+      });
+    };
+
+    demoVideos.forEach((vid) => {
+      vid.addEventListener('loadedmetadata', () => {
+        for (let i = 0; i < vid.textTracks.length; i += 1) {
+          vid.textTracks[i].mode = ccEnabled ? 'showing' : 'hidden';
+        }
+      });
+      if (vid.textTracks && vid.textTracks.addEventListener) {
+        vid.textTracks.addEventListener('change', () => {
+          const anyShowing = Array.from(vid.textTracks).some((t) => t.mode === 'showing');
+          if (anyShowing !== ccEnabled) {
+            ccEnabled = anyShowing;
+            localStorage.setItem('aiwa-cc', ccEnabled ? 'on' : 'off');
+            ccButtons.forEach((btn) => {
+              btn.classList.toggle('is-on', ccEnabled);
+              btn.setAttribute('aria-pressed', ccEnabled ? 'true' : 'false');
+              btn.textContent = ccEnabled ? 'CC: ON' : 'CC: OFF';
+            });
+          }
+        });
+      }
+    });
+
+    ccButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyCC(!ccEnabled));
+    });
+    applyCC(ccEnabled);
+  }
+
+  // Zero-backend Community Feedback / Feature Request Composer
+  const ideaForm = document.getElementById('idea-form');
+  if (ideaForm) {
+    ideaForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const kind = (document.getElementById('idea-kind') || {}).value || 'idea';
+      const title = ((document.getElementById('idea-title') || {}).value || '').trim();
+      const body = ((document.getElementById('idea-body') || {}).value || '').trim();
+      const base = 'https://github.com/lozhechkin/aiw';
+      let url = base + '/discussions/new?category=ideas';
+      const params = new URLSearchParams();
+      if (title) params.set('title', title);
+      if (body) params.set('body', body);
+      if (kind === 'bug') {
+        params.set('template', 'bug_report.yml');
+        url = base + '/issues/new?' + params.toString();
+      } else if (kind === 'feature') {
+        params.set('template', 'feature_request.yml');
+        url = base + '/issues/new?' + params.toString();
+      } else {
+        params.set('category', kind === 'question' ? 'q-a' : 'ideas');
+        url = base + '/discussions/new?' + params.toString();
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
   // Interactive DIY Lego Configurator
   const legoOutput = document.getElementById('lego-commands');
   const legoTree = document.getElementById('lego-tree');

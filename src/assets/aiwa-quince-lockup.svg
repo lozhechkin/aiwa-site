@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 128" fill="none" role="img" aria-label="AIWA — Open AI Workspace">
-  <g transform="translate(8, 3) scale(0.95)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" fill="none" role="img" aria-label="AIWA — Open AI Workspace (Paper Light)">
+  <!-- Modular vector v6 golden quince -->
+  <g transform="translate(10, 3) scale(0.95)">
     <path d="M57 22 C59 20 62 19 64 21 L65 33 L60 33 Z" fill="#4A453B" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
     <path d="M67 28 C72 15 86 11 96 16 C94 28 81 35 67 28 Z" fill="#537357" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
     <path d="M68 27 C76 23 84 20 92 18" stroke="#181816" stroke-width="2" stroke-linecap="round"/>
@@ -9,6 +10,17 @@
     <path d="M68 66 L101 66 C102 79 95 95 86 105 C81 110 74 111 68 107 Z" fill="#E6C229" stroke="#181816" stroke-width="2.8" stroke-linejoin="round"/>
     <path d="M64 100 L67.5 107 L75 106.5 L70 112 L71.5 119 L64 115.5 L56.5 119 L58 112 L53 106.5 L60.5 107 Z" fill="#537357" stroke="#181816" stroke-width="2.4" stroke-linejoin="round"/>
   </g>
-  <text x="138" y="74" fill="#181816" font-family="'Space Grotesk', 'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="58" font-weight="700" letter-spacing="4">AIWA</text>
-  <text x="140" y="100" fill="#58564E" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="500" letter-spacing="3.2">OPEN AI WORKSPACE</text>
+  <!-- 9-stroke stencil monogram /\\\/\//\ -->
+  <g transform="translate(148, 18) scale(1.06)">
+    <polygon points="24,6 35,6 15,66 4,66" fill="#181816"/>
+    <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="#181816"/>
+    <polygon points="55,6 66,6 86,66 75,66" fill="#E6C229"/>
+    <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="#181816"/>
+    <polygon points="126,6 137,6 117,66 106,66" fill="#181816"/>
+    <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="#181816"/>
+    <polygon points="177,6 188,6 168,66 157,66" fill="#181816"/>
+    <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="#181816"/>
+    <polygon points="219,6 239,66 228,66 213.5,22.5" fill="#181816"/>
+  </g>
+  <text x="152" y="109" fill="#181816" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" letter-spacing="2.8">AIWA · OPEN AI WORKSPACE</text>
 </svg>
