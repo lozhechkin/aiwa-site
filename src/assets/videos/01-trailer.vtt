@@ -13,17 +13,17 @@ If your AI provider suspends your account or slashes quotas tomorrow, months of 
 AIWA flips the stack. Project passports, tasks, skills, and verified handoffs live in plain Markdown and Git on your own storage.
 
 4
-00:00:26.868 --> 00:00:36.360
-Close a step in one assistant with aiwa close, then open a different model and run aiwa start. Zero copy-paste archaeology.
+00:00:26.868 --> 00:00:37.848
+Close a step in any assistant — cloud, IDE, or local — with aiwa close, then open any other model today or next year and run aiwa start.
 
 5
-00:00:36.760 --> 00:00:47.260
-Route drafts and private docs to free local Ollama nodes, protect paid subscriptions with a 92 percent fuse, and audit real monthly TCO.
+00:00:38.248 --> 00:00:52.108
+Route drafts and private docs to free local engines like Ollama or vLLM, wire in any OpenAI-compatible API or CLI in five lines, and protect quotas at 92 percent.
 
 6
-00:00:47.660 --> 00:00:57.200
+00:00:52.508 --> 00:01:02.048
 Add a privacy-tiered Second Brain wiki, a Telegram voice inbox, or a scoped GitHub MCP proxy only when your workflow asks for them.
 
 7
-00:00:57.600 --> 00:01:06.294
+00:01:02.448 --> 00:01:11.142
 Zero dependencies, zero telemetry, MIT licensed. Own your AI memory at aiwa dot build.

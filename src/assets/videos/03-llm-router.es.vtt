@@ -1,21 +1,21 @@
 WEBVTT
 
 1
-00:00:00.250 --> 00:00:08.840
-Así es como AIWA enruta el trabajo entre nodos locales de Ollama y suscripciones en la nube sin filtrar secretos ni agotar cuotas.
+00:00:00.250 --> 00:00:12.680
+Así es como AIWA enruta el trabajo entre cualquier motor local — Ollama, llama.cpp o vLLM — y cualquier API o CLI en la nube, sin depender de ningún proveedor.
 
 2
-00:00:09.240 --> 00:00:19.188
-Primero, llm_router validate verifica los cinco backends configurados, combinando nodos locales de Ollama con suscripciones prepago.
+00:00:13.080 --> 00:00:24.204
+Un archivo YAML abierto registra cualquier backend que elijas — Ollama, DeepSeek, Mistral, OpenRouter, Claude, Codex o cualquier proveedor futuro en cinco líneas.
 
 3
-00:00:19.588 --> 00:00:33.856
-Para tareas rápidas, el router prioriza nuestro nodo local gratuito Qwen3 con puntuación 0.9475, omite el portátil en pausa y deja la nube como respaldo limpio.
+00:00:24.604 --> 00:00:39.352
+Para tareas rápidas, el router prioriza tu nodo local gratuito con puntuación 0.9475, omite el portátil en pausa y recurre a la API o nube que hayas configurado.
 
 4
-00:00:34.256 --> 00:00:44.852
+00:00:39.752 --> 00:00:50.348
 Todo lo marcado como secret se bloquea por defecto en cada backend, mientras finops-registry suma tu gasto mensual y anual al centavo.
 
 5
-00:00:45.252 --> 00:00:51.462
+00:00:50.748 --> 00:00:56.958
 Elige exactamente los módulos que necesitas con el configurador Lego interactivo en aiwa.build.
