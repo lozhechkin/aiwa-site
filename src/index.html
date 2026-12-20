@@ -120,6 +120,11 @@
         </div>
 
         <div class="demo-tabs" role="tablist" aria-label="AIWA video demos">
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="ident">
+            <span class="demo-tab-num">00 · 0:07</span>
+            <span class="demo-tab-title">Animated Logo Ident</span>
+            <span class="demo-tab-sub">Terminal cursor → /\\\/\//\ → ASCII → vector quince</span>
+          </button>
           <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo-tab="trailer">
             <span class="demo-tab-num">01 · 1:07</span>
             <span class="demo-tab-title">Product Trailer</span>
@@ -138,6 +143,22 @@
         </div>
 
         <div class="demo-stage">
+          <div class="demo-pane" data-demo-pane="ident" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/00-logo-ident-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-16x9.mp4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/00-logo-ident-16x9.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>00 · AIWA Animated Logo Ident (1080p · 60fps · Stereo Sound)</strong> — Blinking terminal cursor types <code>/\\\/\//\</code>, scans the ASCII quince, and locks the 4 modular vector blocks onto warm paper.</span>
+              <div class="video-meta-actions">
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-1x1.mp4" target="_blank" rel="noopener">1:1 Square MP4</a>
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-16x9.mp4" target="_blank" rel="noopener">16:9 MP4</a>
+              </div>
+            </div>
+          </div>
+
           <div class="demo-pane is-active" data-demo-pane="trailer">
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
