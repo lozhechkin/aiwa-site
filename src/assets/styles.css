@@ -123,6 +123,17 @@ a:hover { color: var(--quince-deep); }
   color: var(--ink-muted);
 }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+.nav a.nav-agent {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 4px 8px;
+}
+.nav a.nav-agent:hover, .nav a.nav-agent[aria-current="page"] {
+  border-color: var(--border-strong);
+  background: var(--surface-strong);
+  text-decoration: none;
+}
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -372,7 +383,24 @@ p, li { overflow-wrap: break-word; }
   text-align: center;
 }
 
-/* Interactive Lego Configurator */
+/* Interactive Lego Configurator (Layer 2 · Optional Stack) */
+.section-layer2 {
+  background: var(--surface);
+  border-top: 2px solid var(--border-strong);
+}
+.section-layer2 .lego-item { background: var(--bg); }
+.section-layer2 .lego-item:has(input:checked) { background: var(--surface-strong); }
+.layer-callout {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--quince);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  max-width: 78ch;
+}
+.layer-callout strong { color: var(--ink); }
 .lego-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr;

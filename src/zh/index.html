@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIWA — 掌控你的 AI 记忆，随时切换任意模型。</title>
-  <meta name="description" content="免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 记忆，随时切换任意模型——Claude、ChatGPT、Gemini、DeepSeek、Mistral、Grok、Qwen、Kimi、Cursor、Ollama、llama.cpp、vLLM 及未来任意新模型。">
+  <meta name="description" content="AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/zh/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/">
@@ -26,7 +26,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="AIWA — 掌控你的 AI 记忆，随时切换任意模型。">
-  <meta property="og:description" content="免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 记忆，随时切换任意模型——Claude、ChatGPT、Gemini、DeepSeek、Mistral、Grok、Qwen、Kimi、Cursor、Ollama、llama.cpp、vLLM 及未来任意新模型。">
+  <meta property="og:description" content="AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。">
   <meta property="og:url" content="https://aiwa.build/zh/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
@@ -34,12 +34,12 @@
   <meta property="og:image:alt" content="AIWA Open AI Workspace — 几何金色榅桲标志">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AIWA — 掌控你的 AI 记忆，随时切换任意模型。">
-  <meta name="twitter:description" content="免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。纯 Markdown + Git 记忆与可插拔 LLM 引擎。">
+  <meta name="twitter:description" content="AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=2abe91ce">
+  <link rel="stylesheet" href="/assets/styles.css?v=db1ae451">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -63,13 +63,12 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
       <nav class="nav" aria-label="主导航">
-        <a href="#install">安装</a>
+        <a href="#install">快速开始</a>
+        <a class="nav-agent" href="/zh/agent/">智能体入口 (llms.txt)</a>
         <a href="#demos">演示</a>
-        <a href="#lego">乐高配置</a>
-        <a href="#community">社区</a>
+        <a href="#lego">可选模块</a>
         <a href="/zh/docs/">文档</a>
-        <a href="/zh/manifesto/">PR/FAQ</a>
-        <a href="/zh/agent/">面向 Agent</a>
+        <a href="/zh/manifesto/">设计理念</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="语言">
           <a href="/" lang="en" hreflang="en">EN</a>
@@ -85,47 +84,150 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Layer 1: Hero -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">Cydonia / 榅桲 · 开放式 AI 工作区 · 零外部依赖</div>
+          <div class="eyebrow">第 1 层 · 跨模型记忆与交接协议</div>
           <h1>掌控你的 AI 记忆。<br>随时切换任意模型。</h1>
           <p class="lead">
-            <strong>AIWA</strong>（<em>Artificial Intelligence Workspace Assistant</em>）是一款免费 MIT 开源 DIY 工具集，将项目上下文、决策、技能与已验证交接保存为纯 <strong>Markdown + Git</strong>。可自由接入<strong>任意大模型或编程代理</strong>——Claude、ChatGPT/Codex、Gemini/Antigravity、DeepSeek、Mistral、Grok、Qwen、Kimi、GLM、Cursor、Windsurf、OpenRouter，或 <code>$0</code> 本地 Ollama / llama.cpp / vLLM——并可在 5 行配置内接入未来任何新服务商。
+            <strong><code>AGENTS.md</code> 告诉智能体你的仓库如何运作；AIWA 管理会话与模型之间发生的一切</strong>——纯 Markdown + Git，无需向量数据库，零厂商锁定。用四条命令即可把进行中的任务从 Claude 无缝交接给 Codex、Gemini、Cursor 或本地 Ollama。
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#install">安装 AIWA</a>
-            <a class="btn btn-secondary" href="#demos">观看 60 秒预告与演示</a>
-            <a class="btn btn-secondary" href="#lego">搭建你的 AIWA 套件</a>
+            <a class="btn btn-primary" href="#install">60 秒开始</a>
+            <a class="btn btn-secondary" href="/zh/agent/">复制给 AI 智能体的提示词</a>
           </div>
           <div class="meta-strip">
-            <span>仅依赖 Python 3.9+ 标准库</span>
-            <span>49 条 CLI 命令</span>
-            <span>6 个可选 DIY 模块</span>
-            <span>零遥测 · 无厂商锁定</span>
+            <span>Python 3.9+ 标准库 · 零依赖</span>
+            <span>纯 Markdown + Git</span>
+            <span>MIT · 零遥测</span>
           </div>
         </div>
 
         <div class="term" aria-label="60 秒快速上手终端">
           <div class="term-bar">
-            <span>60 秒本地试跑 · 无需云端密钥</span>
+            <span>4 条核心命令 · 纯 Markdown + Git</span>
             <button class="copy-btn" type="button" data-copy-target="hero-code">复制</button>
           </div>
-          <pre id="hero-code"><span class="c-prompt">$</span> git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-<span class="c-prompt">$</span> python3 aiworkspace.py setup ~/AIWorkspace demo
-<span class="c-ok">Workspace created: ~/AIWorkspace</span>
-<span class="c-ok">Project created: ~/AIWorkspace/10 Projects/demo</span>
+          <pre id="hero-code"><span class="c-prompt">$</span> aiwa setup ~/AIWorkspace demo
+<span class="c-ok">Workspace ready: ~/AIWorkspace/10 Projects/demo</span>
 
-<span class="c-dim"># 在对话 A 中结束一个阶段（例如 Claude / Antigravity）</span>
-<span class="c-prompt">$</span> python3 aiworkspace.py close ~/AIWorkspace demo \
-  --task "Draft architecture" --task-owner "me" --task-status "Done" \
-  --result "Spec verified" --evidence "10 Projects/demo/TASKS.md" \
-  --next-action "Review in Chat B (ChatGPT or local Ollama)"
+<span class="c-dim"># 在 Claude、Cursor 或任意模型中结束当前阶段</span>
+<span class="c-prompt">$</span> aiwa close ~/AIWorkspace demo --next-action "Implement tests"
+<span class="c-ok">HANDOFF.md written · previous handoff archived</span>
 
-<span class="c-dim"># 在任意其他模型中从精确验证的状态无缝继续</span>
-<span class="c-prompt">$</span> python3 aiworkspace.py start ~/AIWorkspace demo
-<span class="c-ok">HANDOFF verified · ready for next model</span></pre>
+<span class="c-dim"># 在 Codex、Gemini 或本地 Ollama 中精准接力</span>
+<span class="c-prompt">$</span> aiwa start ~/AIWorkspace demo
+<span class="c-prompt">$</span> aiwa check ~/AIWorkspace
+<span class="c-ok">Workspace layout is valid · ready for next model</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layer 1: Quickstart (Human & AI Agent) -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">安装与 5 分钟新手引导</div>
+            <h2>一次安装，5 分钟上手。</h2>
+            <p class="lead" style="margin-bottom:0;">仅需 Python 3.9+ 和 Git——零第三方依赖、零云端密钥、零遥测。选择你的系统，初始化首个工作区，并将引导提示词粘贴到任意 AI 助手即可开始。</p>
+          </div>
+          <a class="btn btn-secondary" href="/zh/docs/">快速开始 →</a>
+        </div>
+
+        <div class="install-tabs" role="tablist" aria-label="安装方式">
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">AI Agent 一键部署 (1 条提示词)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">免 pip 直接运行</button>
+        </div>
+
+        <div class="install-stage">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>粘贴至任意 AI Agent（Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Ollama）</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="/zh/agent/" style="color:var(--quince);">定制部署提示词与 llms.txt →</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">复制</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选乐高模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --hints 和 aiwa check 完成校验。</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>macOS 与 Linux · 纯 Python 3.9+ 标准库</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">复制</button>
+              </div>
+              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 -m pip install --no-deps .
+aiwa --version
+aiwa setup ~/AIWorkspace first-project
+aiwa doctor --root ~/AIWorkspace --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="win" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Windows PowerShell · 纯 Python 3.9+ 标准库</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">复制</button>
+              </div>
+              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py -m pip install --no-deps .
+aiwa --version
+aiwa setup "$HOME\AIWorkspace" first-project
+aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="noinstall" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>免安装模式 · 克隆后直接运行</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">复制</button>
+              </div>
+              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py doctor --require-git
+python3 aiworkspace.py setup ~/AIWorkspace first-project
+python3 aiworkspace.py check ~/AIWorkspace</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:20px;">
+          <article class="card">
+            <div class="card-num">步骤 01 · 30 秒</div>
+            <h3>创建可移植工作区</h3>
+            <p>运行 <code>aiwa setup ~/AIWorkspace first-project</code>（Claude Code 用户可加 <code>--claude-md</code>）。请将 Git 仓库克隆严格放在网盘同步目录之外。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">步骤 02 · 1 分钟</div>
+            <h3>连接任意 AI 助手</h3>
+            <p>在 Claude、ChatGPT、Codex、Gemini、Antigravity、Cursor、Windsurf 或本地 Ollama 中打开工作区，并粘贴下方引导提示词。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">步骤 03 · 2 分钟</div>
+            <h3>体验跨模型无缝交接</h3>
+            <p>完成一个阶段后执行 <code>aiwa-close</code>（或 <code>aiwa close</code>），再打开另一款模型运行 <code>aiwa-start</code>，直接从已验证状态继续。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">步骤 04 · 1 分钟</div>
+            <h3>自检并拼装乐高模块</h3>
+            <p>运行 <code>aiwa doctor --root ~/AIWorkspace --hints</code> 与 <code>aiwa check ~/AIWorkspace</code>，随后在<a href="#lego">乐高配置器</a>中按需勾选可选模块。</p>
+          </article>
+        </div>
+
+        <div class="term install-prompt" style="margin-top:20px;">
+          <div class="term-bar">
+            <span>首次对话引导提示词 · 粘贴至任意大模型或 IDE</span>
+            <button class="copy-btn" type="button" data-copy-target="install-prompt">复制</button>
+          </div>
+          <pre id="install-prompt" class="install-prompt-pre">请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。</pre>
         </div>
       </div>
     </section>
@@ -276,154 +378,45 @@
       </div>
     </section>
 
-    <!-- Install & 5-Minute Onboarding -->
-    <section id="install" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">安装与 5 分钟新手引导</div>
-            <h2>一次安装，5 分钟上手。</h2>
-            <p class="lead" style="margin-bottom:0;">仅需 Python 3.9+ 和 Git——零第三方依赖、零云端密钥、零遥测。选择你的系统，初始化首个工作区，并将引导提示词粘贴到任意 AI 助手即可开始。</p>
-          </div>
-          <a class="btn btn-secondary" href="/zh/docs/">快速开始 →</a>
-        </div>
-
-        <div class="install-tabs" role="tablist" aria-label="安装方式">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">AI Agent 一键部署 (1 条提示词)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">免 pip 直接运行</button>
-        </div>
-
-        <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="agent">
-            <div class="term">
-              <div class="term-bar">
-                <span>粘贴至任意 AI Agent（Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Ollama）</span>
-                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <a href="/zh/agent/" style="color:var(--quince);">定制部署提示词与 llms.txt →</a>
-                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">复制</button>
-                </div>
-              </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选乐高模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --hints 和 aiwa check 完成校验。</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="unix" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>macOS 与 Linux · 纯 Python 3.9+ 标准库</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">复制</button>
-              </div>
-              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 -m pip install --no-deps .
-aiwa --version
-aiwa setup ~/AIWorkspace first-project
-aiwa doctor --root ~/AIWorkspace --hints</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="win" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>Windows PowerShell · 纯 Python 3.9+ 标准库</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">复制</button>
-              </div>
-              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
-py -m pip install --no-deps .
-aiwa --version
-aiwa setup "$HOME\AIWorkspace" first-project
-aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="noinstall" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>免安装模式 · 克隆后直接运行</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">复制</button>
-              </div>
-              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py doctor --require-git
-python3 aiworkspace.py setup ~/AIWorkspace first-project
-python3 aiworkspace.py check ~/AIWorkspace</pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-4" style="margin-top:20px;">
-          <article class="card">
-            <div class="card-num">步骤 01 · 30 秒</div>
-            <h3>创建可移植工作区</h3>
-            <p>运行 <code>aiwa setup ~/AIWorkspace first-project</code>（Claude Code 用户可加 <code>--claude-md</code>）。请将 Git 仓库克隆严格放在网盘同步目录之外。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">步骤 02 · 1 分钟</div>
-            <h3>连接任意 AI 助手</h3>
-            <p>在 Claude、ChatGPT、Codex、Gemini、Antigravity、Cursor、Windsurf 或本地 Ollama 中打开工作区，并粘贴下方引导提示词。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">步骤 03 · 2 分钟</div>
-            <h3>体验跨模型无缝交接</h3>
-            <p>完成一个阶段后执行 <code>aiwa-close</code>（或 <code>aiwa close</code>），再打开另一款模型运行 <code>aiwa-start</code>，直接从已验证状态继续。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">步骤 04 · 1 分钟</div>
-            <h3>自检并拼装乐高模块</h3>
-            <p>运行 <code>aiwa doctor --root ~/AIWorkspace --hints</code> 与 <code>aiwa check ~/AIWorkspace</code>，随后在<a href="#lego">乐高配置器</a>中按需勾选可选模块。</p>
-          </article>
-        </div>
-
-        <div class="term install-prompt" style="margin-top:20px;">
-          <div class="term-bar">
-            <span>首次对话引导提示词 · 粘贴至任意大模型或 IDE</span>
-            <button class="copy-btn" type="button" data-copy-target="install-prompt">复制</button>
-          </div>
-          <pre id="install-prompt" class="install-prompt-pre">请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture Diagram -->
+    <!-- Layer 1: Architecture Diagram -->
     <section class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">范式转变</div>
-            <h2>模型只是可替换的引擎，你的文件才是操作系统。</h2>
+            <div class="section-kicker">第 1 层 · 核心工作流</div>
+            <h2>模型是可替换引擎，纯文本 + Git 才是你的记忆。</h2>
           </div>
         </div>
         <div class="arch-box">
           <div class="arch-lanes">
             <div class="arch-col">
-              <h3>01 · 设备与输入端</h3>
+              <h3>01 · 你的工作环境</h3>
               <ul class="arch-list">
-                <li>桌面 CLI / IDE（macOS、Linux、Windows）</li>
-                <li>移动端语音与状态卡片（iPhone / Android）</li>
-                <li>Telegram Inbox Worker（文本 + Whisper 语音）</li>
-                <li>Obsidian + Working Copy / Drive / Syncthing</li>
+                <li>任意终端或 IDE（macOS、Linux、Windows）</li>
+                <li>Git 代码仓库（严格置于云同步目录之外）</li>
+                <li>按需目录同步（Drive、Syncthing、iCloud、Obsidian + Working Copy）</li>
               </ul>
             </div>
             <div class="arch-arrow" aria-hidden="true">⇄</div>
             <div class="arch-col arch-col-core">
-              <h3>02 · 你的本地优先规范库（AIWA）</h3>
+              <h3>02 · AIWA Core（Markdown + Git）</h3>
               <ul class="arch-list">
-                <li><strong>AGENTS.md</strong> — 跨助手可移植规则与会话指令</li>
-                <li><strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — 精确项目状态</li>
-                <li><strong>SKILL.md 技能包</strong> — SHA-256 校验的工作流</li>
-                <li><strong>第二大脑 Wiki</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code></li>
-                <li><strong>敏感级别</strong> — public / personal / confidential / secret</li>
+                <li><strong>AGENTS.md</strong> — 静态仓库规范与协作规则</li>
+                <li><strong>PROJECT.md</strong> — 项目目标、边界与当前状态</li>
+                <li><strong>TASKS.md</strong> — 跨会话结构化任务台账</li>
+                <li><strong>HANDOFF.md</strong> — 经过验证的跨模型交接点</li>
+                <li><strong>aiwa check / doctor</strong> — 确定性结构校验</li>
               </ul>
             </div>
             <div class="arch-arrow" aria-hidden="true">⇄</div>
             <div class="arch-col">
-              <h3>03 · 任意可替换引擎（现在与未来）</h3>
+              <h3>03 · 任意可热插拔模型</h3>
               <ul class="arch-list">
-                <li><strong>前沿云端模型：</strong>Claude / Claude Code、ChatGPT / Codex CLI、Gemini / Antigravity、Grok、Perplexity</li>
-                <li><strong>开放权重与网关 API：</strong>DeepSeek、Mistral、Qwen、Kimi、GLM / Z.ai、OpenRouter、AWS Bedrock、Vertex AI、Azure</li>
-                <li><strong>Agent IDE 与 CLI：</strong>Cursor、Windsurf、Cline、Roo Code、OpenCode、Aider</li>
-                <li><strong>$0 本地与自托管：</strong>Ollama、llama.cpp、LM Studio、vLLM、MLX（隐私与高速通道）</li>
-                <li><strong>接入任意新服务商：</strong>任何支持 Markdown/Git 或 OpenAI 兼容 API/CLI 的助手，只需 5 行配置写入 <code>AGENTS.md</code> 或 <code>llm-pool.yaml</code>，无需修改核心代码</li>
+                <li><strong>旗舰云端：</strong>Claude / Claude Code、ChatGPT / Codex、Gemini / Antigravity、Grok</li>
+                <li><strong>开源权重与 API：</strong>DeepSeek、Mistral、Qwen、Kimi、OpenRouter、Bedrock、Vertex</li>
+                <li><strong>智能体 IDE / CLI：</strong>Cursor、Windsurf、Cline、Roo Code、OpenCode、Aider</li>
+                <li><strong>本地免费引擎 ($0)：</strong>Ollama、llama.cpp、LM Studio、vLLM、MLX</li>
+                <li><strong>未来任意新模型：</strong>第一天即可直接读取 Markdown + Git</li>
               </ul>
             </div>
           </div>
@@ -431,81 +424,117 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       </div>
     </section>
 
-    <!-- 8 Pains -> 8 Solutions -->
+    <!-- Honest Comparison (Direct Memory Alternatives) -->
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">坦诚对比</div>
+            <h2>AIWA 与静态规则及黑盒记忆方案的对比。</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方案</th>
+                <th>状态存放在哪</th>
+                <th>跨模型交接</th>
+                <th>Diff 与审计</th>
+                <th>最适用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">静态仓库指令</span></td>
+                <td>Git 中的静态规则</td>
+                <td>无会话状态（AIWA 运行在<em>其上层</em>）</td>
+                <td>仅规则可 git diff</td>
+                <td>向智能体说明代码库约定</td>
+              </tr>
+              <tr>
+                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">单一 IDE 内的 Markdown</span></td>
+                <td>单一 IDE 中的 Markdown</td>
+                <td>跨工具需手动交接</td>
+                <td>纯文本，缺少 CLI 协议校验</td>
+                <td>固定在单一 IDE 内的个人开发</td>
+              </tr>
+              <tr>
+                <td><strong>MCP / 向量记忆</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti</span></td>
+                <td>向量 / 图数据库黑盒</td>
+                <td>通过 MCP 自动召回</td>
+                <td>难以 git diff · 存在记忆腐化风险</td>
+                <td>大规模模糊语义召回</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA Core (MIT)</strong></td>
+                <td><strong>HANDOFF.md + TASKS.md + Git</strong></td>
+                <td><strong>确定性交接 (<code>aiwa start / close</code>)</strong></td>
+                <td><strong>完整 git diff + aiwa check</strong></td>
+                <td><strong>真正由你掌控的跨模型连续开发</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Plain Markdown + Git (4 focused cards) -->
     <section class="section" id="why">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">八项核心原则</div>
-            <h2>为解决日常真实痛点而生，而非追逐概念炒作。</h2>
+            <div class="section-kicker">为什么是纯 Markdown + Git</div>
+            <h2>不把智能体记忆锁进黑盒的四个理由。</h2>
           </div>
-          <a class="btn btn-secondary" href="/zh/manifesto/">阅读完整 PR/FAQ →</a>
+          <a class="btn btn-secondary" href="/zh/manifesto/">阅读完整设计理念 (PR/FAQ) →</a>
         </div>
         <div class="grid-4">
           <article class="card">
-            <div class="card-num">01 / 摆脱锁定</div>
-            <h3>无惧账号封禁</h3>
-            <p>即便某家厂商明天封停账号或削减配额，你的全部项目记忆依然完好地保存在纯 Markdown 与 Git 中。</p>
+            <div class="card-num">01 / 位于 AGENTS.MD 之上</div>
+            <h3>管理会话状态，而不只是静态规则</h3>
+            <p><code>AGENTS.md</code> 说明仓库怎么运作；AIWA 管理每次会话都在变化的 <code>PROJECT.md</code>、<code>TASKS.md</code> 和已验证的 <code>HANDOFF.md</code>。</p>
           </article>
           <article class="card">
-            <div class="card-num">02 / 多智能体协同</div>
+            <div class="card-num">02 / 跨模型接力</div>
             <h3>任务中途无缝换模型</h3>
-            <p>在一个助手中用 <code>aiwa-close</code> 结束阶段，再在另一个助手中用 <code>aiwa-start</code> 从精确校验的 SHA 与下一步指令继续。</p>
+            <p>在 Claude 或 Cursor 中运行 <code>aiwa close</code> 保存检查点，再用 <code>aiwa start</code> 在 Codex、Gemini 或本地 Ollama 中精准接续下一步。</p>
           </article>
           <article class="card">
-            <div class="card-num">03 / FINOPS</div>
-            <h3>智能路由与 $0 本地推理</h3>
-            <p>将常规或机密任务路由至本地 Ollama 节点，内置 92% 配额熔断器与可审计的价格/TCO 登记表。</p>
+            <div class="card-num">03 / 拒绝黑盒</div>
+            <h3>清晰可 diff，杜绝记忆腐化</h3>
+            <p>没有隐藏的向量库和不可控的嵌入漂移。每一条记忆变更都是纯文本提交，可直接 <code>git diff</code>、在 PR 中审查并随时回滚。</p>
           </article>
           <article class="card">
-            <div class="card-num">04 / 多设备协同</div>
-            <h3>从桌面直达口袋</h3>
-            <p>通过 Google Drive、Syncthing、iCloud 或 Obsidian + Working Copy 同步文档，同时将 Git 仓库严格保留在同步目录之外。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">05 / 按需自治</div>
-            <h3>可选事件型 Worker</h3>
-            <p>零服务器即可起步。仅在真正需要时再接入 Cloudflare Telegram 收件箱、受限 GitHub MCP 代理或定时报告。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">06 / 软件工厂</div>
-            <h3>Software 3.0 工程纪律</h3>
-            <p>通过项目宪章、功能分支、测试、独立评审与上线前预览闸门，将零散灵感沉淀为长期可维护的代码库。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">07 / 安全审计</div>
-            <h3>默认开启防护栏</h3>
-            <p>只读诊断（<code>doctor --hints</code>）、<code>--dry-run</code> 预演、版本冲突保护、OpenSSH 签名发布与 <code>gitleaks</code> 密钥扫描。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">08 / 开源自由</div>
-            <h3>纯粹 MIT DIY 乐高</h3>
-            <p>无付费分级、无遥测上报、无强制更新。可只用纯标准库 CLI，也可按自身硬件自由拼装全部 6 个模块。</p>
+            <div class="card-num">04 / 零锁定</div>
+            <h3>无惧封号、限额与技术周期</h3>
+            <p>纯 Python 3.9+ 标准库，零第三方依赖，MIT 协议，零遥测。即使服务商明天封禁账号，你的全部记忆依然完好留在本地。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Lego Configurator -->
-    <section class="section" id="lego">
+    <!-- Layer 2: Optional Stack (Visually Separated Opt-In Modules) -->
+    <section class="section section-layer2" id="lego">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">交互式 DIY 配置器</div>
-            <h2>只拼装你真正需要的乐高模块。</h2>
+            <div class="section-kicker">第 2 层 · 可选扩展栈（按需启用）</div>
+            <h2>只有当核心不够用时，再按需拼装扩展模块。</h2>
           </div>
         </div>
+        <div class="layer-callout"><strong>90% 的用户只需要 AIWA Core</strong>——纯 Markdown + Git + 4 条命令（<code>setup</code>、<code>close</code>、<code>start</code>、<code>check</code>）。以下 6 个模块完全是面向进阶场景的<em>可选项</em>（本地路由、FinOps 成本、第二大脑维基、Cloudflare Workers）。</div>
         <div class="lego-grid">
           <div class="lego-list" role="group" aria-label="可选 AIWA 模块">
             <label class="lego-item">
               <input type="checkbox" checked disabled>
               <div class="lego-meta">
                 <div class="lego-title"><span>AIWA Core CLI 核心</span><span class="lego-badge">必选 · Python 标准库</span></div>
-                <div class="lego-desc">49 条命令：setup、doctor、start/close 交接、任务、状态卡片、技能包与静态部署预览闸门。</div>
+                <div class="lego-desc">4 条日常命令（<code>setup</code>、<code>close</code>、<code>start</code>、<code>check</code>）外加只读诊断 <code>doctor --hints</code>。零外部依赖。</div>
               </div>
             </label>
             <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="llm-router" checked>
+              <input class="lego-toggle" type="checkbox" value="llm-router">
               <div class="lego-meta">
                 <div class="lego-title"><span>01 · 动态与本地 LLM 路由器</span><span class="lego-badge">Python 标准库</span></div>
                 <div class="lego-desc">在 $0 本地 Ollama 节点、预付 API 与 CLI 通道间多因素路由，内置敏感级别拦截与 92% 配额熔断。</div>
@@ -519,7 +548,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               </div>
             </label>
             <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="second-brain-wiki" checked>
+              <input class="lego-toggle" type="checkbox" value="second-brain-wiki">
               <div class="lego-meta">
                 <div class="lego-title"><span>03 · 第二大脑 Wiki</span><span class="lego-badge">Python 标准库</span></div>
                 <div class="lego-desc"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>，支持自动双向链接、规范检查以及面向智能体的 fail-closed 上下文切片。</div>
@@ -567,62 +596,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       </div>
     </section>
 
-    <!-- Honest Comparison -->
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">坦诚定位</div>
-            <h2>何时适合 AIWA — 以及何时你不需要它。</h2>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>方案</th>
-                <th>记忆存放在哪</th>
-                <th>切换 AI 厂商</th>
-                <th>审计与护栏</th>
-                <th>最适合场景</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>厂商网页对话</strong><br><span style="color:var(--ink-muted)">Claude / ChatGPT / Gemini</span></td>
-                <td>厂商云端孤岛</td>
-                <td>手动复制粘贴</td>
-                <td>极少</td>
-                <td>一次性提问与快速头脑风暴</td>
-              </tr>
-              <tr>
-                <td><strong>封闭式 AI 应用搭建平台</strong><br><span style="color:var(--ink-muted)">Lovable / 专有 SaaS</span></td>
-                <td>托管在平台内</td>
-                <td>导出后重写</td>
-                <td>由平台控制</td>
-                <td>快速一次性 UI 原型验证</td>
-              </tr>
-              <tr>
-                <td><strong>智能体开发框架</strong><br><span style="color:var(--ink-muted)">LangChain / CrewAI 等</span></td>
-                <td>自建数据库 / 运行时</td>
-                <td>按 SDK 重写代码</td>
-                <td>需自行搭建</td>
-                <td>定制后端智能体服务</td>
-              </tr>
-              <tr>
-                <td><strong>AIWA (MIT DIY)</strong></td>
-                <td><strong>你自己的 Markdown + Git</strong></td>
-                <td><strong>即时切换（<code>aiwa-start</code>）</strong></td>
-                <td><strong>开箱内置（PR、SHA、gitleaks）</strong></td>
-                <td><strong>跨模型、跨设备的长期多项目协作</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Community, Ideas & Feedback -->
+    <!-- Community, Ideas & Feedback (Live Channels Only) -->
     <section class="section" id="community">
       <div class="wrap">
         <div class="section-head">
@@ -632,29 +606,21 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
           </div>
           <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">打开 GitHub Discussions →</a>
         </div>
-        <div class="grid-3">
+        <div class="grid-2">
           <article class="card">
-            <div class="card-num">01 / 想法与方案展示</div>
+            <div class="card-num">01 / 想法与方案分享</div>
             <h3>GitHub Discussions</h3>
-            <p>提议新的乐高模块、为路线图创意投票、分享你的本地 LLM 部署方案，或公开讨论架构问题。</p>
+            <p>提出新模块想法、为路线图投票、分享你的跨模型工作流，或公开讨论架构问题。</p>
             <div class="community-card-foot">
               <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">加入 Discussions →</a>
             </div>
           </article>
           <article class="card">
-            <div class="card-num">02 / 功能需求与缺陷</div>
+            <div class="card-num">02 / 功能建议与缺陷反馈</div>
             <h3>结构化 GitHub Issues</h3>
-            <p>使用现成 YAML 模板反馈 Bug、提议新 CLI 命令，或分享适配你设备的同步方案。</p>
+            <p>使用预设 YAML 模板提交 Bug、建议 CLI 改进或贡献同步方案。</p>
             <div class="community-card-foot">
               <a href="https://github.com/lozhechkin/aiw/issues/new/choose" target="_blank" rel="noopener">提交 Issue →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-num">03 / 分主题实时交流</div>
-            <h3>Telegram 社区</h3>
-            <p>专属分主题 Telegram 群组（<em>创意 · 秀出配置 · 安装答疑 · 版本发布</em>），与 GitHub 互补进行日常交流。</p>
-            <div class="community-card-foot">
-              <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">群链接即将开放 · 关注 Discussions →</a>
             </div>
           </article>
         </div>
@@ -692,14 +658,14 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
-        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · MIT 许可证 · 与商业网站 <code>aiwa.codes</code> 及爱华电子无关联。
+        <strong>AIWA</strong> <code>/\\\/\//\</code>（<em>Cydonia / 榅桲</em>）— Artificial Intelligence Workspace Assistant · MIT 协议 · 与商业项目 <code>aiwa.codes</code> 及 Aiwa 电子品牌无关。
       </div>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">站点源码</a>
         <a href="/zh/docs/">文档</a>
-        <a href="/zh/manifesto/">PR/FAQ</a>
-        <a href="/zh/agent/">面向 Agent</a>
+        <a href="/zh/manifesto/">设计理念</a>
+        <a href="/zh/agent/">智能体入口 (llms.txt)</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>

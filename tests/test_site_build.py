@@ -98,6 +98,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 "robots.txt",
                 "sitemap.xml",
                 "_headers",
+                "_redirects",
                 "build-manifest.json",
             ):
                 self.assertTrue((dist1 / rel).is_file(), f"Missing built artifact: {rel}")
@@ -225,7 +226,10 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     'data-install-tab="noinstall"',
                     'id="demos"',
                     'id="why"',
+                    'id="compare"',
                     'id="lego"',
+                    'class="section section-layer2"',
+                    'class="layer-callout"',
                     'id="community"',
                     'id="idea-form"',
                     'id="lego-commands"',
@@ -238,8 +242,22 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     'data-demo-tab="quickstart"',
                     'data-demo-tab="router"',
                     'aiwa 1.0.0',
+                    'AGENTS.md',
+                    'Cline Memory Bank',
+                    'Mem0',
                 ):
                     self.assertIn(required_id, home_html, f"Missing {required_id!r} in {home_rel}")
+
+                # Clean Hero invariant: no Cydonia/Quince, 49 CLI commands, OAuth 2.1, or FinOps noise in Hero
+                hero_match = re.search(r'<section class="hero">[\s\S]*?</section>', home_html)
+                self.assertIsNotNone(hero_match, f"Missing hero section in {home_rel}")
+                hero_html = hero_match.group(0)
+                for noisy in ("Cydonia", "Quince", "49 CLI", "OAuth 2.1", "92%", "FinOps"):
+                    self.assertNotIn(noisy, hero_html, f"Noisy term {noisy!r} leaked into Hero of {home_rel}")
+
+                # No placeholder Telegram "opening soon" stub in Community
+                self.assertNotIn("opening soon", home_html.lower(), f"Placeholder stub leaked into {home_rel}")
+                self.assertNotIn("скоро появится", home_html.lower(), f"RU placeholder stub leaked into {home_rel}")
                 self.assertIsNone(
                     re.search(r"<track\b[^>]*\bdefault\b", home_html),
                     f"Disallowed <track default> (breaks CC OFF toggle) in {home_rel}",
