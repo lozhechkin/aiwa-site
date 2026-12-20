@@ -178,7 +178,7 @@ aiwa check ~/AIWorkspace</pre>
 
         <h2>5. 安全边界、数据密级与自治等级</h2>
         <ul>
-          <li><strong>数据密级：</strong><code>public</code>、<code>personal</code>、<code>confidential</code>、<code>secret</code>。未知或 <code>secret</code> 级内容在路由器与维基切片器中一律 fail-closed 拦截。</li>
+          <li><strong>简洁的隐私分层（可选模块）：</strong><code>public</code>、<code>private</code> 与 <code>secret</code>。AIWA Core 保持纯粹 Markdown；可选的 <code>llm-router</code> 与 <code>second-brain-wiki</code> 执行隐私隔离，并对 <code>secret</code> 或未知级别始终 fail-closed 拦截。</li>
           <li><strong>自治等级 A / B / C：</strong><strong>A 级</strong>（特性分支自主开发、测试、文档与 PR）、<strong>B 级</strong>（涉及费用、外部集成与安全/CI 规则先征询）、<strong>C 级</strong>（仅限所有者：域名购买、计费、OAuth 授权与生产密钥）。</li>
           <li><strong>上线前预览门控：</strong>静态站点发布需先通过 <code>aiwa deploy-preview</code> 校验 SHA-256 构建摘要，再由 <code>aiwa deploy-promote</code> 切入生产。</li>
         </ul>

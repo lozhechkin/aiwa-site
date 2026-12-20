@@ -76,7 +76,7 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
 
 ## 4. Security, Sensitivity & Autonomy Rules
 
-- **Sensitivity tiers:** `public`, `personal`, `confidential`, `secret`. Anything tagged `secret` fails closed in `llm-router` and `second-brain-wiki` context slicing.
+- **Privacy tiers (opt-in modules):** `public`, `private`, and `secret`. AIWA Core stays simple plain Markdown; anything tagged `secret` (or unknown) fails closed in `llm-router` and `second-brain-wiki`.
 - **Autonomy levels:**
   - Level A: Autonomous on feature branches (code, tests, docs, PRs).
   - Level B: Ask user first (external integrations, billing changes, security/CI guardrails).

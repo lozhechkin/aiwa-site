@@ -178,7 +178,7 @@ aiwa check ~/AIWorkspace</pre>
 
         <h2>5. Sécurité, classes de données &amp; niveaux d&#x27;autonomie</h2>
         <ul>
-          <li><strong>Classes de sensibilité :</strong> <code>public</code>, <code>personal</code>, <code>confidential</code>, <code>secret</code>. Les données inconnues ou <code>secret</code> échouent de façon fermée dans le routeur et le wiki.</li>
+          <li><strong>Modèle de confidentialité simple (modules optionnels) :</strong> <code>public</code>, <code>private</code> et <code>secret</code>. AIWA Core reste du simple Markdown ; les modules optionnels <code>llm-router</code> et <code>second-brain-wiki</code> appliquent les limites et bloquent toujours (fail-closed) les données <code>secret</code> ou inconnues.</li>
           <li><strong>Autonomie A / B / C :</strong> Niveau <strong>A</strong> (autonome sur branches), Niveau <strong>B</strong> (demander d'abord : coûts, intégrations, règles sécurité/CI), Niveau <strong>C</strong> (propriétaire seul : domaines, facturation, OAuth, secrets de prod).</li>
           <li><strong>Preview avant production :</strong> Les sites statiques vérifient l'empreinte SHA-256 via <code>aiwa deploy-preview</code> avant <code>aiwa deploy-promote</code>.</li>
         </ul>
