@@ -475,6 +475,22 @@ code {
   border-color: var(--border-strong);
 }
 .cc-btn:hover { opacity: 0.9; }
+.cc-lang-select {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+video.cc-off::cue {
+  opacity: 0;
+  visibility: hidden;
+  color: transparent;
+  background: transparent;
+}
 .video-meta a {
   font-family: var(--font-mono);
   font-size: 0.78rem;

@@ -166,6 +166,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     'id="lego-commands"',
                     'id="lego-tree"',
                     'data-cc-toggle',
+                    'data-cc-lang',
+                    f'data-locale="{code}"',
                     'data-demo-tab="ident"',
                     'data-demo-tab="trailer"',
                     'data-demo-tab="quickstart"',
@@ -173,6 +175,18 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     'aiwa 1.0.0',
                 ):
                     self.assertIn(required_id, page, f"Missing {required_id!r} in {rel_html}")
+                self.assertIsNone(
+                    re.search(r"<track\b[^>]*\bdefault\b", page),
+                    f"Disallowed <track default> (breaks CC OFF toggle) in {rel_html}",
+                )
+                for slug in ("01-trailer", "02-quickstart", "03-llm-router"):
+                    for lang in ("ru", "de", "zh", "es", "fr"):
+                        vtt_rel = f"assets/videos/{slug}.{lang}.vtt"
+                        self.assertTrue((dist1 / vtt_rel).is_file(), f"Missing localized VTT: {vtt_rel}")
+                        self.assertTrue(
+                            (dist1 / vtt_rel).read_text(encoding="utf-8").startswith("WEBVTT"),
+                            f"Invalid VTT header: {vtt_rel}",
+                        )
                 self.assertEqual(
                     len(re.findall(r'class="lego-toggle"', page)),
                     6,
@@ -243,6 +257,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
         self.assertNotIn("radial-gradient", css)
         self.assertNotIn("backdrop-filter", css)
         self.assertIn('lang="zh-Hans"', css)
+        self.assertIn("video.cc-off::cue", css)
         self.assertIn("Noto Sans SC", css)
         self.assertIn("PingFang SC", css)
 

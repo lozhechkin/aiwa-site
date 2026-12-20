@@ -40,7 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
-<body data-copied-label="Copiado" data-copy-fallback-label="Seleccionar texto" data-cc-on="CC: SÍ" data-cc-off="CC: NO">
+<body data-locale="es" data-copied-label="Copiado" data-copy-fallback-label="Seleccionar texto" data-cc-on="CC: SÍ" data-cc-off="CC: NO">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/es/" aria-label="AIWA — Espacio de trabajo IA abierto">
@@ -184,13 +184,26 @@
               <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
                 <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
-                <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt" default>
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt">
+                <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/01-trailer.ru.vtt">
+                <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/01-trailer.de.vtt">
+                <track kind="captions" srclang="zh" label="中文" src="/assets/videos/01-trailer.zh.vtt">
+                <track kind="captions" srclang="es" label="Español" src="/assets/videos/01-trailer.es.vtt">
+                <track kind="captions" srclang="fr" label="Français" src="/assets/videos/01-trailer.fr.vtt">
               </video>
             </div>
             <div class="video-meta">
               <span><strong>01 · Tráiler del producto AIWA (1080p, locución en EN)</strong> — Conserva tu memoria de IA, intercambia Claude / ChatGPT / Gemini / Ollama y elige solo las piezas Lego que necesitas.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Activar o desactivar subtítulos en inglés">CC: SÍ</button>
+                <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">
+                  <option value="en">EN</option>
+                  <option value="ru">RU</option>
+                  <option value="de">DE</option>
+                  <option value="zh">ZH</option>
+                  <option value="es">ES</option>
+                  <option value="fr">FR</option>
+                </select>
                 <a href="https://github.com/lozhechkin/aiwa-site/releases/tag/media-v1" target="_blank" rel="noopener">Todos los formatos y VTT</a>
               </div>
             </div>
@@ -201,13 +214,26 @@
               <video controls preload="metadata" playsinline poster="/assets/videos/02-quickstart-16x9-poster.webp">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
                 <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
-                <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt" default>
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt">
+                <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/02-quickstart.ru.vtt">
+                <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/02-quickstart.de.vtt">
+                <track kind="captions" srclang="zh" label="中文" src="/assets/videos/02-quickstart.zh.vtt">
+                <track kind="captions" srclang="es" label="Español" src="/assets/videos/02-quickstart.es.vtt">
+                <track kind="captions" srclang="fr" label="Français" src="/assets/videos/02-quickstart.fr.vtt">
               </video>
             </div>
             <div class="video-meta">
               <span><strong>02 · Inicio rápido de 60s y handoff entre modelos</strong> — Salida literal de <code>aiwa 1.0.0</code>: inicializa el espacio, cierra un paso en el Modelo A y continúa limpio en el Modelo B.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Activar o desactivar subtítulos en inglés">CC: SÍ</button>
+                <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">
+                  <option value="en">EN</option>
+                  <option value="ru">RU</option>
+                  <option value="de">DE</option>
+                  <option value="zh">ZH</option>
+                  <option value="es">ES</option>
+                  <option value="fr">FR</option>
+                </select>
                 <a href="/docs/">Leer guía CLI</a>
               </div>
             </div>
@@ -218,13 +244,26 @@
               <video controls preload="metadata" playsinline poster="/assets/videos/03-llm-router-16x9-poster.webp">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
                 <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
-                <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt" default>
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt">
+                <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/03-llm-router.ru.vtt">
+                <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/03-llm-router.de.vtt">
+                <track kind="captions" srclang="zh" label="中文" src="/assets/videos/03-llm-router.zh.vtt">
+                <track kind="captions" srclang="es" label="Español" src="/assets/videos/03-llm-router.es.vtt">
+                <track kind="captions" srclang="fr" label="Français" src="/assets/videos/03-llm-router.fr.vtt">
               </video>
             </div>
             <div class="video-meta">
               <span><strong>03 · Router dinámico Ollama local $0 y FinOps TCO</strong> — Salida literal de <code>modules/llm-router</code> y <code>modules/finops-registry</code>: Qwen3 local primero, portátil en pausa omitido, secretos fail-closed.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Activar o desactivar subtítulos en inglés">CC: SÍ</button>
+                <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">
+                  <option value="en">EN</option>
+                  <option value="ru">RU</option>
+                  <option value="de">DE</option>
+                  <option value="zh">ZH</option>
+                  <option value="es">ES</option>
+                  <option value="fr">FR</option>
+                </select>
                 <a href="#lego">Configurar módulos</a>
               </div>
             </div>
