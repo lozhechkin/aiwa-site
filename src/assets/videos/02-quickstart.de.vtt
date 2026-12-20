@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:06.896
+Gehen wir ein echtes AIWA-Setup durch und wechseln mitten in einer Aufgabe in unter einer Minute das Modell.
+
+2
+00:00:07.296 --> 00:00:17.868
+Zuerst legt aiwa setup einen sauberen Markdown-Workspace samt Demo-Projektpass an — ganz ohne Drittanbieter-Pakete.
+
+3
+00:00:18.268 --> 00:00:27.112
+Nach einem Arbeitsblock in Claude schreibt aiwa close einen kompakten Markdown-Handoff mit Nachweis und exaktem nächstem Schritt.
+
+4
+00:00:27.512 --> 00:00:38.276
+In einem anderen Assistenten lädt aiwa start sofort Ergebnis, Nachweise und Aufgabenstand, und aiwa check prüft die Hygiene.
+
+5
+00:00:38.676 --> 00:00:45.006
+Probiere den 60-Sekunden-Schnellstart und den interaktiven Lego-Builder auf aiwa.build.

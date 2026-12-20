@@ -70,44 +70,82 @@
     });
   }
 
-  // Toggleable WebVTT Subtitles (CC ON / OFF) across all demo videos
+  // Toggleable 6-language WebVTT Subtitles (CC ON / OFF + EN/RU/DE/ZH/ES/FR)
   const demoVideos = document.querySelectorAll('#demos video');
   const ccButtons = document.querySelectorAll('[data-cc-toggle]');
+  const ccSelects = document.querySelectorAll('[data-cc-lang]');
   if (demoVideos.length && ccButtons.length) {
+    const SUPPORTED_CC = ['en', 'ru', 'de', 'zh', 'es', 'fr'];
+    const pageLocale = (body && body.dataset.locale) || 'en';
+    const savedLang = localStorage.getItem('aiwa-cc-lang');
+    let ccLang = SUPPORTED_CC.includes(savedLang)
+      ? savedLang
+      : (SUPPORTED_CC.includes(pageLocale) ? pageLocale : 'en');
     let ccEnabled = localStorage.getItem('aiwa-cc') !== 'off';
+    let syncingCC = false;
 
-    const applyCC = (enabled) => {
-      ccEnabled = Boolean(enabled);
-      localStorage.setItem('aiwa-cc', ccEnabled ? 'on' : 'off');
-      demoVideos.forEach((vid) => {
-        for (let i = 0; i < vid.textTracks.length; i += 1) {
-          vid.textTracks[i].mode = ccEnabled ? 'showing' : 'hidden';
-        }
-      });
+    const syncVideoTracks = (vid) => {
+      vid.classList.toggle('cc-off', !ccEnabled);
+      if (!vid.textTracks || !vid.textTracks.length) return;
+      for (let i = 0; i < vid.textTracks.length; i += 1) {
+        const track = vid.textTracks[i];
+        const lang = (track.language || '').toLowerCase().split('-')[0];
+        const shouldShow = ccEnabled && lang === ccLang;
+        track.mode = shouldShow ? 'showing' : 'disabled';
+      }
+    };
+
+    const syncUI = () => {
       ccButtons.forEach((btn) => {
         btn.classList.toggle('is-on', ccEnabled);
         btn.setAttribute('aria-pressed', ccEnabled ? 'true' : 'false');
         btn.textContent = ccEnabled ? ccOnLabel : ccOffLabel;
       });
+      ccSelects.forEach((sel) => {
+        sel.value = ccLang;
+        sel.disabled = !ccEnabled;
+      });
+    };
+
+    const applyCC = (enabled, lang) => {
+      ccEnabled = Boolean(enabled);
+      if (lang && SUPPORTED_CC.includes(lang)) {
+        ccLang = lang;
+        localStorage.setItem('aiwa-cc-lang', ccLang);
+      }
+      localStorage.setItem('aiwa-cc', ccEnabled ? 'on' : 'off');
+      syncingCC = true;
+      try {
+        demoVideos.forEach(syncVideoTracks);
+        syncUI();
+      } finally {
+        setTimeout(() => { syncingCC = false; }, 60);
+      }
     };
 
     demoVideos.forEach((vid) => {
-      vid.addEventListener('loadedmetadata', () => {
-        for (let i = 0; i < vid.textTracks.length; i += 1) {
-          vid.textTracks[i].mode = ccEnabled ? 'showing' : 'hidden';
-        }
+      ['loadedmetadata', 'loadeddata', 'play'].forEach((evName) => {
+        vid.addEventListener(evName, () => {
+          syncingCC = true;
+          try {
+            syncVideoTracks(vid);
+          } finally {
+            setTimeout(() => { syncingCC = false; }, 60);
+          }
+        });
       });
+
       if (vid.textTracks && vid.textTracks.addEventListener) {
         vid.textTracks.addEventListener('change', () => {
-          const anyShowing = Array.from(vid.textTracks).some((t) => t.mode === 'showing');
-          if (anyShowing !== ccEnabled) {
-            ccEnabled = anyShowing;
-            localStorage.setItem('aiwa-cc', ccEnabled ? 'on' : 'off');
-            ccButtons.forEach((btn) => {
-              btn.classList.toggle('is-on', ccEnabled);
-              btn.setAttribute('aria-pressed', ccEnabled ? 'true' : 'false');
-              btn.textContent = ccEnabled ? ccOnLabel : ccOffLabel;
-            });
+          if (syncingCC) return;
+          const pane = vid.closest('[data-demo-pane]');
+          if (pane && pane.hidden) return;
+          const showingTrack = Array.from(vid.textTracks).find((t) => t.mode === 'showing');
+          if (showingTrack) {
+            const nextLang = (showingTrack.language || '').toLowerCase().split('-')[0];
+            applyCC(true, SUPPORTED_CC.includes(nextLang) ? nextLang : ccLang);
+          } else if (ccEnabled) {
+            applyCC(false);
           }
         });
       }
@@ -116,7 +154,15 @@
     ccButtons.forEach((btn) => {
       btn.addEventListener('click', () => applyCC(!ccEnabled));
     });
-    applyCC(ccEnabled);
+    ccSelects.forEach((sel) => {
+      sel.addEventListener('change', () => applyCC(true, sel.value));
+    });
+    // Also re-enforce CC state whenever the user switches demo tabs
+    demoTabs.forEach((tab) => {
+      tab.addEventListener('click', () => applyCC(ccEnabled));
+    });
+
+    applyCC(ccEnabled, ccLang);
   }
 
   // Zero-backend Community Feedback / Feature Request Composer
