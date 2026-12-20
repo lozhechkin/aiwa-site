@@ -40,7 +40,7 @@
     "copy_fallback": "Выделите текст",
     "cc_on": "CC: ВКЛ",
     "cc_off": "CC: ВЫКЛ",
-    "cc_title": "Переключить английские субтитры"
+    "cc_title": "Переключить субтитры"
   },
   "hero": {
     "eyebrow": "Cydonia / Айва · Открытое AI-пространство · Ноль зависимостей",
@@ -48,7 +48,7 @@
     "h1_line2": "Нейросети — сменные двигатели.",
     "lead_html": "<strong>AIWA (Айва)</strong> — бесплатный DIY-конструктор под лицензией MIT, где память проектов, решения, навыки и проверенные handoff хранятся в обычном <strong>Markdown и Git</strong>. Подключайте <strong>любую нейросеть или агент</strong> — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, Windsurf, OpenRouter или локальные Ollama / llama.cpp / vLLM за <code>$0</code> — а любого нового провайдера можно добавить за 5 минут.",
     "cta_demos": "Смотреть трейлер и демо",
-    "cta_lego": "Собрать свой стек AIWA",
+    "cta_lego": "Собрать свой стек Айвы",
     "cta_docs": "Быстрый старт",
     "meta_strip": [
       "Только Python 3.9+ stdlib",
@@ -60,13 +60,13 @@
     "term_bar": "Локальный пилот за 60 секунд · облачные ключи не нужны",
     "term_comment_1": "# Закройте шаг в Чате A (например, Claude / Antigravity)",
     "term_comment_2": "# Продолжите с того же проверенного состояния в любой другой модели",
-    "cta_install": "Установить AIWA"
+    "cta_install": "Установить Айву"
   },
   "demos": {
     "kicker": "Трейлер продукта и живые CLI-демо",
     "heading": "Посмотрите Айву в деле.",
     "download_short": "Скачать Short 9:16 (MP4)",
-    "tablist_aria": "Видеодемонстрации AIWA",
+    "tablist_aria": "Видеодемонстрации Айвы",
     "tabs": [
       {
         "id": "ident",
@@ -95,12 +95,12 @@
     ],
     "panes": {
       "ident": {
-        "caption_html": "<strong>00 · Анимация логотипа AIWA (1080p · 60fps · стереозвук)</strong> — Мигающий курсор набирает <code>/\\\\\\/\\//\\</code>, сканирует ASCII-айву и собирает 4 модульных векторных блока на тёплой бумаге.",
+        "caption_html": "<strong>00 · Анимация логотипа Айвы (1080p · 60fps · стереозвук)</strong> — Мигающий курсор набирает <code>/\\\\\\/\\//\\</code>, сканирует ASCII-айву и собирает 4 модульных векторных блока на тёплой бумаге.",
         "link_square": "Квадрат 1:1 MP4",
         "link_wide": "Широкий 16:9 MP4"
       },
       "trailer": {
-        "caption_html": "<strong>01 · Трейлер продукта AIWA (1080p, русская озвучка)</strong> — Владейте памятью сами, меняйте любую облачную или локальную LLM посреди задачи и берите только нужные кубики Lego.",
+        "caption_html": "<strong>01 · Трейлер Айвы (1080p, русская озвучка)</strong> — Владейте памятью сами, меняйте любую облачную или локальную LLM посреди задачи и берите только нужные кубики Lego.",
         "link_all": "Все форматы и VTT"
       },
       "quickstart": {
@@ -128,7 +128,7 @@
         ]
       },
       {
-        "title": "02 · Ваш локальный канон (AIWA)",
+        "title": "02 · Ваш локальный канон (Айва)",
         "is_core": true,
         "items_html": [
           "<strong>AGENTS.md</strong> — переносимые правила и команды сессии",
@@ -201,9 +201,9 @@
   "lego": {
     "kicker": "Интерактивный DIY-конструктор",
     "heading": "Соберите только те кубики Lego, которые вам нужны.",
-    "group_aria": "Опциональные модули AIWA",
+    "group_aria": "Опциональные модули Айвы",
     "core": {
-      "title": "Ядро AIWA Core CLI",
+      "title": "Ядро Айвы (AIWA Core CLI)",
       "badge": "Обязательно · Python stdlib",
       "desc_html": "49 команд: setup, doctor, start/close handoff, задачи, статусные карточки, пакеты навыков и шлюз статических деплоев."
     },
@@ -254,7 +254,7 @@
     "commands_bar": "Сгенерированные команды установки",
     "tree_bar": "Итоговая структура рабочего пространства",
     "js_comments": {
-      "clone_header": "# 1. Клонируйте ядро AIWA Core (MIT, чистый Python 3.9+ stdlib, ноль внешних зависимостей)",
+      "clone_header": "# 1. Клонируйте ядро Айвы (MIT, чистый Python 3.9+ stdlib, ноль внешних зависимостей)",
       "tree_agents": "Общие правила для любой LLM, IDE, CLI или будущего провайдера",
       "tree_inbox": "Входящие текстовые и голосовые заметки",
       "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md",
@@ -270,7 +270,7 @@
   },
   "compare": {
     "kicker": "Честное позиционирование",
-    "heading": "Когда AIWA подходит — и когда она вам не нужна.",
+    "heading": "Когда Айва подходит — и когда она вам не нужна.",
     "headers": [
       "Подход",
       "Где живёт память",
@@ -307,7 +307,7 @@
         "highlight": false
       },
       {
-        "name": "AIWA (MIT DIY)",
+        "name": "Айва / AIWA (MIT DIY)",
         "sub": "",
         "memory": "Ваши Markdown + Git",
         "switch_html": "Мгновенно (<code>aiwa-start</code>)",
@@ -319,7 +319,7 @@
   },
   "community": {
     "kicker": "Сообщество · Запросы фич · Открытый roadmap",
-    "heading": "Развивайте AIWA вместе с нами.",
+    "heading": "Развивайте Айву вместе с нами.",
     "cta_discussions": "Открыть GitHub Discussions →",
     "cards": [
       {
@@ -420,7 +420,7 @@
     "prompt_bar": "Стартовый промпт для первого чата · вставьте в любую LLM или IDE",
     "prompt_text": "Прочитай AGENTS.md и 10 Projects/first-project/PROJECT.md в моей папке AIWorkspace. Следуй правилам сессии (aiwa-start / aiwa-close), затем кратко перечисли текущую цель, открытые задачи и точный следующий шаг, прежде чем что-то менять.",
     "cmd_bar_agent": "Вставьте в ЛЮБОГО ИИ-агента (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Установи и настрой AIWA 1.0 (https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --hints и aiwa check.",
+    "agent_prompt_short": "Установи и настрой Айву (AIWA 1.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --hints и aiwa check.",
     "agent_builder_link": "Конструктор промпта и llms.txt →"
   }
 }
