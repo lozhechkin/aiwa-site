@@ -7,9 +7,9 @@
     "og_locale": "fr_FR",
     "path": "/fr/",
     "title": "AIWA — Gardez votre mémoire IA. Changez de modèle librement.",
-    "description": "CLI open-source DIY sous licence MIT et 6 modules composables. Stockez votre mémoire IA en Markdown et Git, et passez de Claude à ChatGPT, Gemini ou Ollama local en pleine tâche.",
+    "description": "CLI DIY open source (MIT) et 6 modules. Gardez votre mémoire IA en Markdown + Git et changez n'importe quel LLM — Claude, ChatGPT, Gemini, DeepSeek, Mistral, Grok, Qwen, Cursor, Ollama, llama.cpp, vLLM ou tout futur fournisseur.",
     "og_title": "AIWA — Gardez votre mémoire IA. Changez de modèle librement.",
-    "og_description": "CLI open-source DIY (MIT) et 6 modules composables : mémoire Markdown + Git, Ollama local à $0 et zéro dépendance fournisseur.",
+    "og_description": "CLI DIY open source (MIT) et 6 modules. Gardez votre mémoire IA en Markdown + Git et changez n'importe quel LLM — Claude, ChatGPT, Gemini, DeepSeek, Mistral, Grok, Qwen, Cursor, Ollama, llama.cpp, vLLM ou tout futur fournisseur.",
     "og_image_alt": "AIWA Open AI Workspace — logo géométrique de coing doré",
     "twitter_title": "AIWA — Gardez votre mémoire IA. Changez de modèle librement.",
     "twitter_description": "CLI open-source MIT et 6 modules DIY. Mémoire Markdown + Git et moteurs LLM interchangeables.",
@@ -42,7 +42,7 @@
     "eyebrow": "Cydonia / Coing · Espace IA Ouvert · Zéro Dépendance",
     "h1_line1": "Gardez votre mémoire IA.",
     "h1_line2": "Changez de modèle à volonté.",
-    "lead_html": "<strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) est une boîte à outils DIY gratuite sous licence MIT qui stocke le contexte de vos projets, décisions, skills et relais vérifiés en <strong>Markdown + Git</strong>. Branchez Claude, ChatGPT, Gemini, Antigravity ou un nœud Ollama local à <code>$0</code> comme des moteurs interchangeables.",
+    "lead_html": "<strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) est un kit DIY gratuit sous licence MIT qui conserve vos décisions, compétences et handoffs vérifiés en <strong>Markdown + Git</strong>. Branchez <strong>n'importe quel LLM ou agent</strong> — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, Windsurf, OpenRouter ou Ollama / llama.cpp / vLLM local à <code>0 $</code> — et connectez tout futur fournisseur en 5 lignes.",
     "cta_demos": "Voir le trailer 60s et les démos",
     "cta_lego": "Composer votre stack AIWA",
     "cta_docs": "Démarrage rapide",
@@ -95,7 +95,7 @@
         "link_wide": "MP4 16:9"
       },
       "trailer": {
-        "caption_html": "<strong>01 · Trailer produit AIWA (1080p, voix EN)</strong> — Restez maître de votre mémoire IA, alternez Claude / ChatGPT / Gemini / Ollama et ne prenez que les briques Lego utiles.",
+        "caption_html": "<strong>01 · Bande-annonce AIWA (1080p, audio FR)</strong> — Gardez votre mémoire IA, changez de LLM cloud, IDE ou local en plein travail, et ne prenez que vos briques Lego utiles.",
         "link_all": "Tous les formats & VTT"
       },
       "quickstart": {
@@ -134,13 +134,14 @@
         ]
       },
       {
-        "title": "03 · Moteurs interchangeables",
+        "title": "03 · Tout moteur interchangeable (présent ou futur)",
         "is_core": false,
         "items_html": [
-          "Claude / Claude Code",
-          "ChatGPT / Codex CLI",
-          "Gemini / Antigravity (via proxy MCP cloisonné)",
-          "<strong>Ollama local à $0</strong> (voies confidentielles &amp; rapides)"
+          "<strong>Cloud &amp; modèles frontière :</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity",
+          "<strong>APIs ouvertes &amp; passerelles :</strong> DeepSeek, Mistral, Qwen, Kimi, GLM / Z.ai, OpenRouter, AWS Bedrock, Vertex AI, Azure",
+          "<strong>IDEs &amp; CLIs agentiques :</strong> Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider",
+          "<strong>Local à 0 $ &amp; auto-hébergé :</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX (confidentiel &amp; rapide)",
+          "<strong>Tout nouveau fournisseur :</strong> tout assistant Markdown/Git ou API/CLI compatible OpenAI se branche dans <code>AGENTS.md</code> ou <code>llm-pool.yaml</code> en 5 lignes, sans toucher au cœur"
         ]
       }
     ]
@@ -249,7 +250,7 @@
     "tree_bar": "Arborescence résultante de l'espace",
     "js_comments": {
       "clone_header": "# 1. Cloner AIWA Core (MIT, Python 3.9+ stdlib pur, zéro dépendance externe)",
-      "tree_agents": "Règles partagées pour Claude, ChatGPT, Gemini, Antigravity",
+      "tree_agents": "Règles partagées pour tout LLM, CLI, IDE ou fournisseur futur",
       "tree_inbox": "Captures texte & voix entrantes",
       "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md",
       "tree_archive": "Historique des snapshots & handoffs",

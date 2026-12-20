@@ -209,6 +209,7 @@ def render_home_html(
         "ui_cc_off": _esc(ui["cc_off"]),
         "ui_cc_title": _esc(ui["cc_title"]),
         "locale_code": _esc(code),
+        "video_lang_suffix": "" if code == "en" else f".{code}",
         "locale_path": _esc(meta["path"]),
         "brand_aria": _esc(meta["brand_aria"]),
         "brand_sr": _esc(meta["brand_sr"]),

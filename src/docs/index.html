@@ -104,6 +104,18 @@ aiwa check ~/AIWorkspace</pre>
         </div>
         <p>Full 49-command inventory: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Frozen v1 schemas: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Signed release verification: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a>.</p>
 
+        <h2>3. Works With Any LLM Provider (Present or Future)</h2>
+        <p>
+          AIWA is strictly provider-agnostic — nothing in the core CLI is hardcoded to any vendor. Because memory lives in plain Markdown and Git, you can combine any assistants you use today and drop in tomorrow's models without touching core code:
+        </p>
+        <ul>
+          <li><strong>Frontier &amp; Cloud:</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity.</li>
+          <li><strong>Open-Weight, Global APIs &amp; Gateways:</strong> DeepSeek, Mistral, Qwen, Kimi, GLM / Z.ai, OpenRouter, AWS Bedrock, Google Vertex AI, Azure OpenAI.</li>
+          <li><strong>Agentic IDEs &amp; CLIs:</strong> Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider.</li>
+          <li><strong>$0 Local &amp; Self-Hosted:</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX.</li>
+          <li><strong>Adding a new provider:</strong> any tool that reads Markdown/Git works immediately via <code>AGENTS.md</code>; any OpenAI-compatible API, local endpoint, or CLI lane plugs into <code>modules/llm-router/llm-pool.yaml</code> in ~5 lines of YAML with zero core changes.</li>
+        </ul>
+
         <h2>3. All Six DIY Modules</h2>
         <div class="table-wrap" style="margin:20px 0 28px;">
           <table>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIWA — 掌控你的 AI 记忆，随时切换任意模型。</title>
-  <meta name="description" content="免费开源（MIT）的 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 项目记忆，随时在 Claude、ChatGPT、Gemini 或本地 Ollama 间无缝切换。">
+  <meta name="description" content="免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 记忆，随时切换任意模型——Claude、ChatGPT、Gemini、DeepSeek、Mistral、Grok、Qwen、Kimi、Cursor、Ollama、llama.cpp、vLLM 及未来任意新模型。">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/zh/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/">
@@ -25,7 +25,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="AIWA — 掌控你的 AI 记忆，随时切换任意模型。">
-  <meta property="og:description" content="免费开源（MIT）的工作区 CLI 与 6 个模块：纯 Markdown + Git 记忆，本地 $0 Ollama 路由，无厂商锁定。">
+  <meta property="og:description" content="免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 记忆，随时切换任意模型——Claude、ChatGPT、Gemini、DeepSeek、Mistral、Grok、Qwen、Kimi、Cursor、Ollama、llama.cpp、vLLM 及未来任意新模型。">
   <meta property="og:url" content="https://aiwa.build/zh/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
           <div class="eyebrow">Cydonia / 榅桲 · 开放式 AI 工作区 · 零外部依赖</div>
           <h1>掌控你的 AI 记忆。<br>随时切换任意模型。</h1>
           <p class="lead">
-            <strong>AIWA</strong>（<em>Artificial Intelligence Workspace Assistant</em>）是一款免费、MIT 开源的 DIY 工具包，将你的项目上下文、决策、技能与可验证交接以纯 <strong>Markdown + Git</strong> 保存在本地。把 Claude、ChatGPT、Gemini、Antigravity 或 <code>$0</code> 本地 Ollama 节点当作可随时替换的引擎。
+            <strong>AIWA</strong>（<em>Artificial Intelligence Workspace Assistant</em>）是一款免费 MIT 开源 DIY 工具集，将项目上下文、决策、技能与已验证交接保存为纯 <strong>Markdown + Git</strong>。可自由接入<strong>任意大模型或编程代理</strong>——Claude、ChatGPT/Codex、Gemini/Antigravity、DeepSeek、Mistral、Grok、Qwen、Kimi、GLM、Cursor、Windsurf、OpenRouter，或 <code>$0</code> 本地 Ollama / llama.cpp / vLLM——并可在 5 行配置内接入未来任何新服务商。
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#demos">观看 60 秒预告与演示</a>
@@ -135,7 +135,7 @@
             <h2>看看 AIWA 如何实战运行。</h2>
           </div>
           <div class="demo-actions">
-            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-9x16.mp4" target="_blank" rel="noopener">下载 9:16 竖屏短片 (MP4)</a>
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-9x16.zh.mp4" target="_blank" rel="noopener">下载 9:16 竖屏短片 (MP4)</a>
           </div>
         </div>
 
@@ -182,8 +182,9 @@
           <div class="demo-pane is-active" data-demo-pane="trailer">
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.zh.mp4?v=4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/01-trailer-16x9.zh.mp4?v=4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
-                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt">
                 <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/01-trailer.ru.vtt">
                 <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/01-trailer.de.vtt">
@@ -193,7 +194,7 @@
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>01 · AIWA 产品预告片（1080p，英文配音）</strong> — 自主掌握 AI 记忆，自由切换 Claude / ChatGPT / Gemini / Ollama，按需挑选乐高模块。</span>
+              <span><strong>01 · AIWA 产品宣传片（1080p，中文配音）</strong>——掌控自己的 AI 记忆，随时切换任意云端、IDE 或本地大模型，只拼装真正需要的乐高模块。</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="切换英文字幕">字幕: 开</button>
                 <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">
@@ -212,8 +213,9 @@
           <div class="demo-pane" data-demo-pane="quickstart" hidden>
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/02-quickstart-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.zh.mp4?v=4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.zh.mp4?v=4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
-                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt">
                 <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/02-quickstart.ru.vtt">
                 <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/02-quickstart.de.vtt">
@@ -242,8 +244,9 @@
           <div class="demo-pane" data-demo-pane="router" hidden>
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/03-llm-router-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.zh.mp4?v=4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.zh.mp4?v=4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
-                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt">
                 <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/03-llm-router.ru.vtt">
                 <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/03-llm-router.de.vtt">
@@ -305,12 +308,13 @@
             </div>
             <div class="arch-arrow" aria-hidden="true">⇄</div>
             <div class="arch-col">
-              <h3>03 · 可插拔模型引擎</h3>
+              <h3>03 · 任意可替换引擎（现在与未来）</h3>
               <ul class="arch-list">
-                <li>Claude / Claude Code</li>
-                <li>ChatGPT / Codex CLI</li>
-                <li>Gemini / Antigravity（经由受限 MCP 代理）</li>
-                <li><strong>$0 本地 Ollama</strong>（机密任务与快速通道）</li>
+                <li><strong>前沿云端模型：</strong>Claude / Claude Code、ChatGPT / Codex CLI、Gemini / Antigravity、Grok、Perplexity</li>
+                <li><strong>开放权重与网关 API：</strong>DeepSeek、Mistral、Qwen、Kimi、GLM / Z.ai、OpenRouter、AWS Bedrock、Vertex AI、Azure</li>
+                <li><strong>Agent IDE 与 CLI：</strong>Cursor、Windsurf、Cline、Roo Code、OpenCode、Aider</li>
+                <li><strong>$0 本地与自托管：</strong>Ollama、llama.cpp、LM Studio、vLLM、MLX（隐私与高速通道）</li>
+                <li><strong>接入任意新服务商：</strong>任何支持 Markdown/Git 或 OpenAI 兼容 API/CLI 的助手，只需 5 行配置写入 <code>AGENTS.md</code> 或 <code>llm-pool.yaml</code>，无需修改核心代码</li>
               </ul>
             </div>
           </div>
@@ -589,7 +593,7 @@
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-lego" type="application/json">{"clone_header": "# 1. 克隆 AIWA Core（MIT，纯 Python 3.9+ 标准库，零外部依赖）", "mod_finops_registry": "# 审计带出处的 AI 定价及月度/年度 TCO", "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）", "mod_llm_router": "# 校验声明式 LLM 资源池（$0 本地 Ollama + 订阅）", "mod_second_brain_wiki": "# 初始化第二大脑 Wiki 并生成 fail-closed 智能体上下文切片", "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能", "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）", "tree_agents": "Claude、ChatGPT、Gemini、Antigravity 共用规则", "tree_archive": "快照与交接历史", "tree_inbox": "文本与语音收件箱", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "ACTIVE_PROJECT 当前项目指针"}</script>
+  <script id="aiwa-i18n-lego" type="application/json">{"clone_header": "# 1. 克隆 AIWA Core（MIT，纯 Python 3.9+ 标准库，零外部依赖）", "mod_finops_registry": "# 审计带出处的 AI 定价及月度/年度 TCO", "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）", "mod_llm_router": "# 校验声明式 LLM 资源池（$0 本地 Ollama + 订阅）", "mod_second_brain_wiki": "# 初始化第二大脑 Wiki 并生成 fail-closed 智能体上下文切片", "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能", "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）", "tree_agents": "适用于任意 LLM、CLI、IDE 或未来新服务商的共享规则", "tree_archive": "快照与交接历史", "tree_inbox": "文本与语音收件箱", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "ACTIVE_PROJECT 当前项目指针"}</script>
   <script src="/assets/app.js"></script>
 </body>
 </html>
