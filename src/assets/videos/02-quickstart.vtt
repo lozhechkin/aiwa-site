@@ -9,13 +9,13 @@ Let's walk through a real AIWA workspace setup and switch models mid-task in und
 First, aiwa setup initializes a clean portable Markdown workspace and registers our demo project passport with zero third-party packages.
 
 3
-00:00:18.268 --> 00:00:27.112
-When we finish a block in Claude, aiwa close writes a concise Markdown handoff with verified evidence and the exact next action.
+00:00:18.268 --> 00:00:30.256
+When you finish a block in any assistant — cloud, IDE, or local — aiwa close writes a concise Markdown handoff with verified evidence and the exact next action.
 
 4
-00:00:27.512 --> 00:00:38.276
-In another assistant, aiwa start loads the last verified result, evidence, and task counts immediately, and aiwa check confirms workspace hygiene.
+00:00:30.656 --> 00:00:41.996
+Open any other assistant — DeepSeek, Mistral, Gemini, Cursor, local Ollama, or a future model — and aiwa start loads the verified state immediately.
 
 5
-00:00:38.676 --> 00:00:45.006
+00:00:42.396 --> 00:00:48.726
 Try the 60-second quickstart and interactive Lego builder at aiwa dot build.

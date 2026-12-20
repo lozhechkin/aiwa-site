@@ -9,13 +9,13 @@ Recorramos una configuración real de AIWA y cambiemos de modelo a mitad de una 
 Primero, aiwa setup inicializa un espacio limpio y portable en Markdown y registra el pasaporte del proyecto demo sin paquetes externos.
 
 3
-00:00:18.268 --> 00:00:27.112
-Al terminar un bloque en Claude, aiwa close escribe un handoff conciso en Markdown con evidencia verificada y la siguiente acción exacta.
+00:00:18.268 --> 00:00:30.256
+Al terminar un bloque en cualquier asistente — nube, IDE o local — aiwa close escribe un handoff conciso en Markdown con evidencia verificada y el siguiente paso exacto.
 
 4
-00:00:27.512 --> 00:00:38.276
-En otro asistente, aiwa start carga al instante el último resultado, la evidencia y el conteo de tareas, y aiwa check valida la higiene.
+00:00:30.656 --> 00:00:41.996
+Abre cualquier otro asistente — DeepSeek, Mistral, Gemini, Cursor, Ollama local o cualquier modelo futuro — y aiwa start carga el estado verificado al instante.
 
 5
-00:00:38.676 --> 00:00:45.006
+00:00:42.396 --> 00:00:48.726
 Prueba el inicio rápido de 60 segundos y el configurador Lego interactivo en aiwa.build.
