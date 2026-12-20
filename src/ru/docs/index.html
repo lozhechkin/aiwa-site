@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Документация — AIWA (Айва) Open AI Workspace</title>
-  <meta name="description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей AIWA 1.0.">
+  <meta name="description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/ru/docs/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/docs/">
@@ -26,7 +26,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="Документация — AIWA (Айва) Open AI Workspace">
-  <meta property="og:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей AIWA 1.0.">
+  <meta property="og:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.">
   <meta property="og:url" content="https://aiwa.build/ru/docs/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="AIWA Open AI Workspace — геометрический логотип золотой айвы">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Документация — AIWA (Айва) Open AI Workspace">
-  <meta name="twitter:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей AIWA 1.0.">
+  <meta name="twitter:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,9 +88,9 @@
     <section class="section">
       <div class="wrap prose">
         <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.0.0</div>
-        <h1>Архитектура AIWA и гид по модулям</h1>
+        <h1>Архитектура Айвы и гид по модулям</h1>
         <p class="lead">
-          Ядро AIWA — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 49 команд и ноль внешних зависимостей. Все шесть опциональных модулей лежат в <code>modules/</code> репозитория <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
+          Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 49 команд и ноль внешних зависимостей. Все шесть опциональных модулей лежат в <code>modules/</code> репозитория <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
         </p>
 
         <h2>1. Структура рабочего пространства</h2>
@@ -123,7 +123,7 @@ aiwa check ~/AIWorkspace</pre>
         <p>Полный список 49 команд: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Проверка подписанных релизов: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href="/ru/agent/">Для агентов и llms.txt</a>.</p>
 
         <h2>3. Работает с любым провайдером LLM (сегодня и завтра)</h2>
-        <p>AIWA принципиально независима от вендоров — в ядре нет привязки ни к одной модели. Поскольку память хранится в Markdown и Git, вы свободно комбинируете сегодняшние инструменты и подключаете любые будущие модели без правки ядра:</p>
+        <p>Айва принципиально независима от вендоров — в ядре нет привязки ни к одной модели. Поскольку память хранится в Markdown и Git, вы свободно комбинируете сегодняшние инструменты и подключаете любые будущие модели без правки ядра:</p>
         <ul>
           <li><strong>Флагманские облака:</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity.</li>
           <li><strong>Открытые веса, глобальные API и шлюзы:</strong> DeepSeek, Mistral, Qwen, Kimi, GLM / Z.ai, OpenRouter, AWS Bedrock, Google Vertex AI, Azure OpenAI.</li>
