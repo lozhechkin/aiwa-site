@@ -30,14 +30,27 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <img src="/assets/aiwa-quince-mark.svg" alt="AIWA quince mark">
-        <span>AIWA</span>
+      <a class="brand" href="/" aria-label="AIWA — Open AI Workspace">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
         <span class="brand-tag">MIT · DIY</span>
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="/#demos">Demos</a>
         <a href="/#lego">Lego Builder</a>
+        <a href="/#community">Community</a>
         <a href="/docs/">Docs</a>
         <a href="/manifesto/">PR/FAQ</a>
         <a href="/ru/">RU</a>
@@ -128,42 +141,51 @@
           <div class="demo-pane is-active" data-demo-pane="trailer">
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
-                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.mp4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4?v=2" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt" default>
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>01 · AIWA Product Trailer (1080p, voiced EN + CC)</strong> — Own your AI memory, swap Claude / ChatGPT / Gemini / Ollama, and pick only the Lego bricks you need.</span>
-              <a href="https://github.com/lozhechkin/aiwa-site/releases/tag/media-v1" target="_blank" rel="noopener">All formats &amp; VTT</a>
+              <span><strong>01 · AIWA Product Trailer (1080p, voiced EN)</strong> — Own your AI memory, swap Claude / ChatGPT / Gemini / Ollama, and pick only the Lego bricks you need.</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Toggle English subtitles">CC: ON</button>
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/tag/media-v1" target="_blank" rel="noopener">All formats &amp; VTT</a>
+              </div>
             </div>
           </div>
 
           <div class="demo-pane" data-demo-pane="quickstart" hidden>
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/02-quickstart-16x9-poster.webp">
-                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.mp4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4?v=2" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt" default>
               </video>
             </div>
             <div class="video-meta">
               <span><strong>02 · 60-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output from <code>aiwa 1.0.0rc1</code>: initialize workspace, close a step in Model A, and resume cleanly in Model B.</span>
-              <a href="/docs/">Read CLI guide</a>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Toggle English subtitles">CC: ON</button>
+                <a href="/docs/">Read CLI guide</a>
+              </div>
             </div>
           </div>
 
           <div class="demo-pane" data-demo-pane="router" hidden>
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/03-llm-router-16x9-poster.webp">
-                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.mp4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4?v=2" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt" default>
               </video>
             </div>
             <div class="video-meta">
               <span><strong>03 · Dynamic $0 Local Ollama Router &amp; FinOps TCO</strong> — Verbatim output from <code>modules/llm-router</code> and <code>modules/finops-registry</code>: local Qwen3 first, paused laptop skipped, secrets fail-closed.</span>
-              <a href="#lego">Configure modules</a>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Toggle English subtitles">CC: ON</button>
+                <a href="#lego">Configure modules</a>
+              </div>
             </div>
           </div>
         </div>
@@ -407,32 +429,69 @@
       </div>
     </section>
 
-    <!-- Video Pipeline / Demos -->
-    <section class="section" id="videos">
+    <!-- Community, Ideas & Feedback -->
+    <section class="section" id="community">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Video Walkthroughs (Video-as-Code)</div>
-            <h2>Reproducible terminal demos &amp; architecture tours.</h2>
+            <div class="section-kicker">Community · Feature Requests · Open Roadmap</div>
+            <h2>Shape AIWA with us.</h2>
           </div>
+          <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Open GitHub Discussions →</a>
         </div>
         <div class="grid-3">
           <article class="card">
-            <div class="card-num">EP 01 · 90 SEC TRAILER</div>
-            <h3>Banned tomorrow, zero context lost</h3>
-            <p>Why keeping memory inside one chat vendor fails — and how plain Markdown + Git turns every LLM into a swappable module.</p>
+            <div class="card-num">01 / IDEAS &amp; SHOW AND TELL</div>
+            <h3>GitHub Discussions</h3>
+            <p>Propose new Lego modules, vote on roadmap ideas, share your local-LLM setup, or ask architecture questions in the open.</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Join Discussions →</a>
+            </div>
           </article>
           <article class="card">
-            <div class="card-num">EP 02 · 3 MIN QUICKSTART</div>
-            <h3>Two models, one task</h3>
-            <p>Live VHS terminal walkthrough: <code>aiwa setup</code>, verified <code>aiwa close</code>, and seamless continuation via <code>aiwa start</code> in a second model.</p>
+            <div class="card-num">02 / FEATURE REQUESTS &amp; BUGS</div>
+            <h3>Structured GitHub Issues</h3>
+            <p>Use ready-made YAML templates to report a bug, request a CLI command, or suggest a sync recipe for your devices.</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/issues/new/choose" target="_blank" rel="noopener">Open an Issue →</a>
+            </div>
           </article>
           <article class="card">
-            <div class="card-num">EP 03 · 4 MIN FINOPS</div>
-            <h3>$0 local Ollama + quota circuit-breaker</h3>
-            <p>Inspecting live routing scores with <code>llm_router.py</code>, confidential data gates, node pause failover, and TCO tracking.</p>
+            <div class="card-num">03 / LIVE TOPICS CHAT</div>
+            <h3>Telegram Community</h3>
+            <p>Dedicated Telegram group with topics (<em>Ideas · Show Your Stack · Setup Help · Releases</em>) for fast day-to-day discussion alongside GitHub.</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Group link opening soon · watch Discussions →</a>
+            </div>
           </article>
         </div>
+
+        <form id="idea-form" class="feedback-box" aria-label="Quick feature request and feedback form">
+          <h3>Leave a wish, idea, or bug report</h3>
+          <div class="feedback-grid">
+            <div class="feedback-field">
+              <label for="idea-kind">Category</label>
+              <select id="idea-kind">
+                <option value="idea">Idea / Wish (Discussion)</option>
+                <option value="feature">Feature Request (Issue)</option>
+                <option value="bug">Bug Report (Issue)</option>
+                <option value="question">Question / Show Your Stack</option>
+              </select>
+            </div>
+            <div class="feedback-field">
+              <label for="idea-title">Short title</label>
+              <input id="idea-title" type="text" placeholder="e.g. Add Obsidian mobile sync preset or custom Ollama profile" required>
+            </div>
+          </div>
+          <div class="feedback-field">
+            <label for="idea-body">Details (optional)</label>
+            <textarea id="idea-body" placeholder="Describe your workflow, hardware, or what would save you time..."></textarea>
+          </div>
+          <div class="feedback-actions">
+            <span class="feedback-note">Zero tracking · Zero backend · Opens a pre-filled form on GitHub so you stay in control.</span>
+            <button class="btn btn-primary" type="submit">Open pre-filled on GitHub →</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -440,7 +499,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
-        <strong>AIWA</strong> — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.
+        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.
       </div>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core Repo</a>

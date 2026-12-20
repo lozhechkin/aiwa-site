@@ -27,8 +27,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 "manifesto/index.html",
                 "ru/index.html",
                 "assets/aiwa-quince-mark.svg",
+                "assets/aiwa-quince-ascii-mark.svg",
+                "assets/aiwa-slash-wordmark.svg",
                 "assets/aiwa-quince-lockup.svg",
+                "assets/aiwa-quince-lockup-dark.svg",
                 "assets/og-aiwa.png",
+                "assets/og-aiwa-dark.png",
                 "assets/aiwa-icon-512.png",
                 "assets/videos/01-trailer-16x9-poster.webp",
                 "assets/videos/01-trailer-9x16-poster.webp",
@@ -77,6 +81,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
                         target.is_file(),
                         f"Broken internal link {attr_val!r} in {html_file.relative_to(dist1)}",
                     )
+
+            index_html = (dist1 / "index.html").read_text(encoding="utf-8")
+            self.assertIn("data-cc-toggle", index_html)
+            self.assertIn('id="community"', index_html)
+            self.assertIn('id="idea-form"', index_html)
+            self.assertIn("aiwa-quince-ascii-mark.svg", index_html)
 
             sitemap = (dist1 / "sitemap.xml").read_text(encoding="utf-8")
             for url in (
