@@ -28,7 +28,8 @@
     "manifesto": "PR/FAQ",
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
-    "theme_light": "Paper [Light]"
+    "theme_light": "Paper [Light]",
+    "install": "Install"
   },
   "ui": {
     "copy": "Copy",
@@ -55,7 +56,8 @@
     "term_aria": "60-second quick start terminal",
     "term_bar": "60-second local pilot · no cloud keys needed",
     "term_comment_1": "# Finish a step in Chat A (e.g. Claude / Antigravity)",
-    "term_comment_2": "# Pick up from the exact verified state in any other model"
+    "term_comment_2": "# Pick up from the exact verified state in any other model",
+    "cta_install": "Install AIWA"
   },
   "demos": {
     "kicker": "Product Trailer & Verbatim CLI Demos",
@@ -363,5 +365,52 @@
     "site_source": "Site Source",
     "docs": "Docs",
     "manifesto": "PR/FAQ"
+  },
+  "install": {
+    "kicker": "Install & 5-Minute Onboarding",
+    "heading": "Install once. Start in 5 minutes.",
+    "lead": "Only Python 3.9+ and Git are required — zero third-party packages, zero cloud keys, zero telemetry. Pick your OS below, initialize your first workspace, and paste the onboarding prompt into any AI assistant.",
+    "tablist_aria": "Installation methods",
+    "tabs": [
+      {
+        "id": "unix",
+        "label": "macOS / Linux"
+      },
+      {
+        "id": "win",
+        "label": "Windows (PowerShell)"
+      },
+      {
+        "id": "noinstall",
+        "label": "Run without pip"
+      }
+    ],
+    "cmd_bar_unix": "macOS & Linux · pure Python 3.9+ stdlib",
+    "cmd_bar_win": "Windows PowerShell · pure Python 3.9+ stdlib",
+    "cmd_bar_noinstall": "Zero-install mode · run straight from clone",
+    "steps": [
+      {
+        "num": "STEP 01 · 30 SEC",
+        "title": "Create your portable workspace",
+        "body_html": "Run <code>aiwa setup ~/AIWorkspace first-project</code> (add <code>--claude-md</code> for Claude Code). Keep Git code clones strictly outside Drive / iCloud / Syncthing folders."
+      },
+      {
+        "num": "STEP 02 · 1 MIN",
+        "title": "Connect any AI assistant",
+        "body_html": "Open your workspace folder in Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf, or local Ollama — and paste the onboarding prompt below."
+      },
+      {
+        "num": "STEP 03 · 2 MIN",
+        "title": "Test a cross-model handoff",
+        "body_html": "Close a work block with <code>aiwa-close</code> (or <code>aiwa close</code>), then open a completely different model and run <code>aiwa-start</code> to resume from the exact verified state."
+      },
+      {
+        "num": "STEP 04 · 1 MIN",
+        "title": "Verify & add Lego modules",
+        "body_html": "Run <code>aiwa doctor --root ~/AIWorkspace --hints</code> and <code>aiwa check ~/AIWorkspace</code>, then pick optional modules in the <a href=\"#lego\">Lego Builder</a>."
+      }
+    ],
+    "prompt_bar": "First-chat onboarding prompt · paste into any LLM or IDE",
+    "prompt_text": "Read AGENTS.md and 10 Projects/first-project/PROJECT.md inside my AIWorkspace folder. Follow the aiwa-start / aiwa-close session rules, then summarize the current goal, open tasks, and exact next action before making any changes."
   }
 }

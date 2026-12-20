@@ -28,7 +28,8 @@
     "manifesto": "PR/FAQ",
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
-    "theme_light": "Paper [Light]"
+    "theme_light": "Paper [Light]",
+    "install": "Installer"
   },
   "ui": {
     "copy": "Copier",
@@ -55,7 +56,8 @@
     "term_aria": "Terminal de démarrage rapide en 60 secondes",
     "term_bar": "Pilote local en 60 secondes · aucune clé cloud requise",
     "term_comment_1": "# Clôturez une étape dans le Chat A (ex. Claude / Antigravity)",
-    "term_comment_2": "# Reprenez exactement depuis l'état vérifié dans un autre modèle"
+    "term_comment_2": "# Reprenez exactement depuis l'état vérifié dans un autre modèle",
+    "cta_install": "Installer AIWA"
   },
   "demos": {
     "kicker": "Trailer produit & démos CLI réelles",
@@ -363,5 +365,52 @@
     "site_source": "Sources du site",
     "docs": "Docs",
     "manifesto": "PR/FAQ"
+  },
+  "install": {
+    "kicker": "Installation & prise en main en 5 min",
+    "heading": "Installez une fois. Démarrez en 5 minutes.",
+    "lead": "Seuls Python 3.9+ et Git sont requis — zéro dépendance externe, zéro clé cloud, zéro télémétrie. Choisissez votre OS, initialisez votre espace et collez le prompt de démarrage dans n'importe quel assistant IA.",
+    "tablist_aria": "Méthodes d'installation",
+    "tabs": [
+      {
+        "id": "unix",
+        "label": "macOS / Linux"
+      },
+      {
+        "id": "win",
+        "label": "Windows (PowerShell)"
+      },
+      {
+        "id": "noinstall",
+        "label": "Lancer sans pip"
+      }
+    ],
+    "cmd_bar_unix": "macOS & Linux · bibliothèque standard Python 3.9+",
+    "cmd_bar_win": "Windows PowerShell · bibliothèque standard Python 3.9+",
+    "cmd_bar_noinstall": "Sans installation · exécution directe depuis le clone",
+    "steps": [
+      {
+        "num": "ÉTAPE 01 · 30 SEC",
+        "title": "Créez votre espace portable",
+        "body_html": "Lancez <code>aiwa setup ~/AIWorkspace first-project</code> (ajoutez <code>--claude-md</code> pour Claude Code). Gardez les clones Git hors des dossiers Drive / iCloud / Syncthing."
+      },
+      {
+        "num": "ÉTAPE 02 · 1 MIN",
+        "title": "Connectez n'importe quel assistant IA",
+        "body_html": "Ouvrez votre dossier dans Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf ou Ollama local, puis collez le prompt ci-dessous."
+      },
+      {
+        "num": "ÉTAPE 03 · 2 MIN",
+        "title": "Testez un handoff inter-modèles",
+        "body_html": "Clôturez un bloc avec <code>aiwa-close</code> (ou <code>aiwa close</code>), ouvrez un autre modèle et tapez <code>aiwa-start</code> pour reprendre exactement à l'état vérifié."
+      },
+      {
+        "num": "ÉTAPE 04 · 1 MIN",
+        "title": "Vérifiez & ajoutez vos modules Lego",
+        "body_html": "Lancez <code>aiwa doctor --root ~/AIWorkspace --hints</code> et <code>aiwa check ~/AIWorkspace</code>, puis sélectionnez vos modules dans le <a href=\"#lego\">Configurateur Lego</a>."
+      }
+    ],
+    "prompt_bar": "Prompt de prise en main · à coller dans n'importe quel LLM ou IDE",
+    "prompt_text": "Lis AGENTS.md et 10 Projects/first-project/PROJECT.md dans mon dossier AIWorkspace. Suis les règles de session (aiwa-start / aiwa-close), puis résume l'objectif actuel, les tâches ouvertes et la prochaine action exacte avant toute modification."
   }
 }

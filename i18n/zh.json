@@ -28,7 +28,8 @@
     "manifesto": "PR/FAQ",
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
-    "theme_light": "Paper [Light]"
+    "theme_light": "Paper [Light]",
+    "install": "安装"
   },
   "ui": {
     "copy": "复制",
@@ -55,7 +56,8 @@
     "term_aria": "60 秒快速上手终端",
     "term_bar": "60 秒本地试跑 · 无需云端密钥",
     "term_comment_1": "# 在对话 A 中结束一个阶段（例如 Claude / Antigravity）",
-    "term_comment_2": "# 在任意其他模型中从精确验证的状态无缝继续"
+    "term_comment_2": "# 在任意其他模型中从精确验证的状态无缝继续",
+    "cta_install": "安装 AIWA"
   },
   "demos": {
     "kicker": "产品预告片与真实 CLI 录屏",
@@ -363,5 +365,52 @@
     "site_source": "站点源码",
     "docs": "文档",
     "manifesto": "PR/FAQ"
+  },
+  "install": {
+    "kicker": "安装与 5 分钟新手引导",
+    "heading": "一次安装，5 分钟上手。",
+    "lead": "仅需 Python 3.9+ 和 Git——零第三方依赖、零云端密钥、零遥测。选择你的系统，初始化首个工作区，并将引导提示词粘贴到任意 AI 助手即可开始。",
+    "tablist_aria": "安装方式",
+    "tabs": [
+      {
+        "id": "unix",
+        "label": "macOS / Linux"
+      },
+      {
+        "id": "win",
+        "label": "Windows (PowerShell)"
+      },
+      {
+        "id": "noinstall",
+        "label": "免 pip 直接运行"
+      }
+    ],
+    "cmd_bar_unix": "macOS 与 Linux · 纯 Python 3.9+ 标准库",
+    "cmd_bar_win": "Windows PowerShell · 纯 Python 3.9+ 标准库",
+    "cmd_bar_noinstall": "免安装模式 · 克隆后直接运行",
+    "steps": [
+      {
+        "num": "步骤 01 · 30 秒",
+        "title": "创建可移植工作区",
+        "body_html": "运行 <code>aiwa setup ~/AIWorkspace first-project</code>（Claude Code 用户可加 <code>--claude-md</code>）。请将 Git 仓库克隆严格放在网盘同步目录之外。"
+      },
+      {
+        "num": "步骤 02 · 1 分钟",
+        "title": "连接任意 AI 助手",
+        "body_html": "在 Claude、ChatGPT、Codex、Gemini、Antigravity、Cursor、Windsurf 或本地 Ollama 中打开工作区，并粘贴下方引导提示词。"
+      },
+      {
+        "num": "步骤 03 · 2 分钟",
+        "title": "体验跨模型无缝交接",
+        "body_html": "完成一个阶段后执行 <code>aiwa-close</code>（或 <code>aiwa close</code>），再打开另一款模型运行 <code>aiwa-start</code>，直接从已验证状态继续。"
+      },
+      {
+        "num": "步骤 04 · 1 分钟",
+        "title": "自检并拼装乐高模块",
+        "body_html": "运行 <code>aiwa doctor --root ~/AIWorkspace --hints</code> 与 <code>aiwa check ~/AIWorkspace</code>，随后在<a href=\"#lego\">乐高配置器</a>中按需勾选可选模块。"
+      }
+    ],
+    "prompt_bar": "首次对话引导提示词 · 粘贴至任意大模型或 IDE",
+    "prompt_text": "请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。"
   }
 }
