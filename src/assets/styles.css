@@ -20,6 +20,12 @@
   --max-w: 1120px;
 }
 
+:root:lang(zh-Hans),
+html[lang="zh-Hans"] {
+  --font-display: 'Space Grotesk', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Source Han Sans SC', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Source Han Sans SC', system-ui, sans-serif;
+}
+
 [data-theme="dark"] {
   --bg: #141513;
   --surface: #1D1F1C;
@@ -66,8 +72,10 @@ a:hover { color: var(--quince-deep); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  height: 68px;
+  gap: 14px;
+  min-height: 68px;
+  padding: 10px 0;
+  flex-wrap: wrap;
 }
 .brand {
   display: inline-flex;
@@ -104,14 +112,36 @@ a:hover { color: var(--quince-deep); }
   border: 1px solid var(--border);
   padding: 2px 6px;
 }
-.nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .nav a {
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   text-decoration: none;
   color: var(--ink-muted);
 }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.lang-switch a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 6px 6px;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+.lang-switch a + a { border-left: 1px solid var(--border); }
+.lang-switch a:hover { color: var(--ink); background: var(--surface-strong); text-decoration: none; }
+.lang-switch a[aria-current="page"] {
+  background: var(--quince);
+  color: #181816;
+  font-weight: 600;
+  text-decoration: none;
+}
 .theme-btn {
   background: var(--surface);
   color: var(--ink);
@@ -530,4 +560,6 @@ code {
   .hero-grid, .lego-grid, .grid-3, .grid-4, .arch-lanes, .demo-tabs, .feedback-grid { grid-template-columns: 1fr; }
   .arch-arrow { transform: rotate(90deg); }
   .grid-2 { grid-template-columns: 1fr; }
+  .header-inner { gap: 10px; }
+  .nav { gap: 10px; width: 100%; }
 }

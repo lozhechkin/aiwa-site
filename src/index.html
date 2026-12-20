@@ -7,10 +7,23 @@
   <meta name="description" content="Free MIT open-source DIY workspace CLI and 6 composable modules. Keep your AI memory in plain Markdown and Git, and switch Claude, ChatGPT, Gemini, or local Ollama models mid-task.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/">
   <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
   <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="AIWA — Own Your AI Memory. Swap Any Model.">
   <meta property="og:description" content="Free MIT open-source DIY workspace CLI and 6 composable modules. Keep your AI memory in plain Markdown and Git, and swap Claude, ChatGPT, Gemini, or local Ollama mid-task.">
   <meta property="og:url" content="https://aiwa.build/">
@@ -27,7 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
-<body>
+<body data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="AIWA — Open AI Workspace">
@@ -48,14 +61,21 @@
         <span class="brand-tag">MIT · DIY</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#demos">Demos</a>
-        <a href="/#lego">Lego Builder</a>
-        <a href="/#community">Community</a>
+        <a href="#demos">Demos</a>
+        <a href="#lego">Lego Builder</a>
+        <a href="#community">Community</a>
         <a href="/docs/">Docs</a>
         <a href="/manifesto/">PR/FAQ</a>
-        <a href="/ru/">RU</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
-        <button id="theme-toggle" class="theme-btn" type="button">Terminal [Dark]</button>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="/" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="/ru/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
       </nav>
     </div>
   </header>
@@ -133,7 +153,7 @@
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="quickstart">
             <span class="demo-tab-num">02 · 0:45</span>
             <span class="demo-tab-title">Live CLI: Cross-Model Handoff</span>
-            <span class="demo-tab-sub">Real aiwa 1.0.0rc1 setup → close → start → check</span>
+            <span class="demo-tab-sub">Real aiwa 1.0.0 setup → close → start → check</span>
           </button>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="router">
             <span class="demo-tab-num">03 · 0:52</span>
@@ -185,7 +205,7 @@
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>02 · 60-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output from <code>aiwa 1.0.0rc1</code>: initialize workspace, close a step in Model A, and resume cleanly in Model B.</span>
+              <span><strong>02 · 60-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output from <code>aiwa 1.0.0</code>: initialize workspace, close a step in Model A, and resume cleanly in Model B.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Toggle English subtitles">CC: ON</button>
                 <a href="/docs/">Read CLI guide</a>
@@ -530,6 +550,7 @@
       </div>
     </div>
   </footer>
+  <script id="aiwa-i18n-lego" type="application/json">{"clone_header": "# 1. Clone AIWA Core (MIT, pure Python 3.9+ stdlib, zero external deps)", "mod_finops_registry": "# Audit source-cited AI pricing & monthly/annual TCO", "mod_github_mcp_proxy": "# Test & deploy OAuth 2.1 + PKCE scoped GitHub MCP proxy (Cloudflare Workers Free)", "mod_llm_router": "# Validate declarative LLM pool ($0 local Ollama + subscriptions)", "mod_second_brain_wiki": "# Initialize Second Brain Wiki + generate fail-closed agent context slice", "mod_sync_and_factory": "# Bundle & verify the portable aiwa-build Software Factory skill", "mod_telegram_inbox_worker": "# Test & deploy Telegram text/voice capture Worker (Cloudflare Workers Free)", "tree_agents": "Shared rules for Claude, ChatGPT, Gemini, Antigravity", "tree_archive": "Snapshot & handoff history", "tree_inbox": "Incoming text & voice captures", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "ACTIVE_PROJECT pointer"}</script>
   <script src="/assets/app.js"></script>
 </body>
 </html>
