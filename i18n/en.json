@@ -7,12 +7,12 @@
     "og_locale": "en_US",
     "path": "/",
     "title": "AIWA — Own Your AI Memory. Swap Any Model.",
-    "description": "Free MIT open-source DIY workspace CLI and 6 modules. Keep AI memory in Markdown + Git and swap any LLM — Claude, ChatGPT, Gemini, DeepSeek, Mistral, Grok, Qwen, Cursor, Ollama, llama.cpp, vLLM, or any future provider.",
+    "description": "AGENTS.md tells agents how your repo works. AIWA manages what happens between sessions and models — plain Markdown + Git, no vector DBs, no vendor lock-in.",
     "og_title": "AIWA — Own Your AI Memory. Swap Any Model.",
-    "og_description": "Free MIT open-source DIY workspace CLI and 6 modules. Keep AI memory in Markdown + Git and swap any LLM — Claude, ChatGPT, Gemini, DeepSeek, Mistral, Grok, Qwen, Cursor, Ollama, llama.cpp, vLLM, or any future provider.",
+    "og_description": "AGENTS.md tells agents how your repo works. AIWA manages what happens between sessions and models — plain Markdown + Git, no vector DBs, no vendor lock-in.",
     "og_image_alt": "AIWA Open AI Workspace — geometric golden quince logo",
     "twitter_title": "AIWA — Own Your AI Memory. Swap Any Model.",
-    "twitter_description": "Free MIT open-source DIY workspace CLI and 6 composable modules. Plain Markdown + Git memory with swappable LLM engines.",
+    "twitter_description": "AGENTS.md tells agents how your repo works. AIWA manages what happens between sessions and models — plain Markdown + Git, no vector DBs, no vendor lock-in.",
     "brand_aria": "AIWA — Open AI Workspace",
     "brand_sr": "AIWA",
     "brand_tag": "MIT · DIY",
@@ -22,15 +22,15 @@
     "aria_label": "Primary",
     "lang_aria_label": "Language",
     "demos": "Demos",
-    "lego": "Lego Builder",
+    "lego": "Modules",
     "community": "Community",
     "docs": "Docs",
-    "manifesto": "PR/FAQ",
+    "manifesto": "Why AIWA",
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
     "theme_light": "Paper [Light]",
-    "install": "Install",
-    "agent": "For Agents",
+    "install": "Quickstart",
+    "agent": "For Agents (llms.txt)",
     "menu_open": "Menu ☰",
     "menu_close": "Close ✕"
   },
@@ -43,24 +43,24 @@
     "cc_title": "Toggle English subtitles"
   },
   "hero": {
-    "eyebrow": "Cydonia / Quince · Open AI Workspace · Zero Dependencies",
+    "eyebrow": "Layer 1 · Cross-Model Memory Protocol",
     "h1_line1": "Own your AI memory.",
     "h1_line2": "Swap any model.",
-    "lead_html": "<strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) is a free, MIT-licensed DIY toolkit that stores your project context, decisions, skills, and verified handoffs in plain <strong>Markdown + Git</strong>. Plug in <strong>any LLM or coding agent</strong> — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, Windsurf, OpenRouter, or <code>$0</code> local Ollama / llama.cpp / vLLM — and wire up any future provider in minutes.",
+    "lead_html": "<strong><code>AGENTS.md</code> tells agents how your repo works. AIWA manages what happens between sessions and models</strong> — plain Markdown + Git, no vector DBs, no vendor lock-in. Hand off live work from Claude to Codex, Gemini, Cursor, or local Ollama in four commands.",
     "cta_demos": "Watch 60s trailer & demos",
     "cta_lego": "Build your AIWA stack",
     "cta_docs": "Quick start",
     "meta_strip": [
-      "Python 3.9+ stdlib only",
-      "49 CLI commands",
-      "6 optional DIY modules",
-      "Zero telemetry · No vendor"
+      "Python 3.9+ stdlib · Zero deps",
+      "Plain Markdown + Git",
+      "MIT · Zero telemetry"
     ],
     "term_aria": "60-second quick start terminal",
-    "term_bar": "60-second local pilot · no cloud keys needed",
-    "term_comment_1": "# Finish a step in Chat A (e.g. Claude / Antigravity)",
-    "term_comment_2": "# Pick up from the exact verified state in any other model",
-    "cta_install": "Install AIWA"
+    "term_bar": "4 core commands · plain Markdown + Git",
+    "term_comment_1": "# End a session in Claude, Cursor, or any model",
+    "term_comment_2": "# Resume in Codex, Gemini, or local Ollama",
+    "cta_install": "Start in 60s",
+    "cta_agent": "Prompt for your AI agent"
   },
   "demos": {
     "kicker": "Product Trailer & Verbatim CLI Demos",
@@ -114,103 +114,82 @@
     }
   },
   "arch": {
-    "kicker": "Paradigm shift",
-    "heading": "Models are replaceable engines. Your files are the OS.",
+    "kicker": "Layer 1 · How Core Works",
+    "heading": "Models are replaceable engines. Plain text + Git is the memory.",
     "lanes": [
       {
-        "title": "01 · Devices & Inputs",
+        "title": "01 · Where You Work",
         "is_core": false,
         "items_html": [
-          "Desktop CLI / IDE (macOS, Linux, Windows)",
-          "Mobile Voice &amp; Status Cards (iPhone / Android)",
-          "Telegram Inbox Worker (text + Whisper voice)",
-          "Obsidian + Working Copy / Drive / Syncthing"
+          "Any terminal or IDE (macOS, Linux, Windows)",
+          "Git code clones (kept strictly outside sync folders)",
+          "Optional folder sync (Drive, Syncthing, iCloud, Obsidian + Working Copy)"
         ]
       },
       {
-        "title": "02 · Your Local-First Canon (AIWA)",
+        "title": "02 · AIWA Core (Markdown + Git)",
         "is_core": true,
         "items_html": [
-          "<strong>AGENTS.md</strong> — portable rules &amp; session commands",
-          "<strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — exact state",
-          "<strong>SKILL.md bundles</strong> — SHA-256 verified workflows",
-          "<strong>Second Brain Wiki</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>",
-          "<strong>Sensitivity classes</strong> — public / personal / confidential / secret"
+          "<strong>AGENTS.md</strong> — static rules for how your repo works",
+          "<strong>PROJECT.md</strong> — goal, scope, and current status",
+          "<strong>TASKS.md</strong> — structured task state across sessions",
+          "<strong>HANDOFF.md</strong> — verified checkpoint between models",
+          "<strong>aiwa check / doctor</strong> — deterministic layout validation"
         ]
       },
       {
-        "title": "03 · Any Swappable Engine (Present or Future)",
+        "title": "03 · Any Swappable Model",
         "is_core": false,
         "items_html": [
-          "<strong>Frontier &amp; Cloud:</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity",
-          "<strong>Global APIs &amp; Gateways:</strong> DeepSeek, Mistral, Qwen, Kimi, GLM / Z.ai, OpenRouter, AWS Bedrock, Vertex AI, Azure",
+          "<strong>Frontier &amp; Cloud:</strong> Claude / Claude Code, ChatGPT / Codex, Gemini / Antigravity, Grok",
+          "<strong>Open-Weight &amp; APIs:</strong> DeepSeek, Mistral, Qwen, Kimi, OpenRouter, Bedrock, Vertex",
           "<strong>Agentic IDEs &amp; CLIs:</strong> Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider",
-          "<strong>$0 Local &amp; Self-Hosted:</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX (confidential &amp; fast lanes)",
-          "<strong>Bring any new provider:</strong> any Markdown/Git assistant or OpenAI-compatible API/CLI plugs into <code>AGENTS.md</code> or <code>llm-pool.yaml</code> in 5 lines — zero core changes"
+          "<strong>Local Engines ($0):</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX",
+          "<strong>Any future model:</strong> reads plain Markdown + Git on day one"
         ]
       }
     ]
   },
   "why": {
-    "kicker": "Eight core principles",
-    "heading": "Built to solve real daily friction, not hype.",
-    "cta_manifesto": "Read full PR/FAQ →",
+    "kicker": "Why Plain Markdown + Git",
+    "heading": "Four reasons to keep agent memory out of black boxes.",
+    "cta_manifesto": "Read full Why AIWA (PR/FAQ) →",
     "cards": [
       {
-        "num": "01 / ANTI-LOCK-IN",
-        "title": "Survive account bans",
-        "body_html": "If a provider suspends your account or slashes quotas tomorrow, your entire project memory stays untouched in plain Markdown and Git."
+        "num": "01 / ABOVE AGENTS.MD",
+        "title": "Session state, not just static rules",
+        "body_html": "<code>AGENTS.md</code> explains how your repo works. AIWA manages what changes every session: <code>PROJECT.md</code>, <code>TASKS.md</code>, and verified <code>HANDOFF.md</code>."
       },
       {
-        "num": "02 / MULTI-AGENT",
+        "num": "02 / CROSS-MODEL",
         "title": "Switch models mid-task",
-        "body_html": "Close a step with <code>aiwa-close</code> in one assistant and resume from the exact verified SHA and next action with <code>aiwa-start</code> in another."
+        "body_html": "Close a work block with <code>aiwa close</code> in Claude or Cursor, then run <code>aiwa start</code> in Codex, Gemini, or local Ollama from the exact verified next action."
       },
       {
-        "num": "03 / FINOPS",
-        "title": "Smart routing & $0 local",
-        "body_html": "Route routine or confidential tasks to local Ollama nodes with a 92% quota circuit-breaker and an auditable pricing/TCO registry."
+        "num": "03 / NO BLACK BOXES",
+        "title": "Readable git diff, zero memory rot",
+        "body_html": "No opaque vector databases or silent embedding drift. Every memory update is plain text you can inspect, diff, review in a PR, and revert."
       },
       {
-        "num": "04 / MULTI-DEVICE",
-        "title": "Desktop to pocket",
-        "body_html": "Sync via Google Drive, Syncthing, iCloud, or Obsidian + Working Copy while keeping Git clones strictly outside synced folders."
-      },
-      {
-        "num": "05 / AUTONOMY",
-        "title": "Opt-in event workers",
-        "body_html": "Start with zero servers. Snap on a Cloudflare Telegram inbox worker, scoped GitHub MCP proxy, or scheduled reports only when needed."
-      },
-      {
-        "num": "06 / FACTORY",
-        "title": "Software 3.0 discipline",
-        "body_html": "Turn rough ideas into long-lived repos via Project Constitution, branches, tests, independent review, and preview-before-production gates."
-      },
-      {
-        "num": "07 / AUDIT",
-        "title": "Guardrails by default",
-        "body_html": "Read-only diagnostics (<code>doctor --hints</code>), <code>--dry-run</code> previews, revision guards, OpenSSH-signed releases, and <code>gitleaks</code> secret scanning."
-      },
-      {
-        "num": "08 / OPEN SOURCE",
-        "title": "True MIT DIY Lego",
-        "body_html": "Zero paid tiers, zero telemetry, zero forced updates. Take only the stdlib CLI or compose all 6 modules for your exact hardware."
+        "num": "04 / ZERO LOCK-IN",
+        "title": "Survive bans, caps & hype cycles",
+        "body_html": "Pure Python 3.9+ stdlib, zero third-party packages, MIT license, zero telemetry. Your memory stays on your disk even if a provider bans your account tomorrow."
       }
     ]
   },
   "lego": {
-    "kicker": "Interactive DIY Configurator",
-    "heading": "Snap together only the Lego bricks you need.",
+    "kicker": "Layer 2 · Optional Stack (Opt-In Extras)",
+    "heading": "Add optional modules only when you outgrow Core.",
     "group_aria": "Optional AIWA modules",
     "core": {
       "title": "AIWA Core CLI",
       "badge": "Required · Python stdlib",
-      "desc_html": "49 commands: setup, doctor, start/close handoffs, tasks, status cards, skills bundles, static deploy gate."
+      "desc_html": "4 everyday commands (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>) plus read-only <code>doctor --hints</code>. Zero external dependencies."
     },
     "modules": [
       {
         "id": "llm-router",
-        "checked": true,
+        "checked": false,
         "title": "01 · Dynamic & Local LLM Router",
         "badge": "Python stdlib",
         "desc_html": "Multi-factor routing across $0 local Ollama nodes, prepaid APIs, and CLI lanes with sensitivity gates &amp; 92% quota fuse."
@@ -224,7 +203,7 @@
       },
       {
         "id": "second-brain-wiki",
-        "checked": true,
+        "checked": false,
         "title": "03 · Second Brain Wiki",
         "badge": "Python stdlib",
         "desc_html": "<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> with auto-backlinks, linter, and fail-closed agent context slicing."
@@ -266,53 +245,54 @@
       "mod_telegram_inbox_worker": "# Test & deploy Telegram text/voice capture Worker (Cloudflare Workers Free)",
       "mod_github_mcp_proxy": "# Test & deploy OAuth 2.1 + PKCE scoped GitHub MCP proxy (Cloudflare Workers Free)",
       "mod_sync_and_factory": "# Bundle & verify the portable aiwa-build Software Factory skill"
-    }
+    },
+    "callout_html": "<strong>90% of users only need AIWA Core</strong> — plain Markdown + Git + 4 commands (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>). Everything below is strictly <em>opt-in</em> for advanced setups (local LLM routing, FinOps TCO, Second Brain Wiki, Cloudflare workers)."
   },
   "compare": {
-    "kicker": "Honest positioning",
-    "heading": "When AIWA fits — and when you do not need it.",
+    "kicker": "Honest Positioning",
+    "heading": "How AIWA compares to static rules and black-box memory.",
     "headers": [
       "Approach",
-      "Where memory lives",
-      "Switch AI provider",
-      "Audit & guardrails",
+      "Where state lives",
+      "Cross-model handoff",
+      "Diff & audit",
       "Best fit"
     ],
     "rows": [
       {
-        "name": "Vendor web chats",
-        "sub": "Claude / ChatGPT / Gemini",
-        "memory": "Vendor cloud silo",
-        "switch_html": "Manual copy-paste",
-        "audit": "Minimal",
-        "fit": "One-off questions and quick brainstorming",
+        "name": "AGENTS.md / .cursorrules",
+        "sub": "Static repo instructions",
+        "memory": "Static rules in Git",
+        "switch_html": "No session state (AIWA runs <em>on top</em>)",
+        "audit": "Git diff on rules only",
+        "fit": "Teaching agents repo conventions",
         "highlight": false
       },
       {
-        "name": "Closed AI app builders",
-        "sub": "Lovable / proprietary SaaS",
-        "memory": "Hosted platform",
-        "switch_html": "Export &amp; rewrite",
-        "audit": "Platform-controlled",
-        "fit": "Rapid throwaway UI prototypes",
+        "name": "Cline Memory Bank",
+        "sub": "IDE-scoped Markdown",
+        "memory": "Markdown inside one IDE",
+        "switch_html": "Manual outside that IDE",
+        "audit": "Plain text, no CLI schema check",
+        "fit": "Single-IDE solo workflows",
         "highlight": false
       },
       {
-        "name": "Agent frameworks",
-        "sub": "LangChain / CrewAI / etc.",
-        "memory": "Custom DB / runtime",
-        "switch_html": "Code rewrite per SDK",
-        "audit": "Build it yourself",
-        "fit": "Custom backend agent services",
+        "name": "MCP / Vector Memory",
+        "sub": "Mem0 / OpenMemory / Graphiti",
+        "memory": "Vector / graph DB black box",
+        "switch_html": "Auto-recall via MCP server",
+        "audit": "Hard to git diff · risk of memory rot",
+        "fit": "Fuzzy semantic recall at scale",
         "highlight": false
       },
       {
-        "name": "AIWA (MIT DIY)",
+        "name": "AIWA Core (MIT)",
         "sub": "",
-        "memory": "Your Markdown + Git",
-        "switch_html": "Instant (<code>aiwa-start</code>)",
-        "audit": "Built-in (PR, SHA, gitleaks)",
-        "fit": "Long-lived multi-project work across models & devices",
+        "memory": "HANDOFF.md + TASKS.md + Git",
+        "switch_html": "Deterministic (<code>aiwa start / close</code>)",
+        "audit": "Full git diff + aiwa check",
+        "fit": "Cross-model continuity you actually own",
         "highlight": true
       }
     ]
@@ -323,25 +303,18 @@
     "cta_discussions": "Open GitHub Discussions →",
     "cards": [
       {
-        "num": "01 / IDEAS & SHOW AND TELL",
+        "num": "01 / IDEAS & SHOW YOUR STACK",
         "title": "GitHub Discussions",
-        "body_html": "Propose new Lego modules, vote on roadmap ideas, share your local-LLM setup, or ask architecture questions in the open.",
+        "body_html": "Propose modules, vote on roadmap items, share your cross-model workflow, or ask architecture questions in the open.",
         "link_text": "Join Discussions →",
         "link_url": "https://github.com/lozhechkin/aiw/discussions"
       },
       {
         "num": "02 / FEATURE REQUESTS & BUGS",
         "title": "Structured GitHub Issues",
-        "body_html": "Use ready-made YAML templates to report a bug, request a CLI command, or suggest a sync recipe for your devices.",
+        "body_html": "Use ready-made YAML templates to report a bug, request a CLI improvement, or contribute a sync recipe.",
         "link_text": "Open an Issue →",
         "link_url": "https://github.com/lozhechkin/aiw/issues/new/choose"
-      },
-      {
-        "num": "03 / LIVE TOPICS CHAT",
-        "title": "Telegram Community",
-        "body_html": "Dedicated Telegram group with topics (<em>Ideas · Show Your Stack · Setup Help · Releases</em>) for fast day-to-day discussion alongside GitHub.",
-        "link_text": "Group link opening soon · watch Discussions →",
-        "link_url": "https://github.com/lozhechkin/aiw/discussions"
       }
     ],
     "form": {
@@ -363,11 +336,11 @@
     }
   },
   "footer": {
-    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.",
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Quince</em>) — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.",
     "core_repo": "Core Repo",
     "site_source": "Site Source",
     "docs": "Docs",
-    "manifesto": "PR/FAQ"
+    "manifesto": "Why AIWA"
   },
   "install": {
     "kicker": "Install & 5-Minute Onboarding",

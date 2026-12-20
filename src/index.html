@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIWA — Own Your AI Memory. Swap Any Model.</title>
-  <meta name="description" content="Free MIT open-source DIY workspace CLI and 6 modules. Keep AI memory in Markdown + Git and swap any LLM — Claude, ChatGPT, Gemini, DeepSeek, Mistral, Grok, Qwen, Cursor, Ollama, llama.cpp, vLLM, or any future provider.">
+  <meta name="description" content="AGENTS.md tells agents how your repo works. AIWA manages what happens between sessions and models — plain Markdown + Git, no vector DBs, no vendor lock-in.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/">
@@ -26,7 +26,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="AIWA — Own Your AI Memory. Swap Any Model.">
-  <meta property="og:description" content="Free MIT open-source DIY workspace CLI and 6 modules. Keep AI memory in Markdown + Git and swap any LLM — Claude, ChatGPT, Gemini, DeepSeek, Mistral, Grok, Qwen, Cursor, Ollama, llama.cpp, vLLM, or any future provider.">
+  <meta property="og:description" content="AGENTS.md tells agents how your repo works. AIWA manages what happens between sessions and models — plain Markdown + Git, no vector DBs, no vendor lock-in.">
   <meta property="og:url" content="https://aiwa.build/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
@@ -34,12 +34,12 @@
   <meta property="og:image:alt" content="AIWA Open AI Workspace — geometric golden quince logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AIWA — Own Your AI Memory. Swap Any Model.">
-  <meta name="twitter:description" content="Free MIT open-source DIY workspace CLI and 6 composable modules. Plain Markdown + Git memory with swappable LLM engines.">
+  <meta name="twitter:description" content="AGENTS.md tells agents how your repo works. AIWA manages what happens between sessions and models — plain Markdown + Git, no vector DBs, no vendor lock-in.">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=2abe91ce">
+  <link rel="stylesheet" href="/assets/styles.css?v=db1ae451">
 </head>
 <body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
@@ -63,13 +63,12 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menu ☰" data-label-close="Close ✕">Menu ☰</button>
       <nav class="nav" aria-label="Primary">
-        <a href="#install">Install</a>
+        <a href="#install">Quickstart</a>
+        <a class="nav-agent" href="/agent/">For Agents (llms.txt)</a>
         <a href="#demos">Demos</a>
-        <a href="#lego">Lego Builder</a>
-        <a href="#community">Community</a>
+        <a href="#lego">Modules</a>
         <a href="/docs/">Docs</a>
-        <a href="/manifesto/">PR/FAQ</a>
-        <a href="/agent/">For Agents</a>
+        <a href="/manifesto/">Why AIWA</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Language">
           <a href="/" aria-current="page" lang="en" hreflang="en">EN</a>
@@ -85,47 +84,150 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Layer 1: Hero -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">Cydonia / Quince · Open AI Workspace · Zero Dependencies</div>
+          <div class="eyebrow">Layer 1 · Cross-Model Memory Protocol</div>
           <h1>Own your AI memory.<br>Swap any model.</h1>
           <p class="lead">
-            <strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) is a free, MIT-licensed DIY toolkit that stores your project context, decisions, skills, and verified handoffs in plain <strong>Markdown + Git</strong>. Plug in <strong>any LLM or coding agent</strong> — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, Windsurf, OpenRouter, or <code>$0</code> local Ollama / llama.cpp / vLLM — and wire up any future provider in minutes.
+            <strong><code>AGENTS.md</code> tells agents how your repo works. AIWA manages what happens between sessions and models</strong> — plain Markdown + Git, no vector DBs, no vendor lock-in. Hand off live work from Claude to Codex, Gemini, Cursor, or local Ollama in four commands.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#install">Install AIWA</a>
-            <a class="btn btn-secondary" href="#demos">Watch 60s trailer &amp; demos</a>
-            <a class="btn btn-secondary" href="#lego">Build your AIWA stack</a>
+            <a class="btn btn-primary" href="#install">Start in 60s</a>
+            <a class="btn btn-secondary" href="/agent/">Prompt for your AI agent</a>
           </div>
           <div class="meta-strip">
-            <span>Python 3.9+ stdlib only</span>
-            <span>49 CLI commands</span>
-            <span>6 optional DIY modules</span>
-            <span>Zero telemetry · No vendor</span>
+            <span>Python 3.9+ stdlib · Zero deps</span>
+            <span>Plain Markdown + Git</span>
+            <span>MIT · Zero telemetry</span>
           </div>
         </div>
 
         <div class="term" aria-label="60-second quick start terminal">
           <div class="term-bar">
-            <span>60-second local pilot · no cloud keys needed</span>
+            <span>4 core commands · plain Markdown + Git</span>
             <button class="copy-btn" type="button" data-copy-target="hero-code">Copy</button>
           </div>
-          <pre id="hero-code"><span class="c-prompt">$</span> git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-<span class="c-prompt">$</span> python3 aiworkspace.py setup ~/AIWorkspace demo
-<span class="c-ok">Workspace created: ~/AIWorkspace</span>
-<span class="c-ok">Project created: ~/AIWorkspace/10 Projects/demo</span>
+          <pre id="hero-code"><span class="c-prompt">$</span> aiwa setup ~/AIWorkspace demo
+<span class="c-ok">Workspace ready: ~/AIWorkspace/10 Projects/demo</span>
 
-<span class="c-dim"># Finish a step in Chat A (e.g. Claude / Antigravity)</span>
-<span class="c-prompt">$</span> python3 aiworkspace.py close ~/AIWorkspace demo \
-  --task "Draft architecture" --task-owner "me" --task-status "Done" \
-  --result "Spec verified" --evidence "10 Projects/demo/TASKS.md" \
-  --next-action "Review in Chat B (ChatGPT or local Ollama)"
+<span class="c-dim"># End a session in Claude, Cursor, or any model</span>
+<span class="c-prompt">$</span> aiwa close ~/AIWorkspace demo --next-action "Implement tests"
+<span class="c-ok">HANDOFF.md written · previous handoff archived</span>
 
-<span class="c-dim"># Pick up from the exact verified state in any other model</span>
-<span class="c-prompt">$</span> python3 aiworkspace.py start ~/AIWorkspace demo
-<span class="c-ok">HANDOFF verified · ready for next model</span></pre>
+<span class="c-dim"># Resume in Codex, Gemini, or local Ollama</span>
+<span class="c-prompt">$</span> aiwa start ~/AIWorkspace demo
+<span class="c-prompt">$</span> aiwa check ~/AIWorkspace
+<span class="c-ok">Workspace layout is valid · ready for next model</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layer 1: Quickstart (Human & AI Agent) -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Install &amp; 5-Minute Onboarding</div>
+            <h2>Install once. Start in 5 minutes.</h2>
+            <p class="lead" style="margin-bottom:0;">Only Python 3.9+ and Git are required — zero third-party packages, zero cloud keys, zero telemetry. Pick your OS below, initialize your first workspace, and paste the onboarding prompt into any AI assistant.</p>
+          </div>
+          <a class="btn btn-secondary" href="/docs/">Quick start →</a>
+        </div>
+
+        <div class="install-tabs" role="tablist" aria-label="Installation methods">
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">AI Agent (1 Prompt)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Run without pip</button>
+        </div>
+
+        <div class="install-stage">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>Paste into ANY AI agent (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="/agent/" style="color:var(--quince);">Customize prompt &amp; llms.txt →</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copy</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Install and onboard AIWA 1.0 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional Lego modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --hints and aiwa check.</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>macOS &amp; Linux · pure Python 3.9+ stdlib</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copy</button>
+              </div>
+              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 -m pip install --no-deps .
+aiwa --version
+aiwa setup ~/AIWorkspace first-project
+aiwa doctor --root ~/AIWorkspace --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="win" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Windows PowerShell · pure Python 3.9+ stdlib</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copy</button>
+              </div>
+              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py -m pip install --no-deps .
+aiwa --version
+aiwa setup "$HOME\AIWorkspace" first-project
+aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="noinstall" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Zero-install mode · run straight from clone</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copy</button>
+              </div>
+              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py doctor --require-git
+python3 aiworkspace.py setup ~/AIWorkspace first-project
+python3 aiworkspace.py check ~/AIWorkspace</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:20px;">
+          <article class="card">
+            <div class="card-num">STEP 01 · 30 SEC</div>
+            <h3>Create your portable workspace</h3>
+            <p>Run <code>aiwa setup ~/AIWorkspace first-project</code> (add <code>--claude-md</code> for Claude Code). Keep Git code clones strictly outside Drive / iCloud / Syncthing folders.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">STEP 02 · 1 MIN</div>
+            <h3>Connect any AI assistant</h3>
+            <p>Open your workspace folder in Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf, or local Ollama — and paste the onboarding prompt below.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">STEP 03 · 2 MIN</div>
+            <h3>Test a cross-model handoff</h3>
+            <p>Close a work block with <code>aiwa-close</code> (or <code>aiwa close</code>), then open a completely different model and run <code>aiwa-start</code> to resume from the exact verified state.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">STEP 04 · 1 MIN</div>
+            <h3>Verify &amp; add Lego modules</h3>
+            <p>Run <code>aiwa doctor --root ~/AIWorkspace --hints</code> and <code>aiwa check ~/AIWorkspace</code>, then pick optional modules in the <a href="#lego">Lego Builder</a>.</p>
+          </article>
+        </div>
+
+        <div class="term install-prompt" style="margin-top:20px;">
+          <div class="term-bar">
+            <span>First-chat onboarding prompt · paste into any LLM or IDE</span>
+            <button class="copy-btn" type="button" data-copy-target="install-prompt">Copy</button>
+          </div>
+          <pre id="install-prompt" class="install-prompt-pre">Read AGENTS.md and 10 Projects/first-project/PROJECT.md inside my AIWorkspace folder. Follow the aiwa-start / aiwa-close session rules, then summarize the current goal, open tasks, and exact next action before making any changes.</pre>
         </div>
       </div>
     </section>
@@ -276,154 +378,45 @@
       </div>
     </section>
 
-    <!-- Install & 5-Minute Onboarding -->
-    <section id="install" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Install &amp; 5-Minute Onboarding</div>
-            <h2>Install once. Start in 5 minutes.</h2>
-            <p class="lead" style="margin-bottom:0;">Only Python 3.9+ and Git are required — zero third-party packages, zero cloud keys, zero telemetry. Pick your OS below, initialize your first workspace, and paste the onboarding prompt into any AI assistant.</p>
-          </div>
-          <a class="btn btn-secondary" href="/docs/">Quick start →</a>
-        </div>
-
-        <div class="install-tabs" role="tablist" aria-label="Installation methods">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">AI Agent (1 Prompt)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Run without pip</button>
-        </div>
-
-        <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="agent">
-            <div class="term">
-              <div class="term-bar">
-                <span>Paste into ANY AI agent (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)</span>
-                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <a href="/agent/" style="color:var(--quince);">Customize prompt &amp; llms.txt →</a>
-                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copy</button>
-                </div>
-              </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Install and onboard AIWA 1.0 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional Lego modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --hints and aiwa check.</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="unix" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>macOS &amp; Linux · pure Python 3.9+ stdlib</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copy</button>
-              </div>
-              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 -m pip install --no-deps .
-aiwa --version
-aiwa setup ~/AIWorkspace first-project
-aiwa doctor --root ~/AIWorkspace --hints</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="win" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>Windows PowerShell · pure Python 3.9+ stdlib</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copy</button>
-              </div>
-              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
-py -m pip install --no-deps .
-aiwa --version
-aiwa setup "$HOME\AIWorkspace" first-project
-aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="noinstall" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>Zero-install mode · run straight from clone</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copy</button>
-              </div>
-              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py doctor --require-git
-python3 aiworkspace.py setup ~/AIWorkspace first-project
-python3 aiworkspace.py check ~/AIWorkspace</pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-4" style="margin-top:20px;">
-          <article class="card">
-            <div class="card-num">STEP 01 · 30 SEC</div>
-            <h3>Create your portable workspace</h3>
-            <p>Run <code>aiwa setup ~/AIWorkspace first-project</code> (add <code>--claude-md</code> for Claude Code). Keep Git code clones strictly outside Drive / iCloud / Syncthing folders.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">STEP 02 · 1 MIN</div>
-            <h3>Connect any AI assistant</h3>
-            <p>Open your workspace folder in Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf, or local Ollama — and paste the onboarding prompt below.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">STEP 03 · 2 MIN</div>
-            <h3>Test a cross-model handoff</h3>
-            <p>Close a work block with <code>aiwa-close</code> (or <code>aiwa close</code>), then open a completely different model and run <code>aiwa-start</code> to resume from the exact verified state.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">STEP 04 · 1 MIN</div>
-            <h3>Verify &amp; add Lego modules</h3>
-            <p>Run <code>aiwa doctor --root ~/AIWorkspace --hints</code> and <code>aiwa check ~/AIWorkspace</code>, then pick optional modules in the <a href="#lego">Lego Builder</a>.</p>
-          </article>
-        </div>
-
-        <div class="term install-prompt" style="margin-top:20px;">
-          <div class="term-bar">
-            <span>First-chat onboarding prompt · paste into any LLM or IDE</span>
-            <button class="copy-btn" type="button" data-copy-target="install-prompt">Copy</button>
-          </div>
-          <pre id="install-prompt" class="install-prompt-pre">Read AGENTS.md and 10 Projects/first-project/PROJECT.md inside my AIWorkspace folder. Follow the aiwa-start / aiwa-close session rules, then summarize the current goal, open tasks, and exact next action before making any changes.</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture Diagram -->
+    <!-- Layer 1: Architecture Diagram -->
     <section class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Paradigm shift</div>
-            <h2>Models are replaceable engines. Your files are the OS.</h2>
+            <div class="section-kicker">Layer 1 · How Core Works</div>
+            <h2>Models are replaceable engines. Plain text + Git is the memory.</h2>
           </div>
         </div>
         <div class="arch-box">
           <div class="arch-lanes">
             <div class="arch-col">
-              <h3>01 · Devices &amp; Inputs</h3>
+              <h3>01 · Where You Work</h3>
               <ul class="arch-list">
-                <li>Desktop CLI / IDE (macOS, Linux, Windows)</li>
-                <li>Mobile Voice &amp; Status Cards (iPhone / Android)</li>
-                <li>Telegram Inbox Worker (text + Whisper voice)</li>
-                <li>Obsidian + Working Copy / Drive / Syncthing</li>
+                <li>Any terminal or IDE (macOS, Linux, Windows)</li>
+                <li>Git code clones (kept strictly outside sync folders)</li>
+                <li>Optional folder sync (Drive, Syncthing, iCloud, Obsidian + Working Copy)</li>
               </ul>
             </div>
             <div class="arch-arrow" aria-hidden="true">⇄</div>
             <div class="arch-col arch-col-core">
-              <h3>02 · Your Local-First Canon (AIWA)</h3>
+              <h3>02 · AIWA Core (Markdown + Git)</h3>
               <ul class="arch-list">
-                <li><strong>AGENTS.md</strong> — portable rules &amp; session commands</li>
-                <li><strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — exact state</li>
-                <li><strong>SKILL.md bundles</strong> — SHA-256 verified workflows</li>
-                <li><strong>Second Brain Wiki</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code></li>
-                <li><strong>Sensitivity classes</strong> — public / personal / confidential / secret</li>
+                <li><strong>AGENTS.md</strong> — static rules for how your repo works</li>
+                <li><strong>PROJECT.md</strong> — goal, scope, and current status</li>
+                <li><strong>TASKS.md</strong> — structured task state across sessions</li>
+                <li><strong>HANDOFF.md</strong> — verified checkpoint between models</li>
+                <li><strong>aiwa check / doctor</strong> — deterministic layout validation</li>
               </ul>
             </div>
             <div class="arch-arrow" aria-hidden="true">⇄</div>
             <div class="arch-col">
-              <h3>03 · Any Swappable Engine (Present or Future)</h3>
+              <h3>03 · Any Swappable Model</h3>
               <ul class="arch-list">
-                <li><strong>Frontier &amp; Cloud:</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity</li>
-                <li><strong>Global APIs &amp; Gateways:</strong> DeepSeek, Mistral, Qwen, Kimi, GLM / Z.ai, OpenRouter, AWS Bedrock, Vertex AI, Azure</li>
+                <li><strong>Frontier &amp; Cloud:</strong> Claude / Claude Code, ChatGPT / Codex, Gemini / Antigravity, Grok</li>
+                <li><strong>Open-Weight &amp; APIs:</strong> DeepSeek, Mistral, Qwen, Kimi, OpenRouter, Bedrock, Vertex</li>
                 <li><strong>Agentic IDEs &amp; CLIs:</strong> Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider</li>
-                <li><strong>$0 Local &amp; Self-Hosted:</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX (confidential &amp; fast lanes)</li>
-                <li><strong>Bring any new provider:</strong> any Markdown/Git assistant or OpenAI-compatible API/CLI plugs into <code>AGENTS.md</code> or <code>llm-pool.yaml</code> in 5 lines — zero core changes</li>
+                <li><strong>Local Engines ($0):</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX</li>
+                <li><strong>Any future model:</strong> reads plain Markdown + Git on day one</li>
               </ul>
             </div>
           </div>
@@ -431,81 +424,117 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       </div>
     </section>
 
-    <!-- 8 Pains -> 8 Solutions -->
+    <!-- Honest Comparison (Direct Memory Alternatives) -->
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Honest Positioning</div>
+            <h2>How AIWA compares to static rules and black-box memory.</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Approach</th>
+                <th>Where state lives</th>
+                <th>Cross-model handoff</th>
+                <th>Diff &amp; audit</th>
+                <th>Best fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Static repo instructions</span></td>
+                <td>Static rules in Git</td>
+                <td>No session state (AIWA runs <em>on top</em>)</td>
+                <td>Git diff on rules only</td>
+                <td>Teaching agents repo conventions</td>
+              </tr>
+              <tr>
+                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">IDE-scoped Markdown</span></td>
+                <td>Markdown inside one IDE</td>
+                <td>Manual outside that IDE</td>
+                <td>Plain text, no CLI schema check</td>
+                <td>Single-IDE solo workflows</td>
+              </tr>
+              <tr>
+                <td><strong>MCP / Vector Memory</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti</span></td>
+                <td>Vector / graph DB black box</td>
+                <td>Auto-recall via MCP server</td>
+                <td>Hard to git diff · risk of memory rot</td>
+                <td>Fuzzy semantic recall at scale</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA Core (MIT)</strong></td>
+                <td><strong>HANDOFF.md + TASKS.md + Git</strong></td>
+                <td><strong>Deterministic (<code>aiwa start / close</code>)</strong></td>
+                <td><strong>Full git diff + aiwa check</strong></td>
+                <td><strong>Cross-model continuity you actually own</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Plain Markdown + Git (4 focused cards) -->
     <section class="section" id="why">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Eight core principles</div>
-            <h2>Built to solve real daily friction, not hype.</h2>
+            <div class="section-kicker">Why Plain Markdown + Git</div>
+            <h2>Four reasons to keep agent memory out of black boxes.</h2>
           </div>
-          <a class="btn btn-secondary" href="/manifesto/">Read full PR/FAQ →</a>
+          <a class="btn btn-secondary" href="/manifesto/">Read full Why AIWA (PR/FAQ) →</a>
         </div>
         <div class="grid-4">
           <article class="card">
-            <div class="card-num">01 / ANTI-LOCK-IN</div>
-            <h3>Survive account bans</h3>
-            <p>If a provider suspends your account or slashes quotas tomorrow, your entire project memory stays untouched in plain Markdown and Git.</p>
+            <div class="card-num">01 / ABOVE AGENTS.MD</div>
+            <h3>Session state, not just static rules</h3>
+            <p><code>AGENTS.md</code> explains how your repo works. AIWA manages what changes every session: <code>PROJECT.md</code>, <code>TASKS.md</code>, and verified <code>HANDOFF.md</code>.</p>
           </article>
           <article class="card">
-            <div class="card-num">02 / MULTI-AGENT</div>
+            <div class="card-num">02 / CROSS-MODEL</div>
             <h3>Switch models mid-task</h3>
-            <p>Close a step with <code>aiwa-close</code> in one assistant and resume from the exact verified SHA and next action with <code>aiwa-start</code> in another.</p>
+            <p>Close a work block with <code>aiwa close</code> in Claude or Cursor, then run <code>aiwa start</code> in Codex, Gemini, or local Ollama from the exact verified next action.</p>
           </article>
           <article class="card">
-            <div class="card-num">03 / FINOPS</div>
-            <h3>Smart routing &amp; $0 local</h3>
-            <p>Route routine or confidential tasks to local Ollama nodes with a 92% quota circuit-breaker and an auditable pricing/TCO registry.</p>
+            <div class="card-num">03 / NO BLACK BOXES</div>
+            <h3>Readable git diff, zero memory rot</h3>
+            <p>No opaque vector databases or silent embedding drift. Every memory update is plain text you can inspect, diff, review in a PR, and revert.</p>
           </article>
           <article class="card">
-            <div class="card-num">04 / MULTI-DEVICE</div>
-            <h3>Desktop to pocket</h3>
-            <p>Sync via Google Drive, Syncthing, iCloud, or Obsidian + Working Copy while keeping Git clones strictly outside synced folders.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">05 / AUTONOMY</div>
-            <h3>Opt-in event workers</h3>
-            <p>Start with zero servers. Snap on a Cloudflare Telegram inbox worker, scoped GitHub MCP proxy, or scheduled reports only when needed.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">06 / FACTORY</div>
-            <h3>Software 3.0 discipline</h3>
-            <p>Turn rough ideas into long-lived repos via Project Constitution, branches, tests, independent review, and preview-before-production gates.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">07 / AUDIT</div>
-            <h3>Guardrails by default</h3>
-            <p>Read-only diagnostics (<code>doctor --hints</code>), <code>--dry-run</code> previews, revision guards, OpenSSH-signed releases, and <code>gitleaks</code> secret scanning.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">08 / OPEN SOURCE</div>
-            <h3>True MIT DIY Lego</h3>
-            <p>Zero paid tiers, zero telemetry, zero forced updates. Take only the stdlib CLI or compose all 6 modules for your exact hardware.</p>
+            <div class="card-num">04 / ZERO LOCK-IN</div>
+            <h3>Survive bans, caps &amp; hype cycles</h3>
+            <p>Pure Python 3.9+ stdlib, zero third-party packages, MIT license, zero telemetry. Your memory stays on your disk even if a provider bans your account tomorrow.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Lego Configurator -->
-    <section class="section" id="lego">
+    <!-- Layer 2: Optional Stack (Visually Separated Opt-In Modules) -->
+    <section class="section section-layer2" id="lego">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Interactive DIY Configurator</div>
-            <h2>Snap together only the Lego bricks you need.</h2>
+            <div class="section-kicker">Layer 2 · Optional Stack (Opt-In Extras)</div>
+            <h2>Add optional modules only when you outgrow Core.</h2>
           </div>
         </div>
+        <div class="layer-callout"><strong>90% of users only need AIWA Core</strong> — plain Markdown + Git + 4 commands (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>). Everything below is strictly <em>opt-in</em> for advanced setups (local LLM routing, FinOps TCO, Second Brain Wiki, Cloudflare workers).</div>
         <div class="lego-grid">
           <div class="lego-list" role="group" aria-label="Optional AIWA modules">
             <label class="lego-item">
               <input type="checkbox" checked disabled>
               <div class="lego-meta">
                 <div class="lego-title"><span>AIWA Core CLI</span><span class="lego-badge">Required · Python stdlib</span></div>
-                <div class="lego-desc">49 commands: setup, doctor, start/close handoffs, tasks, status cards, skills bundles, static deploy gate.</div>
+                <div class="lego-desc">4 everyday commands (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>) plus read-only <code>doctor --hints</code>. Zero external dependencies.</div>
               </div>
             </label>
             <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="llm-router" checked>
+              <input class="lego-toggle" type="checkbox" value="llm-router">
               <div class="lego-meta">
                 <div class="lego-title"><span>01 · Dynamic &amp; Local LLM Router</span><span class="lego-badge">Python stdlib</span></div>
                 <div class="lego-desc">Multi-factor routing across $0 local Ollama nodes, prepaid APIs, and CLI lanes with sensitivity gates &amp; 92% quota fuse.</div>
@@ -519,7 +548,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               </div>
             </label>
             <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="second-brain-wiki" checked>
+              <input class="lego-toggle" type="checkbox" value="second-brain-wiki">
               <div class="lego-meta">
                 <div class="lego-title"><span>03 · Second Brain Wiki</span><span class="lego-badge">Python stdlib</span></div>
                 <div class="lego-desc"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> with auto-backlinks, linter, and fail-closed agent context slicing.</div>
@@ -567,62 +596,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       </div>
     </section>
 
-    <!-- Honest Comparison -->
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Honest positioning</div>
-            <h2>When AIWA fits — and when you do not need it.</h2>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Approach</th>
-                <th>Where memory lives</th>
-                <th>Switch AI provider</th>
-                <th>Audit &amp; guardrails</th>
-                <th>Best fit</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Vendor web chats</strong><br><span style="color:var(--ink-muted)">Claude / ChatGPT / Gemini</span></td>
-                <td>Vendor cloud silo</td>
-                <td>Manual copy-paste</td>
-                <td>Minimal</td>
-                <td>One-off questions and quick brainstorming</td>
-              </tr>
-              <tr>
-                <td><strong>Closed AI app builders</strong><br><span style="color:var(--ink-muted)">Lovable / proprietary SaaS</span></td>
-                <td>Hosted platform</td>
-                <td>Export &amp; rewrite</td>
-                <td>Platform-controlled</td>
-                <td>Rapid throwaway UI prototypes</td>
-              </tr>
-              <tr>
-                <td><strong>Agent frameworks</strong><br><span style="color:var(--ink-muted)">LangChain / CrewAI / etc.</span></td>
-                <td>Custom DB / runtime</td>
-                <td>Code rewrite per SDK</td>
-                <td>Build it yourself</td>
-                <td>Custom backend agent services</td>
-              </tr>
-              <tr>
-                <td><strong>AIWA (MIT DIY)</strong></td>
-                <td><strong>Your Markdown + Git</strong></td>
-                <td><strong>Instant (<code>aiwa-start</code>)</strong></td>
-                <td><strong>Built-in (PR, SHA, gitleaks)</strong></td>
-                <td><strong>Long-lived multi-project work across models &amp; devices</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Community, Ideas & Feedback -->
+    <!-- Community, Ideas & Feedback (Live Channels Only) -->
     <section class="section" id="community">
       <div class="wrap">
         <div class="section-head">
@@ -632,11 +606,11 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
           </div>
           <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Open GitHub Discussions →</a>
         </div>
-        <div class="grid-3">
+        <div class="grid-2">
           <article class="card">
-            <div class="card-num">01 / IDEAS &amp; SHOW AND TELL</div>
+            <div class="card-num">01 / IDEAS &amp; SHOW YOUR STACK</div>
             <h3>GitHub Discussions</h3>
-            <p>Propose new Lego modules, vote on roadmap ideas, share your local-LLM setup, or ask architecture questions in the open.</p>
+            <p>Propose modules, vote on roadmap items, share your cross-model workflow, or ask architecture questions in the open.</p>
             <div class="community-card-foot">
               <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Join Discussions →</a>
             </div>
@@ -644,17 +618,9 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
           <article class="card">
             <div class="card-num">02 / FEATURE REQUESTS &amp; BUGS</div>
             <h3>Structured GitHub Issues</h3>
-            <p>Use ready-made YAML templates to report a bug, request a CLI command, or suggest a sync recipe for your devices.</p>
+            <p>Use ready-made YAML templates to report a bug, request a CLI improvement, or contribute a sync recipe.</p>
             <div class="community-card-foot">
               <a href="https://github.com/lozhechkin/aiw/issues/new/choose" target="_blank" rel="noopener">Open an Issue →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-num">03 / LIVE TOPICS CHAT</div>
-            <h3>Telegram Community</h3>
-            <p>Dedicated Telegram group with topics (<em>Ideas · Show Your Stack · Setup Help · Releases</em>) for fast day-to-day discussion alongside GitHub.</p>
-            <div class="community-card-foot">
-              <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Group link opening soon · watch Discussions →</a>
             </div>
           </article>
         </div>
@@ -692,14 +658,14 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
-        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.
+        <strong>AIWA</strong> <code>/\\\/\//\</code> (<em>Cydonia / Quince</em>) — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.
       </div>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core Repo</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Site Source</a>
         <a href="/docs/">Docs</a>
-        <a href="/manifesto/">PR/FAQ</a>
-        <a href="/agent/">For Agents</a>
+        <a href="/manifesto/">Why AIWA</a>
+        <a href="/agent/">For Agents (llms.txt)</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>

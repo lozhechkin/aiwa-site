@@ -7,12 +7,12 @@
     "og_locale": "zh_CN",
     "path": "/zh/",
     "title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
-    "description": "免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 记忆，随时切换任意模型——Claude、ChatGPT、Gemini、DeepSeek、Mistral、Grok、Qwen、Kimi、Cursor、Ollama、llama.cpp、vLLM 及未来任意新模型。",
+    "description": "AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。",
     "og_title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
-    "og_description": "免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 记忆，随时切换任意模型——Claude、ChatGPT、Gemini、DeepSeek、Mistral、Grok、Qwen、Kimi、Cursor、Ollama、llama.cpp、vLLM 及未来任意新模型。",
+    "og_description": "AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。",
     "og_image_alt": "AIWA Open AI Workspace — 几何金色榅桲标志",
     "twitter_title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
-    "twitter_description": "免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。纯 Markdown + Git 记忆与可插拔 LLM 引擎。",
+    "twitter_description": "AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。",
     "brand_aria": "AIWA — 开放式 AI 工作区",
     "brand_sr": "AIWA",
     "brand_tag": "MIT · DIY",
@@ -22,15 +22,15 @@
     "aria_label": "主导航",
     "lang_aria_label": "语言",
     "demos": "演示",
-    "lego": "乐高配置",
+    "lego": "可选模块",
     "community": "社区",
     "docs": "文档",
-    "manifesto": "PR/FAQ",
+    "manifesto": "设计理念",
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
     "theme_light": "Paper [Light]",
-    "install": "安装",
-    "agent": "面向 Agent",
+    "install": "快速开始",
+    "agent": "智能体入口 (llms.txt)",
     "menu_open": "菜单 ☰",
     "menu_close": "关闭 ✕"
   },
@@ -43,24 +43,24 @@
     "cc_title": "切换英文字幕"
   },
   "hero": {
-    "eyebrow": "Cydonia / 榅桲 · 开放式 AI 工作区 · 零外部依赖",
+    "eyebrow": "第 1 层 · 跨模型记忆与交接协议",
     "h1_line1": "掌控你的 AI 记忆。",
     "h1_line2": "随时切换任意模型。",
-    "lead_html": "<strong>AIWA</strong>（<em>Artificial Intelligence Workspace Assistant</em>）是一款免费 MIT 开源 DIY 工具集，将项目上下文、决策、技能与已验证交接保存为纯 <strong>Markdown + Git</strong>。可自由接入<strong>任意大模型或编程代理</strong>——Claude、ChatGPT/Codex、Gemini/Antigravity、DeepSeek、Mistral、Grok、Qwen、Kimi、GLM、Cursor、Windsurf、OpenRouter，或 <code>$0</code> 本地 Ollama / llama.cpp / vLLM——并可在 5 行配置内接入未来任何新服务商。",
+    "lead_html": "<strong><code>AGENTS.md</code> 告诉智能体你的仓库如何运作；AIWA 管理会话与模型之间发生的一切</strong>——纯 Markdown + Git，无需向量数据库，零厂商锁定。用四条命令即可把进行中的任务从 Claude 无缝交接给 Codex、Gemini、Cursor 或本地 Ollama。",
     "cta_demos": "观看 60 秒预告与演示",
     "cta_lego": "搭建你的 AIWA 套件",
     "cta_docs": "快速开始",
     "meta_strip": [
-      "仅依赖 Python 3.9+ 标准库",
-      "49 条 CLI 命令",
-      "6 个可选 DIY 模块",
-      "零遥测 · 无厂商锁定"
+      "Python 3.9+ 标准库 · 零依赖",
+      "纯 Markdown + Git",
+      "MIT · 零遥测"
     ],
     "term_aria": "60 秒快速上手终端",
-    "term_bar": "60 秒本地试跑 · 无需云端密钥",
-    "term_comment_1": "# 在对话 A 中结束一个阶段（例如 Claude / Antigravity）",
-    "term_comment_2": "# 在任意其他模型中从精确验证的状态无缝继续",
-    "cta_install": "安装 AIWA"
+    "term_bar": "4 条核心命令 · 纯 Markdown + Git",
+    "term_comment_1": "# 在 Claude、Cursor 或任意模型中结束当前阶段",
+    "term_comment_2": "# 在 Codex、Gemini 或本地 Ollama 中精准接力",
+    "cta_install": "60 秒开始",
+    "cta_agent": "复制给 AI 智能体的提示词"
   },
   "demos": {
     "kicker": "产品预告片与真实 CLI 录屏",
@@ -114,103 +114,82 @@
     }
   },
   "arch": {
-    "kicker": "范式转变",
-    "heading": "模型只是可替换的引擎，你的文件才是操作系统。",
+    "kicker": "第 1 层 · 核心工作流",
+    "heading": "模型是可替换引擎，纯文本 + Git 才是你的记忆。",
     "lanes": [
       {
-        "title": "01 · 设备与输入端",
+        "title": "01 · 你的工作环境",
         "is_core": false,
         "items_html": [
-          "桌面 CLI / IDE（macOS、Linux、Windows）",
-          "移动端语音与状态卡片（iPhone / Android）",
-          "Telegram Inbox Worker（文本 + Whisper 语音）",
-          "Obsidian + Working Copy / Drive / Syncthing"
+          "任意终端或 IDE（macOS、Linux、Windows）",
+          "Git 代码仓库（严格置于云同步目录之外）",
+          "按需目录同步（Drive、Syncthing、iCloud、Obsidian + Working Copy）"
         ]
       },
       {
-        "title": "02 · 你的本地优先规范库（AIWA）",
+        "title": "02 · AIWA Core（Markdown + Git）",
         "is_core": true,
         "items_html": [
-          "<strong>AGENTS.md</strong> — 跨助手可移植规则与会话指令",
-          "<strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — 精确项目状态",
-          "<strong>SKILL.md 技能包</strong> — SHA-256 校验的工作流",
-          "<strong>第二大脑 Wiki</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>",
-          "<strong>敏感级别</strong> — public / personal / confidential / secret"
+          "<strong>AGENTS.md</strong> — 静态仓库规范与协作规则",
+          "<strong>PROJECT.md</strong> — 项目目标、边界与当前状态",
+          "<strong>TASKS.md</strong> — 跨会话结构化任务台账",
+          "<strong>HANDOFF.md</strong> — 经过验证的跨模型交接点",
+          "<strong>aiwa check / doctor</strong> — 确定性结构校验"
         ]
       },
       {
-        "title": "03 · 任意可替换引擎（现在与未来）",
+        "title": "03 · 任意可热插拔模型",
         "is_core": false,
         "items_html": [
-          "<strong>前沿云端模型：</strong>Claude / Claude Code、ChatGPT / Codex CLI、Gemini / Antigravity、Grok、Perplexity",
-          "<strong>开放权重与网关 API：</strong>DeepSeek、Mistral、Qwen、Kimi、GLM / Z.ai、OpenRouter、AWS Bedrock、Vertex AI、Azure",
-          "<strong>Agent IDE 与 CLI：</strong>Cursor、Windsurf、Cline、Roo Code、OpenCode、Aider",
-          "<strong>$0 本地与自托管：</strong>Ollama、llama.cpp、LM Studio、vLLM、MLX（隐私与高速通道）",
-          "<strong>接入任意新服务商：</strong>任何支持 Markdown/Git 或 OpenAI 兼容 API/CLI 的助手，只需 5 行配置写入 <code>AGENTS.md</code> 或 <code>llm-pool.yaml</code>，无需修改核心代码"
+          "<strong>旗舰云端：</strong>Claude / Claude Code、ChatGPT / Codex、Gemini / Antigravity、Grok",
+          "<strong>开源权重与 API：</strong>DeepSeek、Mistral、Qwen、Kimi、OpenRouter、Bedrock、Vertex",
+          "<strong>智能体 IDE / CLI：</strong>Cursor、Windsurf、Cline、Roo Code、OpenCode、Aider",
+          "<strong>本地免费引擎 ($0)：</strong>Ollama、llama.cpp、LM Studio、vLLM、MLX",
+          "<strong>未来任意新模型：</strong>第一天即可直接读取 Markdown + Git"
         ]
       }
     ]
   },
   "why": {
-    "kicker": "八项核心原则",
-    "heading": "为解决日常真实痛点而生，而非追逐概念炒作。",
-    "cta_manifesto": "阅读完整 PR/FAQ →",
+    "kicker": "为什么是纯 Markdown + Git",
+    "heading": "不把智能体记忆锁进黑盒的四个理由。",
+    "cta_manifesto": "阅读完整设计理念 (PR/FAQ) →",
     "cards": [
       {
-        "num": "01 / 摆脱锁定",
-        "title": "无惧账号封禁",
-        "body_html": "即便某家厂商明天封停账号或削减配额，你的全部项目记忆依然完好地保存在纯 Markdown 与 Git 中。"
+        "num": "01 / 位于 AGENTS.MD 之上",
+        "title": "管理会话状态，而不只是静态规则",
+        "body_html": "<code>AGENTS.md</code> 说明仓库怎么运作；AIWA 管理每次会话都在变化的 <code>PROJECT.md</code>、<code>TASKS.md</code> 和已验证的 <code>HANDOFF.md</code>。"
       },
       {
-        "num": "02 / 多智能体协同",
+        "num": "02 / 跨模型接力",
         "title": "任务中途无缝换模型",
-        "body_html": "在一个助手中用 <code>aiwa-close</code> 结束阶段，再在另一个助手中用 <code>aiwa-start</code> 从精确校验的 SHA 与下一步指令继续。"
+        "body_html": "在 Claude 或 Cursor 中运行 <code>aiwa close</code> 保存检查点，再用 <code>aiwa start</code> 在 Codex、Gemini 或本地 Ollama 中精准接续下一步。"
       },
       {
-        "num": "03 / FINOPS",
-        "title": "智能路由与 $0 本地推理",
-        "body_html": "将常规或机密任务路由至本地 Ollama 节点，内置 92% 配额熔断器与可审计的价格/TCO 登记表。"
+        "num": "03 / 拒绝黑盒",
+        "title": "清晰可 diff，杜绝记忆腐化",
+        "body_html": "没有隐藏的向量库和不可控的嵌入漂移。每一条记忆变更都是纯文本提交，可直接 <code>git diff</code>、在 PR 中审查并随时回滚。"
       },
       {
-        "num": "04 / 多设备协同",
-        "title": "从桌面直达口袋",
-        "body_html": "通过 Google Drive、Syncthing、iCloud 或 Obsidian + Working Copy 同步文档，同时将 Git 仓库严格保留在同步目录之外。"
-      },
-      {
-        "num": "05 / 按需自治",
-        "title": "可选事件型 Worker",
-        "body_html": "零服务器即可起步。仅在真正需要时再接入 Cloudflare Telegram 收件箱、受限 GitHub MCP 代理或定时报告。"
-      },
-      {
-        "num": "06 / 软件工厂",
-        "title": "Software 3.0 工程纪律",
-        "body_html": "通过项目宪章、功能分支、测试、独立评审与上线前预览闸门，将零散灵感沉淀为长期可维护的代码库。"
-      },
-      {
-        "num": "07 / 安全审计",
-        "title": "默认开启防护栏",
-        "body_html": "只读诊断（<code>doctor --hints</code>）、<code>--dry-run</code> 预演、版本冲突保护、OpenSSH 签名发布与 <code>gitleaks</code> 密钥扫描。"
-      },
-      {
-        "num": "08 / 开源自由",
-        "title": "纯粹 MIT DIY 乐高",
-        "body_html": "无付费分级、无遥测上报、无强制更新。可只用纯标准库 CLI，也可按自身硬件自由拼装全部 6 个模块。"
+        "num": "04 / 零锁定",
+        "title": "无惧封号、限额与技术周期",
+        "body_html": "纯 Python 3.9+ 标准库，零第三方依赖，MIT 协议，零遥测。即使服务商明天封禁账号，你的全部记忆依然完好留在本地。"
       }
     ]
   },
   "lego": {
-    "kicker": "交互式 DIY 配置器",
-    "heading": "只拼装你真正需要的乐高模块。",
+    "kicker": "第 2 层 · 可选扩展栈（按需启用）",
+    "heading": "只有当核心不够用时，再按需拼装扩展模块。",
     "group_aria": "可选 AIWA 模块",
     "core": {
       "title": "AIWA Core CLI 核心",
       "badge": "必选 · Python 标准库",
-      "desc_html": "49 条命令：setup、doctor、start/close 交接、任务、状态卡片、技能包与静态部署预览闸门。"
+      "desc_html": "4 条日常命令（<code>setup</code>、<code>close</code>、<code>start</code>、<code>check</code>）外加只读诊断 <code>doctor --hints</code>。零外部依赖。"
     },
     "modules": [
       {
         "id": "llm-router",
-        "checked": true,
+        "checked": false,
         "title": "01 · 动态与本地 LLM 路由器",
         "badge": "Python 标准库",
         "desc_html": "在 $0 本地 Ollama 节点、预付 API 与 CLI 通道间多因素路由，内置敏感级别拦截与 92% 配额熔断。"
@@ -224,7 +203,7 @@
       },
       {
         "id": "second-brain-wiki",
-        "checked": true,
+        "checked": false,
         "title": "03 · 第二大脑 Wiki",
         "badge": "Python 标准库",
         "desc_html": "<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>，支持自动双向链接、规范检查以及面向智能体的 fail-closed 上下文切片。"
@@ -266,53 +245,54 @@
       "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）",
       "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）",
       "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能"
-    }
+    },
+    "callout_html": "<strong>90% 的用户只需要 AIWA Core</strong>——纯 Markdown + Git + 4 条命令（<code>setup</code>、<code>close</code>、<code>start</code>、<code>check</code>）。以下 6 个模块完全是面向进阶场景的<em>可选项</em>（本地路由、FinOps 成本、第二大脑维基、Cloudflare Workers）。"
   },
   "compare": {
-    "kicker": "坦诚定位",
-    "heading": "何时适合 AIWA — 以及何时你不需要它。",
+    "kicker": "坦诚对比",
+    "heading": "AIWA 与静态规则及黑盒记忆方案的对比。",
     "headers": [
       "方案",
-      "记忆存放在哪",
-      "切换 AI 厂商",
-      "审计与护栏",
-      "最适合场景"
+      "状态存放在哪",
+      "跨模型交接",
+      "Diff 与审计",
+      "最适用场景"
     ],
     "rows": [
       {
-        "name": "厂商网页对话",
-        "sub": "Claude / ChatGPT / Gemini",
-        "memory": "厂商云端孤岛",
-        "switch_html": "手动复制粘贴",
-        "audit": "极少",
-        "fit": "一次性提问与快速头脑风暴",
+        "name": "AGENTS.md / .cursorrules",
+        "sub": "静态仓库指令",
+        "memory": "Git 中的静态规则",
+        "switch_html": "无会话状态（AIWA 运行在<em>其上层</em>）",
+        "audit": "仅规则可 git diff",
+        "fit": "向智能体说明代码库约定",
         "highlight": false
       },
       {
-        "name": "封闭式 AI 应用搭建平台",
-        "sub": "Lovable / 专有 SaaS",
-        "memory": "托管在平台内",
-        "switch_html": "导出后重写",
-        "audit": "由平台控制",
-        "fit": "快速一次性 UI 原型验证",
+        "name": "Cline Memory Bank",
+        "sub": "单一 IDE 内的 Markdown",
+        "memory": "单一 IDE 中的 Markdown",
+        "switch_html": "跨工具需手动交接",
+        "audit": "纯文本，缺少 CLI 协议校验",
+        "fit": "固定在单一 IDE 内的个人开发",
         "highlight": false
       },
       {
-        "name": "智能体开发框架",
-        "sub": "LangChain / CrewAI 等",
-        "memory": "自建数据库 / 运行时",
-        "switch_html": "按 SDK 重写代码",
-        "audit": "需自行搭建",
-        "fit": "定制后端智能体服务",
+        "name": "MCP / 向量记忆",
+        "sub": "Mem0 / OpenMemory / Graphiti",
+        "memory": "向量 / 图数据库黑盒",
+        "switch_html": "通过 MCP 自动召回",
+        "audit": "难以 git diff · 存在记忆腐化风险",
+        "fit": "大规模模糊语义召回",
         "highlight": false
       },
       {
-        "name": "AIWA (MIT DIY)",
+        "name": "AIWA Core (MIT)",
         "sub": "",
-        "memory": "你自己的 Markdown + Git",
-        "switch_html": "即时切换（<code>aiwa-start</code>）",
-        "audit": "开箱内置（PR、SHA、gitleaks）",
-        "fit": "跨模型、跨设备的长期多项目协作",
+        "memory": "HANDOFF.md + TASKS.md + Git",
+        "switch_html": "确定性交接 (<code>aiwa start / close</code>)",
+        "audit": "完整 git diff + aiwa check",
+        "fit": "真正由你掌控的跨模型连续开发",
         "highlight": true
       }
     ]
@@ -323,25 +303,18 @@
     "cta_discussions": "打开 GitHub Discussions →",
     "cards": [
       {
-        "num": "01 / 想法与方案展示",
+        "num": "01 / 想法与方案分享",
         "title": "GitHub Discussions",
-        "body_html": "提议新的乐高模块、为路线图创意投票、分享你的本地 LLM 部署方案，或公开讨论架构问题。",
+        "body_html": "提出新模块想法、为路线图投票、分享你的跨模型工作流，或公开讨论架构问题。",
         "link_text": "加入 Discussions →",
         "link_url": "https://github.com/lozhechkin/aiw/discussions"
       },
       {
-        "num": "02 / 功能需求与缺陷",
+        "num": "02 / 功能建议与缺陷反馈",
         "title": "结构化 GitHub Issues",
-        "body_html": "使用现成 YAML 模板反馈 Bug、提议新 CLI 命令，或分享适配你设备的同步方案。",
+        "body_html": "使用预设 YAML 模板提交 Bug、建议 CLI 改进或贡献同步方案。",
         "link_text": "提交 Issue →",
         "link_url": "https://github.com/lozhechkin/aiw/issues/new/choose"
-      },
-      {
-        "num": "03 / 分主题实时交流",
-        "title": "Telegram 社区",
-        "body_html": "专属分主题 Telegram 群组（<em>创意 · 秀出配置 · 安装答疑 · 版本发布</em>），与 GitHub 互补进行日常交流。",
-        "link_text": "群链接即将开放 · 关注 Discussions →",
-        "link_url": "https://github.com/lozhechkin/aiw/discussions"
       }
     ],
     "form": {
@@ -363,11 +336,11 @@
     }
   },
   "footer": {
-    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> — Artificial Intelligence Workspace Assistant · MIT 许可证 · 与商业网站 <code>aiwa.codes</code> 及爱华电子无关联。",
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code>（<em>Cydonia / 榅桲</em>）— Artificial Intelligence Workspace Assistant · MIT 协议 · 与商业项目 <code>aiwa.codes</code> 及 Aiwa 电子品牌无关。",
     "core_repo": "核心仓库",
     "site_source": "站点源码",
     "docs": "文档",
-    "manifesto": "PR/FAQ"
+    "manifesto": "设计理念"
   },
   "install": {
     "kicker": "安装与 5 分钟新手引导",
