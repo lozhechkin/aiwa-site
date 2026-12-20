@@ -34,6 +34,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 "assets/og-aiwa.png",
                 "assets/og-aiwa-dark.png",
                 "assets/aiwa-icon-512.png",
+                "assets/videos/00-logo-ident-16x9-poster.webp",
                 "assets/videos/01-trailer-16x9-poster.webp",
                 "assets/videos/01-trailer-9x16-poster.webp",
                 "assets/videos/02-quickstart-16x9-poster.webp",
