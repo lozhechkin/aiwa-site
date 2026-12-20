@@ -101,9 +101,12 @@
           const match = pane.getAttribute('data-demo-pane') === key;
           pane.classList.toggle('is-active', match);
           pane.hidden = !match;
+          const vid = pane.querySelector('video');
           if (!match) {
-            const vid = pane.querySelector('video');
             if (vid && !vid.paused) vid.pause();
+          } else if (vid && vid.readyState === 0) {
+            vid.preload = 'metadata';
+            vid.load();
           }
         });
       });

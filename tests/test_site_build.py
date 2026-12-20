@@ -244,6 +244,19 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     re.search(r"<track\b[^>]*\bdefault\b", home_html),
                     f"Disallowed <track default> (breaks CC OFF toggle) in {home_rel}",
                 )
+                # Strict localized video invariant: non-EN voiced videos must NEVER fall back to English MP4
+                if code != "en":
+                    for slug in ("01-trailer", "02-quickstart", "03-llm-router"):
+                        self.assertIn(
+                            f"{slug}-16x9.{code}.mp4",
+                            home_html,
+                            f"Missing localized {code} video {slug} in {home_rel}",
+                        )
+                        self.assertNotIn(
+                            f"{slug}-16x9.mp4",
+                            home_html,
+                            f"Non-EN page {home_rel} must not include English fallback {slug}-16x9.mp4",
+                        )
                 self.assertEqual(
                     len(re.findall(r'class="lego-toggle"', home_html)),
                     6,
