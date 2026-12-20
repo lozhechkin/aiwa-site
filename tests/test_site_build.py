@@ -158,6 +158,11 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     f"Active locale missing aria-current in {rel_html}",
                 )
                 for required_id in (
+                    'id="install"',
+                    'id="install-prompt"',
+                    'data-install-tab="unix"',
+                    'data-install-tab="win"',
+                    'data-install-tab="noinstall"',
                     'id="demos"',
                     'id="why"',
                     'id="lego"',

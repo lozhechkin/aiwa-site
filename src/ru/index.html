@@ -61,6 +61,7 @@
         <span class="brand-tag">АЙВА · MIT</span>
       </a>
       <nav class="nav" aria-label="Основная навигация">
+        <a href="#install">Установить</a>
         <a href="#demos">Демо</a>
         <a href="#lego">Конструктор</a>
         <a href="#community">Сообщество</a>
@@ -91,9 +92,9 @@
             <strong>AIWA (Айва)</strong> — бесплатный DIY-конструктор под лицензией MIT, где память проектов, решения, навыки и проверенные handoff хранятся в обычном <strong>Markdown и Git</strong>. Подключайте <strong>любую нейросеть или агент</strong> — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, Windsurf, OpenRouter или локальные Ollama / llama.cpp / vLLM за <code>$0</code> — а любого нового провайдера можно добавить за 5 минут.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#demos">Смотреть трейлер и демо</a>
+            <a class="btn btn-primary" href="#install">Установить AIWA</a>
+            <a class="btn btn-secondary" href="#demos">Смотреть трейлер и демо</a>
             <a class="btn btn-secondary" href="#lego">Собрать свой стек AIWA</a>
-            <a class="btn btn-secondary" href="/docs/">Быстрый старт</a>
           </div>
           <div class="meta-strip">
             <span>Только Python 3.9+ stdlib</span>
@@ -271,6 +272,100 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & 5-Minute Onboarding -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Установка и онбординг за 5 минут</div>
+            <h2>Установите один раз. Запустите за 5 минут.</h2>
+            <p class="lead" style="margin-bottom:0;">Нужны только Python 3.9+ и Git — ноль внешних пакетов, ноль облачных ключей, ноль телеметрии. Выберите свою ОС, создайте первое рабочее пространство и вставьте стартовый промпт в любой ИИ-чат.</p>
+          </div>
+          <a class="btn btn-secondary" href="/docs/">Быстрый старт →</a>
+        </div>
+
+        <div class="install-tabs" role="tablist" aria-label="Способы установки">
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Без pip (из папки)</button>
+        </div>
+
+        <div class="install-stage">
+          <div class="install-pane is-active" data-install-pane="unix">
+            <div class="term">
+              <div class="term-bar">
+                <span>macOS и Linux · только стандартная библиотека Python 3.9+</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Копировать</button>
+              </div>
+              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 -m pip install --no-deps .
+aiwa --version
+aiwa setup ~/AIWorkspace first-project
+aiwa doctor --root ~/AIWorkspace --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="win" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Windows PowerShell · только стандартная библиотека Python 3.9+</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Копировать</button>
+              </div>
+              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py -m pip install --no-deps .
+aiwa --version
+aiwa setup "$HOME\AIWorkspace" first-project
+aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="noinstall" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Без установки в систему · запуск напрямую из клона</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Копировать</button>
+              </div>
+              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py doctor --require-git
+python3 aiworkspace.py setup ~/AIWorkspace first-project
+python3 aiworkspace.py check ~/AIWorkspace</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:20px;">
+          <article class="card">
+            <div class="card-num">ШАГ 01 · 30 СЕК</div>
+            <h3>Создайте рабочее пространство</h3>
+            <p>Выполните <code>aiwa setup ~/AIWorkspace first-project</code> (добавьте <code>--claude-md</code> для Claude Code). Клоны Git-репозиториев держите строго вне папок Drive / iCloud / Syncthing.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">ШАГ 02 · 1 МИН</div>
+            <h3>Подключите любую нейросеть</h3>
+            <p>Откройте папку рабочего пространства в Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf или локальном Ollama — и вставьте стартовый промпт ниже.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">ШАГ 03 · 2 МИН</div>
+            <h3>Проверьте передачу между моделями</h3>
+            <p>Закройте рабочий блок командой <code>aiwa-close</code> (или голосом «Айва, закрыть»), затем откройте другую модель и скажите <code>aiwa-start</code> — она продолжит ровно с того же места.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">ШАГ 04 · 1 МИН</div>
+            <h3>Проверьте здоровье и добавьте модули</h3>
+            <p>Запустите <code>aiwa doctor --root ~/AIWorkspace --hints</code> и <code>aiwa check ~/AIWorkspace</code>, а нужные опциональные модули выберите в <a href="#lego">Lego-конструкторе</a>.</p>
+          </article>
+        </div>
+
+        <div class="term install-prompt" style="margin-top:20px;">
+          <div class="term-bar">
+            <span>Стартовый промпт для первого чата · вставьте в любую LLM или IDE</span>
+            <button class="copy-btn" type="button" data-copy-target="install-prompt">Копировать</button>
+          </div>
+          <pre id="install-prompt" class="install-prompt-pre">Прочитай AGENTS.md и 10 Projects/first-project/PROJECT.md в моей папке AIWorkspace. Следуй правилам сессии (aiwa-start / aiwa-close), затем кратко перечисли текущую цель, открытые задачи и точный следующий шаг, прежде чем что-то менять.</pre>
         </div>
       </div>
     </section>

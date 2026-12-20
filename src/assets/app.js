@@ -45,6 +45,27 @@
     });
   });
 
+  // Install OS Method Tabs
+  const installTabs = document.querySelectorAll('[data-install-tab]');
+  const installPanes = document.querySelectorAll('[data-install-pane]');
+  if (installTabs.length && installPanes.length) {
+    installTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-install-tab');
+        installTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        installPanes.forEach((pane) => {
+          const match = pane.getAttribute('data-install-pane') === key;
+          pane.classList.toggle('is-active', match);
+          pane.hidden = !match;
+        });
+      });
+    });
+  }
+
   // Video Demo Tabs
   const demoTabs = document.querySelectorAll('[data-demo-tab]');
   const demoPanes = document.querySelectorAll('[data-demo-pane]');

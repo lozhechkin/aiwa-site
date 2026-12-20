@@ -61,6 +61,7 @@
         <span class="brand-tag">MIT · DIY</span>
       </a>
       <nav class="nav" aria-label="Primary">
+        <a href="#install">Install</a>
         <a href="#demos">Demos</a>
         <a href="#lego">Lego Builder</a>
         <a href="#community">Community</a>
@@ -91,9 +92,9 @@
             <strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) is a free, MIT-licensed DIY toolkit that stores your project context, decisions, skills, and verified handoffs in plain <strong>Markdown + Git</strong>. Plug in <strong>any LLM or coding agent</strong> — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, Windsurf, OpenRouter, or <code>$0</code> local Ollama / llama.cpp / vLLM — and wire up any future provider in minutes.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#demos">Watch 60s trailer &amp; demos</a>
+            <a class="btn btn-primary" href="#install">Install AIWA</a>
+            <a class="btn btn-secondary" href="#demos">Watch 60s trailer &amp; demos</a>
             <a class="btn btn-secondary" href="#lego">Build your AIWA stack</a>
-            <a class="btn btn-secondary" href="/docs/">Quick start</a>
           </div>
           <div class="meta-strip">
             <span>Python 3.9+ stdlib only</span>
@@ -271,6 +272,100 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & 5-Minute Onboarding -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Install &amp; 5-Minute Onboarding</div>
+            <h2>Install once. Start in 5 minutes.</h2>
+            <p class="lead" style="margin-bottom:0;">Only Python 3.9+ and Git are required — zero third-party packages, zero cloud keys, zero telemetry. Pick your OS below, initialize your first workspace, and paste the onboarding prompt into any AI assistant.</p>
+          </div>
+          <a class="btn btn-secondary" href="/docs/">Quick start →</a>
+        </div>
+
+        <div class="install-tabs" role="tablist" aria-label="Installation methods">
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Run without pip</button>
+        </div>
+
+        <div class="install-stage">
+          <div class="install-pane is-active" data-install-pane="unix">
+            <div class="term">
+              <div class="term-bar">
+                <span>macOS &amp; Linux · pure Python 3.9+ stdlib</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copy</button>
+              </div>
+              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 -m pip install --no-deps .
+aiwa --version
+aiwa setup ~/AIWorkspace first-project
+aiwa doctor --root ~/AIWorkspace --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="win" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Windows PowerShell · pure Python 3.9+ stdlib</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copy</button>
+              </div>
+              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py -m pip install --no-deps .
+aiwa --version
+aiwa setup "$HOME\AIWorkspace" first-project
+aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="noinstall" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Zero-install mode · run straight from clone</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copy</button>
+              </div>
+              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py doctor --require-git
+python3 aiworkspace.py setup ~/AIWorkspace first-project
+python3 aiworkspace.py check ~/AIWorkspace</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:20px;">
+          <article class="card">
+            <div class="card-num">STEP 01 · 30 SEC</div>
+            <h3>Create your portable workspace</h3>
+            <p>Run <code>aiwa setup ~/AIWorkspace first-project</code> (add <code>--claude-md</code> for Claude Code). Keep Git code clones strictly outside Drive / iCloud / Syncthing folders.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">STEP 02 · 1 MIN</div>
+            <h3>Connect any AI assistant</h3>
+            <p>Open your workspace folder in Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf, or local Ollama — and paste the onboarding prompt below.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">STEP 03 · 2 MIN</div>
+            <h3>Test a cross-model handoff</h3>
+            <p>Close a work block with <code>aiwa-close</code> (or <code>aiwa close</code>), then open a completely different model and run <code>aiwa-start</code> to resume from the exact verified state.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">STEP 04 · 1 MIN</div>
+            <h3>Verify &amp; add Lego modules</h3>
+            <p>Run <code>aiwa doctor --root ~/AIWorkspace --hints</code> and <code>aiwa check ~/AIWorkspace</code>, then pick optional modules in the <a href="#lego">Lego Builder</a>.</p>
+          </article>
+        </div>
+
+        <div class="term install-prompt" style="margin-top:20px;">
+          <div class="term-bar">
+            <span>First-chat onboarding prompt · paste into any LLM or IDE</span>
+            <button class="copy-btn" type="button" data-copy-target="install-prompt">Copy</button>
+          </div>
+          <pre id="install-prompt" class="install-prompt-pre">Read AGENTS.md and 10 Projects/first-project/PROJECT.md inside my AIWorkspace folder. Follow the aiwa-start / aiwa-close session rules, then summarize the current goal, open tasks, and exact next action before making any changes.</pre>
         </div>
       </div>
     </section>

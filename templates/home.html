@@ -51,6 +51,7 @@
         <span class="brand-tag">{{brand_tag}}</span>
       </a>
       <nav class="nav" aria-label="{{nav_aria_label}}">
+        <a href="#install">{{nav_install}}</a>
         <a href="#demos">{{nav_demos}}</a>
         <a href="#lego">{{nav_lego}}</a>
         <a href="#community">{{nav_community}}</a>
@@ -76,9 +77,9 @@
             {{hero_lead_html}}
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#demos">{{hero_cta_demos}}</a>
+            <a class="btn btn-primary" href="#install">{{hero_cta_install}}</a>
+            <a class="btn btn-secondary" href="#demos">{{hero_cta_demos}}</a>
             <a class="btn btn-secondary" href="#lego">{{hero_cta_lego}}</a>
-            <a class="btn btn-secondary" href="/docs/">{{hero_cta_docs}}</a>
           </div>
           <div class="meta-strip">
 {{hero_meta_strip}}
@@ -234,6 +235,79 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & 5-Minute Onboarding -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{install_kicker}}</div>
+            <h2>{{install_heading}}</h2>
+            <p class="lead" style="margin-bottom:0;">{{install_lead}}</p>
+          </div>
+          <a class="btn btn-secondary" href="/docs/">{{hero_cta_docs}} →</a>
+        </div>
+
+        <div class="install-tabs" role="tablist" aria-label="{{install_tablist_aria}}">
+{{install_tabs_html}}
+        </div>
+
+        <div class="install-stage">
+          <div class="install-pane is-active" data-install-pane="unix">
+            <div class="term">
+              <div class="term-bar">
+                <span>{{install_cmd_bar_unix}}</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">{{ui_copy}}</button>
+              </div>
+              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 -m pip install --no-deps .
+aiwa --version
+aiwa setup ~/AIWorkspace first-project
+aiwa doctor --root ~/AIWorkspace --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="win" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>{{install_cmd_bar_win}}</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">{{ui_copy}}</button>
+              </div>
+              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py -m pip install --no-deps .
+aiwa --version
+aiwa setup "$HOME\AIWorkspace" first-project
+aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="noinstall" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>{{install_cmd_bar_noinstall}}</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">{{ui_copy}}</button>
+              </div>
+              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py doctor --require-git
+python3 aiworkspace.py setup ~/AIWorkspace first-project
+python3 aiworkspace.py check ~/AIWorkspace</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:20px;">
+{{install_steps_html}}
+        </div>
+
+        <div class="term install-prompt" style="margin-top:20px;">
+          <div class="term-bar">
+            <span>{{install_prompt_bar}}</span>
+            <button class="copy-btn" type="button" data-copy-target="install-prompt">{{ui_copy}}</button>
+          </div>
+          <pre id="install-prompt" class="install-prompt-pre">{{install_prompt_text}}</pre>
         </div>
       </div>
     </section>

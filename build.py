@@ -56,6 +56,7 @@ def render_home_html(
     nav = cat["nav"]
     ui = cat["ui"]
     hero = cat["hero"]
+    install = cat["install"]
     demos = cat["demos"]
     arch = cat["arch"]
     why = cat["why"]
@@ -91,6 +92,25 @@ def render_home_html(
         )
 
     hero_meta_lines = [f"            <span>{_esc(item)}</span>" for item in hero["meta_strip"]]
+
+    install_tab_blocks: list[str] = []
+    for idx, tab in enumerate(install["tabs"]):
+        cls = "install-tab is-active" if idx == 0 else "install-tab"
+        selected = "true" if idx == 0 else "false"
+        install_tab_blocks.append(
+            f'          <button class="{cls}" type="button" role="tab" '
+            f'aria-selected="{selected}" data-install-tab="{_esc(tab["id"])}">{_esc(tab["label"])}</button>'
+        )
+
+    install_step_cards: list[str] = []
+    for step in install["steps"]:
+        install_step_cards.append(
+            f'          <article class="card">\n'
+            f'            <div class="card-num">{_esc(step["num"])}</div>\n'
+            f'            <h3>{_esc(step["title"])}</h3>\n'
+            f'            <p>{step["body_html"]}</p>\n'
+            f'          </article>'
+        )
 
     demo_tab_blocks: list[str] = []
     for tab in demos["tabs"]:
@@ -216,6 +236,7 @@ def render_home_html(
         "brand_tag": _esc(meta["brand_tag"]),
         "nav_aria_label": _esc(nav["aria_label"]),
         "nav_lang_aria_label": _esc(nav["lang_aria_label"]),
+        "nav_install": _esc(nav["install"]),
         "nav_demos": _esc(nav["demos"]),
         "nav_lego": _esc(nav["lego"]),
         "nav_community": _esc(nav["community"]),
@@ -229,6 +250,7 @@ def render_home_html(
         "hero_h1_line1": _esc(hero["h1_line1"]),
         "hero_h1_line2": _esc(hero["h1_line2"]),
         "hero_lead_html": hero["lead_html"],
+        "hero_cta_install": _esc(hero["cta_install"]),
         "hero_cta_demos": _esc(hero["cta_demos"]),
         "hero_cta_lego": _esc(hero["cta_lego"]),
         "hero_cta_docs": _esc(hero["cta_docs"]),
@@ -237,6 +259,17 @@ def render_home_html(
         "hero_term_bar": _esc(hero["term_bar"]),
         "hero_term_comment_1": _esc(hero["term_comment_1"]),
         "hero_term_comment_2": _esc(hero["term_comment_2"]),
+        "install_kicker": _esc(install["kicker"]),
+        "install_heading": _esc(install["heading"]),
+        "install_lead": _esc(install["lead"]),
+        "install_tablist_aria": _esc(install["tablist_aria"]),
+        "install_tabs_html": "\n".join(install_tab_blocks),
+        "install_cmd_bar_unix": _esc(install["cmd_bar_unix"]),
+        "install_cmd_bar_win": _esc(install["cmd_bar_win"]),
+        "install_cmd_bar_noinstall": _esc(install["cmd_bar_noinstall"]),
+        "install_steps_html": "\n".join(install_step_cards),
+        "install_prompt_bar": _esc(install["prompt_bar"]),
+        "install_prompt_text": _esc(install["prompt_text"]),
         "demos_kicker": _esc(demos["kicker"]),
         "demos_heading": _esc(demos["heading"]),
         "demos_download_short": _esc(demos["download_short"]),

@@ -28,7 +28,8 @@
     "manifesto": "PR/FAQ",
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
-    "theme_light": "Paper [Light]"
+    "theme_light": "Paper [Light]",
+    "install": "Installieren"
   },
   "ui": {
     "copy": "Kopieren",
@@ -55,7 +56,8 @@
     "term_aria": "60-Sekunden-Schnellstart-Terminal",
     "term_bar": "Lokaler Pilot in 60 Sekunden · keine Cloud-Keys nötig",
     "term_comment_1": "# Schritt in Chat A abschließen (z. B. Claude / Antigravity)",
-    "term_comment_2": "# Exakt am verifizierten Stand in einem anderen Modell weiterarbeiten"
+    "term_comment_2": "# Exakt am verifizierten Stand in einem anderen Modell weiterarbeiten",
+    "cta_install": "AIWA installieren"
   },
   "demos": {
     "kicker": "Produkttrailer & echte CLI-Demos",
@@ -363,5 +365,52 @@
     "site_source": "Website-Quellcode",
     "docs": "Docs",
     "manifesto": "PR/FAQ"
+  },
+  "install": {
+    "kicker": "Installation & 5-Minuten-Onboarding",
+    "heading": "Einmal installieren. In 5 Minuten starten.",
+    "lead": "Nur Python 3.9+ und Git sind nötig — keine externen Pakete, keine Cloud-Keys, keine Telemetrie. Wähle dein System, lege deinen Workspace an und füge den Onboarding-Prompt in einen beliebigen KI-Assistenten ein.",
+    "tablist_aria": "Installationsmethoden",
+    "tabs": [
+      {
+        "id": "unix",
+        "label": "macOS / Linux"
+      },
+      {
+        "id": "win",
+        "label": "Windows (PowerShell)"
+      },
+      {
+        "id": "noinstall",
+        "label": "Ohne pip starten"
+      }
+    ],
+    "cmd_bar_unix": "macOS & Linux · reine Python-3.9+-Standardbibliothek",
+    "cmd_bar_win": "Windows PowerShell · reine Python-3.9+-Standardbibliothek",
+    "cmd_bar_noinstall": "Ohne Installation · direkt aus dem Klon ausführen",
+    "steps": [
+      {
+        "num": "SCHRITT 01 · 30 SEK",
+        "title": "Portablen Workspace erstellen",
+        "body_html": "Führe <code>aiwa setup ~/AIWorkspace first-project</code> aus (mit <code>--claude-md</code> für Claude Code). Git-Klone bleiben strikt außerhalb von Drive-/iCloud-/Syncthing-Ordnern."
+      },
+      {
+        "num": "SCHRITT 02 · 1 MIN",
+        "title": "Beliebigen KI-Assistenten verbinden",
+        "body_html": "Öffne deinen Workspace in Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf oder lokalem Ollama und füge den Onboarding-Prompt unten ein."
+      },
+      {
+        "num": "SCHRITT 03 · 2 MIN",
+        "title": "Modellwechsel-Handoff testen",
+        "body_html": "Beende einen Abschnitt mit <code>aiwa-close</code> (oder <code>aiwa close</code>), öffne ein anderes Modell und starte mit <code>aiwa-start</code> exakt am geprüften Stand weiter."
+      },
+      {
+        "num": "SCHRITT 04 · 1 MIN",
+        "title": "Prüfen & Lego-Module ergänzen",
+        "body_html": "Starte <code>aiwa doctor --root ~/AIWorkspace --hints</code> sowie <code>aiwa check ~/AIWorkspace</code> und wähle optionale Bausteine im <a href=\"#lego\">Lego-Builder</a>."
+      }
+    ],
+    "prompt_bar": "Erster Onboarding-Prompt · in jedes LLM oder jede IDE einfügen",
+    "prompt_text": "Lies AGENTS.md und 10 Projects/first-project/PROJECT.md in meinem AIWorkspace-Ordner. Befolge die Sitzungsregeln (aiwa-start / aiwa-close) und fasse Ziel, offene Aufgaben und den nächsten Schritt zusammen, bevor du etwas änderst."
   }
 }

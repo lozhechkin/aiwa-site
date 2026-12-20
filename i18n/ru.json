@@ -28,7 +28,8 @@
     "manifesto": "PR/FAQ",
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
-    "theme_light": "Paper [Light]"
+    "theme_light": "Paper [Light]",
+    "install": "Установить"
   },
   "ui": {
     "copy": "Копировать",
@@ -55,7 +56,8 @@
     "term_aria": "Терминал быстрого старта за 60 секунд",
     "term_bar": "Локальный пилот за 60 секунд · облачные ключи не нужны",
     "term_comment_1": "# Закройте шаг в Чате A (например, Claude / Antigravity)",
-    "term_comment_2": "# Продолжите с того же проверенного состояния в любой другой модели"
+    "term_comment_2": "# Продолжите с того же проверенного состояния в любой другой модели",
+    "cta_install": "Установить AIWA"
   },
   "demos": {
     "kicker": "Трейлер продукта и живые CLI-демо",
@@ -363,5 +365,52 @@
     "site_source": "Исходники сайта",
     "docs": "Docs",
     "manifesto": "PR/FAQ"
+  },
+  "install": {
+    "kicker": "Установка и онбординг за 5 минут",
+    "heading": "Установите один раз. Запустите за 5 минут.",
+    "lead": "Нужны только Python 3.9+ и Git — ноль внешних пакетов, ноль облачных ключей, ноль телеметрии. Выберите свою ОС, создайте первое рабочее пространство и вставьте стартовый промпт в любой ИИ-чат.",
+    "tablist_aria": "Способы установки",
+    "tabs": [
+      {
+        "id": "unix",
+        "label": "macOS / Linux"
+      },
+      {
+        "id": "win",
+        "label": "Windows (PowerShell)"
+      },
+      {
+        "id": "noinstall",
+        "label": "Без pip (из папки)"
+      }
+    ],
+    "cmd_bar_unix": "macOS и Linux · только стандартная библиотека Python 3.9+",
+    "cmd_bar_win": "Windows PowerShell · только стандартная библиотека Python 3.9+",
+    "cmd_bar_noinstall": "Без установки в систему · запуск напрямую из клона",
+    "steps": [
+      {
+        "num": "ШАГ 01 · 30 СЕК",
+        "title": "Создайте рабочее пространство",
+        "body_html": "Выполните <code>aiwa setup ~/AIWorkspace first-project</code> (добавьте <code>--claude-md</code> для Claude Code). Клоны Git-репозиториев держите строго вне папок Drive / iCloud / Syncthing."
+      },
+      {
+        "num": "ШАГ 02 · 1 МИН",
+        "title": "Подключите любую нейросеть",
+        "body_html": "Откройте папку рабочего пространства в Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf или локальном Ollama — и вставьте стартовый промпт ниже."
+      },
+      {
+        "num": "ШАГ 03 · 2 МИН",
+        "title": "Проверьте передачу между моделями",
+        "body_html": "Закройте рабочий блок командой <code>aiwa-close</code> (или голосом «Айва, закрыть»), затем откройте другую модель и скажите <code>aiwa-start</code> — она продолжит ровно с того же места."
+      },
+      {
+        "num": "ШАГ 04 · 1 МИН",
+        "title": "Проверьте здоровье и добавьте модули",
+        "body_html": "Запустите <code>aiwa doctor --root ~/AIWorkspace --hints</code> и <code>aiwa check ~/AIWorkspace</code>, а нужные опциональные модули выберите в <a href=\"#lego\">Lego-конструкторе</a>."
+      }
+    ],
+    "prompt_bar": "Стартовый промпт для первого чата · вставьте в любую LLM или IDE",
+    "prompt_text": "Прочитай AGENTS.md и 10 Projects/first-project/PROJECT.md в моей папке AIWorkspace. Следуй правилам сессии (aiwa-start / aiwa-close), затем кратко перечисли текущую цель, открытые задачи и точный следующий шаг, прежде чем что-то менять."
   }
 }
