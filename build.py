@@ -91,6 +91,13 @@ def _apply_template(template: str, replacements: dict[str, str], label: str) -> 
     return rendered
 
 
+def _asset_version(src_dir: Path, rel_path: str) -> str:
+    target = src_dir / rel_path
+    if not target.is_file():
+        return "0"
+    return hashlib.sha256(target.read_bytes()).hexdigest()[:8]
+
+
 def _common_replacements(
     code: str,
     kind: str,
@@ -99,6 +106,8 @@ def _common_replacements(
     title: str,
     description: str,
     brand_tag: str,
+    css_ver: str,
+    js_ver: str,
 ) -> dict[str, str]:
     cat = catalogs[code]
     meta = cat["meta"]
@@ -148,6 +157,8 @@ def _common_replacements(
         "twitter_title": _esc(meta["twitter_title"]),
         "twitter_description": _esc(meta["twitter_description"]),
         "fonts_extra": meta["fonts_extra"],
+        "css_ver": css_ver,
+        "js_ver": js_ver,
         "ui_copy": _esc(ui["copy"]),
         "ui_copied": _esc(ui["copied"]),
         "ui_copy_fallback": _esc(ui["copy_fallback"]),
@@ -190,6 +201,8 @@ def render_home_html(
     code: str,
     catalogs: dict[str, dict[str, Any]],
     template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
 ) -> str:
     cat = catalogs[code]
     meta = cat["meta"]
@@ -327,6 +340,8 @@ def render_home_html(
         title=meta["title"],
         description=meta["description"],
         brand_tag=meta["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
     )
     replacements.update({
         "hero_eyebrow": _esc(hero["eyebrow"]),
@@ -418,6 +433,8 @@ def render_docs_html(
     catalogs: dict[str, dict[str, Any]],
     page_catalogs: dict[str, dict[str, Any]],
     template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
 ) -> str:
     d = page_catalogs[code]["docs"]
     replacements = _common_replacements(
@@ -427,6 +444,8 @@ def render_docs_html(
         title=d["title"],
         description=d["description"],
         brand_tag=d["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
     )
 
     s3_items = "\n".join(f"          <li>{item}</li>" for item in d["s3_items_html"])
@@ -470,6 +489,8 @@ def render_manifesto_html(
     catalogs: dict[str, dict[str, Any]],
     page_catalogs: dict[str, dict[str, Any]],
     template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
 ) -> str:
     m = page_catalogs[code]["manifesto"]
     replacements = _common_replacements(
@@ -479,6 +500,8 @@ def render_manifesto_html(
         title=m["title"],
         description=m["description"],
         brand_tag=m["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
     )
 
     faq_blocks: list[str] = []
@@ -505,6 +528,8 @@ def render_agent_html(
     catalogs: dict[str, dict[str, Any]],
     page_catalogs: dict[str, dict[str, Any]],
     template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
 ) -> str:
     a = page_catalogs[code]["agent"]
     replacements = _common_replacements(
@@ -514,6 +539,8 @@ def render_agent_html(
         title=a["title"],
         description=a["description"],
         brand_tag=a["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
     )
 
     endpoint_cards: list[str] = []
@@ -613,6 +640,7 @@ def render_sitemap_xml(catalogs: dict[str, dict[str, Any]]) -> str:
 def render_generated_files(
     i18n_dir: Path = I18N_DIR,
     templates_dir: Path = TEMPLATES_DIR,
+    src_dir: Path = SRC_DIR,
 ) -> dict[str, bytes]:
     templates: dict[str, str] = {}
     for kind in PAGE_KINDS:
@@ -623,20 +651,22 @@ def render_generated_files(
 
     catalogs = load_catalogs(i18n_dir)
     page_catalogs = load_page_catalogs(i18n_dir)
+    css_ver = _asset_version(src_dir, "assets/styles.css")
+    js_ver = _asset_version(src_dir, "assets/app.js")
 
     generated: dict[str, bytes] = {}
     for code in LOCALES:
         generated[page_rel_file(code, "home")] = render_home_html(
-            code, catalogs, templates["home"]
+            code, catalogs, templates["home"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
         generated[page_rel_file(code, "docs")] = render_docs_html(
-            code, catalogs, page_catalogs, templates["docs"]
+            code, catalogs, page_catalogs, templates["docs"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
         generated[page_rel_file(code, "manifesto")] = render_manifesto_html(
-            code, catalogs, page_catalogs, templates["manifesto"]
+            code, catalogs, page_catalogs, templates["manifesto"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
         generated[page_rel_file(code, "agent")] = render_agent_html(
-            code, catalogs, page_catalogs, templates["agent"]
+            code, catalogs, page_catalogs, templates["agent"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
 
     generated["sitemap.xml"] = render_sitemap_xml(catalogs).encode("utf-8")
@@ -648,7 +678,7 @@ def sync_src(
     i18n_dir: Path = I18N_DIR,
     templates_dir: Path = TEMPLATES_DIR,
 ) -> list[str]:
-    generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir)
+    generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir, src_dir=src)
     written: list[str] = []
     for rel, data in sorted(generated.items()):
         target = src / rel
@@ -663,7 +693,7 @@ def check_src_sync(
     i18n_dir: Path = I18N_DIR,
     templates_dir: Path = TEMPLATES_DIR,
 ) -> list[str]:
-    generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir)
+    generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir, src_dir=src)
     drifted: list[str] = []
     for rel, expected in sorted(generated.items()):
         target = src / rel
@@ -698,7 +728,7 @@ def build_site(
         file_bytes[rel] = path.read_bytes()
 
     if i18n_dir.is_dir() and templates_dir.is_dir():
-        generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir)
+        generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir, src_dir=src)
         file_bytes.update(generated)
 
     manifest_files: dict[str, dict[str, object]] = {}

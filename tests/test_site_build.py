@@ -199,8 +199,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     self.assertNotIn("1.0.0rc1", text, f"Pre-release 1.0.0rc1 in {rel_name}")
                     self.assertIsNone(re.search(r"\{\{[a-z0-9_]+\}\}", text), f"Unreplaced placeholder in {rel_name}")
 
-                    # Validate every internal relative link resolves to a built file
-                    for attr_val in re.findall(r'(?:href|src)="(/[^"#?]*)"', text):
+                    # Validate every internal relative link resolves to a built file (including ?v= hash query)
+                    for attr_val in re.findall(r'(?:href|src)="(/[^"#?]*)(?:[?#][^"]*)?"', text):
                         rel_path = attr_val.lstrip("/")
                         if not rel_path or rel_path.endswith("/"):
                             target = dist1 / rel_path / "index.html"
