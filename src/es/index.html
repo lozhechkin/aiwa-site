@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIWA — Tu memoria de IA es tuya. Cambia de modelo cuando quieras.</title>
-  <meta name="description" content="CLI open-source DIY bajo licencia MIT y 6 módulos combinables. Guarda tu memoria de IA en Markdown y Git, y cambia entre Claude, ChatGPT, Gemini u Ollama local a mitad de tarea.">
+  <meta name="description" content="CLI DIY open source (MIT) y 6 módulos. Guarda tu memoria de IA en Markdown y Git y cambia cualquier LLM — Claude, ChatGPT, Gemini, DeepSeek, Mistral, Grok, Qwen, Cursor, Ollama, llama.cpp, vLLM o cualquier proveedor futuro.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/es/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/">
@@ -25,7 +25,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="AIWA — Tu memoria de IA es tuya. Cambia de modelo cuando quieras.">
-  <meta property="og:description" content="CLI open-source DIY (MIT) y 6 módulos combinables: memoria en Markdown + Git, Ollama local a $0 y cero bloqueo de proveedor.">
+  <meta property="og:description" content="CLI DIY open source (MIT) y 6 módulos. Guarda tu memoria de IA en Markdown y Git y cambia cualquier LLM — Claude, ChatGPT, Gemini, DeepSeek, Mistral, Grok, Qwen, Cursor, Ollama, llama.cpp, vLLM o cualquier proveedor futuro.">
   <meta property="og:url" content="https://aiwa.build/es/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
           <div class="eyebrow">Cydonia / Membrillo · Espacio IA Abierto · Cero Dependencias</div>
           <h1>Tu memoria de IA es tuya.<br>Cambia de modelo al instante.</h1>
           <p class="lead">
-            <strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) es un kit DIY gratuito bajo licencia MIT que guarda el contexto de tus proyectos, decisiones, skills y handoffs verificados en <strong>Markdown + Git</strong>. Conecta Claude, ChatGPT, Gemini, Antigravity o un nodo local de Ollama a <code>$0</code> como motores intercambiables.
+            <strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) es un kit DIY gratuito bajo licencia MIT que guarda contexto, decisiones, skills y handoffs verificados en <strong>Markdown + Git</strong>. Conecta <strong>cualquier LLM o agente</strong> — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, Windsurf, OpenRouter o Ollama / llama.cpp / vLLM local a <code>$0</code> — y añade cualquier proveedor futuro en 5 líneas.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#demos">Ver tráiler de 60s y demos</a>
@@ -135,7 +135,7 @@
             <h2>Mira AIWA en acción.</h2>
           </div>
           <div class="demo-actions">
-            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-9x16.mp4" target="_blank" rel="noopener">Descargar Short 9:16 (MP4)</a>
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-9x16.es.mp4" target="_blank" rel="noopener">Descargar Short 9:16 (MP4)</a>
           </div>
         </div>
 
@@ -182,8 +182,9 @@
           <div class="demo-pane is-active" data-demo-pane="trailer">
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.es.mp4?v=4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/01-trailer-16x9.es.mp4?v=4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
-                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt">
                 <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/01-trailer.ru.vtt">
                 <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/01-trailer.de.vtt">
@@ -193,7 +194,7 @@
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>01 · Tráiler del producto AIWA (1080p, locución en EN)</strong> — Conserva tu memoria de IA, intercambia Claude / ChatGPT / Gemini / Ollama y elige solo las piezas Lego que necesitas.</span>
+              <span><strong>01 · Tráiler de AIWA (1080p, audio ES)</strong> — Conserva tu memoria de IA, cambia entre cualquier LLM en la nube, IDE o local, y elige solo los bloques Lego que necesitas.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Activar o desactivar subtítulos en inglés">CC: SÍ</button>
                 <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">
@@ -212,8 +213,9 @@
           <div class="demo-pane" data-demo-pane="quickstart" hidden>
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/02-quickstart-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.es.mp4?v=4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.es.mp4?v=4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
-                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt">
                 <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/02-quickstart.ru.vtt">
                 <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/02-quickstart.de.vtt">
@@ -242,8 +244,9 @@
           <div class="demo-pane" data-demo-pane="router" hidden>
             <div class="video-frame">
               <video controls preload="metadata" playsinline poster="/assets/videos/03-llm-router-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.es.mp4?v=4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.es.mp4?v=4" type="video/mp4">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
-                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt">
                 <track kind="captions" srclang="ru" label="Русский" src="/assets/videos/03-llm-router.ru.vtt">
                 <track kind="captions" srclang="de" label="Deutsch" src="/assets/videos/03-llm-router.de.vtt">
@@ -305,12 +308,13 @@
             </div>
             <div class="arch-arrow" aria-hidden="true">⇄</div>
             <div class="arch-col">
-              <h3>03 · Motores intercambiables</h3>
+              <h3>03 · Cualquier motor intercambiable (hoy y mañana)</h3>
               <ul class="arch-list">
-                <li>Claude / Claude Code</li>
-                <li>ChatGPT / Codex CLI</li>
-                <li>Gemini / Antigravity (vía proxy MCP acotado)</li>
-                <li><strong>Ollama local a $0</strong> (carriles confidenciales y rápidos)</li>
+                <li><strong>Nube y modelos frontera:</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity</li>
+                <li><strong>APIs globales y pasarelas:</strong> DeepSeek, Mistral, Qwen, Kimi, GLM / Z.ai, OpenRouter, AWS Bedrock, Vertex AI, Azure</li>
+                <li><strong>IDEs y CLIs agénticos:</strong> Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider</li>
+                <li><strong>Local a $0 y autoalojado:</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX (tareas privadas y rápidas)</li>
+                <li><strong>Cualquier proveedor nuevo:</strong> todo asistente con Markdown/Git o API/CLI compatible con OpenAI se conecta en <code>AGENTS.md</code> o <code>llm-pool.yaml</code> en 5 líneas, sin tocar el núcleo</li>
               </ul>
             </div>
           </div>
@@ -589,7 +593,7 @@
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-lego" type="application/json">{"clone_header": "# 1. Clona AIWA Core (MIT, Python 3.9+ stdlib puro, cero dependencias externas)", "mod_finops_registry": "# Audita tarifas con fuentes citadas y TCO mensual/anual", "mod_github_mcp_proxy": "# Prueba y despliega el proxy MCP GitHub OAuth 2.1 + PKCE (Cloudflare Workers Free)", "mod_llm_router": "# Valida el pool declarativo de LLM (Ollama local $0 + suscripciones)", "mod_second_brain_wiki": "# Inicializa Second Brain Wiki y genera un corte de contexto fail-closed", "mod_sync_and_factory": "# Empaqueta y verifica el skill portable Software Factory aiwa-build", "mod_telegram_inbox_worker": "# Prueba y despliega el Worker de captura Telegram (Cloudflare Workers Free)", "tree_agents": "Reglas compartidas para Claude, ChatGPT, Gemini, Antigravity", "tree_archive": "Historial de snapshots y handoffs", "tree_inbox": "Capturas entrantes de texto y voz", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "Puntero ACTIVE_PROJECT"}</script>
+  <script id="aiwa-i18n-lego" type="application/json">{"clone_header": "# 1. Clona AIWA Core (MIT, Python 3.9+ stdlib puro, cero dependencias externas)", "mod_finops_registry": "# Audita tarifas con fuentes citadas y TCO mensual/anual", "mod_github_mcp_proxy": "# Prueba y despliega el proxy MCP GitHub OAuth 2.1 + PKCE (Cloudflare Workers Free)", "mod_llm_router": "# Valida el pool declarativo de LLM (Ollama local $0 + suscripciones)", "mod_second_brain_wiki": "# Inicializa Second Brain Wiki y genera un corte de contexto fail-closed", "mod_sync_and_factory": "# Empaqueta y verifica el skill portable Software Factory aiwa-build", "mod_telegram_inbox_worker": "# Prueba y despliega el Worker de captura Telegram (Cloudflare Workers Free)", "tree_agents": "Reglas compartidas para cualquier LLM, CLI, IDE o proveedor futuro", "tree_archive": "Historial de snapshots y handoffs", "tree_inbox": "Capturas entrantes de texto y voz", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "Puntero ACTIVE_PROJECT"}</script>
   <script src="/assets/app.js"></script>
 </body>
 </html>
