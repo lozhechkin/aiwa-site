@@ -178,7 +178,7 @@ aiwa check ~/AIWorkspace</pre>
 
         <h2>5. Sicherheit, Datenklassen &amp; Autonomiestufen</h2>
         <ul>
-          <li><strong>Schutzklassen:</strong> <code>public</code>, <code>personal</code>, <code>confidential</code>, <code>secret</code>. Unbekannte oder <code>secret</code>-Daten blockieren fail-closed in Router und Wiki-Slicer.</li>
+          <li><strong>Einfaches Datenschutzmodell (optionale Module):</strong> <code>public</code>, <code>private</code> und <code>secret</code>. AIWA Core bleibt schlichtes Markdown; optionale <code>llm-router</code> und <code>second-brain-wiki</code> erzwingen Grenzen und blockieren <code>secret</code> oder unbekannte Klassen immer fail-closed.</li>
           <li><strong>Autonomie A / B / C:</strong> Stufe <strong>A</strong> (autonom auf Feature-Branches), Stufe <strong>B</strong> (vorab fragen: Kosten, externe Integrationen, Sicherheits-/CI-Regeln), Stufe <strong>C</strong> (nur Eigentümer: Domains, Billing, OAuth, Produktions-Secrets).</li>
           <li><strong>Preview vor Produktion:</strong> Statische Websites prüfen exakte SHA-256-Build-Digests per <code>aiwa deploy-preview</code> vor <code>aiwa deploy-promote</code>.</li>
         </ul>

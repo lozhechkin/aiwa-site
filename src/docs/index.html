@@ -178,7 +178,7 @@ aiwa check ~/AIWorkspace</pre>
 
         <h2>5. Security, Data Classes &amp; Autonomy Levels</h2>
         <ul>
-          <li><strong>Sensitivity classes:</strong> <code>public</code>, <code>personal</code>, <code>confidential</code>, <code>secret</code>. Unknown or <code>secret</code> inputs fail closed in both the LLM router and the wiki slicer.</li>
+          <li><strong>Simple privacy model (opt-in modules):</strong> <code>public</code>, <code>private</code>, and <code>secret</code>. AIWA Core stays plain Markdown; optional <code>llm-router</code> and <code>second-brain-wiki</code> enforce privacy boundaries and always fail closed on <code>secret</code> or unknown inputs.</li>
           <li><strong>Autonomy A / B / C:</strong> Level <strong>A</strong> (autonomous on feature branches: code, tests, docs, PRs), Level <strong>B</strong> (ask owner first: money, external integrations, security/CI rules), Level <strong>C</strong> (owner only: registrar purchases, billing, OAuth consent, production secrets).</li>
           <li><strong>Preview-before-production:</strong> Static sites verify exact SHA-256 build digests via <code>aiwa deploy-preview</code> before <code>aiwa deploy-promote</code> unlocks production.</li>
         </ul>
