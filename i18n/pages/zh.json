@@ -1,0 +1,215 @@
+{
+  "docs": {
+    "title": "文档 — AIWA 开源 AI 工作区",
+    "description": "AIWA 1.0 架构指南、60 秒安装、全模型兼容说明及 6 个乐高 DIY 模块文档。",
+    "brand_tag": "文档",
+    "eyebrow": "二级架构文档 · 已针对 lozhechkin/aiw 1.0.0 校验",
+    "h1": "AIWA 架构与模块指南",
+    "lead_html": "AIWA 核心是一个纯 Python 3.9+ 标准库 CLI（<code>aiworkspace.py</code> / 安装为 <code>aiwa</code>），内置 49 条命令且零第三方依赖。全部六个可选模块均位于 <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a> 的 <code>modules/</code> 目录下。",
+    "s1_title": "1. 工作区目录结构",
+    "s1_bar": "可移植文档树（Git 克隆严格放在同步目录之外）",
+    "s1_tree": "AIWorkspace/\n├── AGENTS.md              # 可移植规则与会话命令（aiwa-start / aiwa-close）\n├── 00 Inbox/              # 收件箱：笔记、剪藏与状态报告\n├── 10 Projects/<slug>/    # PROJECT.md、TASKS.md、HANDOFF.md、REPOSITORY、project.json\n├── 20 Library/            # 参考资料\n├── 30 Templates/          # 项目模板\n├── 90 Archive/            # 按日期归档的交接记录与项目快照\n└── 99 System/             # ACTIVE_PROJECT 当前活动项目指针",
+    "s2_title": "2. 安装与核心命令",
+    "s2_bar": "零依赖安装（也可前往 /zh/agent/ 用一条提示词让任意 Agent 自动部署）",
+    "s2_links_html": "全部 49 条命令清单：<a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · 冻结 v1 Schema：<a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · 签名发布校验：<a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Agent 自动部署：<a href=\"/zh/agent/\">面向 Agent 与 llms.txt</a>。",
+    "s3_title": "3. 兼容任意 LLM 服务商（现在与未来）",
+    "s3_intro": "AIWA 彻底解耦模型厂商——核心 CLI 不写死任何供应商。由于记忆存储在纯 Markdown 与 Git 中，你可以自由组合当前所有助手，并在不改动核心代码的前提下接入未来任意新模型：",
+    "s3_items_html": [
+      "<strong>前沿云端模型：</strong>Claude / Claude Code、ChatGPT / Codex CLI、Gemini / Antigravity、Grok、Perplexity。",
+      "<strong>开放权重、全球 API 与网关：</strong>DeepSeek、Mistral、Qwen、Kimi、GLM / Z.ai、OpenRouter、AWS Bedrock、Google Vertex AI、Azure OpenAI。",
+      "<strong>Agent IDE 与 CLI：</strong>Cursor、Windsurf、Cline、Roo Code、OpenCode、Aider。",
+      "<strong>$0 本地与自托管引擎：</strong>Ollama、llama.cpp、LM Studio、vLLM、MLX。",
+      "<strong>接入新服务商：</strong>任何支持读写 Markdown/Git 的工具均可通过 <code>AGENTS.md</code> 即插即用；任何 OpenAI 兼容 API、本地端点或 CLI 只需 5 行 YAML 写入 <code>modules/llm-router/llm-pool.yaml</code>。"
+    ],
+    "s4_title": "4. 六大 DIY 乐高模块",
+    "s4_headers": [
+      "模块",
+      "核心能力",
+      "源码位置（lozhechkin/aiw）"
+    ],
+    "s4_rows": [
+      [
+        "1. 动态与本地 LLM 路由器",
+        "在 <code>$0</code> 本地 Ollama/vLLM 节点、API 与 CLI 通道间多目标评分路由，具备 fail-closed 隐私门控与 92% 额度熔断。",
+        "modules/llm-router"
+      ],
+      [
+        "2. FinOps 与价格注册表",
+        "带出处引用的价格与限额 YAML 校验器（强制 <code>https://</code> 来源、原文引用与有效期）及月度/年度 TCO 统计。",
+        "modules/finops-registry"
+      ],
+      [
+        "3. 第二大脑维基",
+        "<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> 三层结构，自动生成反向链接与 <code>index.md</code>，含密钥检测与按密级切片。",
+        "modules/second-brain-wiki"
+      ],
+      [
+        "4. Telegram 收件箱 Worker",
+        "运行于 Cloudflare Workers 免费层的私密采集机器人，将文字、Whisper 语音与 <code>/task</code> 写入 <code>00 Inbox</code> 并清洗密钥。",
+        "modules/telegram-inbox-worker"
+      ],
+      [
+        "5. GitHub MCP 代理",
+        "OAuth 2.1 + PKCE Worker，仅授权 Agent 操作特性分支与 PR，硬性阻止直推 <code>main</code>、合并与删除。",
+        "modules/github-mcp-proxy"
+      ],
+      [
+        "6. 同步配方与软件工厂",
+        "Drive、Syncthing、iCloud、Obsidian + Working Copy 同步方案及可移植 <code>aiwa-build</code> 技能包。",
+        "modules/sync-and-factory"
+      ]
+    ],
+    "s5_title": "5. 安全边界、数据密级与自治等级",
+    "s5_items_html": [
+      "<strong>数据密级：</strong><code>public</code>、<code>personal</code>、<code>confidential</code>、<code>secret</code>。未知或 <code>secret</code> 级内容在路由器与维基切片器中一律 fail-closed 拦截。",
+      "<strong>自治等级 A / B / C：</strong><strong>A 级</strong>（特性分支自主开发、测试、文档与 PR）、<strong>B 级</strong>（涉及费用、外部集成与安全/CI 规则先征询）、<strong>C 级</strong>（仅限所有者：域名购买、计费、OAuth 授权与生产密钥）。",
+      "<strong>上线前预览门控：</strong>静态站点发布需先通过 <code>aiwa deploy-preview</code> 校验 SHA-256 构建摘要，再由 <code>aiwa deploy-promote</code> 切入生产。"
+    ]
+  },
+  "manifesto": {
+    "title": "PR/FAQ 宣言 — AIWA 开源 AI 工作区",
+    "description": "AIWA 的 Amazon Working Backwards PR/FAQ：为什么 AI 记忆必须留在纯 Markdown 与 Git 中，以及为什么每个模型都应可热插拔。",
+    "brand_tag": "PR/FAQ",
+    "eyebrow": "Working Backwards · 新闻稿与外部 FAQ",
+    "h1": "AIWA 1.0：由你掌控记忆、任意切换模型的开源 AI 个人操作系统",
+    "lead": "免费 MIT 开源 DIY 工具集，将普通 Markdown 文件、Git 仓库与你偏好的同步目录整合为一个可移植工作区，适配任意 LLM 或编程代理——Claude、ChatGPT/Codex、Gemini/Antigravity、DeepSeek、Mistral、Grok、Qwen、Kimi、Cursor、OpenRouter、本地 Ollama / llama.cpp / vLLM 以及未来任意新服务商。",
+    "problem_h": "痛点所在",
+    "problem_p": "过去两年，AI 助手已成为资深用户、独立开发者、创始人与创作者的日常主力。然而几乎所有的项目决策、草稿、指令与长期记忆都被锁死在封闭聊天窗口里。一旦服务商封号、收紧限额或模型落后，迁移工作就会沦为痛苦的人工复制粘贴考古。",
+    "inversion_h": "架构翻转",
+    "inversion_p_html": "AIWA 彻底翻转了这一关系。你的权威项目状态不再存放在模型厂商云端，而是以人类可读的 Markdown（<code>AGENTS.md</code>、<code>PROJECT.md</code>、<code>TASKS.md</code>、<code>HANDOFF.md</code>、可移植 <code>SKILL.md</code> 与可选第二大脑维基）保存在你自己的存储中，并与同步目录之外的 Git 仓库配合。每一个模型都是可随时更换的引擎。",
+    "quote_html": "“我们习惯了把 AI 当作一个去做客的应用。但当你的书稿、代码、调研和决策全住在别人家聊天框里时，做客是很危险的。在 AIWA 里，大脑和记忆完全以纯文本和 Git 归你所有。任何云端大模型或本地引擎都是可热插拔的卡带，五分钟即可切换，不丢失一行上下文。” — <strong>Alexander Lozhechkin</strong>",
+    "faq_h": "常见问题（External FAQ）",
+    "faqs": [
+      [
+        "1. AIWA 与 LangChain、CrewAI 或 AutoGPT 等框架有何不同？",
+        "Agent 框架会引入新的运行时、SDK 和数据库。AIWA 是一套与厂商无关的文件 + Git 协议，直接横跨你现有的所有助手——Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Windsurf、Cline、OpenCode、DeepSeek、Mistral、Grok、Qwen、OpenRouter 以及本地 Ollama / llama.cpp / vLLM——并可在 5 行 YAML 内接入任意未来模型。"
+      ],
+      [
+        "2. AIWA 与 Lovable、Bolt 或 Cursor 有何不同？",
+        "Cursor 是 IDE，Lovable 擅长快速原型，它们都不负责跨写作、调研、知识库与代码的多服务商长期记忆。AIWA 可直接搭配 Cursor、Claude Code、Codex 等作为可互换执行引擎。"
+      ],
+      [
+        "3. 我需要是软件工程师才能用吗？",
+        "不需要。你甚至只需向任意 AI Agent 粘贴一条提示词即可自动完成安装（见<a href=\"/zh/agent/\">面向 Agent</a>）。日常工作只需用自然语言或语音执行 <code>aiwa-start</code> 与 <code>aiwa-close</code>。"
+      ],
+      [
+        "4. 有什么套路或商业化收费吗？",
+        "没有任何套路或付费 SaaS 升级。AIWA 以 MIT 协议完全开源，你只需为你自选的模型服务商付费（使用本地模型则为 $0）。"
+      ],
+      [
+        "5. 必须使用 Google Drive 和 GitHub 吗？",
+        "不必。AIWA 核心完全支持纯本地运行，并内置 Syncthing、iCloud Drive、Dropbox 及 iOS 上 Obsidian + Working Copy 的同步配方。"
+      ],
+      [
+        "6. 为什么坚持纯 Python 标准库、零第三方依赖？",
+        "一个旨在穿越 AI 炒作周期的个人工作层，五年后仍应在 macOS、Linux、Windows 与 CI 上稳定运行，而不会因为 140 个传递依赖崩溃。"
+      ],
+      [
+        "7. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？",
+        "无关。AIWA 是 <em>Artificial Intelligence Workspace Assistant</em> 的缩写（榅桲果实徽标源自俄语 <em>айва / Cydonia</em>），是独立、非商业的 MIT 开源项目。"
+      ]
+    ]
+  },
+  "agent": {
+    "title": "面向 AI Agent 与一条提示词自动部署 — AIWA 1.0",
+    "description": "机器可读的 llms.txt 接口与通用一键部署提示词，让任意 AI Agent 安全为你安装并验证 AIWA 1.0。",
+    "brand_tag": "AGENT",
+    "eyebrow": "Agent 友好规范 · llms.txt · 通用一条提示词部署",
+    "h1": "一条提示词，让任意 AI Agent 为你部署 AIWA。",
+    "lead": "无需死记 CLI 参数。把下方机器可读规范交给任意 AI Agent——Claude Code、Codex CLI、ChatGPT、Gemini、Antigravity、Cursor、Windsurf、Cline、OpenCode 或本地 Ollama——即可安全完成安装、校验与新手初始化。",
+    "endpoints_h": "1. 面向 Agent 的机器可读端点",
+    "endpoints": [
+      [
+        "01 / 发现索引",
+        "/llms.txt",
+        "精简的 llms.txt 索引，涵盖 AIWA 1.0 架构、6 个乐高模块、安全红线及全部 6 语种页面地址。",
+        "打开 /llms.txt →"
+      ],
+      [
+        "02 / 完整部署手册",
+        "/llms-full.txt",
+        "单文件纯 Markdown 完整规范与非破坏性自动化安装协议，方便 Agent 一次读取。",
+        "打开 /llms-full.txt →"
+      ],
+      [
+        "03 / 纯文本部署提示词",
+        "/install-prompt.txt",
+        "可直接复制或用 curl 拉取的通用 Agent 部署提示词，内置只读预检与安全护栏。",
+        "打开 /install-prompt.txt →"
+      ]
+    ],
+    "quick_h": "2. 通用一键部署提示词（复制粘贴给任意 Agent）",
+    "quick_bar": "通用部署提示词 · 适用于任何具备终端能力的 CLI、IDE 或对话 Agent",
+    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选乐高模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 初始化，并用 aiwa doctor --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
+    "builder_h": "3. 定制你的 Agent 部署提示词",
+    "builder_lead": "预填目标目录、同步方式与需要的乐高模块，让你的 Agent 一次执行到位、减少反复确认。",
+    "lbl_ws": "工作区目录",
+    "lbl_slug": "首个项目标识（slug）",
+    "lbl_sync": "同步方式",
+    "sync_opts": [
+      [
+        "仅本地（不启用云同步）",
+        "仅本地（零云端）"
+      ],
+      [
+        "Google Drive 桌面端（Git 克隆严格放在 Drive 之外）",
+        "Google Drive"
+      ],
+      [
+        "Syncthing（Git 克隆严格放在同步目录之外）",
+        "Syncthing"
+      ],
+      [
+        "iCloud Drive（Git 克隆严格放在 iCloud 之外）",
+        "iCloud Drive"
+      ],
+      [
+        "iOS/macOS 上的 Obsidian + Working Copy",
+        "Obsidian + Working Copy"
+      ]
+    ],
+    "lbl_mods": "需要校验并启用的可选乐高模块",
+    "builder_bar": "已生成的定制 Agent 部署提示词",
+    "contract_h": "4. Agent 安全部署契约",
+    "contract_headers": [
+      "安全红线",
+      "保证行为"
+    ],
+    "contract_rows": [
+      [
+        "零破坏性操作",
+        "优先运行只读诊断（`doctor`、`check`）；绝不删除或覆盖用户已有文件。"
+      ],
+      [
+        "严格 Git 隔离",
+        "仓库克隆始终位于 Drive、iCloud、Syncthing、Dropbox 之外，杜绝 `.git` 损坏。"
+      ],
+      [
+        "零外部依赖",
+        "核心 CLI 通过 `pip install --no-deps .` 安装，仅依赖 Python 3.9+ 标准库。"
+      ],
+      [
+        "Fail-Closed 隐私保护",
+        "不在 Markdown/Git 写入密钥；`secret` 级任务在 `modules/llm-router` 所有后端硬性拦截。"
+      ],
+      [
+        "完全模型无关",
+        "通过 `AGENTS.md` 与声明式 YAML 适配当前与未来任意 LLM、IDE 或本地引擎。"
+      ]
+    ],
+    "js": {
+      "mods_none": "仅核心 CLI（暂不启用可选模块）",
+      "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA 1.0（https://github.com/lozhechkin/aiw）。",
+      "p_params": "目标配置：",
+      "p_ws": "工作区目录",
+      "p_proj": "首个项目标识",
+      "p_sync": "同步方式",
+      "p_mods": "可选乐高模块",
+      "p_rules": "强制安全规则：",
+      "p_r1": "严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。",
+      "p_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor）。绝不删除或覆盖已有文件。",
+      "p_r3": "安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 并用 aiwa doctor --hints 和 aiwa check 校验。",
+      "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。"
+    }
+  }
+}

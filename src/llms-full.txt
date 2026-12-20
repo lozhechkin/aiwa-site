@@ -1,0 +1,84 @@
+# AIWA 1.0 — Full Machine-Readable Specification & Agent Bootstrap Runbook
+
+Source: https://aiwa.build/llms-full.txt
+Repository: https://github.com/lozhechkin/aiw (MIT License)
+Version: 1.0.0 (GA)
+
+---
+
+## 1. Purpose & Core Architecture
+
+AIWA (Artificial Intelligence Workspace Assistant) reverses vendor lock-in by storing canonical project state in plain Markdown and Git under the user's control, while treating every LLM, coding IDE, or local model as a replaceable engine.
+
+### Canonical Workspace Directory Tree
+
+```text
+AIWorkspace/
+├── AGENTS.md                  # Shared rules & session commands (aiwa-start / aiwa-close)
+├── CLAUDE.md                  # Optional adapter generated with --claude-md
+├── 00 Inbox/                  # Incoming text/voice notes and status reports
+├── 10 Projects/<slug>/
+│   ├── PROJECT.md             # Project passport (goal, scope, sensitivity, next action)
+│   ├── TASKS.md               # 5-column Markdown task registry
+│   ├── HANDOFF.md             # Latest verified cross-model session handoff
+│   ├── REPOSITORY             # Optional linked Git repo URL
+│   └── project.json           # Versioned machine-readable project metadata
+├── 20 Library/                # Reference files
+├── 30 Templates/              # Reusable templates
+├── 90 Archive/                # Dated handoffs & SHA-256 verified project snapshots
+└── 99 System/                 # ACTIVE_PROJECT pointer
+```
+
+CRITICAL INVARIANT: Git repository clones MUST live strictly outside cloud-synced folders (e.g., `~/Projects/<slug>`, never inside `~/Library/CloudStorage/GoogleDrive/...` or `~/iCloud/...`).
+
+---
+
+## 2. Standard Agent Installation Protocol (Safe, Non-Destructive)
+
+When asked by a user to install or onboard AIWA, follow these exact steps:
+
+1. **Gather 3 preferences before writing anything** (use defaults if the user already specified them):
+   - Workspace root path (default: `~/AIWorkspace`, or inside their chosen sync folder)
+   - First project slug (default: `first-project`)
+   - Optional DIY Lego modules to enable (default: core CLI only; options: `llm-router`, `finops-registry`, `second-brain-wiki`, `telegram-inbox-worker`, `github-mcp-proxy`, `sync-and-factory`)
+2. **Pre-flight diagnostics (read-only):**
+   - Verify `python3 --version` (>= 3.9) and `git --version`.
+   - Clone `https://github.com/lozhechkin/aiw.git` outside any cloud-synced folder (e.g., `~/Projects/aiw`).
+   - Run `python3 aiworkspace.py doctor --workspace-parent "<parent-of-workspace>" --require-git --json`.
+3. **Zero-dependency CLI install:**
+   - Run `python3 -m pip install --no-deps .` (or skip pip and invoke `python3 aiworkspace.py` directly if the user prefers no-install mode).
+   - Verify `aiwa --version` prints `1.0.0`.
+4. **Initialize workspace (idempotent — preserves existing files):**
+   - Run `aiwa setup "<workspace>" "<project-slug>"` (append `--claude-md` if the user uses Claude Code; append `--github <repo-url> --checkout <outside-sync-path>` only if the user provides an existing GitHub repo).
+5. **Verify invariants (read-only):**
+   - Run `aiwa doctor --root "<workspace>" --hints --json` (must report `"ok": true`).
+   - Run `aiwa check "<workspace>"` (must exit 0).
+6. **Configure selected optional modules (dry-run / validate first):**
+   - `llm-router`: `python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml`
+   - `finops-registry`: `python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml`
+   - `second-brain-wiki`: `python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki`
+   - `telegram-inbox-worker`: `cd modules/telegram-inbox-worker && npm ci --ignore-scripts && npm test`
+   - `github-mcp-proxy`: `cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm run typecheck && npm test`
+   - `sync-and-factory`: read `modules/sync-and-factory/README.md` for Drive/Syncthing/iCloud/Obsidian setup and `aiwa-build` skill bundling.
+7. **Run first cross-model handoff smoke test & report summary:**
+   - Show exact paths created, verification outputs, and how to use `aiwa-start` / `aiwa-close` in any future chat.
+
+---
+
+## 3. Session Commands (Cross-Model Continuity)
+
+- `aiwa-start` (RU: `айва-старт`) — Read `AGENTS.md`, `PROJECT.md`, `TASKS.md`, and `HANDOFF.md`; summarize verified state, blockers, and next action before editing.
+- `aiwa-close` (RU: `айва-закрыть` / «Айва, закрыть») — Verify evidence, update tasks, write structured `HANDOFF.md` with exact next action, and archive previous handoffs.
+- `aiwa doctor --root <workspace> --hints` — Read-only health check and repair hints.
+- `aiwa check <workspace>` — Strict workspace layout and invariant validator.
+
+---
+
+## 4. Security, Sensitivity & Autonomy Rules
+
+- **Sensitivity tiers:** `public`, `personal`, `confidential`, `secret`. Anything tagged `secret` fails closed in `llm-router` and `second-brain-wiki` context slicing.
+- **Autonomy levels:**
+  - Level A: Autonomous on feature branches (code, tests, docs, PRs).
+  - Level B: Ask user first (external integrations, billing changes, security/CI guardrails).
+  - Level C: User only (domain registrar purchases, OAuth consent, production secrets, signing keys).
+- **Never:** Delete user files, store secrets in Markdown/Git, proxy provider OAuth tokens, or place `.git` clones inside synced cloud folders.

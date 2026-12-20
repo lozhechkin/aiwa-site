@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="{{canonical_url}}">
 {{hreflang_links}}
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
   <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
   <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
   <meta property="og:type" content="website">
@@ -50,13 +51,15 @@
         <span class="sr-only">{{brand_sr}}</span>
         <span class="brand-tag">{{brand_tag}}</span>
       </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="{{nav_menu_open}}" data-label-close="{{nav_menu_close}}">{{nav_menu_open}}</button>
       <nav class="nav" aria-label="{{nav_aria_label}}">
         <a href="#install">{{nav_install}}</a>
         <a href="#demos">{{nav_demos}}</a>
         <a href="#lego">{{nav_lego}}</a>
         <a href="#community">{{nav_community}}</a>
-        <a href="/docs/">{{nav_docs}}</a>
-        <a href="/manifesto/">{{nav_manifesto}}</a>
+        <a href="{{docs_path}}">{{nav_docs}}</a>
+        <a href="{{manifesto_path}}">{{nav_manifesto}}</a>
+        <a href="{{agent_path}}">{{nav_agent}}</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{nav_github}}</a>
         <span class="lang-switch" role="group" aria-label="{{nav_lang_aria_label}}">
 {{lang_switch_links}}
@@ -200,7 +203,7 @@
                   <option value="es">ES</option>
                   <option value="fr">FR</option>
                 </select>
-                <a href="/docs/">{{demo_quickstart_link_guide}}</a>
+                <a href="{{docs_path}}">{{demo_quickstart_link_guide}}</a>
               </div>
             </div>
           </div>
@@ -248,7 +251,7 @@
             <h2>{{install_heading}}</h2>
             <p class="lead" style="margin-bottom:0;">{{install_lead}}</p>
           </div>
-          <a class="btn btn-secondary" href="/docs/">{{hero_cta_docs}} →</a>
+          <a class="btn btn-secondary" href="{{docs_path}}">{{hero_cta_docs}} →</a>
         </div>
 
         <div class="install-tabs" role="tablist" aria-label="{{install_tablist_aria}}">
@@ -256,7 +259,20 @@
         </div>
 
         <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="unix">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>{{install_cmd_bar_agent}}</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="{{agent_path}}" style="color:var(--quince);">{{install_agent_builder_link}}</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">{{ui_copy}}</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">{{install_agent_prompt_short}}</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
             <div class="term">
               <div class="term-bar">
                 <span>{{install_cmd_bar_unix}}</span>
@@ -337,7 +353,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             <div class="section-kicker">{{why_kicker}}</div>
             <h2>{{why_heading}}</h2>
           </div>
-          <a class="btn btn-secondary" href="/manifesto/">{{why_cta_manifesto}}</a>
+          <a class="btn btn-secondary" href="{{manifesto_path}}">{{why_cta_manifesto}}</a>
         </div>
         <div class="grid-4">
 {{why_cards_html}}
@@ -461,8 +477,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{footer_core_repo}}</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">{{footer_site_source}}</a>
-        <a href="/docs/">{{footer_docs}}</a>
-        <a href="/manifesto/">{{footer_manifesto}}</a>
+        <a href="{{docs_path}}">{{footer_docs}}</a>
+        <a href="{{manifesto_path}}">{{footer_manifesto}}</a>
+        <a href="{{agent_path}}">{{nav_agent}}</a>
+        <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>

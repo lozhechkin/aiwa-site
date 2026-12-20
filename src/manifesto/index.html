@@ -7,29 +7,44 @@
   <meta name="description" content="Amazon Working Backwards PR/FAQ for AIWA: why AI memory belongs in plain Markdown and Git, and why LLM providers should be swappable modules.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/manifesto/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/manifesto/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/manifesto/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/manifesto/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/manifesto/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/manifesto/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/manifesto/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/manifesto/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
   <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
   <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="PR/FAQ Manifesto — AIWA Open AI Workspace">
-  <meta property="og:description" content="Why AI memory belongs in plain Markdown and Git, and why LLM providers should be swappable modules.">
+  <meta property="og:description" content="Amazon Working Backwards PR/FAQ for AIWA: why AI memory belongs in plain Markdown and Git, and why LLM providers should be swappable modules.">
   <meta property="og:url" content="https://aiwa.build/manifesto/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — geometric golden quince logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PR/FAQ Manifesto — AIWA Open AI Workspace">
-  <meta name="twitter:description" content="Working Backwards PR/FAQ for AIWA: anti-lock-in, multi-agent continuity, FinOps routing, and open-source Lego modularity.">
+  <meta name="twitter:description" content="Amazon Working Backwards PR/FAQ for AIWA: why AI memory belongs in plain Markdown and Git, and why LLM providers should be swappable modules.">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
-<body>
+<body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="AIWA — PR/FAQ Manifesto">
+      <a class="brand" href="/" aria-label="AIWA — Open AI Workspace">
         <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
         <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
         <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
@@ -46,6 +61,7 @@
         <span class="sr-only">AIWA</span>
         <span class="brand-tag">PR/FAQ</span>
       </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menu ☰" data-label-close="Close ✕">Menu ☰</button>
       <nav class="nav" aria-label="Primary">
         <a href="/#install">Install</a>
         <a href="/#demos">Demos</a>
@@ -53,16 +69,17 @@
         <a href="/#community">Community</a>
         <a href="/docs/">Docs</a>
         <a href="/manifesto/" aria-current="page">PR/FAQ</a>
+        <a href="/agent/">For Agents</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Language">
-          <a href="/" lang="en" hreflang="en">EN</a>
-          <a href="/ru/" lang="ru" hreflang="ru">RU</a>
-          <a href="/de/" lang="de" hreflang="de">DE</a>
-          <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
-          <a href="/es/" lang="es" hreflang="es">ES</a>
-          <a href="/fr/" lang="fr" hreflang="fr">FR</a>
+          <a href="/manifesto/" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="/ru/manifesto/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/manifesto/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/manifesto/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/manifesto/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/manifesto/" lang="fr" hreflang="fr">FR</a>
         </span>
-        <button id="theme-toggle" class="theme-btn" type="button">Terminal [Dark]</button>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
       </nav>
     </div>
   </header>
@@ -77,39 +94,34 @@
         </p>
 
         <h2>The Problem</h2>
-        <p>
-          Over the past two years, AI assistants became a daily tool for power users, solo builders, founders, executives, and creators. Yet nearly all project decisions, drafts, instructions, and memory ended up locked inside closed chat silos. When a provider unexpectedly suspends an account, tightens rate limits, or falls behind a rival model, moving your work becomes a painful manual salvage operation. Paying for multiple subscriptions splits your projects across disconnected chats on desktop and mobile while costs drift out of sight.
-        </p>
+        <p>Over the past two years, AI assistants became a daily tool for power users, solo builders, founders, executives, and creators. Yet nearly all project decisions, drafts, instructions, and memory ended up locked inside closed chat silos. When a provider unexpectedly suspends an account, tightens rate limits, or falls behind a rival model, moving your work becomes a painful manual salvage operation. Paying for multiple subscriptions splits your projects across disconnected chats on desktop and mobile while costs drift out of sight.</p>
 
         <h2>The Inversion</h2>
-        <p>
-          AIWA flips the architecture. Instead of storing memory inside an LLM vendor, your canonical state lives on your own storage in human-readable Markdown (<code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, portable <code>SKILL.md</code> bundles, and an optional Second Brain Wiki) paired with Git repositories outside synced folders. Every model becomes a swappable engine.
-        </p>
+        <p>AIWA flips the architecture. Instead of storing memory inside an LLM vendor, your canonical state lives on your own storage in human-readable Markdown (<code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, portable <code>SKILL.md</code> bundles, and an optional Second Brain Wiki) paired with Git repositories outside synced folders. Every model becomes a swappable engine.</p>
         <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
-          “We got used to treating AI like an app we visit as guests. When your books, code, research, and decisions live inside those chats, being a guest is dangerous. In AIWA, the brain and memory belong to you in plain text and Git. Claude, ChatGPT, Gemini, or a local model on your Mac are interchangeable engines you can swap in five minutes without losing a single line of context.” — <strong>Alexander Lozhechkin</strong>
+          “We got used to treating AI like an app we visit as guests. When your books, code, research, and decisions live inside those chats, being a guest is dangerous. In AIWA, the brain and memory belong to you in plain text and Git. Any cloud model or local engine on your own hardware is an interchangeable cartridge you can swap in five minutes without losing a single line of context.” — <strong>Alexander Lozhechkin</strong>
         </blockquote>
 
         <h2>External FAQ</h2>
-
         <h3>1. How is AIWA different from agent frameworks like LangChain, CrewAI, or AutoGPT?</h3>
         <p>Agent frameworks introduce a new runtime, SDK, and database. AIWA is a provider-agnostic file-and-Git protocol that works <em>across</em> any assistant you already use — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter, or local Ollama / llama.cpp / LM Studio / vLLM — and lets you wire in any future model via <code>AGENTS.md</code> or 5 lines of YAML in <code>llm-pool.yaml</code> without touching core code.</p>
 
         <h3>2. How is AIWA different from Lovable, Bolt, or Cursor?</h3>
-        <p>Cursor is an IDE; Lovable generates quick prototypes. Neither manages durable cross-project memory across writing, research, knowledge bases, and code across multiple providers. AIWA pairs directly with Cursor, Claude Code, Codex, and Antigravity as interchangeable workers.</p>
+        <p>Cursor is an IDE; Lovable generates quick prototypes. Neither manages durable cross-project memory across writing, research, knowledge bases, and code across multiple providers. AIWA pairs directly with Cursor, Claude Code, Codex, Antigravity, and any other assistant as interchangeable workers.</p>
 
         <h3>3. Do I need to be a software engineer?</h3>
-        <p>No. For the core workflow, running <code>aiwa setup</code> creates a clean project folder and you interact in plain language (or voice) using <code>aiwa-start</code> and <code>aiwa-close</code>. Power users and engineers can layer on GitHub PR queues, dynamic LLM routing, Cloudflare Workers, and OpenSSH-signed releases.</p>
+        <p>No. You can even install AIWA by pasting one prompt into any AI agent (<a href="/agent/">For Agents</a>). For daily work, you interact in plain language (or voice) using <code>aiwa-start</code> and <code>aiwa-close</code>. Engineers can layer on GitHub PR queues, dynamic LLM routing, Cloudflare Workers, and OpenSSH-signed releases.</p>
 
         <h3>4. What is the catch? How is this monetized?</h3>
         <p>There is no catch and no SaaS upsell. AIWA is released under the MIT license to share a battle-tested personal workflow. You pay only the AI providers you already choose (or $0 with local models).</p>
 
         <h3>5. Do I have to use Google Drive and GitHub?</h3>
-        <p>No. Google Drive + GitHub is the reference setup, but AIWA Core works completely locally and includes multi-host sync recipes for Syncthing, iCloud Drive, Dropbox, and Obsidian + Working Copy on iOS.</p>
+        <p>No. Google Drive + GitHub is one reference setup, but AIWA Core works completely locally and includes multi-host sync recipes for Syncthing, iCloud Drive, Dropbox, and Obsidian + Working Copy on iOS.</p>
 
         <h3>6. Why pure Python standard library with zero external dependencies?</h3>
         <p>A personal operating layer meant to outlive AI hype cycles should still run cleanly in five years on macOS, Linux, Windows, or CI without breaking on 140 transitive packages.</p>
 
-        <h3>7. Is AIWA affiliated with <code>aiwa.codes</code> or Aiwa electronics?</h3>
+        <h3>7. Is AIWA affiliated with aiwa.codes or Aiwa electronics?</h3>
         <p>No. AIWA stands for <em>Artificial Intelligence Workspace Assistant</em> (and borrows its quince fruit emblem from the Russian word <em>айва / Cydonia</em>). It is an independent, non-commercial MIT open-source project.</p>
       </div>
     </section>
@@ -117,10 +129,16 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div><strong>AIWA</strong> · MIT License · <a href="/">Home</a></div>
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.
+      </div>
       <div class="nav">
+        <a href="/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core Repo</a>
         <a href="/docs/">Docs</a>
-        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/agent/">For Agents</a>
+        <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>

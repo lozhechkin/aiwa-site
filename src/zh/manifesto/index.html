@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PR/FAQ 宣言 — AIWA 开源 AI 工作区</title>
+  <meta name="description" content="AIWA 的 Amazon Working Backwards PR/FAQ：为什么 AI 记忆必须留在纯 Markdown 与 Git 中，以及为什么每个模型都应可热插拔。">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/zh/manifesto/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/manifesto/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/manifesto/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/manifesto/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/manifesto/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/manifesto/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/manifesto/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/manifesto/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="PR/FAQ 宣言 — AIWA 开源 AI 工作区">
+  <meta property="og:description" content="AIWA 的 Amazon Working Backwards PR/FAQ：为什么 AI 记忆必须留在纯 Markdown 与 Git 中，以及为什么每个模型都应可热插拔。">
+  <meta property="og:url" content="https://aiwa.build/zh/manifesto/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — 几何金色榅桲标志">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PR/FAQ 宣言 — AIWA 开源 AI 工作区">
+  <meta name="twitter:description" content="AIWA 的 Amazon Working Backwards PR/FAQ：为什么 AI 记忆必须留在纯 Markdown 与 Git 中，以及为什么每个模型都应可热插拔。">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="AIWA — 开放式 AI 工作区">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">PR/FAQ</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#install">安装</a>
+        <a href="/zh/#demos">演示</a>
+        <a href="/zh/#lego">乐高配置</a>
+        <a href="/zh/#community">社区</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/manifesto/" aria-current="page">PR/FAQ</a>
+        <a href="/zh/agent/">面向 Agent</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="语言">
+          <a href="/manifesto/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/manifesto/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/manifesto/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/manifesto/" aria-current="page" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/manifesto/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/manifesto/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap prose">
+        <div class="eyebrow">Working Backwards · 新闻稿与外部 FAQ</div>
+        <h1>AIWA 1.0：由你掌控记忆、任意切换模型的开源 AI 个人操作系统</h1>
+        <p class="lead">
+          免费 MIT 开源 DIY 工具集，将普通 Markdown 文件、Git 仓库与你偏好的同步目录整合为一个可移植工作区，适配任意 LLM 或编程代理——Claude、ChatGPT/Codex、Gemini/Antigravity、DeepSeek、Mistral、Grok、Qwen、Kimi、Cursor、OpenRouter、本地 Ollama / llama.cpp / vLLM 以及未来任意新服务商。
+        </p>
+
+        <h2>痛点所在</h2>
+        <p>过去两年，AI 助手已成为资深用户、独立开发者、创始人与创作者的日常主力。然而几乎所有的项目决策、草稿、指令与长期记忆都被锁死在封闭聊天窗口里。一旦服务商封号、收紧限额或模型落后，迁移工作就会沦为痛苦的人工复制粘贴考古。</p>
+
+        <h2>架构翻转</h2>
+        <p>AIWA 彻底翻转了这一关系。你的权威项目状态不再存放在模型厂商云端，而是以人类可读的 Markdown（<code>AGENTS.md</code>、<code>PROJECT.md</code>、<code>TASKS.md</code>、<code>HANDOFF.md</code>、可移植 <code>SKILL.md</code> 与可选第二大脑维基）保存在你自己的存储中，并与同步目录之外的 Git 仓库配合。每一个模型都是可随时更换的引擎。</p>
+        <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
+          “我们习惯了把 AI 当作一个去做客的应用。但当你的书稿、代码、调研和决策全住在别人家聊天框里时，做客是很危险的。在 AIWA 里，大脑和记忆完全以纯文本和 Git 归你所有。任何云端大模型或本地引擎都是可热插拔的卡带，五分钟即可切换，不丢失一行上下文。” — <strong>Alexander Lozhechkin</strong>
+        </blockquote>
+
+        <h2>常见问题（External FAQ）</h2>
+        <h3>1. AIWA 与 LangChain、CrewAI 或 AutoGPT 等框架有何不同？</h3>
+        <p>Agent 框架会引入新的运行时、SDK 和数据库。AIWA 是一套与厂商无关的文件 + Git 协议，直接横跨你现有的所有助手——Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Windsurf、Cline、OpenCode、DeepSeek、Mistral、Grok、Qwen、OpenRouter 以及本地 Ollama / llama.cpp / vLLM——并可在 5 行 YAML 内接入任意未来模型。</p>
+
+        <h3>2. AIWA 与 Lovable、Bolt 或 Cursor 有何不同？</h3>
+        <p>Cursor 是 IDE，Lovable 擅长快速原型，它们都不负责跨写作、调研、知识库与代码的多服务商长期记忆。AIWA 可直接搭配 Cursor、Claude Code、Codex 等作为可互换执行引擎。</p>
+
+        <h3>3. 我需要是软件工程师才能用吗？</h3>
+        <p>不需要。你甚至只需向任意 AI Agent 粘贴一条提示词即可自动完成安装（见<a href="/zh/agent/">面向 Agent</a>）。日常工作只需用自然语言或语音执行 <code>aiwa-start</code> 与 <code>aiwa-close</code>。</p>
+
+        <h3>4. 有什么套路或商业化收费吗？</h3>
+        <p>没有任何套路或付费 SaaS 升级。AIWA 以 MIT 协议完全开源，你只需为你自选的模型服务商付费（使用本地模型则为 $0）。</p>
+
+        <h3>5. 必须使用 Google Drive 和 GitHub 吗？</h3>
+        <p>不必。AIWA 核心完全支持纯本地运行，并内置 Syncthing、iCloud Drive、Dropbox 及 iOS 上 Obsidian + Working Copy 的同步配方。</p>
+
+        <h3>6. 为什么坚持纯 Python 标准库、零第三方依赖？</h3>
+        <p>一个旨在穿越 AI 炒作周期的个人工作层，五年后仍应在 macOS、Linux、Windows 与 CI 上稳定运行，而不会因为 140 个传递依赖崩溃。</p>
+
+        <h3>7. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？</h3>
+        <p>无关。AIWA 是 <em>Artificial Intelligence Workspace Assistant</em> 的缩写（榅桲果实徽标源自俄语 <em>айва / Cydonia</em>），是独立、非商业的 MIT 开源项目。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · MIT 许可证 · 与商业网站 <code>aiwa.codes</code> 及爱华电子无关联。
+      </div>
+      <div class="nav">
+        <a href="/zh/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/manifesto/">PR/FAQ</a>
+        <a href="/zh/agent/">面向 Agent</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

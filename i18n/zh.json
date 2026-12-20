@@ -29,7 +29,10 @@
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
     "theme_light": "Paper [Light]",
-    "install": "安装"
+    "install": "安装",
+    "agent": "面向 Agent",
+    "menu_open": "菜单 ☰",
+    "menu_close": "关闭 ✕"
   },
   "ui": {
     "copy": "复制",
@@ -373,6 +376,10 @@
     "tablist_aria": "安装方式",
     "tabs": [
       {
+        "id": "agent",
+        "label": "AI Agent 一键部署 (1 条提示词)"
+      },
+      {
         "id": "unix",
         "label": "macOS / Linux"
       },
@@ -411,6 +418,9 @@
       }
     ],
     "prompt_bar": "首次对话引导提示词 · 粘贴至任意大模型或 IDE",
-    "prompt_text": "请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。"
+    "prompt_text": "请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。",
+    "cmd_bar_agent": "粘贴至任意 AI Agent（Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Ollama）",
+    "agent_prompt_short": "请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选乐高模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --hints 和 aiwa check 完成校验。",
+    "agent_builder_link": "定制部署提示词与 llms.txt →"
   }
 }

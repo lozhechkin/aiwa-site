@@ -29,7 +29,10 @@
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
     "theme_light": "Paper [Light]",
-    "install": "Install"
+    "install": "Install",
+    "agent": "For Agents",
+    "menu_open": "Menu ☰",
+    "menu_close": "Close ✕"
   },
   "ui": {
     "copy": "Copy",
@@ -373,6 +376,10 @@
     "tablist_aria": "Installation methods",
     "tabs": [
       {
+        "id": "agent",
+        "label": "AI Agent (1 Prompt)"
+      },
+      {
         "id": "unix",
         "label": "macOS / Linux"
       },
@@ -411,6 +418,9 @@
       }
     ],
     "prompt_bar": "First-chat onboarding prompt · paste into any LLM or IDE",
-    "prompt_text": "Read AGENTS.md and 10 Projects/first-project/PROJECT.md inside my AIWorkspace folder. Follow the aiwa-start / aiwa-close session rules, then summarize the current goal, open tasks, and exact next action before making any changes."
+    "prompt_text": "Read AGENTS.md and 10 Projects/first-project/PROJECT.md inside my AIWorkspace folder. Follow the aiwa-start / aiwa-close session rules, then summarize the current goal, open tasks, and exact next action before making any changes.",
+    "cmd_bar_agent": "Paste into ANY AI agent (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
+    "agent_prompt_short": "Install and onboard AIWA 1.0 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional Lego modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --hints and aiwa check.",
+    "agent_builder_link": "Customize prompt & llms.txt →"
   }
 }
