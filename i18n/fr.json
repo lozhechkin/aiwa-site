@@ -1,0 +1,366 @@
+{
+  "meta": {
+    "code": "fr",
+    "label": "FR",
+    "html_lang": "fr",
+    "hreflang": "fr",
+    "og_locale": "fr_FR",
+    "path": "/fr/",
+    "title": "AIWA — Gardez votre mémoire IA. Changez de modèle librement.",
+    "description": "CLI open-source DIY sous licence MIT et 6 modules composables. Stockez votre mémoire IA en Markdown et Git, et passez de Claude à ChatGPT, Gemini ou Ollama local en pleine tâche.",
+    "og_title": "AIWA — Gardez votre mémoire IA. Changez de modèle librement.",
+    "og_description": "CLI open-source DIY (MIT) et 6 modules composables : mémoire Markdown + Git, Ollama local à $0 et zéro dépendance fournisseur.",
+    "og_image_alt": "AIWA Open AI Workspace — logo géométrique de coing doré",
+    "twitter_title": "AIWA — Gardez votre mémoire IA. Changez de modèle librement.",
+    "twitter_description": "CLI open-source MIT et 6 modules DIY. Mémoire Markdown + Git et moteurs LLM interchangeables.",
+    "brand_aria": "AIWA — Espace de travail IA ouvert",
+    "brand_sr": "AIWA",
+    "brand_tag": "MIT · DIY",
+    "fonts_extra": ""
+  },
+  "nav": {
+    "aria_label": "Navigation principale",
+    "lang_aria_label": "Langue",
+    "demos": "Démos",
+    "lego": "Atelier",
+    "community": "Communauté",
+    "docs": "Docs",
+    "manifesto": "PR/FAQ",
+    "github": "GitHub",
+    "theme_dark": "Terminal [Dark]",
+    "theme_light": "Paper [Light]"
+  },
+  "ui": {
+    "copy": "Copier",
+    "copied": "Copié",
+    "copy_fallback": "Sélectionner le texte",
+    "cc_on": "CC : ON",
+    "cc_off": "CC : OFF",
+    "cc_title": "Activer ou masquer les sous-titres anglais"
+  },
+  "hero": {
+    "eyebrow": "Cydonia / Coing · Espace IA Ouvert · Zéro Dépendance",
+    "h1_line1": "Gardez votre mémoire IA.",
+    "h1_line2": "Changez de modèle à volonté.",
+    "lead_html": "<strong>AIWA</strong> (<em>Artificial Intelligence Workspace Assistant</em>) est une boîte à outils DIY gratuite sous licence MIT qui stocke le contexte de vos projets, décisions, skills et relais vérifiés en <strong>Markdown + Git</strong>. Branchez Claude, ChatGPT, Gemini, Antigravity ou un nœud Ollama local à <code>$0</code> comme des moteurs interchangeables.",
+    "cta_demos": "Voir le trailer 60s et les démos",
+    "cta_lego": "Composer votre stack AIWA",
+    "cta_docs": "Démarrage rapide",
+    "meta_strip": [
+      "Python 3.9+ stdlib uniquement",
+      "49 commandes CLI",
+      "6 modules DIY optionnels",
+      "Zéro télémétrie · Sans éditeur"
+    ],
+    "term_aria": "Terminal de démarrage rapide en 60 secondes",
+    "term_bar": "Pilote local en 60 secondes · aucune clé cloud requise",
+    "term_comment_1": "# Clôturez une étape dans le Chat A (ex. Claude / Antigravity)",
+    "term_comment_2": "# Reprenez exactement depuis l'état vérifié dans un autre modèle"
+  },
+  "demos": {
+    "kicker": "Trailer produit & démos CLI réelles",
+    "heading": "Voyez AIWA en action.",
+    "download_short": "Télécharger le Short 9:16 (MP4)",
+    "tablist_aria": "Démos vidéo AIWA",
+    "tabs": [
+      {
+        "id": "ident",
+        "num": "00 · 0:07",
+        "title": "Ident logo animé",
+        "sub": "Curseur terminal → /\\\\\\/\\//\\ → ASCII → coing vectoriel"
+      },
+      {
+        "id": "trailer",
+        "num": "01 · 1:07",
+        "title": "Trailer produit",
+        "sub": "Pourquoi Markdown + Git surclasse les silos de chat fermés"
+      },
+      {
+        "id": "quickstart",
+        "num": "02 · 0:45",
+        "title": "CLI live : relais inter-modèles",
+        "sub": "Vrai aiwa 1.0.0 : setup → close → start → check"
+      },
+      {
+        "id": "router",
+        "num": "03 · 0:52",
+        "title": "Module live : Ollama $0 & FinOps",
+        "sub": "Routage local, secrets fail-closed, audit TCO réel"
+      }
+    ],
+    "panes": {
+      "ident": {
+        "caption_html": "<strong>00 · Ident animé AIWA (1080p · 60fps · Audio stéréo)</strong> — Un curseur clignotant tape <code>/\\\\\\/\\//\\</code>, balaie le coing ASCII et verrouille les 4 blocs vectoriels modulaires sur papier chaud.",
+        "link_square": "MP4 Carré 1:1",
+        "link_wide": "MP4 16:9"
+      },
+      "trailer": {
+        "caption_html": "<strong>01 · Trailer produit AIWA (1080p, voix EN)</strong> — Restez maître de votre mémoire IA, alternez Claude / ChatGPT / Gemini / Ollama et ne prenez que les briques Lego utiles.",
+        "link_all": "Tous les formats & VTT"
+      },
+      "quickstart": {
+        "caption_html": "<strong>02 · Démarrage rapide 60s &amp; relais inter-modèles</strong> — Sortie brute de <code>aiwa 1.0.0</code> : initialisez l'espace, fermez une étape dans le Modèle A et reprenez proprement dans le Modèle B.",
+        "link_guide": "Lire le guide CLI"
+      },
+      "router": {
+        "caption_html": "<strong>03 · Routeur dynamique Ollama local $0 &amp; FinOps TCO</strong> — Sortie brute de <code>modules/llm-router</code> et <code>modules/finops-registry</code> : Qwen3 local en priorité, portable en pause ignoré, secrets fail-closed.",
+        "link_modules": "Configurer les modules"
+      }
+    }
+  },
+  "arch": {
+    "kicker": "Changement de paradigme",
+    "heading": "Les modèles sont des moteurs remplaçables. Vos fichiers sont le système.",
+    "lanes": [
+      {
+        "title": "01 · Appareils & entrées",
+        "is_core": false,
+        "items_html": [
+          "CLI / IDE de bureau (macOS, Linux, Windows)",
+          "Voix mobile &amp; cartes d'état (iPhone / Android)",
+          "Telegram Inbox Worker (texte + notes vocales Whisper)",
+          "Obsidian + Working Copy / Drive / Syncthing"
+        ]
+      },
+      {
+        "title": "02 · Votre canon local-first (AIWA)",
+        "is_core": true,
+        "items_html": [
+          "<strong>AGENTS.md</strong> — règles portables &amp; commandes de session",
+          "<strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — état exact",
+          "<strong>Paquets SKILL.md</strong> — workflows vérifiés par SHA-256",
+          "<strong>Second Brain Wiki</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>",
+          "<strong>Classes de sensibilité</strong> — public / personal / confidential / secret"
+        ]
+      },
+      {
+        "title": "03 · Moteurs interchangeables",
+        "is_core": false,
+        "items_html": [
+          "Claude / Claude Code",
+          "ChatGPT / Codex CLI",
+          "Gemini / Antigravity (via proxy MCP cloisonné)",
+          "<strong>Ollama local à $0</strong> (voies confidentielles &amp; rapides)"
+        ]
+      }
+    ]
+  },
+  "why": {
+    "kicker": "Huit principes fondateurs",
+    "heading": "Conçu pour éliminer les frictions quotidiennes, pas pour l'effet de mode.",
+    "cta_manifesto": "Lire le PR/FAQ complet →",
+    "cards": [
+      {
+        "num": "01 / ANTI-VERROUILLAGE",
+        "title": "Survivre aux suspensions de compte",
+        "body_html": "Si un fournisseur suspend votre compte ou réduit vos quotas demain, toute votre mémoire projet reste intacte en Markdown et Git."
+      },
+      {
+        "num": "02 / MULTI-AGENT",
+        "title": "Changer de modèle en cours de tâche",
+        "body_html": "Clôturez une étape avec <code>aiwa-close</code> dans un assistant et reprenez exactement au SHA vérifié et à la prochaine action via <code>aiwa-start</code> dans un autre."
+      },
+      {
+        "num": "03 / FINOPS",
+        "title": "Routage malin & $0 en local",
+        "body_html": "Orientez les tâches courantes ou confidentielles vers des nœuds Ollama locaux avec coupe-circuit de quota à 92 % et registre tarifaire/TCO auditable."
+      },
+      {
+        "num": "04 / MULTI-APPAREIL",
+        "title": "Du bureau à la poche",
+        "body_html": "Synchronisez via Google Drive, Syncthing, iCloud ou Obsidian + Working Copy tout en gardant les clones Git strictement hors dossiers synchronisés."
+      },
+      {
+        "num": "05 / AUTONOMIE",
+        "title": "Workers événementiels à la carte",
+        "body_html": "Commencez sans aucun serveur. Ajoutez un worker Telegram sur Cloudflare, un proxy MCP GitHub cloisonné ou des rapports planifiés seulement au besoin."
+      },
+      {
+        "num": "06 / FACTORY",
+        "title": "Discipline Software 3.0",
+        "body_html": "Transformez des idées brutes en dépôts pérennes grâce à la Constitution de Projet, aux branches, tests, revues indépendantes et gates preview avant prod."
+      },
+      {
+        "num": "07 / AUDIT",
+        "title": "Garde-fous par défaut",
+        "body_html": "Diagnostics en lecture seule (<code>doctor --hints</code>), aperçus <code>--dry-run</code>, contrôle de révision, releases signées OpenSSH et scan de secrets <code>gitleaks</code>."
+      },
+      {
+        "num": "08 / OPEN SOURCE",
+        "title": "Vrai Lego DIY sous licence MIT",
+        "body_html": "Aucun palier payant, zéro télémétrie, aucune mise à jour forcée. Prenez uniquement le CLI stdlib ou assemblez les 6 modules pour votre matériel."
+      }
+    ]
+  },
+  "lego": {
+    "kicker": "Configurateur DIY interactif",
+    "heading": "Emboîtez uniquement les briques Lego dont vous avez besoin.",
+    "group_aria": "Modules AIWA optionnels",
+    "core": {
+      "title": "AIWA Core CLI",
+      "badge": "Requis · Python stdlib",
+      "desc_html": "49 commandes : setup, doctor, handoffs start/close, tâches, cartes d'état, paquets de skills et gate de déploiement statique."
+    },
+    "modules": [
+      {
+        "id": "llm-router",
+        "checked": true,
+        "title": "01 · Routeur LLM dynamique & local",
+        "badge": "Python stdlib",
+        "desc_html": "Routage multicritère entre nœuds locaux Ollama à $0, API prépayées et voies CLI avec filtres de sensibilité et fusible quota à 92 %."
+      },
+      {
+        "id": "finops-registry",
+        "checked": false,
+        "title": "02 · Registre FinOps & tarifs",
+        "badge": "Python stdlib",
+        "desc_html": "Validateur de tarifs/limites sourcés et calculateur de TCO IA mensuel et annuel."
+      },
+      {
+        "id": "second-brain-wiki",
+        "checked": true,
+        "title": "03 · Second Brain Wiki",
+        "badge": "Python stdlib",
+        "desc_html": "<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> avec rétroliens automatiques, linter et découpage de contexte fail-closed pour agents."
+      },
+      {
+        "id": "telegram-inbox-worker",
+        "checked": false,
+        "title": "04 · Telegram Inbox Worker",
+        "badge": "CF Workers Free",
+        "desc_html": "Capturez texte, notes vocales Whisper et tâches transférées directement dans <code>00 Inbox</code> avec filtrage des secrets."
+      },
+      {
+        "id": "github-mcp-proxy",
+        "checked": false,
+        "title": "05 · GitHub MCP Proxy",
+        "badge": "CF Workers Free",
+        "desc_html": "Proxy OAuth 2.1 + PKCE cloisonné pour branches et PR bloquant les push directs sur <code>main</code>, fusions et suppressions."
+      },
+      {
+        "id": "sync-and-factory",
+        "checked": false,
+        "title": "06 · Recettes de synchro & Software Factory",
+        "badge": "Markdown + SKILL.md",
+        "desc_html": "Recettes Drive, Syncthing, iCloud et Obsidian + Working Copy ainsi que le skill portable <code>aiwa-build</code>."
+      }
+    ],
+    "commands_bar": "Vos commandes d'installation générées",
+    "tree_bar": "Arborescence résultante de l'espace",
+    "js_comments": {
+      "clone_header": "# 1. Cloner AIWA Core (MIT, Python 3.9+ stdlib pur, zéro dépendance externe)",
+      "tree_agents": "Règles partagées pour Claude, ChatGPT, Gemini, Antigravity",
+      "tree_inbox": "Captures texte & voix entrantes",
+      "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md",
+      "tree_archive": "Historique des snapshots & handoffs",
+      "tree_system": "Pointeur ACTIVE_PROJECT",
+      "mod_llm_router": "# Valider le pool LLM déclaratif (Ollama local $0 + abonnements)",
+      "mod_finops_registry": "# Auditer les tarifs IA sourcés & le TCO mensuel/annuel",
+      "mod_second_brain_wiki": "# Initialiser Second Brain Wiki & générer un extrait de contexte fail-closed",
+      "mod_telegram_inbox_worker": "# Tester & déployer le Worker Telegram texte/voix (Cloudflare Workers Free)",
+      "mod_github_mcp_proxy": "# Tester & déployer le proxy MCP GitHub OAuth 2.1 + PKCE (Cloudflare Workers Free)",
+      "mod_sync_and_factory": "# Empaqueter & vérifier le skill portable Software Factory aiwa-build"
+    }
+  },
+  "compare": {
+    "kicker": "Positionnement honnête",
+    "heading": "Quand AIWA est pertinent — et quand vous n'en avez pas besoin.",
+    "headers": [
+      "Approche",
+      "Où vit la mémoire",
+      "Changer de fournisseur IA",
+      "Audit & garde-fous",
+      "Idéal pour"
+    ],
+    "rows": [
+      {
+        "name": "Chats web des éditeurs",
+        "sub": "Claude / ChatGPT / Gemini",
+        "memory": "Silo cloud du fournisseur",
+        "switch_html": "Copier-coller manuel",
+        "audit": "Minimal",
+        "fit": "Questions ponctuelles et brainstorming rapide",
+        "highlight": false
+      },
+      {
+        "name": "Générateurs d'apps IA fermés",
+        "sub": "Lovable / SaaS propriétaire",
+        "memory": "Plateforme hébergée",
+        "switch_html": "Export &amp; réécriture",
+        "audit": "Contrôlé par la plateforme",
+        "fit": "Prototypes UI rapides et jetables",
+        "highlight": false
+      },
+      {
+        "name": "Frameworks d'agents",
+        "sub": "LangChain / CrewAI / etc.",
+        "memory": "BDD / runtime dédié",
+        "switch_html": "Réécriture par SDK",
+        "audit": "À bâtir soi-même",
+        "fit": "Services backend d'agents sur mesure",
+        "highlight": false
+      },
+      {
+        "name": "AIWA (MIT DIY)",
+        "sub": "",
+        "memory": "Vos fichiers Markdown + Git",
+        "switch_html": "Instantané (<code>aiwa-start</code>)",
+        "audit": "Intégré (PR, SHA, gitleaks)",
+        "fit": "Travail multi-projet durable sur plusieurs modèles & appareils",
+        "highlight": true
+      }
+    ]
+  },
+  "community": {
+    "kicker": "Communauté · Demandes · Feuille de route ouverte",
+    "heading": "Façonnez AIWA avec nous.",
+    "cta_discussions": "Ouvrir GitHub Discussions →",
+    "cards": [
+      {
+        "num": "01 / IDÉES & SHOW AND TELL",
+        "title": "GitHub Discussions",
+        "body_html": "Proposez de nouveaux modules Lego, votez pour la feuille de route, partagez votre setup LLM local ou posez des questions d'architecture en public.",
+        "link_text": "Rejoindre Discussions →",
+        "link_url": "https://github.com/lozhechkin/aiw/discussions"
+      },
+      {
+        "num": "02 / FONCTIONNALITÉS & BUGS",
+        "title": "GitHub Issues structurées",
+        "body_html": "Utilisez nos modèles YAML prêts à l'emploi pour signaler un bug, demander une commande CLI ou proposer une recette de synchro pour vos appareils.",
+        "link_text": "Ouvrir une Issue →",
+        "link_url": "https://github.com/lozhechkin/aiw/issues/new/choose"
+      },
+      {
+        "num": "03 / CHAT PAR THÈMES",
+        "title": "Communauté Telegram",
+        "body_html": "Groupe Telegram dédié par sujets (<em>Idées · Montrez votre stack · Aide installation · Releases</em>) pour échanger au quotidien en complément de GitHub.",
+        "link_text": "Lien bientôt ouvert · suivez Discussions →",
+        "link_url": "https://github.com/lozhechkin/aiw/discussions"
+      }
+    ],
+    "form": {
+      "aria_label": "Formulaire rapide d'idées et de retours",
+      "heading": "Proposer un souhait, une idée ou signaler un bug",
+      "kind_label": "Catégorie",
+      "options": {
+        "idea": "Idée / Souhait (Discussion)",
+        "feature": "Demande de fonctionnalité (Issue)",
+        "bug": "Rapport de bug (Issue)",
+        "question": "Question / Montrer ma stack"
+      },
+      "title_label": "Titre court",
+      "title_placeholder": "ex. Ajouter un preset de synchro Obsidian mobile ou un profil Ollama",
+      "body_label": "Détails (optionnel)",
+      "body_placeholder": "Décrivez votre flux de travail, votre matériel ou ce qui vous ferait gagner du temps...",
+      "note": "Zéro pistage · Zéro backend · Ouvre un formulaire prérempli sur GitHub sous votre contrôle.",
+      "submit": "Ouvrir prérempli sur GitHub →"
+    }
+  },
+  "footer": {
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> — Artificial Intelligence Workspace Assistant · Licence MIT · Sans lien avec le site commercial <code>aiwa.codes</code> ni l'électronique Aiwa.",
+    "core_repo": "Dépôt principal",
+    "site_source": "Sources du site",
+    "docs": "Docs",
+    "manifesto": "PR/FAQ"
+  }
+}

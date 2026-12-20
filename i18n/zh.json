@@ -1,0 +1,366 @@
+{
+  "meta": {
+    "code": "zh",
+    "label": "ZH",
+    "html_lang": "zh-Hans",
+    "hreflang": "zh-Hans",
+    "og_locale": "zh_CN",
+    "path": "/zh/",
+    "title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
+    "description": "免费开源（MIT）的 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 项目记忆，随时在 Claude、ChatGPT、Gemini 或本地 Ollama 间无缝切换。",
+    "og_title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
+    "og_description": "免费开源（MIT）的工作区 CLI 与 6 个模块：纯 Markdown + Git 记忆，本地 $0 Ollama 路由，无厂商锁定。",
+    "og_image_alt": "AIWA Open AI Workspace — 几何金色榅桲标志",
+    "twitter_title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
+    "twitter_description": "免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。纯 Markdown + Git 记忆与可插拔 LLM 引擎。",
+    "brand_aria": "AIWA — 开放式 AI 工作区",
+    "brand_sr": "AIWA",
+    "brand_tag": "MIT · DIY",
+    "fonts_extra": "&family=Noto+Sans+SC:wght@400;500;600;700"
+  },
+  "nav": {
+    "aria_label": "主导航",
+    "lang_aria_label": "语言",
+    "demos": "演示",
+    "lego": "乐高配置",
+    "community": "社区",
+    "docs": "文档",
+    "manifesto": "PR/FAQ",
+    "github": "GitHub",
+    "theme_dark": "Terminal [Dark]",
+    "theme_light": "Paper [Light]"
+  },
+  "ui": {
+    "copy": "复制",
+    "copied": "已复制",
+    "copy_fallback": "请选择文本",
+    "cc_on": "字幕: 开",
+    "cc_off": "字幕: 关",
+    "cc_title": "切换英文字幕"
+  },
+  "hero": {
+    "eyebrow": "Cydonia / 榅桲 · 开放式 AI 工作区 · 零外部依赖",
+    "h1_line1": "掌控你的 AI 记忆。",
+    "h1_line2": "随时切换任意模型。",
+    "lead_html": "<strong>AIWA</strong>（<em>Artificial Intelligence Workspace Assistant</em>）是一款免费、MIT 开源的 DIY 工具包，将你的项目上下文、决策、技能与可验证交接以纯 <strong>Markdown + Git</strong> 保存在本地。把 Claude、ChatGPT、Gemini、Antigravity 或 <code>$0</code> 本地 Ollama 节点当作可随时替换的引擎。",
+    "cta_demos": "观看 60 秒预告与演示",
+    "cta_lego": "搭建你的 AIWA 套件",
+    "cta_docs": "快速开始",
+    "meta_strip": [
+      "仅依赖 Python 3.9+ 标准库",
+      "49 条 CLI 命令",
+      "6 个可选 DIY 模块",
+      "零遥测 · 无厂商锁定"
+    ],
+    "term_aria": "60 秒快速上手终端",
+    "term_bar": "60 秒本地试跑 · 无需云端密钥",
+    "term_comment_1": "# 在对话 A 中结束一个阶段（例如 Claude / Antigravity）",
+    "term_comment_2": "# 在任意其他模型中从精确验证的状态无缝继续"
+  },
+  "demos": {
+    "kicker": "产品预告片与真实 CLI 录屏",
+    "heading": "看看 AIWA 如何实战运行。",
+    "download_short": "下载 9:16 竖屏短片 (MP4)",
+    "tablist_aria": "AIWA 视频演示",
+    "tabs": [
+      {
+        "id": "ident",
+        "num": "00 · 0:07",
+        "title": "动态 Logo 片头",
+        "sub": "终端光标 → /\\\\\\/\\//\\ → ASCII → 矢量榅桲"
+      },
+      {
+        "id": "trailer",
+        "num": "01 · 1:07",
+        "title": "产品预告片",
+        "sub": "为什么 Markdown + Git 胜过封闭聊天孤岛"
+      },
+      {
+        "id": "quickstart",
+        "num": "02 · 0:45",
+        "title": "实机 CLI：跨模型交接",
+        "sub": "真实 aiwa 1.0.0：setup → close → start → check"
+      },
+      {
+        "id": "router",
+        "num": "03 · 0:52",
+        "title": "实机模块：$0 Ollama 与 FinOps",
+        "sub": "本地路由、密钥 fail-closed 拦截、真实 TCO 审计"
+      }
+    ],
+    "panes": {
+      "ident": {
+        "caption_html": "<strong>00 · AIWA 动态 Logo 片头（1080p · 60fps · 立体声）</strong> — 闪烁的终端光标键入 <code>/\\\\\\/\\//\\</code>，扫描 ASCII 榅桲图案，并将 4 块模块化矢量拼块定格在暖色纸面上。",
+        "link_square": "1:1 方形 MP4",
+        "link_wide": "16:9 宽屏 MP4"
+      },
+      "trailer": {
+        "caption_html": "<strong>01 · AIWA 产品预告片（1080p，英文配音）</strong> — 自主掌握 AI 记忆，自由切换 Claude / ChatGPT / Gemini / Ollama，按需挑选乐高模块。",
+        "link_all": "全部格式与 VTT 字幕"
+      },
+      "quickstart": {
+        "caption_html": "<strong>02 · 60 秒快速开始与跨模型交接</strong> — 来自 <code>aiwa 1.0.0</code> 的原始输出：初始化工作区、在模型 A 中关闭阶段，并在模型 B 中干净接续。",
+        "link_guide": "阅读 CLI 指南"
+      },
+      "router": {
+        "caption_html": "<strong>03 · 动态 $0 本地 Ollama 路由与 FinOps TCO</strong> — 来自 <code>modules/llm-router</code> 与 <code>modules/finops-registry</code> 的原始输出：优先本地 Qwen3、自动跳过暂停中的笔记本、密钥 fail-closed 阻断。",
+        "link_modules": "配置模块"
+      }
+    }
+  },
+  "arch": {
+    "kicker": "范式转变",
+    "heading": "模型只是可替换的引擎，你的文件才是操作系统。",
+    "lanes": [
+      {
+        "title": "01 · 设备与输入端",
+        "is_core": false,
+        "items_html": [
+          "桌面 CLI / IDE（macOS、Linux、Windows）",
+          "移动端语音与状态卡片（iPhone / Android）",
+          "Telegram Inbox Worker（文本 + Whisper 语音）",
+          "Obsidian + Working Copy / Drive / Syncthing"
+        ]
+      },
+      {
+        "title": "02 · 你的本地优先规范库（AIWA）",
+        "is_core": true,
+        "items_html": [
+          "<strong>AGENTS.md</strong> — 跨助手可移植规则与会话指令",
+          "<strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — 精确项目状态",
+          "<strong>SKILL.md 技能包</strong> — SHA-256 校验的工作流",
+          "<strong>第二大脑 Wiki</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>",
+          "<strong>敏感级别</strong> — public / personal / confidential / secret"
+        ]
+      },
+      {
+        "title": "03 · 可插拔模型引擎",
+        "is_core": false,
+        "items_html": [
+          "Claude / Claude Code",
+          "ChatGPT / Codex CLI",
+          "Gemini / Antigravity（经由受限 MCP 代理）",
+          "<strong>$0 本地 Ollama</strong>（机密任务与快速通道）"
+        ]
+      }
+    ]
+  },
+  "why": {
+    "kicker": "八项核心原则",
+    "heading": "为解决日常真实痛点而生，而非追逐概念炒作。",
+    "cta_manifesto": "阅读完整 PR/FAQ →",
+    "cards": [
+      {
+        "num": "01 / 摆脱锁定",
+        "title": "无惧账号封禁",
+        "body_html": "即便某家厂商明天封停账号或削减配额，你的全部项目记忆依然完好地保存在纯 Markdown 与 Git 中。"
+      },
+      {
+        "num": "02 / 多智能体协同",
+        "title": "任务中途无缝换模型",
+        "body_html": "在一个助手中用 <code>aiwa-close</code> 结束阶段，再在另一个助手中用 <code>aiwa-start</code> 从精确校验的 SHA 与下一步指令继续。"
+      },
+      {
+        "num": "03 / FINOPS",
+        "title": "智能路由与 $0 本地推理",
+        "body_html": "将常规或机密任务路由至本地 Ollama 节点，内置 92% 配额熔断器与可审计的价格/TCO 登记表。"
+      },
+      {
+        "num": "04 / 多设备协同",
+        "title": "从桌面直达口袋",
+        "body_html": "通过 Google Drive、Syncthing、iCloud 或 Obsidian + Working Copy 同步文档，同时将 Git 仓库严格保留在同步目录之外。"
+      },
+      {
+        "num": "05 / 按需自治",
+        "title": "可选事件型 Worker",
+        "body_html": "零服务器即可起步。仅在真正需要时再接入 Cloudflare Telegram 收件箱、受限 GitHub MCP 代理或定时报告。"
+      },
+      {
+        "num": "06 / 软件工厂",
+        "title": "Software 3.0 工程纪律",
+        "body_html": "通过项目宪章、功能分支、测试、独立评审与上线前预览闸门，将零散灵感沉淀为长期可维护的代码库。"
+      },
+      {
+        "num": "07 / 安全审计",
+        "title": "默认开启防护栏",
+        "body_html": "只读诊断（<code>doctor --hints</code>）、<code>--dry-run</code> 预演、版本冲突保护、OpenSSH 签名发布与 <code>gitleaks</code> 密钥扫描。"
+      },
+      {
+        "num": "08 / 开源自由",
+        "title": "纯粹 MIT DIY 乐高",
+        "body_html": "无付费分级、无遥测上报、无强制更新。可只用纯标准库 CLI，也可按自身硬件自由拼装全部 6 个模块。"
+      }
+    ]
+  },
+  "lego": {
+    "kicker": "交互式 DIY 配置器",
+    "heading": "只拼装你真正需要的乐高模块。",
+    "group_aria": "可选 AIWA 模块",
+    "core": {
+      "title": "AIWA Core CLI 核心",
+      "badge": "必选 · Python 标准库",
+      "desc_html": "49 条命令：setup、doctor、start/close 交接、任务、状态卡片、技能包与静态部署预览闸门。"
+    },
+    "modules": [
+      {
+        "id": "llm-router",
+        "checked": true,
+        "title": "01 · 动态与本地 LLM 路由器",
+        "badge": "Python 标准库",
+        "desc_html": "在 $0 本地 Ollama 节点、预付 API 与 CLI 通道间多因素路由，内置敏感级别拦截与 92% 配额熔断。"
+      },
+      {
+        "id": "finops-registry",
+        "checked": false,
+        "title": "02 · FinOps 与价格登记表",
+        "badge": "Python 标准库",
+        "desc_html": "带官方出处引用的价格/限额校验器，以及按月/按年汇总的 AI TCO 计算器。"
+      },
+      {
+        "id": "second-brain-wiki",
+        "checked": true,
+        "title": "03 · 第二大脑 Wiki",
+        "badge": "Python 标准库",
+        "desc_html": "<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>，支持自动双向链接、规范检查以及面向智能体的 fail-closed 上下文切片。"
+      },
+      {
+        "id": "telegram-inbox-worker",
+        "checked": false,
+        "title": "04 · Telegram 收件箱 Worker",
+        "badge": "CF Workers 免费版",
+        "desc_html": "将文本、Whisper 语音笔记与转发任务直接收入 <code>00 Inbox</code>，并自动脱敏密钥。"
+      },
+      {
+        "id": "github-mcp-proxy",
+        "checked": false,
+        "title": "05 · GitHub MCP 代理",
+        "badge": "CF Workers 免费版",
+        "desc_html": "基于 OAuth 2.1 + PKCE 的受限分支/PR 代理，严格拦截直接推送 <code>main</code>、合并与删除操作。"
+      },
+      {
+        "id": "sync-and-factory",
+        "checked": false,
+        "title": "06 · 同步配方与软件工厂",
+        "badge": "Markdown + SKILL.md",
+        "desc_html": "涵盖 Drive、Syncthing、iCloud 与 Obsidian + Working Copy 的同步方案，附带可移植 <code>aiwa-build</code> 技能。"
+      }
+    ],
+    "commands_bar": "为你生成的安装命令",
+    "tree_bar": "生成的工作区目录结构",
+    "js_comments": {
+      "clone_header": "# 1. 克隆 AIWA Core（MIT，纯 Python 3.9+ 标准库，零外部依赖）",
+      "tree_agents": "Claude、ChatGPT、Gemini、Antigravity 共用规则",
+      "tree_inbox": "文本与语音收件箱",
+      "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md",
+      "tree_archive": "快照与交接历史",
+      "tree_system": "ACTIVE_PROJECT 当前项目指针",
+      "mod_llm_router": "# 校验声明式 LLM 资源池（$0 本地 Ollama + 订阅）",
+      "mod_finops_registry": "# 审计带出处的 AI 定价及月度/年度 TCO",
+      "mod_second_brain_wiki": "# 初始化第二大脑 Wiki 并生成 fail-closed 智能体上下文切片",
+      "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）",
+      "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）",
+      "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能"
+    }
+  },
+  "compare": {
+    "kicker": "坦诚定位",
+    "heading": "何时适合 AIWA — 以及何时你不需要它。",
+    "headers": [
+      "方案",
+      "记忆存放在哪",
+      "切换 AI 厂商",
+      "审计与护栏",
+      "最适合场景"
+    ],
+    "rows": [
+      {
+        "name": "厂商网页对话",
+        "sub": "Claude / ChatGPT / Gemini",
+        "memory": "厂商云端孤岛",
+        "switch_html": "手动复制粘贴",
+        "audit": "极少",
+        "fit": "一次性提问与快速头脑风暴",
+        "highlight": false
+      },
+      {
+        "name": "封闭式 AI 应用搭建平台",
+        "sub": "Lovable / 专有 SaaS",
+        "memory": "托管在平台内",
+        "switch_html": "导出后重写",
+        "audit": "由平台控制",
+        "fit": "快速一次性 UI 原型验证",
+        "highlight": false
+      },
+      {
+        "name": "智能体开发框架",
+        "sub": "LangChain / CrewAI 等",
+        "memory": "自建数据库 / 运行时",
+        "switch_html": "按 SDK 重写代码",
+        "audit": "需自行搭建",
+        "fit": "定制后端智能体服务",
+        "highlight": false
+      },
+      {
+        "name": "AIWA (MIT DIY)",
+        "sub": "",
+        "memory": "你自己的 Markdown + Git",
+        "switch_html": "即时切换（<code>aiwa-start</code>）",
+        "audit": "开箱内置（PR、SHA、gitleaks）",
+        "fit": "跨模型、跨设备的长期多项目协作",
+        "highlight": true
+      }
+    ]
+  },
+  "community": {
+    "kicker": "社区 · 功能建议 · 开放路线图",
+    "heading": "与我们一起塑造 AIWA。",
+    "cta_discussions": "打开 GitHub Discussions →",
+    "cards": [
+      {
+        "num": "01 / 想法与方案展示",
+        "title": "GitHub Discussions",
+        "body_html": "提议新的乐高模块、为路线图创意投票、分享你的本地 LLM 部署方案，或公开讨论架构问题。",
+        "link_text": "加入 Discussions →",
+        "link_url": "https://github.com/lozhechkin/aiw/discussions"
+      },
+      {
+        "num": "02 / 功能需求与缺陷",
+        "title": "结构化 GitHub Issues",
+        "body_html": "使用现成 YAML 模板反馈 Bug、提议新 CLI 命令，或分享适配你设备的同步方案。",
+        "link_text": "提交 Issue →",
+        "link_url": "https://github.com/lozhechkin/aiw/issues/new/choose"
+      },
+      {
+        "num": "03 / 分主题实时交流",
+        "title": "Telegram 社区",
+        "body_html": "专属分主题 Telegram 群组（<em>创意 · 秀出配置 · 安装答疑 · 版本发布</em>），与 GitHub 互补进行日常交流。",
+        "link_text": "群链接即将开放 · 关注 Discussions →",
+        "link_url": "https://github.com/lozhechkin/aiw/discussions"
+      }
+    ],
+    "form": {
+      "aria_label": "快速功能建议与反馈表单",
+      "heading": "留下你的心愿、想法或 Bug 反馈",
+      "kind_label": "类别",
+      "options": {
+        "idea": "想法 / 心愿（Discussion）",
+        "feature": "功能需求（Issue）",
+        "bug": "缺陷反馈（Issue）",
+        "question": "提问 / 分享我的配置"
+      },
+      "title_label": "简短标题",
+      "title_placeholder": "例如：增加 Obsidian 移动端同步预设或自定义 Ollama 配置",
+      "body_label": "详细说明（可选）",
+      "body_placeholder": "描述你的工作流、硬件环境，或什么功能能帮你省下时间...",
+      "note": "零追踪 · 零后端 · 直接打开预填好的 GitHub 表单，一切由你掌控。",
+      "submit": "在 GitHub 打开预填表单 →"
+    }
+  },
+  "footer": {
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> — Artificial Intelligence Workspace Assistant · MIT 许可证 · 与商业网站 <code>aiwa.codes</code> 及爱华电子无关联。",
+    "core_repo": "核心仓库",
+    "site_source": "站点源码",
+    "docs": "文档",
+    "manifesto": "PR/FAQ"
+  }
+}

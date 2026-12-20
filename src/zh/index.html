@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIWA — 掌控你的 AI 记忆，随时切换任意模型。</title>
+  <meta name="description" content="免费开源（MIT）的 DIY 工作区 CLI 与 6 个可组合模块。用纯 Markdown 与 Git 保存 AI 项目记忆，随时在 Claude、ChatGPT、Gemini 或本地 Ollama 间无缝切换。">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/zh/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="AIWA — 掌控你的 AI 记忆，随时切换任意模型。">
+  <meta property="og:description" content="免费开源（MIT）的工作区 CLI 与 6 个模块：纯 Markdown + Git 记忆，本地 $0 Ollama 路由，无厂商锁定。">
+  <meta property="og:url" content="https://aiwa.build/zh/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — 几何金色榅桲标志">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AIWA — 掌控你的 AI 记忆，随时切换任意模型。">
+  <meta name="twitter:description" content="免费 MIT 开源 DIY 工作区 CLI 与 6 个可组合模块。纯 Markdown + Git 记忆与可插拔 LLM 引擎。">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="AIWA — 开放式 AI 工作区">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">MIT · DIY</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#demos">演示</a>
+        <a href="#lego">乐高配置</a>
+        <a href="#community">社区</a>
+        <a href="/docs/">文档</a>
+        <a href="/manifesto/">PR/FAQ</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="语言">
+          <a href="/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/" aria-current="page" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Cydonia / 榅桲 · 开放式 AI 工作区 · 零外部依赖</div>
+          <h1>掌控你的 AI 记忆。<br>随时切换任意模型。</h1>
+          <p class="lead">
+            <strong>AIWA</strong>（<em>Artificial Intelligence Workspace Assistant</em>）是一款免费、MIT 开源的 DIY 工具包，将你的项目上下文、决策、技能与可验证交接以纯 <strong>Markdown + Git</strong> 保存在本地。把 Claude、ChatGPT、Gemini、Antigravity 或 <code>$0</code> 本地 Ollama 节点当作可随时替换的引擎。
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#demos">观看 60 秒预告与演示</a>
+            <a class="btn btn-secondary" href="#lego">搭建你的 AIWA 套件</a>
+            <a class="btn btn-secondary" href="/docs/">快速开始</a>
+          </div>
+          <div class="meta-strip">
+            <span>仅依赖 Python 3.9+ 标准库</span>
+            <span>49 条 CLI 命令</span>
+            <span>6 个可选 DIY 模块</span>
+            <span>零遥测 · 无厂商锁定</span>
+          </div>
+        </div>
+
+        <div class="term" aria-label="60 秒快速上手终端">
+          <div class="term-bar">
+            <span>60 秒本地试跑 · 无需云端密钥</span>
+            <button class="copy-btn" type="button" data-copy-target="hero-code">复制</button>
+          </div>
+          <pre id="hero-code"><span class="c-prompt">$</span> git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+<span class="c-prompt">$</span> python3 aiworkspace.py setup ~/AIWorkspace demo
+<span class="c-ok">Workspace created: ~/AIWorkspace</span>
+<span class="c-ok">Project created: ~/AIWorkspace/10 Projects/demo</span>
+
+<span class="c-dim"># 在对话 A 中结束一个阶段（例如 Claude / Antigravity）</span>
+<span class="c-prompt">$</span> python3 aiworkspace.py close ~/AIWorkspace demo \
+  --task "Draft architecture" --task-owner "me" --task-status "Done" \
+  --result "Spec verified" --evidence "10 Projects/demo/TASKS.md" \
+  --next-action "Review in Chat B (ChatGPT or local Ollama)"
+
+<span class="c-dim"># 在任意其他模型中从精确验证的状态无缝继续</span>
+<span class="c-prompt">$</span> python3 aiworkspace.py start ~/AIWorkspace demo
+<span class="c-ok">HANDOFF verified · ready for next model</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video & Live CLI Demos -->
+    <section id="demos" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">产品预告片与真实 CLI 录屏</div>
+            <h2>看看 AIWA 如何实战运行。</h2>
+          </div>
+          <div class="demo-actions">
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-9x16.mp4" target="_blank" rel="noopener">下载 9:16 竖屏短片 (MP4)</a>
+          </div>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="AIWA 视频演示">
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="ident">
+            <span class="demo-tab-num">00 · 0:07</span>
+            <span class="demo-tab-title">动态 Logo 片头</span>
+            <span class="demo-tab-sub">终端光标 → /\\\/\//\ → ASCII → 矢量榅桲</span>
+          </button>
+          <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo-tab="trailer">
+            <span class="demo-tab-num">01 · 1:07</span>
+            <span class="demo-tab-title">产品预告片</span>
+            <span class="demo-tab-sub">为什么 Markdown + Git 胜过封闭聊天孤岛</span>
+          </button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="quickstart">
+            <span class="demo-tab-num">02 · 0:45</span>
+            <span class="demo-tab-title">实机 CLI：跨模型交接</span>
+            <span class="demo-tab-sub">真实 aiwa 1.0.0：setup → close → start → check</span>
+          </button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="router">
+            <span class="demo-tab-num">03 · 0:52</span>
+            <span class="demo-tab-title">实机模块：$0 Ollama 与 FinOps</span>
+            <span class="demo-tab-sub">本地路由、密钥 fail-closed 拦截、真实 TCO 审计</span>
+          </button>
+        </div>
+
+        <div class="demo-stage">
+          <div class="demo-pane" data-demo-pane="ident" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/00-logo-ident-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-16x9.mp4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/00-logo-ident-16x9.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>00 · AIWA 动态 Logo 片头（1080p · 60fps · 立体声）</strong> — 闪烁的终端光标键入 <code>/\\\/\//\</code>，扫描 ASCII 榅桲图案，并将 4 块模块化矢量拼块定格在暖色纸面上。</span>
+              <div class="video-meta-actions">
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-1x1.mp4" target="_blank" rel="noopener">1:1 方形 MP4</a>
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-16x9.mp4" target="_blank" rel="noopener">16:9 宽屏 MP4</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane is-active" data-demo-pane="trailer">
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>01 · AIWA 产品预告片（1080p，英文配音）</strong> — 自主掌握 AI 记忆，自由切换 Claude / ChatGPT / Gemini / Ollama，按需挑选乐高模块。</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="切换英文字幕">字幕: 开</button>
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/tag/media-v1" target="_blank" rel="noopener">全部格式与 VTT 字幕</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-demo-pane="quickstart" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/02-quickstart-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>02 · 60 秒快速开始与跨模型交接</strong> — 来自 <code>aiwa 1.0.0</code> 的原始输出：初始化工作区、在模型 A 中关闭阶段，并在模型 B 中干净接续。</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="切换英文字幕">字幕: 开</button>
+                <a href="/docs/">阅读 CLI 指南</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-demo-pane="router" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/03-llm-router-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>03 · 动态 $0 本地 Ollama 路由与 FinOps TCO</strong> — 来自 <code>modules/llm-router</code> 与 <code>modules/finops-registry</code> 的原始输出：优先本地 Qwen3、自动跳过暂停中的笔记本、密钥 fail-closed 阻断。</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="切换英文字幕">字幕: 开</button>
+                <a href="#lego">配置模块</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">范式转变</div>
+            <h2>模型只是可替换的引擎，你的文件才是操作系统。</h2>
+          </div>
+        </div>
+        <div class="arch-box">
+          <div class="arch-lanes">
+            <div class="arch-col">
+              <h3>01 · 设备与输入端</h3>
+              <ul class="arch-list">
+                <li>桌面 CLI / IDE（macOS、Linux、Windows）</li>
+                <li>移动端语音与状态卡片（iPhone / Android）</li>
+                <li>Telegram Inbox Worker（文本 + Whisper 语音）</li>
+                <li>Obsidian + Working Copy / Drive / Syncthing</li>
+              </ul>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">⇄</div>
+            <div class="arch-col arch-col-core">
+              <h3>02 · 你的本地优先规范库（AIWA）</h3>
+              <ul class="arch-list">
+                <li><strong>AGENTS.md</strong> — 跨助手可移植规则与会话指令</li>
+                <li><strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — 精确项目状态</li>
+                <li><strong>SKILL.md 技能包</strong> — SHA-256 校验的工作流</li>
+                <li><strong>第二大脑 Wiki</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code></li>
+                <li><strong>敏感级别</strong> — public / personal / confidential / secret</li>
+              </ul>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">⇄</div>
+            <div class="arch-col">
+              <h3>03 · 可插拔模型引擎</h3>
+              <ul class="arch-list">
+                <li>Claude / Claude Code</li>
+                <li>ChatGPT / Codex CLI</li>
+                <li>Gemini / Antigravity（经由受限 MCP 代理）</li>
+                <li><strong>$0 本地 Ollama</strong>（机密任务与快速通道）</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Pains -> 8 Solutions -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">八项核心原则</div>
+            <h2>为解决日常真实痛点而生，而非追逐概念炒作。</h2>
+          </div>
+          <a class="btn btn-secondary" href="/manifesto/">阅读完整 PR/FAQ →</a>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-num">01 / 摆脱锁定</div>
+            <h3>无惧账号封禁</h3>
+            <p>即便某家厂商明天封停账号或削减配额，你的全部项目记忆依然完好地保存在纯 Markdown 与 Git 中。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">02 / 多智能体协同</div>
+            <h3>任务中途无缝换模型</h3>
+            <p>在一个助手中用 <code>aiwa-close</code> 结束阶段，再在另一个助手中用 <code>aiwa-start</code> 从精确校验的 SHA 与下一步指令继续。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">03 / FINOPS</div>
+            <h3>智能路由与 $0 本地推理</h3>
+            <p>将常规或机密任务路由至本地 Ollama 节点，内置 92% 配额熔断器与可审计的价格/TCO 登记表。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">04 / 多设备协同</div>
+            <h3>从桌面直达口袋</h3>
+            <p>通过 Google Drive、Syncthing、iCloud 或 Obsidian + Working Copy 同步文档，同时将 Git 仓库严格保留在同步目录之外。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">05 / 按需自治</div>
+            <h3>可选事件型 Worker</h3>
+            <p>零服务器即可起步。仅在真正需要时再接入 Cloudflare Telegram 收件箱、受限 GitHub MCP 代理或定时报告。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">06 / 软件工厂</div>
+            <h3>Software 3.0 工程纪律</h3>
+            <p>通过项目宪章、功能分支、测试、独立评审与上线前预览闸门，将零散灵感沉淀为长期可维护的代码库。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">07 / 安全审计</div>
+            <h3>默认开启防护栏</h3>
+            <p>只读诊断（<code>doctor --hints</code>）、<code>--dry-run</code> 预演、版本冲突保护、OpenSSH 签名发布与 <code>gitleaks</code> 密钥扫描。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">08 / 开源自由</div>
+            <h3>纯粹 MIT DIY 乐高</h3>
+            <p>无付费分级、无遥测上报、无强制更新。可只用纯标准库 CLI，也可按自身硬件自由拼装全部 6 个模块。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lego Configurator -->
+    <section class="section" id="lego">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">交互式 DIY 配置器</div>
+            <h2>只拼装你真正需要的乐高模块。</h2>
+          </div>
+        </div>
+        <div class="lego-grid">
+          <div class="lego-list" role="group" aria-label="可选 AIWA 模块">
+            <label class="lego-item">
+              <input type="checkbox" checked disabled>
+              <div class="lego-meta">
+                <div class="lego-title"><span>AIWA Core CLI 核心</span><span class="lego-badge">必选 · Python 标准库</span></div>
+                <div class="lego-desc">49 条命令：setup、doctor、start/close 交接、任务、状态卡片、技能包与静态部署预览闸门。</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="llm-router" checked>
+              <div class="lego-meta">
+                <div class="lego-title"><span>01 · 动态与本地 LLM 路由器</span><span class="lego-badge">Python 标准库</span></div>
+                <div class="lego-desc">在 $0 本地 Ollama 节点、预付 API 与 CLI 通道间多因素路由，内置敏感级别拦截与 92% 配额熔断。</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="finops-registry">
+              <div class="lego-meta">
+                <div class="lego-title"><span>02 · FinOps 与价格登记表</span><span class="lego-badge">Python 标准库</span></div>
+                <div class="lego-desc">带官方出处引用的价格/限额校验器，以及按月/按年汇总的 AI TCO 计算器。</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="second-brain-wiki" checked>
+              <div class="lego-meta">
+                <div class="lego-title"><span>03 · 第二大脑 Wiki</span><span class="lego-badge">Python 标准库</span></div>
+                <div class="lego-desc"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>，支持自动双向链接、规范检查以及面向智能体的 fail-closed 上下文切片。</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="telegram-inbox-worker">
+              <div class="lego-meta">
+                <div class="lego-title"><span>04 · Telegram 收件箱 Worker</span><span class="lego-badge">CF Workers 免费版</span></div>
+                <div class="lego-desc">将文本、Whisper 语音笔记与转发任务直接收入 <code>00 Inbox</code>，并自动脱敏密钥。</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="github-mcp-proxy">
+              <div class="lego-meta">
+                <div class="lego-title"><span>05 · GitHub MCP 代理</span><span class="lego-badge">CF Workers 免费版</span></div>
+                <div class="lego-desc">基于 OAuth 2.1 + PKCE 的受限分支/PR 代理，严格拦截直接推送 <code>main</code>、合并与删除操作。</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="sync-and-factory">
+              <div class="lego-meta">
+                <div class="lego-title"><span>06 · 同步配方与软件工厂</span><span class="lego-badge">Markdown + SKILL.md</span></div>
+                <div class="lego-desc">涵盖 Drive、Syncthing、iCloud 与 Obsidian + Working Copy 的同步方案，附带可移植 <code>aiwa-build</code> 技能。</div>
+              </div>
+            </label>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="term">
+              <div class="term-bar">
+                <span>为你生成的安装命令</span>
+                <button class="copy-btn" type="button" data-copy-target="lego-commands">复制</button>
+              </div>
+              <pre id="lego-commands"></pre>
+            </div>
+            <div class="term">
+              <div class="term-bar">
+                <span>生成的工作区目录结构</span>
+              </div>
+              <pre id="lego-tree"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Comparison -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">坦诚定位</div>
+            <h2>何时适合 AIWA — 以及何时你不需要它。</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方案</th>
+                <th>记忆存放在哪</th>
+                <th>切换 AI 厂商</th>
+                <th>审计与护栏</th>
+                <th>最适合场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>厂商网页对话</strong><br><span style="color:var(--ink-muted)">Claude / ChatGPT / Gemini</span></td>
+                <td>厂商云端孤岛</td>
+                <td>手动复制粘贴</td>
+                <td>极少</td>
+                <td>一次性提问与快速头脑风暴</td>
+              </tr>
+              <tr>
+                <td><strong>封闭式 AI 应用搭建平台</strong><br><span style="color:var(--ink-muted)">Lovable / 专有 SaaS</span></td>
+                <td>托管在平台内</td>
+                <td>导出后重写</td>
+                <td>由平台控制</td>
+                <td>快速一次性 UI 原型验证</td>
+              </tr>
+              <tr>
+                <td><strong>智能体开发框架</strong><br><span style="color:var(--ink-muted)">LangChain / CrewAI 等</span></td>
+                <td>自建数据库 / 运行时</td>
+                <td>按 SDK 重写代码</td>
+                <td>需自行搭建</td>
+                <td>定制后端智能体服务</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA (MIT DIY)</strong></td>
+                <td><strong>你自己的 Markdown + Git</strong></td>
+                <td><strong>即时切换（<code>aiwa-start</code>）</strong></td>
+                <td><strong>开箱内置（PR、SHA、gitleaks）</strong></td>
+                <td><strong>跨模型、跨设备的长期多项目协作</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community, Ideas & Feedback -->
+    <section class="section" id="community">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">社区 · 功能建议 · 开放路线图</div>
+            <h2>与我们一起塑造 AIWA。</h2>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">打开 GitHub Discussions →</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">01 / 想法与方案展示</div>
+            <h3>GitHub Discussions</h3>
+            <p>提议新的乐高模块、为路线图创意投票、分享你的本地 LLM 部署方案，或公开讨论架构问题。</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">加入 Discussions →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">02 / 功能需求与缺陷</div>
+            <h3>结构化 GitHub Issues</h3>
+            <p>使用现成 YAML 模板反馈 Bug、提议新 CLI 命令，或分享适配你设备的同步方案。</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/issues/new/choose" target="_blank" rel="noopener">提交 Issue →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">03 / 分主题实时交流</div>
+            <h3>Telegram 社区</h3>
+            <p>专属分主题 Telegram 群组（<em>创意 · 秀出配置 · 安装答疑 · 版本发布</em>），与 GitHub 互补进行日常交流。</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">群链接即将开放 · 关注 Discussions →</a>
+            </div>
+          </article>
+        </div>
+
+        <form id="idea-form" class="feedback-box" aria-label="快速功能建议与反馈表单">
+          <h3>留下你的心愿、想法或 Bug 反馈</h3>
+          <div class="feedback-grid">
+            <div class="feedback-field">
+              <label for="idea-kind">类别</label>
+              <select id="idea-kind">
+                <option value="idea">想法 / 心愿（Discussion）</option>
+                <option value="feature">功能需求（Issue）</option>
+                <option value="bug">缺陷反馈（Issue）</option>
+                <option value="question">提问 / 分享我的配置</option>
+              </select>
+            </div>
+            <div class="feedback-field">
+              <label for="idea-title">简短标题</label>
+              <input id="idea-title" type="text" placeholder="例如：增加 Obsidian 移动端同步预设或自定义 Ollama 配置" required>
+            </div>
+          </div>
+          <div class="feedback-field">
+            <label for="idea-body">详细说明（可选）</label>
+            <textarea id="idea-body" placeholder="描述你的工作流、硬件环境，或什么功能能帮你省下时间..."></textarea>
+          </div>
+          <div class="feedback-actions">
+            <span class="feedback-note">零追踪 · 零后端 · 直接打开预填好的 GitHub 表单，一切由你掌控。</span>
+            <button class="btn btn-primary" type="submit">在 GitHub 打开预填表单 →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · MIT 许可证 · 与商业网站 <code>aiwa.codes</code> 及爱华电子无关联。
+      </div>
+      <div class="nav">
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
+        <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">站点源码</a>
+        <a href="/docs/">文档</a>
+        <a href="/manifesto/">PR/FAQ</a>
+      </div>
+    </div>
+  </footer>
+  <script id="aiwa-i18n-lego" type="application/json">{"clone_header": "# 1. 克隆 AIWA Core（MIT，纯 Python 3.9+ 标准库，零外部依赖）", "mod_finops_registry": "# 审计带出处的 AI 定价及月度/年度 TCO", "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）", "mod_llm_router": "# 校验声明式 LLM 资源池（$0 本地 Ollama + 订阅）", "mod_second_brain_wiki": "# 初始化第二大脑 Wiki 并生成 fail-closed 智能体上下文切片", "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能", "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）", "tree_agents": "Claude、ChatGPT、Gemini、Antigravity 共用规则", "tree_archive": "快照与交接历史", "tree_inbox": "文本与语音收件箱", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "ACTIVE_PROJECT 当前项目指针"}</script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

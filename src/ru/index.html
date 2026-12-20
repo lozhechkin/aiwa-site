@@ -3,34 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIWA (Айва) — Открытая персональная AI OS из кубиков Lego</title>
-  <meta name="description" content="Бесплатный open-source конструктор (MIT) для работы с Claude, ChatGPT, Gemini и локальными LLM без vendor lock-in. Вся память в Markdown и Git.">
+  <title>AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.</title>
+  <meta name="description" content="Бесплатный open-source CLI и 6 модулей под лицензией MIT. Храните память AI-проектов в Markdown и Git и переключайтесь между Claude, ChatGPT, Gemini и локальным Ollama на лету.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/ru/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/">
   <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
   <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AIWA">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.">
-  <meta property="og:description" content="Бесплатный open-source конструктор (MIT): Markdown + Git память, 6 модулей, локальный Ollama за $0 и защита от блокировок аккаунтов.">
+  <meta property="og:description" content="Бесплатный open-source конструктор (MIT): Markdown + Git память, 6 DIY-модулей, локальный Ollama за $0 и защита от блокировок аккаунтов.">
   <meta property="og:url" content="https://aiwa.build/ru/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — геометрический логотип золотой айвы">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.">
-  <meta name="twitter:description" content="Бесплатный open-source конструктор (MIT) для Claude, ChatGPT, Gemini и локальных моделей без vendor lock-in.">
+  <meta name="twitter:description" content="Бесплатный open-source CLI и 6 модулей (MIT). Память в Markdown + Git и сменные LLM-движки.">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
-<body>
+<body data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="AIWA (Айва) — Open AI Workspace">
+      <a class="brand" href="/ru/" aria-label="AIWA (Айва) — Открытое AI-пространство">
         <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
         <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
         <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
@@ -47,65 +60,458 @@
         <span class="sr-only">AIWA · АЙВА</span>
         <span class="brand-tag">АЙВА · MIT</span>
       </a>
-      <nav class="nav" aria-label="Навигация">
-        <a href="/#demos">Видео</a>
-        <a href="/#lego">Конструктор</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#demos">Демо</a>
+        <a href="#lego">Конструктор</a>
         <a href="#community">Сообщество</a>
         <a href="/docs/">Docs</a>
         <a href="/manifesto/">PR/FAQ</a>
-        <a href="/ru/" aria-current="page">RU</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
-        <button id="theme-toggle" class="theme-btn" type="button">Terminal [Dark]</button>
+        <span class="lang-switch" role="group" aria-label="Язык">
+          <a href="/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/" aria-current="page" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="section">
-      <div class="wrap prose">
-        <div class="eyebrow">Artificial Intelligence Workspace Assistant · Cydonia / Айва</div>
-        <h1>Память — ваша.<br>Нейросети — сменные двигатели.</h1>
-        <p class="lead">
-          <strong>Айва (AIWA)</strong> — бесплатный open-source инструмент под лицензией MIT для пауэр-юзеров, разработчиков, фаундеров и авторов. Вся память проектов, решения, задачи, навыки и проверенные handoff лежат в обычном <strong>Markdown и Git</strong> у вас на диске, а Claude, ChatGPT, Gemini, Antigravity или локальная модель Ollama подключаются как съёмные модули.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="/#demos">Смотреть трейлер и CLI-демо</a>
-          <a class="btn btn-secondary" href="/#lego">Собрать свой набор Lego</a>
-          <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Код на GitHub</a>
-        </div>
-
-        <h2>8 задач, которые решает Айва</h2>
-        <ol>
-          <li><strong>Защита от банов и vendor lock-in:</strong> блокировка аккаунта любого провайдера больше не уничтожает ваш контекст — переезд занимает 5 минут.</li>
-          <li><strong>Непрерывная мультиагентность:</strong> начали задачу в Claude, закрыли шаг командой <code>aiwa-close</code> (или голосом «Айва, закрыть») и продолжили в ChatGPT/Gemini с того же SHA командой <code>aiwa-start</code>.</li>
-          <li><strong>FinOps и $0 локальные модели:</strong> динамический роутер <code>modules/llm-router/</code> отправляет рутину и <code>confidential</code> на локальный Ollama, страхует квоты предохранителем 92% и не проксирует чужие OAuth-токены.</li>
-          <li><strong>Работа с нескольких устройств:</strong> десктоп, телефон (Telegram-бот, статусные карточки, голос), Google Drive, Syncthing, iCloud или Obsidian + Working Copy.</li>
-          <li><strong>Опциональная автономность:</strong> начните без серверов; подключайте Cloudflare Workers (Telegram Inbox, scoped GitHub MCP Proxy) и плановые отчёты только по мере необходимости.</li>
-          <li><strong>AI Software Factory:</strong> дисциплина «Конституция проекта → ветка → PR → тесты → критик → preview-проверка → prod» через навык <code>aiwa-build</code>.</li>
-          <li><strong>Прозрачность и аудит:</strong> <code>doctor --hints</code>, <code>--dry-run</code>, классы чувствительности, OpenSSH-подписи релизов и автоматический <code>gitleaks</code>.</li>
-          <li><strong>Честный Open Source (MIT):</strong> ноль телеметрии, ноль внешних зависимостей Python в ядре, 6 независимых DIY-модулей.</li>
-        </ol>
-
-        <h2>Старт за 60 секунд</h2>
-        <div class="term">
-          <div class="term-bar">
-            <span>Только Python 3.9+ и Git</span>
-            <button class="copy-btn" type="button" data-copy-target="ru-start">Copy</button>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Cydonia / Айва · Открытое AI-пространство · Ноль зависимостей</div>
+          <h1>Память — ваша.<br>Нейросети — сменные двигатели.</h1>
+          <p class="lead">
+            <strong>Айва (AIWA)</strong> (<em>Artificial Intelligence Workspace Assistant</em>) — бесплатный open-source конструктор под лицензией MIT, который хранит контекст проектов, решения, навыки и проверенные handoff в обычном <strong>Markdown + Git</strong>. Подключайте Claude, ChatGPT, Gemini, Antigravity или локальный Ollama за <code>$0</code> как взаимозаменяемые движки.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#demos">Смотреть трейлер и демо</a>
+            <a class="btn btn-secondary" href="#lego">Собрать свой стек AIWA</a>
+            <a class="btn btn-secondary" href="/docs/">Быстрый старт</a>
           </div>
-          <pre id="ru-start">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py setup ~/AIWorkspace demo
-python3 aiworkspace.py check ~/AIWorkspace</pre>
+          <div class="meta-strip">
+            <span>Только Python 3.9+ stdlib</span>
+            <span>49 CLI-команд</span>
+            <span>6 опциональных DIY-модулей</span>
+            <span>Ноль телеметрии · Без вендора</span>
+          </div>
         </div>
 
-        <h2 id="community" style="margin-top:44px;">Сообщество, идеи и обратная связь</h2>
-        <p>
-          Айва развивается открыто. Оставляйте пожелания, предлагайте новые модули Lego и делитесь своими сборками в <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">GitHub Discussions</a> или через <a href="https://github.com/lozhechkin/aiw/issues/new/choose" target="_blank" rel="noopener">GitHub Issues</a>. Также готовим публичную Telegram-группу с топиками (<em>Идеи · Свои сборки · Установка · Релизы</em>) — ссылка появится здесь и в Discussions сразу после открытия.
-        </p>
+        <div class="term" aria-label="Терминал быстрого старта за 60 секунд">
+          <div class="term-bar">
+            <span>Локальный пилот за 60 секунд · облачные ключи не нужны</span>
+            <button class="copy-btn" type="button" data-copy-target="hero-code">Копировать</button>
+          </div>
+          <pre id="hero-code"><span class="c-prompt">$</span> git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+<span class="c-prompt">$</span> python3 aiworkspace.py setup ~/AIWorkspace demo
+<span class="c-ok">Workspace created: ~/AIWorkspace</span>
+<span class="c-ok">Project created: ~/AIWorkspace/10 Projects/demo</span>
+
+<span class="c-dim"># Закройте шаг в Чате A (например, Claude / Antigravity)</span>
+<span class="c-prompt">$</span> python3 aiworkspace.py close ~/AIWorkspace demo \
+  --task "Draft architecture" --task-owner "me" --task-status "Done" \
+  --result "Spec verified" --evidence "10 Projects/demo/TASKS.md" \
+  --next-action "Review in Chat B (ChatGPT or local Ollama)"
+
+<span class="c-dim"># Продолжите с того же проверенного состояния в любой другой модели</span>
+<span class="c-prompt">$</span> python3 aiworkspace.py start ~/AIWorkspace demo
+<span class="c-ok">HANDOFF verified · ready for next model</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video & Live CLI Demos -->
+    <section id="demos" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Трейлер продукта и живые CLI-демо</div>
+            <h2>Посмотрите Айву в деле.</h2>
+          </div>
+          <div class="demo-actions">
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-9x16.mp4" target="_blank" rel="noopener">Скачать Short 9:16 (MP4)</a>
+          </div>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="Видеодемонстрации AIWA">
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="ident">
+            <span class="demo-tab-num">00 · 0:07</span>
+            <span class="demo-tab-title">Анимация логотипа</span>
+            <span class="demo-tab-sub">Курсор терминала → /\\\/\//\ → ASCII → векторная айва</span>
+          </button>
+          <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo-tab="trailer">
+            <span class="demo-tab-num">01 · 1:07</span>
+            <span class="demo-tab-title">Трейлер продукта</span>
+            <span class="demo-tab-sub">Почему Markdown + Git сильнее закрытых чатов</span>
+          </button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="quickstart">
+            <span class="demo-tab-num">02 · 0:45</span>
+            <span class="demo-tab-title">Живой CLI: передача между моделями</span>
+            <span class="demo-tab-sub">Настоящий aiwa 1.0.0: setup → close → start → check</span>
+          </button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="router">
+            <span class="demo-tab-num">03 · 0:52</span>
+            <span class="demo-tab-title">Живой модуль: $0 Ollama и FinOps</span>
+            <span class="demo-tab-sub">Локальный роутинг, защита секретов и реальный аудит TCO</span>
+          </button>
+        </div>
+
+        <div class="demo-stage">
+          <div class="demo-pane" data-demo-pane="ident" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/00-logo-ident-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-16x9.mp4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/00-logo-ident-16x9.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>00 · Анимация логотипа AIWA (1080p · 60fps · стереозвук)</strong> — Мигающий курсор набирает <code>/\\\/\//\</code>, сканирует ASCII-айву и собирает 4 модульных векторных блока на тёплой бумаге.</span>
+              <div class="video-meta-actions">
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-1x1.mp4" target="_blank" rel="noopener">Квадрат 1:1 MP4</a>
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-16x9.mp4" target="_blank" rel="noopener">Широкий 16:9 MP4</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane is-active" data-demo-pane="trailer">
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>01 · Трейлер продукта AIWA (1080p, озвучка EN)</strong> — Владейте памятью сами, меняйте Claude / ChatGPT / Gemini / Ollama и берите только нужные кубики Lego.</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Переключить английские субтитры">CC: ВКЛ</button>
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/tag/media-v1" target="_blank" rel="noopener">Все форматы и VTT</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-demo-pane="quickstart" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/02-quickstart-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>02 · Быстрый старт за 60 секунд и кросс-модельный handoff</strong> — Реальный вывод <code>aiwa 1.0.0</code>: инициализация пространства, закрытие шага в Модели A и чистое продолжение в Модели B.</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Переключить английские субтитры">CC: ВКЛ</button>
+                <a href="/docs/">Открыть CLI-гайд</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-demo-pane="router" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/03-llm-router-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span><strong>03 · Динамический роутер $0 Ollama и FinOps TCO</strong> — Реальный вывод <code>modules/llm-router</code> и <code>modules/finops-registry</code>: сначала локальный Qwen3, пропуск паузы на ноутбуке, fail-closed для секретов.</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Переключить английские субтитры">CC: ВКЛ</button>
+                <a href="#lego">Настроить модули</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Смена парадигмы</div>
+            <h2>Модели — сменные двигатели. Ваши файлы — операционная система.</h2>
+          </div>
+        </div>
+        <div class="arch-box">
+          <div class="arch-lanes">
+            <div class="arch-col">
+              <h3>01 · Устройства и входы</h3>
+              <ul class="arch-list">
+                <li>Десктопный CLI / IDE (macOS, Linux, Windows)</li>
+                <li>Голос с телефона и статусные карточки (iPhone / Android)</li>
+                <li>Telegram Inbox Worker (текст + голосовые Whisper)</li>
+                <li>Obsidian + Working Copy / Drive / Syncthing</li>
+              </ul>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">⇄</div>
+            <div class="arch-col arch-col-core">
+              <h3>02 · Ваш локальный канон (AIWA)</h3>
+              <ul class="arch-list">
+                <li><strong>AGENTS.md</strong> — переносимые правила и команды сессии</li>
+                <li><strong>PROJECT.md / TASKS.md / HANDOFF.md</strong> — точное состояние</li>
+                <li><strong>Пакеты SKILL.md</strong> — проверенные по SHA-256 навыки</li>
+                <li><strong>Вики «Второй мозг»</strong> — <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code></li>
+                <li><strong>Классы чувствительности</strong> — public / personal / confidential / secret</li>
+              </ul>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">⇄</div>
+            <div class="arch-col">
+              <h3>03 · Сменные движки</h3>
+              <ul class="arch-list">
+                <li>Claude / Claude Code</li>
+                <li>ChatGPT / Codex CLI</li>
+                <li>Gemini / Antigravity (через ограниченный MCP-прокси)</li>
+                <li><strong>Локальный Ollama за $0</strong> (конфиденциальные и быстрые задачи)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Pains -> 8 Solutions -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Восемь принципов</div>
+            <h2>Создано против реального ежедневного трения, а не ради хайпа.</h2>
+          </div>
+          <a class="btn btn-secondary" href="/manifesto/">Читать полный PR/FAQ →</a>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-num">01 / АНТИ-ЛОК-ИН</div>
+            <h3>Переживёт бан аккаунта</h3>
+            <p>Если завтра провайдер заблокирует аккаунт или урежет квоты, вся память ваших проектов останется в целости в обычном Markdown и Git.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">02 / МУЛЬТИАГЕНТНОСТЬ</div>
+            <h3>Смена модели посреди задачи</h3>
+            <p>Закройте шаг командой <code>aiwa-close</code> в одном ассистенте и продолжите с точного проверенного SHA и следующего действия через <code>aiwa-start</code> в другом.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">03 / FINOPS</div>
+            <h3>Умный роутинг и $0 локально</h3>
+            <p>Направляйте рутину и конфиденциальные задачи на локальные узлы Ollama с предохранителем квот на 92% и проверяемым реестром цен и TCO.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">04 / МУЛЬТИДЕВАЙС</div>
+            <h3>От десктопа до кармана</h3>
+            <p>Синхронизируйтесь через Google Drive, Syncthing, iCloud или Obsidian + Working Copy, оставляя Git-клоны строго вне облачных папок.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">05 / АВТОНОМНОСТЬ</div>
+            <h3>Опциональные воркеры</h3>
+            <p>Начните вообще без серверов. Подключайте Telegram Inbox на Cloudflare, ограниченный GitHub MCP-прокси или плановые отчёты только по мере нужды.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">06 / ФАБРИКА</div>
+            <h3>Дисциплина Software 3.0</h3>
+            <p>Превращайте черновые идеи в долгоживущие репозитории через конституцию проекта, ветки, тесты, независимое ревью и preview перед продом.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">07 / АУДИТ</div>
+            <h3>Защитные барьеры по умолчанию</h3>
+            <p>Диагностика только на чтение (<code>doctor --hints</code>), превью <code>--dry-run</code>, защита ревизий, OpenSSH-подписи релизов и скан секретов <code>gitleaks</code>.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">08 / OPEN SOURCE</div>
+            <h3>Честный DIY Lego под MIT</h3>
+            <p>Ноль платных тарифов, ноль телеметрии, ноль навязанных обновлений. Берите один stdlib CLI или соберите все 6 модулей под своё железо.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lego Configurator -->
+    <section class="section" id="lego">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Интерактивный DIY-конструктор</div>
+            <h2>Соберите только те кубики Lego, которые вам нужны.</h2>
+          </div>
+        </div>
+        <div class="lego-grid">
+          <div class="lego-list" role="group" aria-label="Опциональные модули AIWA">
+            <label class="lego-item">
+              <input type="checkbox" checked disabled>
+              <div class="lego-meta">
+                <div class="lego-title"><span>Ядро AIWA Core CLI</span><span class="lego-badge">Обязательно · Python stdlib</span></div>
+                <div class="lego-desc">49 команд: setup, doctor, start/close handoff, задачи, статусные карточки, пакеты навыков и шлюз статических деплоев.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="llm-router" checked>
+              <div class="lego-meta">
+                <div class="lego-title"><span>01 · Динамический и локальный LLM-роутер</span><span class="lego-badge">Python stdlib</span></div>
+                <div class="lego-desc">Многофакторная маршрутизация между локальным Ollama за $0, предоплаченными API и CLI с фильтрами чувствительности и порогом квот 92%.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="finops-registry">
+              <div class="lego-meta">
+                <div class="lego-title"><span>02 · Реестр FinOps и цен</span><span class="lego-badge">Python stdlib</span></div>
+                <div class="lego-desc">Валидатор тарифов и лимитов со ссылками на источники и калькулятор месячного и годового AI TCO.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="second-brain-wiki" checked>
+              <div class="lego-meta">
+                <div class="lego-title"><span>03 · Вики «Второй мозг»</span><span class="lego-badge">Python stdlib</span></div>
+                <div class="lego-desc"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> с авто-обратными ссылками, линтером и fail-closed срезами контекста для агентов.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="telegram-inbox-worker">
+              <div class="lego-meta">
+                <div class="lego-title"><span>04 · Telegram Inbox Worker</span><span class="lego-badge">CF Workers Free</span></div>
+                <div class="lego-desc">Приём текста, голосовых Whisper и пересланных задач прямо в <code>00 Inbox</code> с очисткой секретов.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="github-mcp-proxy">
+              <div class="lego-meta">
+                <div class="lego-title"><span>05 · GitHub MCP Proxy</span><span class="lego-badge">CF Workers Free</span></div>
+                <div class="lego-desc">Ограниченный OAuth 2.1 + PKCE прокси для веток и PR, блокирующий прямые пуши в <code>main</code>, слияния и удаления.</div>
+              </div>
+            </label>
+            <label class="lego-item">
+              <input class="lego-toggle" type="checkbox" value="sync-and-factory">
+              <div class="lego-meta">
+                <div class="lego-title"><span>06 · Рецепты синхронизации и Software Factory</span><span class="lego-badge">Markdown + SKILL.md</span></div>
+                <div class="lego-desc">Рецепты для Drive, Syncthing, iCloud и Obsidian + Working Copy плюс переносимый навык <code>aiwa-build</code>.</div>
+              </div>
+            </label>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="term">
+              <div class="term-bar">
+                <span>Сгенерированные команды установки</span>
+                <button class="copy-btn" type="button" data-copy-target="lego-commands">Копировать</button>
+              </div>
+              <pre id="lego-commands"></pre>
+            </div>
+            <div class="term">
+              <div class="term-bar">
+                <span>Итоговая структура рабочего пространства</span>
+              </div>
+              <pre id="lego-tree"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Comparison -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Честное позиционирование</div>
+            <h2>Когда AIWA подходит — и когда она вам не нужна.</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Подход</th>
+                <th>Где живёт память</th>
+                <th>Смена AI-провайдера</th>
+                <th>Аудит и барьеры</th>
+                <th>Лучше всего подходит для</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Веб-чаты вендоров</strong><br><span style="color:var(--ink-muted)">Claude / ChatGPT / Gemini</span></td>
+                <td>Закрытое облако вендора</td>
+                <td>Ручной копипаст</td>
+                <td>Минимальный</td>
+                <td>Разовые вопросы и быстрый мозговой штурм</td>
+              </tr>
+              <tr>
+                <td><strong>Закрытые AI-конструкторы</strong><br><span style="color:var(--ink-muted)">Lovable / проприетарный SaaS</span></td>
+                <td>Хостинг платформы</td>
+                <td>Экспорт и переписывание</td>
+                <td>Под контролем платформы</td>
+                <td>Быстрые одноразовые UI-прототипы</td>
+              </tr>
+              <tr>
+                <td><strong>Агентные фреймворки</strong><br><span style="color:var(--ink-muted)">LangChain / CrewAI и др.</span></td>
+                <td>Своя БД / рантайм</td>
+                <td>Переписывание под каждый SDK</td>
+                <td>Строите сами с нуля</td>
+                <td>Кастомные бэкенд-сервисы с агентами</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA (MIT DIY)</strong></td>
+                <td><strong>Ваши Markdown + Git</strong></td>
+                <td><strong>Мгновенно (<code>aiwa-start</code>)</strong></td>
+                <td><strong>Встроен (PR, SHA, gitleaks)</strong></td>
+                <td><strong>Долгие многопроектные задачи между моделями и устройствами</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community, Ideas & Feedback -->
+    <section class="section" id="community">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Сообщество · Запросы фич · Открытый roadmap</div>
+            <h2>Развивайте AIWA вместе с нами.</h2>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Открыть GitHub Discussions →</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">01 / ИДЕИ И СВОИ СБОРКИ</div>
+            <h3>GitHub Discussions</h3>
+            <p>Предлагайте новые модули Lego, голосуйте за пункты roadmap, делитесь локальными LLM-сетапами и задавайте вопросы по архитектуре открыто.</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Перейти в Discussions →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">02 / ЗАПРОСЫ ФИЧ И БАГИ</div>
+            <h3>Структурированные GitHub Issues</h3>
+            <p>Используйте готовые YAML-шаблоны, чтобы сообщить о баге, предложить команду CLI или рецепт синхронизации для ваших устройств.</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/issues/new/choose" target="_blank" rel="noopener">Создать Issue →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">03 / ЖИВОЙ ЧАТ ПО ТЕМАМ</div>
+            <h3>Сообщество в Telegram</h3>
+            <p>Отдельная Telegram-группа с топиками (<em>Идеи · Свои сборки · Помощь с настройкой · Релизы</em>) для быстрых ежедневных обсуждений рядом с GitHub.</p>
+            <div class="community-card-foot">
+              <a href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">Ссылка скоро появится · следите в Discussions →</a>
+            </div>
+          </article>
+        </div>
+
         <form id="idea-form" class="feedback-box" aria-label="Форма пожеланий и обратной связи">
-          <h3>Оставить пожелание или идею</h3>
+          <h3>Оставьте пожелание, идею или баг-репорт</h3>
           <div class="feedback-grid">
             <div class="feedback-field">
-              <label for="idea-kind">Тип</label>
+              <label for="idea-kind">Категория</label>
               <select id="idea-kind">
                 <option value="idea">Идея / пожелание (Discussions)</option>
                 <option value="feature">Запрос фичи (Issue)</option>
@@ -114,17 +520,17 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               </select>
             </div>
             <div class="feedback-field">
-              <label for="idea-title">Коротко о сути</label>
-              <input id="idea-title" type="text" placeholder="Например: пресет для Obsidian на iOS или роутинг на новый Ollama" required>
+              <label for="idea-title">Короткий заголовок</label>
+              <input id="idea-title" type="text" placeholder="Например: пресет синхронизации Obsidian на iOS или профиль Ollama" required>
             </div>
           </div>
           <div class="feedback-field">
             <label for="idea-body">Подробности (необязательно)</label>
-            <textarea id="idea-body" placeholder="Опишите ваш сценарий, устройства или чего не хватает..."></textarea>
+            <textarea id="idea-body" placeholder="Опишите ваш сценарий, устройства или что сэкономит вам время..."></textarea>
           </div>
           <div class="feedback-actions">
-            <span class="feedback-note">Без трекинга и бэкенда — откроется предзаполненная форма на GitHub.</span>
-            <button class="btn btn-primary" type="submit">Открыть на GitHub →</button>
+            <span class="feedback-note">Ноль трекинга · Ноль бэкенда · Откроет предзаполненную форму на GitHub под вашим контролем.</span>
+            <button class="btn btn-primary" type="submit">Открыть форму на GitHub →</button>
           </div>
         </form>
       </div>
@@ -133,13 +539,18 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div><strong>AIWA (Айва)</strong> · Лицензия MIT · <a href="/">English Home</a></div>
+      <div>
+        <strong>AIWA (Айва)</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · Лицензия MIT · Не связана с коммерческим <code>aiwa.codes</code> и электроникой Aiwa.
+      </div>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Репозиторий ядра</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Исходники сайта</a>
+        <a href="/docs/">Docs</a>
+        <a href="/manifesto/">PR/FAQ</a>
       </div>
     </div>
   </footer>
+  <script id="aiwa-i18n-lego" type="application/json">{"clone_header": "# 1. Клонируйте ядро AIWA Core (MIT, чистый Python 3.9+ stdlib, ноль внешних зависимостей)", "mod_finops_registry": "# Проведите аудит тарифов с источниками и месячного/годового TCO", "mod_github_mcp_proxy": "# Протестируйте и разверните OAuth 2.1 + PKCE GitHub MCP-прокси (Cloudflare Workers Free)", "mod_llm_router": "# Проверьте декларативный пул LLM (локальный Ollama за $0 + подписки)", "mod_second_brain_wiki": "# Инициализируйте Second Brain Wiki и соберите fail-closed срез контекста", "mod_sync_and_factory": "# Соберите и проверьте переносимый навык Software Factory aiwa-build", "mod_telegram_inbox_worker": "# Протестируйте и разверните Telegram Inbox Worker (Cloudflare Workers Free)", "tree_agents": "Общие правила для Claude, ChatGPT, Gemini, Antigravity", "tree_archive": "История снимков и handoff", "tree_inbox": "Входящие текстовые и голосовые заметки", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "Указатель ACTIVE_PROJECT"}</script>
   <script src="/assets/app.js"></script>
 </body>
 </html>

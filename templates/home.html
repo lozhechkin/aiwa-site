@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="{{html_lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="{{canonical_url}}">
+{{hreflang_links}}
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="{{og_locale}}">
+{{og_locale_alternates}}
+  <meta property="og:title" content="{{og_title}}">
+  <meta property="og:description" content="{{og_description}}">
+  <meta property="og:url" content="{{canonical_url}}">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{og_image_alt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{twitter_title}}">
+  <meta name="twitter:description" content="{{twitter_description}}">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700{{fonts_extra}}&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-copied-label="{{ui_copied}}" data-copy-fallback-label="{{ui_copy_fallback}}" data-cc-on="{{ui_cc_on}}" data-cc-off="{{ui_cc_off}}">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{locale_path}}" aria-label="{{brand_aria}}">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">{{brand_sr}}</span>
+        <span class="brand-tag">{{brand_tag}}</span>
+      </a>
+      <nav class="nav" aria-label="{{nav_aria_label}}">
+        <a href="#demos">{{nav_demos}}</a>
+        <a href="#lego">{{nav_lego}}</a>
+        <a href="#community">{{nav_community}}</a>
+        <a href="/docs/">{{nav_docs}}</a>
+        <a href="/manifesto/">{{nav_manifesto}}</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{nav_github}}</a>
+        <span class="lang-switch" role="group" aria-label="{{nav_lang_aria_label}}">
+{{lang_switch_links}}
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="{{nav_theme_dark}}" data-label-light="{{nav_theme_light}}">{{nav_theme_dark}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">{{hero_eyebrow}}</div>
+          <h1>{{hero_h1_line1}}<br>{{hero_h1_line2}}</h1>
+          <p class="lead">
+            {{hero_lead_html}}
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#demos">{{hero_cta_demos}}</a>
+            <a class="btn btn-secondary" href="#lego">{{hero_cta_lego}}</a>
+            <a class="btn btn-secondary" href="/docs/">{{hero_cta_docs}}</a>
+          </div>
+          <div class="meta-strip">
+{{hero_meta_strip}}
+          </div>
+        </div>
+
+        <div class="term" aria-label="{{hero_term_aria}}">
+          <div class="term-bar">
+            <span>{{hero_term_bar}}</span>
+            <button class="copy-btn" type="button" data-copy-target="hero-code">{{ui_copy}}</button>
+          </div>
+          <pre id="hero-code"><span class="c-prompt">$</span> git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+<span class="c-prompt">$</span> python3 aiworkspace.py setup ~/AIWorkspace demo
+<span class="c-ok">Workspace created: ~/AIWorkspace</span>
+<span class="c-ok">Project created: ~/AIWorkspace/10 Projects/demo</span>
+
+<span class="c-dim">{{hero_term_comment_1}}</span>
+<span class="c-prompt">$</span> python3 aiworkspace.py close ~/AIWorkspace demo \
+  --task "Draft architecture" --task-owner "me" --task-status "Done" \
+  --result "Spec verified" --evidence "10 Projects/demo/TASKS.md" \
+  --next-action "Review in Chat B (ChatGPT or local Ollama)"
+
+<span class="c-dim">{{hero_term_comment_2}}</span>
+<span class="c-prompt">$</span> python3 aiworkspace.py start ~/AIWorkspace demo
+<span class="c-ok">HANDOFF verified · ready for next model</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video & Live CLI Demos -->
+    <section id="demos" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{demos_kicker}}</div>
+            <h2>{{demos_heading}}</h2>
+          </div>
+          <div class="demo-actions">
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-9x16.mp4" target="_blank" rel="noopener">{{demos_download_short}}</a>
+          </div>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="{{demos_tablist_aria}}">
+{{demos_tabs_html}}
+        </div>
+
+        <div class="demo-stage">
+          <div class="demo-pane" data-demo-pane="ident" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/00-logo-ident-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-16x9.mp4" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/00-logo-ident-16x9.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="video-meta">
+              <span>{{demo_ident_caption_html}}</span>
+              <div class="video-meta-actions">
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-1x1.mp4" target="_blank" rel="noopener">{{demo_ident_link_square}}</a>
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/00-logo-ident-16x9.mp4" target="_blank" rel="noopener">{{demo_ident_link_wide}}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane is-active" data-demo-pane="trailer">
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span>{{demo_trailer_caption_html}}</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="{{ui_cc_title}}">{{ui_cc_on}}</button>
+                <a href="https://github.com/lozhechkin/aiwa-site/releases/tag/media-v1" target="_blank" rel="noopener">{{demo_trailer_link_all}}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-demo-pane="quickstart" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/02-quickstart-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/02-quickstart.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span>{{demo_quickstart_caption_html}}</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="{{ui_cc_title}}">{{ui_cc_on}}</button>
+                <a href="/docs/">{{demo_quickstart_link_guide}}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-pane" data-demo-pane="router" hidden>
+            <div class="video-frame">
+              <video controls preload="metadata" playsinline poster="/assets/videos/03-llm-router-16x9-poster.webp">
+                <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
+                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4?v=3" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="/assets/videos/03-llm-router.vtt" default>
+              </video>
+            </div>
+            <div class="video-meta">
+              <span>{{demo_router_caption_html}}</span>
+              <div class="video-meta-actions">
+                <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="{{ui_cc_title}}">{{ui_cc_on}}</button>
+                <a href="#lego">{{demo_router_link_modules}}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{arch_kicker}}</div>
+            <h2>{{arch_heading}}</h2>
+          </div>
+        </div>
+        <div class="arch-box">
+          <div class="arch-lanes">
+{{arch_lanes_html}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Pains -> 8 Solutions -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{why_kicker}}</div>
+            <h2>{{why_heading}}</h2>
+          </div>
+          <a class="btn btn-secondary" href="/manifesto/">{{why_cta_manifesto}}</a>
+        </div>
+        <div class="grid-4">
+{{why_cards_html}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lego Configurator -->
+    <section class="section" id="lego">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{lego_kicker}}</div>
+            <h2>{{lego_heading}}</h2>
+          </div>
+        </div>
+        <div class="lego-grid">
+          <div class="lego-list" role="group" aria-label="{{lego_group_aria}}">
+            <label class="lego-item">
+              <input type="checkbox" checked disabled>
+              <div class="lego-meta">
+                <div class="lego-title"><span>{{lego_core_title}}</span><span class="lego-badge">{{lego_core_badge}}</span></div>
+                <div class="lego-desc">{{lego_core_desc_html}}</div>
+              </div>
+            </label>
+{{lego_modules_html}}
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="term">
+              <div class="term-bar">
+                <span>{{lego_commands_bar}}</span>
+                <button class="copy-btn" type="button" data-copy-target="lego-commands">{{ui_copy}}</button>
+              </div>
+              <pre id="lego-commands"></pre>
+            </div>
+            <div class="term">
+              <div class="term-bar">
+                <span>{{lego_tree_bar}}</span>
+              </div>
+              <pre id="lego-tree"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Comparison -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{compare_kicker}}</div>
+            <h2>{{compare_heading}}</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+{{compare_headers_html}}
+              </tr>
+            </thead>
+            <tbody>
+{{compare_rows_html}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community, Ideas & Feedback -->
+    <section class="section" id="community">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{community_kicker}}</div>
+            <h2>{{community_heading}}</h2>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/discussions" target="_blank" rel="noopener">{{community_cta_discussions}}</a>
+        </div>
+        <div class="grid-3">
+{{community_cards_html}}
+        </div>
+
+        <form id="idea-form" class="feedback-box" aria-label="{{form_aria_label}}">
+          <h3>{{form_heading}}</h3>
+          <div class="feedback-grid">
+            <div class="feedback-field">
+              <label for="idea-kind">{{form_kind_label}}</label>
+              <select id="idea-kind">
+                <option value="idea">{{form_opt_idea}}</option>
+                <option value="feature">{{form_opt_feature}}</option>
+                <option value="bug">{{form_opt_bug}}</option>
+                <option value="question">{{form_opt_question}}</option>
+              </select>
+            </div>
+            <div class="feedback-field">
+              <label for="idea-title">{{form_title_label}}</label>
+              <input id="idea-title" type="text" placeholder="{{form_title_placeholder}}" required>
+            </div>
+          </div>
+          <div class="feedback-field">
+            <label for="idea-body">{{form_body_label}}</label>
+            <textarea id="idea-body" placeholder="{{form_body_placeholder}}"></textarea>
+          </div>
+          <div class="feedback-actions">
+            <span class="feedback-note">{{form_note}}</span>
+            <button class="btn btn-primary" type="submit">{{form_submit}}</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        {{footer_copy_html}}
+      </div>
+      <div class="nav">
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{footer_core_repo}}</a>
+        <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">{{footer_site_source}}</a>
+        <a href="/docs/">{{footer_docs}}</a>
+        <a href="/manifesto/">{{footer_manifesto}}</a>
+      </div>
+    </div>
+  </footer>
+  <script id="aiwa-i18n-lego" type="application/json">{{lego_js_json}}</script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

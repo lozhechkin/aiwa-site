@@ -3,11 +3,11 @@ title: AIWAlanding
 kind: code
 status: active
 sensitivity: public
-updated: 2026-12-19
+updated: 2026-12-20
 repo: lozhechkin/aiwa-site
 tags:
   - aiwa-site
-next: Bind custom domain aiwa.build to Cloudflare Pages project aiwa-site and tag v1.0.0 in lozhechkin/aiw.
+next: Deploy GA 1.0.0 6-language build to aiwa.build and publish signed v1.0.0 release in lozhechkin/aiw.
 ---
 
 # AIWAlanding
