@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For AI Agents &amp; 1-Prompt Deploy — AIWA 1.0</title>
+  <meta name="description" content="Machine-readable llms.txt endpoints and a universal 1-prompt deployment workflow so any AI agent can safely install and configure AIWA 1.0 for you.">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/agent/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/agent/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/agent/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/agent/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/agent/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/agent/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/agent/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/agent/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="For AI Agents &amp; 1-Prompt Deploy — AIWA 1.0">
+  <meta property="og:description" content="Machine-readable llms.txt endpoints and a universal 1-prompt deployment workflow so any AI agent can safely install and configure AIWA 1.0 for you.">
+  <meta property="og:url" content="https://aiwa.build/agent/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — geometric golden quince logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="For AI Agents &amp; 1-Prompt Deploy — AIWA 1.0">
+  <meta name="twitter:description" content="Machine-readable llms.txt endpoints and a universal 1-prompt deployment workflow so any AI agent can safely install and configure AIWA 1.0 for you.">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="AIWA — Open AI Workspace">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">AGENT</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menu ☰" data-label-close="Close ✕">Menu ☰</button>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#install">Install</a>
+        <a href="/#demos">Demos</a>
+        <a href="/#lego">Lego Builder</a>
+        <a href="/#community">Community</a>
+        <a href="/docs/">Docs</a>
+        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/agent/" aria-current="page">For Agents</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="/agent/" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="/ru/agent/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/agent/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/agent/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/agent/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/agent/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="prose" style="max-width:860px;">
+          <div class="eyebrow">Agent-Friendly Spec · llms.txt · Universal 1-Prompt Deployment</div>
+          <h1>Deploy AIWA with any AI agent in one prompt.</h1>
+          <p class="lead">No need to memorize CLI flags. Hand your preferred AI agent — Claude Code, Codex CLI, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, or local Ollama — our machine-readable spec below and let it safely install, verify, and onboard your workspace.</p>
+        </div>
+
+        <h2 style="margin-top:34px; margin-bottom:16px;">1. Machine-Readable Endpoints for Agents</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">01 / DISCOVERY INDEX</div>
+            <h3><code>/llms.txt</code></h3>
+            <p>Concise llms.txt index of AIWA 1.0 architecture, 6 Lego modules, safety invariants, and all 6-language URLs.</p>
+            <div class="community-card-foot">
+              <a href="/llms.txt">Open /llms.txt →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">02 / COMPLETE RUNBOOK</div>
+            <h3><code>/llms-full.txt</code></h3>
+            <p>Single-file plain-Markdown specification and step-by-step non-destructive bootstrap protocol for autonomous agents.</p>
+            <div class="community-card-foot">
+              <a href="/llms-full.txt">Open /llms-full.txt →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">03 / RAW DEPLOY PROMPT</div>
+            <h3><code>/install-prompt.txt</code></h3>
+            <p>Ready-to-paste or curl-fetchable universal agent deployment prompt with built-in preflight checks and guardrails.</p>
+            <div class="community-card-foot">
+              <a href="/install-prompt.txt">Open /install-prompt.txt →</a>
+            </div>
+          </article>
+        </div>
+
+        <h2 style="margin-top:42px; margin-bottom:16px;">2. Universal 1-Prompt Install (Copy &amp; Paste into Any Agent)</h2>
+        <div class="term">
+          <div class="term-bar">
+            <span>Universal deployment prompt · works in any CLI, IDE, or chat agent with shell access</span>
+            <button class="copy-btn" type="button" data-copy-target="agent-quick-prompt">Copy</button>
+          </div>
+          <pre id="agent-quick-prompt" class="install-prompt-pre">Install and onboard AIWA 1.0 (https://github.com/lozhechkin/aiw) on my machine by following https://aiwa.build/llms-full.txt.
+
+Rules:
+1. Ask me 3 short questions first (workspace path, first project slug, optional Lego modules).
+2. Keep Git clones strictly OUTSIDE cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).
+3. Run read-only preflight checks first (python3 &gt;= 3.9, git, aiworkspace.py doctor) and never delete existing files.
+4. Install zero-dependency CLI (python3 -m pip install --no-deps .), initialize with aiwa setup, and verify with aiwa doctor --hints and aiwa check.
+5. Validate selected optional modules via dry-run/offline tests and summarize created paths and aiwa-start / aiwa-close usage.</pre>
+        </div>
+
+        <h2 id="agent-builder" style="margin-top:42px; margin-bottom:10px;">3. Custom Agent Deployment Prompt Builder</h2>
+        <p class="lead" style="margin-bottom:20px;">Pre-fill your target folder, sync method, and Lego modules so your agent can execute cleanly without extra back-and-forth.</p>
+        <div class="agent-builder-grid">
+          <div class="feedback-box" style="margin-top:0;">
+            <div class="feedback-field" style="margin-bottom:12px;">
+              <label for="agent-workspace-path">Workspace folder</label>
+              <input id="agent-workspace-path" type="text" value="~/AIWorkspace">
+            </div>
+            <div class="feedback-field" style="margin-bottom:12px;">
+              <label for="agent-project-slug">First project slug</label>
+              <input id="agent-project-slug" type="text" value="first-project">
+            </div>
+            <div class="feedback-field" style="margin-bottom:14px;">
+              <label for="agent-sync-mode">Sync backend</label>
+              <select id="agent-sync-mode">
+                <option value="local only (no cloud sync)">Local only (zero cloud)</option>
+                <option value="Google Drive for desktop (Git clones strictly outside Drive)">Google Drive</option>
+                <option value="Syncthing (Git clones strictly outside synced folder)">Syncthing</option>
+                <option value="iCloud Drive (Git clones strictly outside iCloud)">iCloud Drive</option>
+                <option value="Obsidian + Working Copy on iOS/macOS">Obsidian + Working Copy</option>
+              </select>
+            </div>
+            <div class="feedback-field">
+              <label>Optional Lego modules to validate &amp; enable</label>
+              <div class="agent-check-grid">
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/llm-router" checked><span>llm-router</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/finops-registry"><span>finops-registry</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/second-brain-wiki" checked><span>second-brain-wiki</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/telegram-inbox-worker"><span>telegram-inbox</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/github-mcp-proxy"><span>github-mcp-proxy</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/sync-and-factory"><span>sync-and-factory</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="term">
+            <div class="term-bar">
+              <span>Your customized agent deployment prompt</span>
+              <button class="copy-btn" type="button" data-copy-target="agent-deploy-prompt">Copy</button>
+            </div>
+            <pre id="agent-deploy-prompt" class="install-prompt-pre"></pre>
+          </div>
+        </div>
+
+        <h2 style="margin-top:42px; margin-bottom:16px;">4. Agent Safety Contract</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invariant</th>
+                <th>Guaranteed Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Zero destructive actions</strong></td>
+                <td>Read-only diagnostics (<code>doctor</code>, <code>check</code>) run first; existing user files are never deleted or overwritten.</td>
+              </tr>
+              <tr>
+                <td><strong>Strict Git isolation</strong></td>
+                <td>Repository clones always live outside Drive, iCloud, Syncthing, or Dropbox to prevent <code>.git</code> corruption.</td>
+              </tr>
+              <tr>
+                <td><strong>Zero external dependencies</strong></td>
+                <td>Core CLI installs with <code>pip install --no-deps .</code> (or runs straight via <code>python3 aiworkspace.py</code>) using Python 3.9+ stdlib only.</td>
+              </tr>
+              <tr>
+                <td><strong>Fail-closed privacy</strong></td>
+                <td>No secrets in Markdown/Git; <code>secret</code>-classified tasks fail closed across all backends in <code>modules/llm-router</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Provider-agnostic</strong></td>
+                <td>Works with any current or future LLM, IDE, or local engine via <code>AGENTS.md</code> and declarative YAML.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.
+      </div>
+      <div class="nav">
+        <a href="/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core Repo</a>
+        <a href="/docs/">Docs</a>
+        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/agent/">For Agents</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "core CLI only (no optional modules yet)", "p_intro": "Install and configure AIWA 1.0 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.", "p_mods": "Optional Lego modules", "p_params": "Target configuration:", "p_proj": "First project slug", "p_r1": "Keep Git clones strictly OUTSIDE any cloud-synced folder (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.", "p_r3": "Install zero-dependency CLI (python3 -m pip install --no-deps .), initialize with aiwa setup, and verify with aiwa doctor --hints and aiwa check.", "p_r4": "Validate selected optional modules via dry-run/offline tests first, then report created paths and next steps.", "p_rules": "Mandatory safety rules:", "p_sync": "Sync backend", "p_ws": "Workspace folder"}</script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>面向 AI Agent 与一条提示词自动部署 — AIWA 1.0</title>
+  <meta name="description" content="机器可读的 llms.txt 接口与通用一键部署提示词，让任意 AI Agent 安全为你安装并验证 AIWA 1.0。">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/zh/agent/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/agent/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/agent/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/agent/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/agent/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/agent/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/agent/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/agent/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="面向 AI Agent 与一条提示词自动部署 — AIWA 1.0">
+  <meta property="og:description" content="机器可读的 llms.txt 接口与通用一键部署提示词，让任意 AI Agent 安全为你安装并验证 AIWA 1.0。">
+  <meta property="og:url" content="https://aiwa.build/zh/agent/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — 几何金色榅桲标志">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="面向 AI Agent 与一条提示词自动部署 — AIWA 1.0">
+  <meta name="twitter:description" content="机器可读的 llms.txt 接口与通用一键部署提示词，让任意 AI Agent 安全为你安装并验证 AIWA 1.0。">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="AIWA — 开放式 AI 工作区">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">AGENT</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#install">安装</a>
+        <a href="/zh/#demos">演示</a>
+        <a href="/zh/#lego">乐高配置</a>
+        <a href="/zh/#community">社区</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/manifesto/">PR/FAQ</a>
+        <a href="/zh/agent/" aria-current="page">面向 Agent</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="语言">
+          <a href="/agent/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/agent/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/agent/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/agent/" aria-current="page" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/agent/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/agent/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="prose" style="max-width:860px;">
+          <div class="eyebrow">Agent 友好规范 · llms.txt · 通用一条提示词部署</div>
+          <h1>一条提示词，让任意 AI Agent 为你部署 AIWA。</h1>
+          <p class="lead">无需死记 CLI 参数。把下方机器可读规范交给任意 AI Agent——Claude Code、Codex CLI、ChatGPT、Gemini、Antigravity、Cursor、Windsurf、Cline、OpenCode 或本地 Ollama——即可安全完成安装、校验与新手初始化。</p>
+        </div>
+
+        <h2 style="margin-top:34px; margin-bottom:16px;">1. 面向 Agent 的机器可读端点</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">01 / 发现索引</div>
+            <h3><code>/llms.txt</code></h3>
+            <p>精简的 llms.txt 索引，涵盖 AIWA 1.0 架构、6 个乐高模块、安全红线及全部 6 语种页面地址。</p>
+            <div class="community-card-foot">
+              <a href="/llms.txt">打开 /llms.txt →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">02 / 完整部署手册</div>
+            <h3><code>/llms-full.txt</code></h3>
+            <p>单文件纯 Markdown 完整规范与非破坏性自动化安装协议，方便 Agent 一次读取。</p>
+            <div class="community-card-foot">
+              <a href="/llms-full.txt">打开 /llms-full.txt →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">03 / 纯文本部署提示词</div>
+            <h3><code>/install-prompt.txt</code></h3>
+            <p>可直接复制或用 curl 拉取的通用 Agent 部署提示词，内置只读预检与安全护栏。</p>
+            <div class="community-card-foot">
+              <a href="/install-prompt.txt">打开 /install-prompt.txt →</a>
+            </div>
+          </article>
+        </div>
+
+        <h2 style="margin-top:42px; margin-bottom:16px;">2. 通用一键部署提示词（复制粘贴给任意 Agent）</h2>
+        <div class="term">
+          <div class="term-bar">
+            <span>通用部署提示词 · 适用于任何具备终端能力的 CLI、IDE 或对话 Agent</span>
+            <button class="copy-btn" type="button" data-copy-target="agent-quick-prompt">复制</button>
+          </div>
+          <pre id="agent-quick-prompt" class="install-prompt-pre">请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。
+
+必须遵守以下规则：
+1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选乐高模块）。
+2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。
+3. 先执行只读预检（python3 &gt;= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。
+4. 安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 初始化，并用 aiwa doctor --hints 和 aiwa check 校验通过。
+5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。</pre>
+        </div>
+
+        <h2 id="agent-builder" style="margin-top:42px; margin-bottom:10px;">3. 定制你的 Agent 部署提示词</h2>
+        <p class="lead" style="margin-bottom:20px;">预填目标目录、同步方式与需要的乐高模块，让你的 Agent 一次执行到位、减少反复确认。</p>
+        <div class="agent-builder-grid">
+          <div class="feedback-box" style="margin-top:0;">
+            <div class="feedback-field" style="margin-bottom:12px;">
+              <label for="agent-workspace-path">工作区目录</label>
+              <input id="agent-workspace-path" type="text" value="~/AIWorkspace">
+            </div>
+            <div class="feedback-field" style="margin-bottom:12px;">
+              <label for="agent-project-slug">首个项目标识（slug）</label>
+              <input id="agent-project-slug" type="text" value="first-project">
+            </div>
+            <div class="feedback-field" style="margin-bottom:14px;">
+              <label for="agent-sync-mode">同步方式</label>
+              <select id="agent-sync-mode">
+                <option value="仅本地（不启用云同步）">仅本地（零云端）</option>
+                <option value="Google Drive 桌面端（Git 克隆严格放在 Drive 之外）">Google Drive</option>
+                <option value="Syncthing（Git 克隆严格放在同步目录之外）">Syncthing</option>
+                <option value="iCloud Drive（Git 克隆严格放在 iCloud 之外）">iCloud Drive</option>
+                <option value="iOS/macOS 上的 Obsidian + Working Copy">Obsidian + Working Copy</option>
+              </select>
+            </div>
+            <div class="feedback-field">
+              <label>需要校验并启用的可选乐高模块</label>
+              <div class="agent-check-grid">
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/llm-router" checked><span>llm-router</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/finops-registry"><span>finops-registry</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/second-brain-wiki" checked><span>second-brain-wiki</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/telegram-inbox-worker"><span>telegram-inbox</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/github-mcp-proxy"><span>github-mcp-proxy</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/sync-and-factory"><span>sync-and-factory</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="term">
+            <div class="term-bar">
+              <span>已生成的定制 Agent 部署提示词</span>
+              <button class="copy-btn" type="button" data-copy-target="agent-deploy-prompt">复制</button>
+            </div>
+            <pre id="agent-deploy-prompt" class="install-prompt-pre"></pre>
+          </div>
+        </div>
+
+        <h2 style="margin-top:42px; margin-bottom:16px;">4. Agent 安全部署契约</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>安全红线</th>
+                <th>保证行为</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>零破坏性操作</strong></td>
+                <td>优先运行只读诊断（<code>doctor</code>、<code>check</code>）；绝不删除或覆盖用户已有文件。</td>
+              </tr>
+              <tr>
+                <td><strong>严格 Git 隔离</strong></td>
+                <td>仓库克隆始终位于 Drive、iCloud、Syncthing、Dropbox 之外，杜绝 <code>.git</code> 损坏。</td>
+              </tr>
+              <tr>
+                <td><strong>零外部依赖</strong></td>
+                <td>核心 CLI 通过 <code>pip install --no-deps .</code> 安装，仅依赖 Python 3.9+ 标准库。</td>
+              </tr>
+              <tr>
+                <td><strong>Fail-Closed 隐私保护</strong></td>
+                <td>不在 Markdown/Git 写入密钥；<code>secret</code> 级任务在 <code>modules/llm-router</code> 所有后端硬性拦截。</td>
+              </tr>
+              <tr>
+                <td><strong>完全模型无关</strong></td>
+                <td>通过 <code>AGENTS.md</code> 与声明式 YAML 适配当前与未来任意 LLM、IDE 或本地引擎。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · MIT 许可证 · 与商业网站 <code>aiwa.codes</code> 及爱华电子无关联。
+      </div>
+      <div class="nav">
+        <a href="/zh/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/manifesto/">PR/FAQ</a>
+        <a href="/zh/agent/">面向 Agent</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "仅核心 CLI（暂不启用可选模块）", "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA 1.0（https://github.com/lozhechkin/aiw）。", "p_mods": "可选乐高模块", "p_params": "目标配置：", "p_proj": "首个项目标识", "p_r1": "严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。", "p_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor）。绝不删除或覆盖已有文件。", "p_r3": "安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 并用 aiwa doctor --hints 和 aiwa check 校验。", "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。", "p_rules": "强制安全规则：", "p_sync": "同步方式", "p_ws": "工作区目录"}</script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

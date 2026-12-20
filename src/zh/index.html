@@ -14,6 +14,7 @@
   <link rel="alternate" hreflang="es" href="https://aiwa.build/es/">
   <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/">
   <link rel="alternate" hreflang="x-default" href="https://aiwa.build/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
   <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
   <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
   <meta property="og:type" content="website">
@@ -60,13 +61,15 @@
         <span class="sr-only">AIWA</span>
         <span class="brand-tag">MIT · DIY</span>
       </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
       <nav class="nav" aria-label="主导航">
         <a href="#install">安装</a>
         <a href="#demos">演示</a>
         <a href="#lego">乐高配置</a>
         <a href="#community">社区</a>
-        <a href="/docs/">文档</a>
-        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/manifesto/">PR/FAQ</a>
+        <a href="/zh/agent/">面向 Agent</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="语言">
           <a href="/" lang="en" hreflang="en">EN</a>
@@ -237,7 +240,7 @@
                   <option value="es">ES</option>
                   <option value="fr">FR</option>
                 </select>
-                <a href="/docs/">阅读 CLI 指南</a>
+                <a href="/zh/docs/">阅读 CLI 指南</a>
               </div>
             </div>
           </div>
@@ -285,17 +288,31 @@
             <h2>一次安装，5 分钟上手。</h2>
             <p class="lead" style="margin-bottom:0;">仅需 Python 3.9+ 和 Git——零第三方依赖、零云端密钥、零遥测。选择你的系统，初始化首个工作区，并将引导提示词粘贴到任意 AI 助手即可开始。</p>
           </div>
-          <a class="btn btn-secondary" href="/docs/">快速开始 →</a>
+          <a class="btn btn-secondary" href="/zh/docs/">快速开始 →</a>
         </div>
 
         <div class="install-tabs" role="tablist" aria-label="安装方式">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">AI Agent 一键部署 (1 条提示词)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
           <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
           <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">免 pip 直接运行</button>
         </div>
 
         <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="unix">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>粘贴至任意 AI Agent（Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Ollama）</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="/zh/agent/" style="color:var(--quince);">定制部署提示词与 llms.txt →</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">复制</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选乐高模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --hints 和 aiwa check 完成校验。</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
             <div class="term">
               <div class="term-bar">
                 <span>macOS 与 Linux · 纯 Python 3.9+ 标准库</span>
@@ -425,7 +442,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             <div class="section-kicker">八项核心原则</div>
             <h2>为解决日常真实痛点而生，而非追逐概念炒作。</h2>
           </div>
-          <a class="btn btn-secondary" href="/manifesto/">阅读完整 PR/FAQ →</a>
+          <a class="btn btn-secondary" href="/zh/manifesto/">阅读完整 PR/FAQ →</a>
         </div>
         <div class="grid-4">
           <article class="card">
@@ -683,8 +700,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">站点源码</a>
-        <a href="/docs/">文档</a>
-        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/manifesto/">PR/FAQ</a>
+        <a href="/zh/agent/">面向 Agent</a>
+        <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>

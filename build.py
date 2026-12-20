@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Zero-dependency static site builder & i18n renderer for lozhechkin/aiwa-site.
 
-Renders localized home pages from templates/home.html + i18n/{en,ru,de,zh,es,fr}.json,
-generates sitemap.xml with hreflang alternates, copies static assets from src/ into
-dist/ (rejecting symlinks, .env, or private keys), and writes a deterministic SHA-256
-build-manifest.json compatible with AIWA's preview-before-production static deploy gate.
+Renders all 24 localized pages (6 locales x 4 page kinds: home, docs, manifesto, agent)
+from templates/{home,docs,manifesto,agent}.html + i18n/{code}.json + i18n/pages/{code}.json,
+generates sitemap.xml with per-page hreflang alternates, copies static assets (including
+llms.txt, llms-full.txt, install-prompt.txt) from src/ into dist/ (rejecting symlinks,
+.env, or private keys), and writes a deterministic SHA-256 build-manifest.json compatible
+with AIWA's preview-before-production static deploy gate.
 """
 
 from __future__ import annotations
@@ -28,12 +30,34 @@ I18N_DIR = REPO_ROOT / "i18n"
 TEMPLATES_DIR = REPO_ROOT / "templates"
 SITE_ORIGIN = "https://aiwa.build"
 LOCALES = ("en", "ru", "de", "zh", "es", "fr")
+PAGE_KINDS = ("home", "docs", "manifesto", "agent")
 FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".kdbx")
 PLACEHOLDER_RE = re.compile(r"\{\{[a-z0-9_]+\}\}")
+BACKTICK_RE = re.compile(r"`([^`]+)`")
 
 
 def _esc(value: str) -> str:
     return escape(value, quote=True)
+
+
+def _format_backticks(value: str) -> str:
+    return BACKTICK_RE.sub(r"<code>\1</code>", _esc(value))
+
+
+def page_url_path(code: str, kind: str) -> str:
+    if kind == "home":
+        return "/" if code == "en" else f"/{code}/"
+    if code == "en":
+        return f"/{kind}/"
+    return f"/{code}/{kind}/"
+
+
+def page_rel_file(code: str, kind: str) -> str:
+    if kind == "home":
+        return "index.html" if code == "en" else f"{code}/index.html"
+    if code == "en":
+        return f"{kind}/index.html"
+    return f"{code}/{kind}/index.html"
 
 
 def load_catalogs(i18n_dir: Path = I18N_DIR) -> dict[str, dict[str, Any]]:
@@ -46,34 +70,52 @@ def load_catalogs(i18n_dir: Path = I18N_DIR) -> dict[str, dict[str, Any]]:
     return catalogs
 
 
-def render_home_html(
+def load_page_catalogs(i18n_dir: Path = I18N_DIR) -> dict[str, dict[str, Any]]:
+    pages_dir = i18n_dir / "pages"
+    catalogs: dict[str, dict[str, Any]] = {}
+    for code in LOCALES:
+        path = pages_dir / f"{code}.json"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing subpage translation catalog: {path}")
+        catalogs[code] = json.loads(path.read_text(encoding="utf-8"))
+    return catalogs
+
+
+def _apply_template(template: str, replacements: dict[str, str], label: str) -> str:
+    rendered = template
+    for key, val in replacements.items():
+        rendered = rendered.replace("{{" + key + "}}", val)
+    leftover = PLACEHOLDER_RE.findall(rendered)
+    if leftover:
+        raise ValueError(f"Unreplaced template placeholders in {label}: {sorted(set(leftover))}")
+    return rendered
+
+
+def _common_replacements(
     code: str,
+    kind: str,
     catalogs: dict[str, dict[str, Any]],
-    template: str,
-) -> str:
+    *,
+    title: str,
+    description: str,
+    brand_tag: str,
+) -> dict[str, str]:
     cat = catalogs[code]
     meta = cat["meta"]
     nav = cat["nav"]
     ui = cat["ui"]
-    hero = cat["hero"]
-    install = cat["install"]
-    demos = cat["demos"]
-    arch = cat["arch"]
-    why = cat["why"]
-    lego = cat["lego"]
-    compare = cat["compare"]
-    community = cat["community"]
-    form = community["form"]
     footer = cat["footer"]
 
-    canonical_url = f"{SITE_ORIGIN}{meta['path']}"
+    current_path = page_url_path(code, kind)
+    canonical_url = f"{SITE_ORIGIN}{current_path}"
+    default_url = f"{SITE_ORIGIN}{page_url_path('en', kind)}"
 
     hreflang_lines = [
         f'  <link rel="alternate" hreflang="{_esc(catalogs[loc]["meta"]["hreflang"])}" '
-        f'href="{SITE_ORIGIN}{catalogs[loc]["meta"]["path"]}">'
+        f'href="{SITE_ORIGIN}{page_url_path(loc, kind)}">'
         for loc in LOCALES
     ]
-    hreflang_lines.append(f'  <link rel="alternate" hreflang="x-default" href="{SITE_ORIGIN}/">')
+    hreflang_lines.append(f'  <link rel="alternate" hreflang="x-default" href="{default_url}">')
 
     og_alt_lines = [
         f'  <meta property="og:locale:alternate" content="{_esc(catalogs[loc]["meta"]["og_locale"])}">'
@@ -84,12 +126,82 @@ def render_home_html(
     lang_switch_lines: list[str] = []
     for loc in LOCALES:
         loc_meta = catalogs[loc]["meta"]
+        loc_href = page_url_path(loc, kind)
         current_attr = ' aria-current="page"' if loc == code else ""
         lang_switch_lines.append(
-            f'          <a href="{_esc(loc_meta["path"])}"{current_attr} '
+            f'          <a href="{_esc(loc_href)}"{current_attr} '
             f'lang="{_esc(loc_meta["html_lang"])}" hreflang="{_esc(loc_meta["hreflang"])}">'
             f'{_esc(loc_meta["label"])}</a>'
         )
+
+    return {
+        "html_lang": _esc(meta["html_lang"]),
+        "title": _esc(title),
+        "description": _esc(description),
+        "canonical_url": _esc(canonical_url),
+        "hreflang_links": "\n".join(hreflang_lines),
+        "og_locale": _esc(meta["og_locale"]),
+        "og_locale_alternates": "\n".join(og_alt_lines),
+        "og_title": _esc(meta["og_title"]),
+        "og_description": _esc(meta["og_description"]),
+        "og_image_alt": _esc(meta["og_image_alt"]),
+        "twitter_title": _esc(meta["twitter_title"]),
+        "twitter_description": _esc(meta["twitter_description"]),
+        "fonts_extra": meta["fonts_extra"],
+        "ui_copy": _esc(ui["copy"]),
+        "ui_copied": _esc(ui["copied"]),
+        "ui_copy_fallback": _esc(ui["copy_fallback"]),
+        "ui_cc_on": _esc(ui["cc_on"]),
+        "ui_cc_off": _esc(ui["cc_off"]),
+        "ui_cc_title": _esc(ui["cc_title"]),
+        "locale_code": _esc(code),
+        "video_lang_suffix": "" if code == "en" else f".{code}",
+        "locale_path": _esc(page_url_path(code, "home")),
+        "docs_path": _esc(page_url_path(code, "docs")),
+        "manifesto_path": _esc(page_url_path(code, "manifesto")),
+        "agent_path": _esc(page_url_path(code, "agent")),
+        "brand_aria": _esc(meta["brand_aria"]),
+        "brand_sr": _esc(meta["brand_sr"]),
+        "brand_tag": _esc(brand_tag),
+        "nav_aria_label": _esc(nav["aria_label"]),
+        "nav_lang_aria_label": _esc(nav["lang_aria_label"]),
+        "nav_menu_open": _esc(nav["menu_open"]),
+        "nav_menu_close": _esc(nav["menu_close"]),
+        "nav_install": _esc(nav["install"]),
+        "nav_demos": _esc(nav["demos"]),
+        "nav_lego": _esc(nav["lego"]),
+        "nav_community": _esc(nav["community"]),
+        "nav_docs": _esc(nav["docs"]),
+        "nav_manifesto": _esc(nav["manifesto"]),
+        "nav_agent": _esc(nav["agent"]),
+        "nav_github": _esc(nav["github"]),
+        "nav_theme_dark": _esc(nav["theme_dark"]),
+        "nav_theme_light": _esc(nav["theme_light"]),
+        "lang_switch_links": "\n".join(lang_switch_lines),
+        "footer_copy_html": footer["copy_html"],
+        "footer_core_repo": _esc(footer["core_repo"]),
+        "footer_site_source": _esc(footer["site_source"]),
+        "footer_docs": _esc(footer["docs"]),
+        "footer_manifesto": _esc(footer["manifesto"]),
+    }
+
+
+def render_home_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    template: str,
+) -> str:
+    cat = catalogs[code]
+    meta = cat["meta"]
+    hero = cat["hero"]
+    install = cat["install"]
+    demos = cat["demos"]
+    arch = cat["arch"]
+    why = cat["why"]
+    lego = cat["lego"]
+    compare = cat["compare"]
+    community = cat["community"]
+    form = community["form"]
 
     hero_meta_lines = [f"            <span>{_esc(item)}</span>" for item in hero["meta_strip"]]
 
@@ -208,44 +320,15 @@ def render_home_html(
 
     lego_js_json = json.dumps(lego["js_comments"], ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
 
-    replacements = {
-        "html_lang": _esc(meta["html_lang"]),
-        "title": _esc(meta["title"]),
-        "description": _esc(meta["description"]),
-        "canonical_url": _esc(canonical_url),
-        "hreflang_links": "\n".join(hreflang_lines),
-        "og_locale": _esc(meta["og_locale"]),
-        "og_locale_alternates": "\n".join(og_alt_lines),
-        "og_title": _esc(meta["og_title"]),
-        "og_description": _esc(meta["og_description"]),
-        "og_image_alt": _esc(meta["og_image_alt"]),
-        "twitter_title": _esc(meta["twitter_title"]),
-        "twitter_description": _esc(meta["twitter_description"]),
-        "fonts_extra": meta["fonts_extra"],
-        "ui_copy": _esc(ui["copy"]),
-        "ui_copied": _esc(ui["copied"]),
-        "ui_copy_fallback": _esc(ui["copy_fallback"]),
-        "ui_cc_on": _esc(ui["cc_on"]),
-        "ui_cc_off": _esc(ui["cc_off"]),
-        "ui_cc_title": _esc(ui["cc_title"]),
-        "locale_code": _esc(code),
-        "video_lang_suffix": "" if code == "en" else f".{code}",
-        "locale_path": _esc(meta["path"]),
-        "brand_aria": _esc(meta["brand_aria"]),
-        "brand_sr": _esc(meta["brand_sr"]),
-        "brand_tag": _esc(meta["brand_tag"]),
-        "nav_aria_label": _esc(nav["aria_label"]),
-        "nav_lang_aria_label": _esc(nav["lang_aria_label"]),
-        "nav_install": _esc(nav["install"]),
-        "nav_demos": _esc(nav["demos"]),
-        "nav_lego": _esc(nav["lego"]),
-        "nav_community": _esc(nav["community"]),
-        "nav_docs": _esc(nav["docs"]),
-        "nav_manifesto": _esc(nav["manifesto"]),
-        "nav_github": _esc(nav["github"]),
-        "nav_theme_dark": _esc(nav["theme_dark"]),
-        "nav_theme_light": _esc(nav["theme_light"]),
-        "lang_switch_links": "\n".join(lang_switch_lines),
+    replacements = _common_replacements(
+        code,
+        "home",
+        catalogs,
+        title=meta["title"],
+        description=meta["description"],
+        brand_tag=meta["brand_tag"],
+    )
+    replacements.update({
         "hero_eyebrow": _esc(hero["eyebrow"]),
         "hero_h1_line1": _esc(hero["h1_line1"]),
         "hero_h1_line2": _esc(hero["h1_line2"]),
@@ -264,6 +347,9 @@ def render_home_html(
         "install_lead": _esc(install["lead"]),
         "install_tablist_aria": _esc(install["tablist_aria"]),
         "install_tabs_html": "\n".join(install_tab_blocks),
+        "install_cmd_bar_agent": _esc(install["cmd_bar_agent"]),
+        "install_agent_prompt_short": _esc(install["agent_prompt_short"]),
+        "install_agent_builder_link": _esc(install["agent_builder_link"]),
         "install_cmd_bar_unix": _esc(install["cmd_bar_unix"]),
         "install_cmd_bar_win": _esc(install["cmd_bar_win"]),
         "install_cmd_bar_noinstall": _esc(install["cmd_bar_noinstall"]),
@@ -321,57 +407,199 @@ def render_home_html(
         "form_body_placeholder": _esc(form["body_placeholder"]),
         "form_note": _esc(form["note"]),
         "form_submit": _esc(form["submit"]),
-        "footer_copy_html": footer["copy_html"],
-        "footer_core_repo": _esc(footer["core_repo"]),
-        "footer_site_source": _esc(footer["site_source"]),
-        "footer_docs": _esc(footer["docs"]),
-        "footer_manifesto": _esc(footer["manifesto"]),
         "lego_js_json": lego_js_json,
-    }
+    })
 
-    rendered = template
-    for key, val in replacements.items():
-        rendered = rendered.replace("{{" + key + "}}", val)
+    return _apply_template(template, replacements, f"home:{code}")
 
-    leftover = PLACEHOLDER_RE.findall(rendered)
-    if leftover:
-        raise ValueError(f"Unreplaced template placeholders in locale {code!r}: {sorted(set(leftover))}")
-    return rendered
+
+def render_docs_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
+    template: str,
+) -> str:
+    d = page_catalogs[code]["docs"]
+    replacements = _common_replacements(
+        code,
+        "docs",
+        catalogs,
+        title=d["title"],
+        description=d["description"],
+        brand_tag=d["brand_tag"],
+    )
+
+    s3_items = "\n".join(f"          <li>{item}</li>" for item in d["s3_items_html"])
+    s4_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d["s4_headers"])
+    s4_rows: list[str] = []
+    for mod_name, purpose_html, mod_path in d["s4_rows"]:
+        mod_href = f"https://github.com/lozhechkin/aiw/tree/main/{mod_path}"
+        s4_rows.append(
+            f"              <tr>\n"
+            f"                <td><strong>{_esc(mod_name)}</strong></td>\n"
+            f"                <td>{purpose_html}</td>\n"
+            f'                <td><a href="{_esc(mod_href)}" target="_blank" rel="noopener"><code>{_esc(mod_path)}/</code></a></td>\n'
+            f"              </tr>"
+        )
+    s5_items = "\n".join(f"          <li>{item}</li>" for item in d["s5_items_html"])
+
+    replacements.update({
+        "docs_eyebrow": _esc(d["eyebrow"]),
+        "docs_h1": _esc(d["h1"]),
+        "docs_lead_html": d["lead_html"],
+        "docs_s1_title": _esc(d["s1_title"]),
+        "docs_s1_bar": _esc(d["s1_bar"]),
+        "docs_s1_tree": _esc(d["s1_tree"]),
+        "docs_s2_title": _esc(d["s2_title"]),
+        "docs_s2_bar": _esc(d["s2_bar"]),
+        "docs_s2_links_html": d["s2_links_html"],
+        "docs_s3_title": _esc(d["s3_title"]),
+        "docs_s3_intro": _esc(d["s3_intro"]),
+        "docs_s3_items_html": s3_items,
+        "docs_s4_title": _esc(d["s4_title"]),
+        "docs_s4_headers_html": s4_headers,
+        "docs_s4_rows_html": "\n".join(s4_rows),
+        "docs_s5_title": _esc(d["s5_title"]),
+        "docs_s5_items_html": s5_items,
+    })
+    return _apply_template(template, replacements, f"docs:{code}")
+
+
+def render_manifesto_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
+    template: str,
+) -> str:
+    m = page_catalogs[code]["manifesto"]
+    replacements = _common_replacements(
+        code,
+        "manifesto",
+        catalogs,
+        title=m["title"],
+        description=m["description"],
+        brand_tag=m["brand_tag"],
+    )
+
+    faq_blocks: list[str] = []
+    for question, answer_html in m["faqs"]:
+        faq_blocks.append(f"        <h3>{_esc(question)}</h3>\n        <p>{answer_html}</p>")
+
+    replacements.update({
+        "manifesto_eyebrow": _esc(m["eyebrow"]),
+        "manifesto_h1": _esc(m["h1"]),
+        "manifesto_lead": _esc(m["lead"]),
+        "manifesto_problem_h": _esc(m["problem_h"]),
+        "manifesto_problem_p": _esc(m["problem_p"]),
+        "manifesto_inversion_h": _esc(m["inversion_h"]),
+        "manifesto_inversion_p_html": m["inversion_p_html"],
+        "manifesto_quote_html": m["quote_html"],
+        "manifesto_faq_h": _esc(m["faq_h"]),
+        "manifesto_faqs_html": "\n\n".join(faq_blocks),
+    })
+    return _apply_template(template, replacements, f"manifesto:{code}")
+
+
+def render_agent_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
+    template: str,
+) -> str:
+    a = page_catalogs[code]["agent"]
+    replacements = _common_replacements(
+        code,
+        "agent",
+        catalogs,
+        title=a["title"],
+        description=a["description"],
+        brand_tag=a["brand_tag"],
+    )
+
+    endpoint_cards: list[str] = []
+    for badge, href_path, desc, link_label in a["endpoints"]:
+        endpoint_cards.append(
+            f'          <article class="card">\n'
+            f'            <div class="card-num">{_esc(badge)}</div>\n'
+            f'            <h3><code>{_esc(href_path)}</code></h3>\n'
+            f'            <p>{_esc(desc)}</p>\n'
+            f'            <div class="community-card-foot">\n'
+            f'              <a href="{_esc(href_path)}">{_esc(link_label)}</a>\n'
+            f'            </div>\n'
+            f'          </article>'
+        )
+
+    sync_opts = "\n".join(
+        f'                <option value="{_esc(val)}">{_esc(label)}</option>'
+        for val, label in a["sync_opts"]
+    )
+
+    contract_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in a["contract_headers"])
+    contract_rows = "\n".join(
+        f"              <tr>\n"
+        f"                <td><strong>{_esc(inv)}</strong></td>\n"
+        f"                <td>{_format_backticks(behavior)}</td>\n"
+        f"              </tr>"
+        for inv, behavior in a["contract_rows"]
+    )
+
+    agent_js_json = json.dumps(a["js"], ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
+
+    replacements.update({
+        "agent_eyebrow": _esc(a["eyebrow"]),
+        "agent_h1": _esc(a["h1"]),
+        "agent_lead": _esc(a["lead"]),
+        "agent_endpoints_h": _esc(a["endpoints_h"]),
+        "agent_endpoints_html": "\n".join(endpoint_cards),
+        "agent_quick_h": _esc(a["quick_h"]),
+        "agent_quick_bar": _esc(a["quick_bar"]),
+        "agent_quick_prompt": _esc(a["quick_prompt"]),
+        "agent_builder_h": _esc(a["builder_h"]),
+        "agent_builder_lead": _esc(a["builder_lead"]),
+        "agent_lbl_ws": _esc(a["lbl_ws"]),
+        "agent_lbl_slug": _esc(a["lbl_slug"]),
+        "agent_lbl_sync": _esc(a["lbl_sync"]),
+        "agent_sync_opts_html": sync_opts,
+        "agent_lbl_mods": _esc(a["lbl_mods"]),
+        "agent_builder_bar": _esc(a["builder_bar"]),
+        "agent_contract_h": _esc(a["contract_h"]),
+        "agent_contract_headers_html": contract_headers,
+        "agent_contract_rows_html": contract_rows,
+        "agent_js_json": agent_js_json,
+    })
+    return _apply_template(template, replacements, f"agent:{code}")
 
 
 def render_sitemap_xml(catalogs: dict[str, dict[str, Any]]) -> str:
-    alt_links = [
-        f'    <xhtml:link rel="alternate" hreflang="{_esc(catalogs[loc]["meta"]["hreflang"])}" '
-        f'href="{SITE_ORIGIN}{catalogs[loc]["meta"]["path"]}"/>'
-        for loc in LOCALES
-    ]
-    alt_links.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE_ORIGIN}/"/>')
-    alt_block = "\n".join(alt_links)
-
     url_entries: list[str] = []
-    for loc in LOCALES:
-        path = catalogs[loc]["meta"]["path"]
-        priority = "1.0" if loc == "en" else "0.9"
-        url_entries.append(
-            f"  <url>\n"
-            f"    <loc>{SITE_ORIGIN}{path}</loc>\n"
-            f"{alt_block}\n"
-            f"    <changefreq>weekly</changefreq>\n"
-            f"    <priority>{priority}</priority>\n"
-            f"  </url>"
+    kind_meta = {
+        "home": ("weekly", "1.0", "0.9"),
+        "docs": ("weekly", "0.9", "0.8"),
+        "manifesto": ("monthly", "0.8", "0.7"),
+        "agent": ("weekly", "0.9", "0.8"),
+    }
+    for kind in PAGE_KINDS:
+        freq, prio_en, prio_other = kind_meta[kind]
+        alt_links = [
+            f'    <xhtml:link rel="alternate" hreflang="{_esc(catalogs[loc]["meta"]["hreflang"])}" '
+            f'href="{SITE_ORIGIN}{page_url_path(loc, kind)}"/>'
+            for loc in LOCALES
+        ]
+        alt_links.append(
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE_ORIGIN}{page_url_path("en", kind)}"/>'
         )
-
-    for rel_path, freq, priority in (
-        ("/docs/", "weekly", "0.9"),
-        ("/manifesto/", "monthly", "0.8"),
-    ):
-        url_entries.append(
-            f"  <url>\n"
-            f"    <loc>{SITE_ORIGIN}{rel_path}</loc>\n"
-            f"    <changefreq>{freq}</changefreq>\n"
-            f"    <priority>{priority}</priority>\n"
-            f"  </url>"
-        )
+        alt_block = "\n".join(alt_links)
+        for loc in LOCALES:
+            path = page_url_path(loc, kind)
+            priority = prio_en if loc == "en" else prio_other
+            url_entries.append(
+                f"  <url>\n"
+                f"    <loc>{SITE_ORIGIN}{path}</loc>\n"
+                f"{alt_block}\n"
+                f"    <changefreq>{freq}</changefreq>\n"
+                f"    <priority>{priority}</priority>\n"
+                f"  </url>"
+            )
 
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -386,16 +614,31 @@ def render_generated_files(
     i18n_dir: Path = I18N_DIR,
     templates_dir: Path = TEMPLATES_DIR,
 ) -> dict[str, bytes]:
-    template_path = templates_dir / "home.html"
-    if not template_path.is_file():
-        raise FileNotFoundError(f"Missing home template: {template_path}")
-    template = template_path.read_text(encoding="utf-8")
+    templates: dict[str, str] = {}
+    for kind in PAGE_KINDS:
+        path = templates_dir / f"{kind}.html"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing page template: {path}")
+        templates[kind] = path.read_text(encoding="utf-8")
+
     catalogs = load_catalogs(i18n_dir)
+    page_catalogs = load_page_catalogs(i18n_dir)
 
     generated: dict[str, bytes] = {}
     for code in LOCALES:
-        rel_path = "index.html" if code == "en" else f"{code}/index.html"
-        generated[rel_path] = render_home_html(code, catalogs, template).encode("utf-8")
+        generated[page_rel_file(code, "home")] = render_home_html(
+            code, catalogs, templates["home"]
+        ).encode("utf-8")
+        generated[page_rel_file(code, "docs")] = render_docs_html(
+            code, catalogs, page_catalogs, templates["docs"]
+        ).encode("utf-8")
+        generated[page_rel_file(code, "manifesto")] = render_manifesto_html(
+            code, catalogs, page_catalogs, templates["manifesto"]
+        ).encode("utf-8")
+        generated[page_rel_file(code, "agent")] = render_agent_html(
+            code, catalogs, page_catalogs, templates["agent"]
+        ).encode("utf-8")
+
     generated["sitemap.xml"] = render_sitemap_xml(catalogs).encode("utf-8")
     return generated
 
@@ -489,7 +732,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--sync-src",
         action="store_true",
-        help="Render localized pages and sitemap.xml into src/ before building dist/.",
+        help="Render all 24 localized pages and sitemap.xml into src/ before building dist/.",
     )
     parser.add_argument(
         "--check-sync",
@@ -500,7 +743,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.sync_src:
         written = sync_src()
-        print(f"Synced src/: {', '.join(written)}")
+        print(f"Synced src/ ({len(written)} files): {', '.join(written)}")
     if args.check_sync:
         drifted = check_src_sync()
         if drifted:

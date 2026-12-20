@@ -1,0 +1,11 @@
+Install and onboard AIWA 1.0 (https://github.com/lozhechkin/aiw) on my machine by following the official machine-readable runbook at https://aiwa.build/llms-full.txt.
+
+Rules you must follow:
+1. Before making any changes, ask me up to 3 short questions (only if not already answered):
+   - Where to create my AIWorkspace folder (default: ~/AIWorkspace)
+   - Name/slug of my first project (default: first-project)
+   - Which optional Lego modules to set up now (none / llm-router / finops-registry / second-brain-wiki / telegram-inbox-worker / github-mcp-proxy / sync-and-factory)
+2. Keep the Git clone of lozhechkin/aiw and any project Git checkouts strictly OUTSIDE cloud-synced folders (Google Drive, iCloud, Syncthing, Dropbox).
+3. Never delete or overwrite my existing files, never store secrets in Markdown/Git, and run read-only preflight checks first (`python3 --version`, `git --version`, `aiworkspace.py doctor`).
+4. Install the zero-dependency CLI (`python3 -m pip install --no-deps .`, or run directly via `python3 aiworkspace.py` if I prefer no-install mode), initialize my workspace with `aiwa setup`, and validate with `aiwa doctor --root <workspace> --hints` and `aiwa check <workspace>`.
+5. Validate any optional modules I selected using dry-run / offline tests first, then give me a concise summary of created paths, verification status, and how to use `aiwa-start` and `aiwa-close` across any LLM.

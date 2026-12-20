@@ -14,6 +14,7 @@
   <link rel="alternate" hreflang="es" href="https://aiwa.build/es/">
   <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/">
   <link rel="alternate" hreflang="x-default" href="https://aiwa.build/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
   <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
   <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
   <meta property="og:type" content="website">
@@ -60,13 +61,15 @@
         <span class="sr-only">AIWA</span>
         <span class="brand-tag">MIT · DIY</span>
       </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menú ☰" data-label-close="Cerrar ✕">Menú ☰</button>
       <nav class="nav" aria-label="Navegación principal">
         <a href="#install">Instalar</a>
         <a href="#demos">Demos</a>
         <a href="#lego">Constructor</a>
         <a href="#community">Comunidad</a>
-        <a href="/docs/">Docs</a>
-        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/es/docs/">Docs</a>
+        <a href="/es/manifesto/">PR/FAQ</a>
+        <a href="/es/agent/">Para Agentes</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Idioma">
           <a href="/" lang="en" hreflang="en">EN</a>
@@ -237,7 +240,7 @@
                   <option value="es">ES</option>
                   <option value="fr">FR</option>
                 </select>
-                <a href="/docs/">Leer guía CLI</a>
+                <a href="/es/docs/">Leer guía CLI</a>
               </div>
             </div>
           </div>
@@ -285,17 +288,31 @@
             <h2>Instala una vez. Empieza en 5 minutos.</h2>
             <p class="lead" style="margin-bottom:0;">Solo necesitas Python 3.9+ y Git: cero paquetes externos, cero claves en la nube, cero telemetría. Elige tu sistema, crea tu primer espacio y pega el prompt inicial en cualquier asistente de IA.</p>
           </div>
-          <a class="btn btn-secondary" href="/docs/">Inicio rápido →</a>
+          <a class="btn btn-secondary" href="/es/docs/">Inicio rápido →</a>
         </div>
 
         <div class="install-tabs" role="tablist" aria-label="Métodos de instalación">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">Agente IA (1 Prompt)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
           <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
           <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Ejecutar sin pip</button>
         </div>
 
         <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="unix">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>Pégalo en CUALQUIER agente IA (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="/es/agent/" style="color:var(--quince);">Personalizar prompt y llms.txt →</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copiar</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Instala y configura AIWA 1.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos Lego opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --hints y aiwa check.</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
             <div class="term">
               <div class="term-bar">
                 <span>macOS y Linux · biblioteca estándar Python 3.9+</span>
@@ -425,7 +442,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             <div class="section-kicker">Ocho principios clave</div>
             <h2>Diseñado para eliminar fricción real cada día, no para el hype.</h2>
           </div>
-          <a class="btn btn-secondary" href="/manifesto/">Leer PR/FAQ completo →</a>
+          <a class="btn btn-secondary" href="/es/manifesto/">Leer PR/FAQ completo →</a>
         </div>
         <div class="grid-4">
           <article class="card">
@@ -683,8 +700,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Repo principal</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Código del sitio</a>
-        <a href="/docs/">Docs</a>
-        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/es/docs/">Docs</a>
+        <a href="/es/manifesto/">PR/FAQ</a>
+        <a href="/es/agent/">Para Agentes</a>
+        <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>

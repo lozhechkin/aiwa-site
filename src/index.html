@@ -14,6 +14,7 @@
   <link rel="alternate" hreflang="es" href="https://aiwa.build/es/">
   <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/">
   <link rel="alternate" hreflang="x-default" href="https://aiwa.build/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
   <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
   <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
   <meta property="og:type" content="website">
@@ -60,6 +61,7 @@
         <span class="sr-only">AIWA</span>
         <span class="brand-tag">MIT · DIY</span>
       </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menu ☰" data-label-close="Close ✕">Menu ☰</button>
       <nav class="nav" aria-label="Primary">
         <a href="#install">Install</a>
         <a href="#demos">Demos</a>
@@ -67,6 +69,7 @@
         <a href="#community">Community</a>
         <a href="/docs/">Docs</a>
         <a href="/manifesto/">PR/FAQ</a>
+        <a href="/agent/">For Agents</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Language">
           <a href="/" aria-current="page" lang="en" hreflang="en">EN</a>
@@ -289,13 +292,27 @@
         </div>
 
         <div class="install-tabs" role="tablist" aria-label="Installation methods">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">AI Agent (1 Prompt)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
           <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
           <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Run without pip</button>
         </div>
 
         <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="unix">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>Paste into ANY AI agent (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="/agent/" style="color:var(--quince);">Customize prompt &amp; llms.txt →</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copy</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Install and onboard AIWA 1.0 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional Lego modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --hints and aiwa check.</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
             <div class="term">
               <div class="term-bar">
                 <span>macOS &amp; Linux · pure Python 3.9+ stdlib</span>
@@ -685,6 +702,8 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Site Source</a>
         <a href="/docs/">Docs</a>
         <a href="/manifesto/">PR/FAQ</a>
+        <a href="/agent/">For Agents</a>
+        <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>

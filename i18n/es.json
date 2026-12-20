@@ -29,7 +29,10 @@
     "github": "GitHub",
     "theme_dark": "Terminal [Dark]",
     "theme_light": "Paper [Light]",
-    "install": "Instalar"
+    "install": "Instalar",
+    "agent": "Para Agentes",
+    "menu_open": "Menú ☰",
+    "menu_close": "Cerrar ✕"
   },
   "ui": {
     "copy": "Copiar",
@@ -373,6 +376,10 @@
     "tablist_aria": "Métodos de instalación",
     "tabs": [
       {
+        "id": "agent",
+        "label": "Agente IA (1 Prompt)"
+      },
+      {
         "id": "unix",
         "label": "macOS / Linux"
       },
@@ -411,6 +418,9 @@
       }
     ],
     "prompt_bar": "Prompt inicial para tu primer chat · pégalo en cualquier LLM o IDE",
-    "prompt_text": "Lee AGENTS.md y 10 Projects/first-project/PROJECT.md dentro de mi carpeta AIWorkspace. Sigue las reglas de sesión (aiwa-start / aiwa-close) y resume el objetivo actual, tareas abiertas y el siguiente paso exacto antes de cambiar nada."
+    "prompt_text": "Lee AGENTS.md y 10 Projects/first-project/PROJECT.md dentro de mi carpeta AIWorkspace. Sigue las reglas de sesión (aiwa-start / aiwa-close) y resume el objetivo actual, tareas abiertas y el siguiente paso exacto antes de cambiar nada.",
+    "cmd_bar_agent": "Pégalo en CUALQUIER agente IA (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
+    "agent_prompt_short": "Instala y configura AIWA 1.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos Lego opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --hints y aiwa check.",
+    "agent_builder_link": "Personalizar prompt y llms.txt →"
   }
 }

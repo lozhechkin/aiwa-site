@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Для ИИ-агентов и развёртывания в 1 промпт — AIWA 1.0</title>
+  <meta name="description" content="Машиночитаемые спецификации llms.txt и универсальный промпт, чтобы любой ИИ-агент сам безопасно установил и настроил AIWA 1.0 на вашем компьютере.">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/ru/agent/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/agent/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/agent/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/agent/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/agent/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/agent/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/agent/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/agent/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Для ИИ-агентов и развёртывания в 1 промпт — AIWA 1.0">
+  <meta property="og:description" content="Машиночитаемые спецификации llms.txt и универсальный промпт, чтобы любой ИИ-агент сам безопасно установил и настроил AIWA 1.0 на вашем компьютере.">
+  <meta property="og:url" content="https://aiwa.build/ru/agent/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — геометрический логотип золотой айвы">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Для ИИ-агентов и развёртывания в 1 промпт — AIWA 1.0">
+  <meta name="twitter:description" content="Машиночитаемые спецификации llms.txt и универсальный промпт, чтобы любой ИИ-агент сам безопасно установил и настроил AIWA 1.0 на вашем компьютере.">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/ru/" aria-label="AIWA (Айва) — Открытое AI-пространство">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA · АЙВА</span>
+        <span class="brand-tag">АГЕНТАМ</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Меню ☰" data-label-close="Закрыть ✕">Меню ☰</button>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/ru/#install">Установить</a>
+        <a href="/ru/#demos">Демо</a>
+        <a href="/ru/#lego">Конструктор</a>
+        <a href="/ru/#community">Сообщество</a>
+        <a href="/ru/docs/">Docs</a>
+        <a href="/ru/manifesto/">PR/FAQ</a>
+        <a href="/ru/agent/" aria-current="page">Для агентов</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="Язык">
+          <a href="/agent/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/agent/" aria-current="page" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/agent/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/agent/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/agent/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/agent/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="prose" style="max-width:860px;">
+          <div class="eyebrow">Agent-Friendly спецификация · llms.txt · Развёртывание в 1 промпт</div>
+          <h1>Разверните AIWA через любого ИИ-агента одним промптом.</h1>
+          <p class="lead">Не нужно запоминать флаги CLI. Передайте вашему любимому агенту — Claude Code, Codex CLI, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode или локальному Ollama — нашу машиночитаемую инструкцию ниже, и он сам безопасно установит, настроит и проверит рабочее пространство.</p>
+        </div>
+
+        <h2 style="margin-top:34px; margin-bottom:16px;">1. Машиночитаемые точки входа для агентов</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">01 / ИНДЕКС ДЛЯ АГЕНТОВ</div>
+            <h3><code>/llms.txt</code></h3>
+            <p>Компактный индекс llms.txt с архитектурой AIWA 1.0, 6 модулями Lego, правилами безопасности и ссылками на все 6 языков.</p>
+            <div class="community-card-foot">
+              <a href="/llms.txt">Открыть /llms.txt →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">02 / ПОЛНЫЙ RUNBOOK</div>
+            <h3><code>/llms-full.txt</code></h3>
+            <p>Единый чистый Markdown-файл со спецификацией и пошаговым неразрушающим протоколом установки для автономных агентов.</p>
+            <div class="community-card-foot">
+              <a href="/llms-full.txt">Открыть /llms-full.txt →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-num">03 / ЧИСТЫЙ ПРОМПТ</div>
+            <h3><code>/install-prompt.txt</code></h3>
+            <p>Готовый к копированию или чтению через curl универсальный промпт развёртывания со встроенными проверками безопасности.</p>
+            <div class="community-card-foot">
+              <a href="/install-prompt.txt">Открыть /install-prompt.txt →</a>
+            </div>
+          </article>
+        </div>
+
+        <h2 style="margin-top:42px; margin-bottom:16px;">2. Универсальный промпт установки (скопируйте в любого агента)</h2>
+        <div class="term">
+          <div class="term-bar">
+            <span>Универсальный промпт развёртывания · работает в любом CLI, IDE или чат-агенте с доступом к терминалу</span>
+            <button class="copy-btn" type="button" data-copy-target="agent-quick-prompt">Копировать</button>
+          </div>
+          <pre id="agent-quick-prompt" class="install-prompt-pre">Установи и настрой AIWA 1.0 (https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.
+
+Обязательные правила:
+1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули Lego подключить).
+2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).
+3. Сначала выполни read-only диагностику (python3 &gt;= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.
+4. Установи CLI без внешних зависимостей (python3 -m pip install --no-deps .), инициализируй пространство через aiwa setup и проверь через aiwa doctor --hints и aiwa check.
+5. Проверь выбранные опциональные модули в dry-run/офлайн-тестах и выдай короткую сводку: что создано и как пользоваться aiwa-start / aiwa-close.</pre>
+        </div>
+
+        <h2 id="agent-builder" style="margin-top:42px; margin-bottom:10px;">3. Конструктор промпта развёртывания под вашу конфигурацию</h2>
+        <p class="lead" style="margin-bottom:20px;">Задайте папку, способ синхронизации и нужные кубики Lego — агент выполнит установку чисто, без лишних уточнений.</p>
+        <div class="agent-builder-grid">
+          <div class="feedback-box" style="margin-top:0;">
+            <div class="feedback-field" style="margin-bottom:12px;">
+              <label for="agent-workspace-path">Папка рабочего пространства</label>
+              <input id="agent-workspace-path" type="text" value="~/AIWorkspace">
+            </div>
+            <div class="feedback-field" style="margin-bottom:12px;">
+              <label for="agent-project-slug">Slug первого проекта</label>
+              <input id="agent-project-slug" type="text" value="first-project">
+            </div>
+            <div class="feedback-field" style="margin-bottom:14px;">
+              <label for="agent-sync-mode">Способ синхронизации</label>
+              <select id="agent-sync-mode">
+                <option value="только локально (без облачной синхронизации)">Только локально (без облака)</option>
+                <option value="Google Drive for desktop (Git-клоны строго вне Drive)">Google Drive</option>
+                <option value="Syncthing (Git-клоны строго вне синхронизируемой папки)">Syncthing</option>
+                <option value="iCloud Drive (Git-клоны строго вне iCloud)">iCloud Drive</option>
+                <option value="Obsidian + Working Copy на iOS/macOS">Obsidian + Working Copy</option>
+              </select>
+            </div>
+            <div class="feedback-field">
+              <label>Опциональные модули Lego для проверки и подключения</label>
+              <div class="agent-check-grid">
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/llm-router" checked><span>llm-router</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/finops-registry"><span>finops-registry</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/second-brain-wiki" checked><span>second-brain-wiki</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/telegram-inbox-worker"><span>telegram-inbox</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/github-mcp-proxy"><span>github-mcp-proxy</span></label>
+                <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/sync-and-factory"><span>sync-and-factory</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="term">
+            <div class="term-bar">
+              <span>Ваш персональный промпт развёртывания для ИИ-агента</span>
+              <button class="copy-btn" type="button" data-copy-target="agent-deploy-prompt">Копировать</button>
+            </div>
+            <pre id="agent-deploy-prompt" class="install-prompt-pre"></pre>
+          </div>
+        </div>
+
+        <h2 style="margin-top:42px; margin-bottom:16px;">4. Контракт безопасности агента при установке</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Инвариант</th>
+                <th>Гарантированное поведение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ноль разрушающих действий</strong></td>
+                <td>Сначала запускается read-only диагностика (<code>doctor</code>, <code>check</code>); существующие файлы пользователя не удаляются и не перезаписываются.</td>
+              </tr>
+              <tr>
+                <td><strong>Строгая изоляция Git</strong></td>
+                <td>Клоны репозиториев всегда размещаются вне Drive, iCloud, Syncthing и Dropbox, чтобы не повредить <code>.git</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Ноль внешних зависимостей</strong></td>
+                <td>Ядро ставится через <code>pip install --no-deps .</code> (или запускается напрямую <code>python3 aiworkspace.py</code>) на чистой стандартной библиотеке Python 3.9+.</td>
+              </tr>
+              <tr>
+                <td><strong>Fail-closed приватность</strong></td>
+                <td>Никаких секретов в Markdown и Git; задачи класса <code>secret</code> жёстко блокируются на всех бэкендах в <code>modules/llm-router</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Независимость от провайдера</strong></td>
+                <td>Работает с любой текущей или будущей LLM, IDE или локальным движком через <code>AGENTS.md</code> и декларативный YAML.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA (Айва)</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · Лицензия MIT · Не связана с коммерческим <code>aiwa.codes</code> и электроникой Aiwa.
+      </div>
+      <div class="nav">
+        <a href="/ru/">AIWA · АЙВА</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Репозиторий ядра</a>
+        <a href="/ru/docs/">Docs</a>
+        <a href="/ru/manifesto/">PR/FAQ</a>
+        <a href="/ru/agent/">Для агентов</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "только базовый CLI (без опциональных модулей)", "p_intro": "Установи и настрой AIWA 1.0 (https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.", "p_mods": "Опциональные модули Lego", "p_params": "Целевая конфигурация:", "p_proj": "Slug первого проекта", "p_r1": "Держи все Git-клоны строго ВНЕ папок облачной синхронизации (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Сначала выполни read-only проверки (python3 >= 3.9, git, aiworkspace.py doctor). Никогда не удаляй и не перезаписывай существующие файлы.", "p_r3": "Установи CLI без зависимостей (python3 -m pip install --no-deps .), инициализируй через aiwa setup и проверь через aiwa doctor --hints и aiwa check.", "p_r4": "Проверь выбранные опциональные модули через dry-run/офлайн-тесты и сообщи созданные пути и следующие шаги.", "p_rules": "Обязательные правила безопасности:", "p_sync": "Синхронизация", "p_ws": "Папка рабочего пространства"}</script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

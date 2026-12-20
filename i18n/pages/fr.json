@@ -1,0 +1,215 @@
+{
+  "docs": {
+    "title": "Documentation — AIWA Open AI Workspace",
+    "description": "Guide d'architecture, installation en 60 secondes, compatibilité multi-LLM ouverte et les 6 modules DIY d'AIWA 1.0.",
+    "brand_tag": "DOCS",
+    "eyebrow": "Documentation Niveau 2 · Vérifiée sur lozhechkin/aiw 1.0.0",
+    "h1": "Guide d'Architecture & Modules AIWA",
+    "lead_html": "AIWA Core est une CLI en bibliothèque standard Python 3.9+ (<code>aiworkspace.py</code> / installée comme <code>aiwa</code>) avec 49 commandes et zéro dépendance externe. Les six modules optionnels résident sous <code>modules/</code> dans <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
+    "s1_title": "1. Structure de l'espace de travail",
+    "s1_bar": "Arborescence portable (les clones Git restent strictement à l'extérieur)",
+    "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Règles portables & commandes de session (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Notes entrantes, extraits et rapports\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Matériel de référence\n├── 30 Templates/          # Modèles de projets\n├── 90 Archive/            # Handoffs datés et instantanés\n└── 99 System/             # Pointeur ACTIVE_PROJECT",
+    "s2_title": "2. Installation & commandes principales",
+    "s2_bar": "Installation sans dépendance (ou déploiement en 1 prompt via /fr/agent/)",
+    "s2_links_html": "Inventaire des 49 commandes : <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Schémas v1 : <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Releases signées : <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Déploiement par agent : <a href=\"/fr/agent/\">Pour Agents &amp; llms.txt</a>.",
+    "s3_title": "3. Compatible avec tout fournisseur LLM (présent ou futur)",
+    "s3_intro": "AIWA est strictement indépendante des éditeurs : rien dans le cœur n'est lié à un fournisseur. Votre mémoire vivant en Markdown et Git, vous combinez vos outils actuels et branchez tout futur modèle sans modifier le cœur :",
+    "s3_items_html": [
+      "<strong>Cloud &amp; modèles frontière :</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity.",
+      "<strong>Poids ouverts, APIs &amp; passerelles :</strong> DeepSeek, Mistral, Qwen, Kimi, GLM / Z.ai, OpenRouter, AWS Bedrock, Google Vertex AI, Azure OpenAI.",
+      "<strong>IDEs &amp; CLIs agentiques :</strong> Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider.",
+      "<strong>Local à 0 $ &amp; auto-hébergé :</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX.",
+      "<strong>Ajouter un nouveau fournisseur :</strong> tout outil lisant Markdown/Git fonctionne via <code>AGENTS.md</code> ; toute API compatible OpenAI, moteur local ou CLI se déclare en ~5 lignes dans <code>modules/llm-router/llm-pool.yaml</code>."
+    ],
+    "s4_title": "4. Les six modules DIY",
+    "s4_headers": [
+      "Module",
+      "Rôle",
+      "Source dans lozhechkin/aiw"
+    ],
+    "s4_rows": [
+      [
+        "1. Routeur LLM dynamique & local",
+        "Scoring multi-critères entre nœuds Ollama/vLLM locaux à <code>0 $</code>, APIs et CLIs avec confidentialité fail-closed et coupe-circuit à 92 %.",
+        "modules/llm-router"
+      ],
+      [
+        "2. Registre FinOps & tarifs",
+        "Validateur YAML de tarifs sourcés (<code>https://</code>, citation exacte, date) + calcul de TCO mensuel et annuel.",
+        "modules/finops-registry"
+      ],
+      [
+        "3. Wiki Second Brain",
+        "<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> avec rétroliens automatiques, <code>index.md</code>, linter de secrets et découpage de contexte sûr.",
+        "modules/second-brain-wiki"
+      ],
+      [
+        "4. Telegram Inbox Worker",
+        "Cloudflare Worker gratuit capturant texte, notes vocales Whisper et <code>/task</code> dans <code>00 Inbox</code> avec filtrage de secrets.",
+        "modules/telegram-inbox-worker"
+      ],
+      [
+        "5. GitHub MCP Proxy",
+        "Worker OAuth 2.1 + PKCE limitant les agents aux branches et PR tout en bloquant pushes sur <code>main</code>, merges et suppressions.",
+        "modules/github-mcp-proxy"
+      ],
+      [
+        "6. Recettes sync & Software Factory",
+        "Guides de synchro (Drive, Syncthing, iCloud, Obsidian + Working Copy) et skill portable <code>aiwa-build</code>.",
+        "modules/sync-and-factory"
+      ]
+    ],
+    "s5_title": "5. Sécurité, classes de données & niveaux d'autonomie",
+    "s5_items_html": [
+      "<strong>Classes de sensibilité :</strong> <code>public</code>, <code>personal</code>, <code>confidential</code>, <code>secret</code>. Les données inconnues ou <code>secret</code> échouent de façon fermée dans le routeur et le wiki.",
+      "<strong>Autonomie A / B / C :</strong> Niveau <strong>A</strong> (autonome sur branches), Niveau <strong>B</strong> (demander d'abord : coûts, intégrations, règles sécurité/CI), Niveau <strong>C</strong> (propriétaire seul : domaines, facturation, OAuth, secrets de prod).",
+      "<strong>Preview avant production :</strong> Les sites statiques vérifient l'empreinte SHA-256 via <code>aiwa deploy-preview</code> avant <code>aiwa deploy-promote</code>."
+    ]
+  },
+  "manifesto": {
+    "title": "Manifeste PR/FAQ — AIWA Open AI Workspace",
+    "description": "PR/FAQ Amazon Working Backwards d'AIWA : pourquoi votre mémoire IA appartient au Markdown et à Git, et pourquoi chaque LLM doit rester interchangeable.",
+    "brand_tag": "PR/FAQ",
+    "eyebrow": "Working Backwards · Communiqué & FAQ",
+    "h1": "AIWA 1.0 : Un système d'exploitation ouvert pour le travail IA — votre mémoire, des modèles interchangeables",
+    "lead": "Un kit DIY gratuit sous licence MIT transforme vos fichiers Markdown, dépôts Git et dossiers synchronisés en un espace portable pour tout LLM ou agent — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, OpenRouter, Ollama / llama.cpp / vLLM local et tout futur fournisseur.",
+    "problem_h": "Le problème",
+    "problem_p": "Les assistants IA sont devenus indispensables aux power-users, développeurs solo, fondateurs et créateurs. Pourtant, presque toutes les décisions, brouillons et souvenirs sont restés piégés dans des silos de chat fermés. Si un fournisseur suspend un compte ou réduit ses quotas, migrer devient une corvée manuelle.",
+    "inversion_h": "L'inversion",
+    "inversion_p_html": "AIWA inverse l'architecture. Votre état canonique vit sur votre propre stockage en Markdown lisible (<code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, paquets <code>SKILL.md</code> et wiki optionnel) associé à des dépôts Git hors dossiers synchronisés. Chaque modèle redevient un moteur remplaçable.",
+    "quote_html": "« Nous avons pris l'habitude de traiter l'IA comme une application où nous sommes simples invités. Lorsque vos livres, votre code, vos recherches et vos décisions vivent dans ces chats, rester invité est dangereux. Avec AIWA, le cerveau et la mémoire vous appartiennent en texte clair et Git. Tout modèle cloud ou moteur local se remplace en cinq minutes sans perdre une seule ligne de contexte. » — <strong>Alexander Lozhechkin</strong>",
+    "faq_h": "Questions fréquentes (External FAQ)",
+    "faqs": [
+      [
+        "1. En quoi AIWA diffère-t-elle de LangChain, CrewAI ou AutoGPT ?",
+        "Les frameworks imposent un nouveau runtime, SDK et base de données. AIWA est un protocole fichiers + Git agnostique qui fonctionne <em>entre</em> vos assistants existants — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter ou Ollama / llama.cpp / vLLM local — et branche tout futur modèle en 5 lignes YAML."
+      ],
+      [
+        "2. En quoi AIWA diffère-t-elle de Lovable, Bolt ou Cursor ?",
+        "Cursor est un IDE ; Lovable produit des prototypes rapides. Aucun ne gère une mémoire durable multi-projets entre écriture, recherche, base de connaissances et code sur plusieurs fournisseurs. AIWA s'associe directement à eux."
+      ],
+      [
+        "3. Faut-il être développeur ?",
+        "Non. Vous pouvez même installer AIWA en collant un seul prompt dans n'importe quel agent IA (<a href=\"/fr/agent/\">Pour Agents</a>). Au quotidien, utilisez simplement <code>aiwa-start</code> et <code>aiwa-close</code>."
+      ],
+      [
+        "4. Quel est le piège ? Comment est-ce monétisé ?",
+        "Aucun piège ni SaaS caché. AIWA est distribuée sous licence MIT. Vous ne payez que les fournisseurs IA de votre choix (ou 0 $ en local)."
+      ],
+      [
+        "5. Faut-il utiliser Google Drive et GitHub ?",
+        "Non. AIWA Core tourne entièrement en local et inclut des recettes pour Syncthing, iCloud Drive, Dropbox et Obsidian + Working Copy sur iOS."
+      ],
+      [
+        "6. Pourquoi Python standard pur sans dépendance externe ?",
+        "Une couche personnelle conçue pour survivre aux cycles de hype doit tourner dans cinq ans sur macOS, Linux, Windows et CI sans casser sur 140 paquets transitifs."
+      ],
+      [
+        "7. AIWA est-elle liée à aiwa.codes ou à l'électronique Aiwa ?",
+        "Non. AIWA signifie <em>Artificial Intelligence Workspace Assistant</em> (son emblème de coing vient du russe <em>айва / Cydonia</em>). C'est un projet open source MIT indépendant."
+      ]
+    ]
+  },
+  "agent": {
+    "title": "Pour Agents IA & déploiement en 1 prompt — AIWA 1.0",
+    "description": "Points d'entrée lisibles par machine (llms.txt) et prompt universel permettant à tout agent IA d'installer et vérifier AIWA 1.0 en toute sécurité.",
+    "brand_tag": "AGENTS",
+    "eyebrow": "Spécification Agent-Friendly · llms.txt · Déploiement en 1 prompt",
+    "h1": "Déployez AIWA avec n'importe quel agent IA en un prompt.",
+    "lead": "Inutile de mémoriser les options CLI. Donnez à votre agent préféré — Claude Code, Codex CLI, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode ou Ollama local — notre spécification lisible par machine pour installer et vérifier votre espace proprement.",
+    "endpoints_h": "1. Points d'entrée lisibles par machine",
+    "endpoints": [
+      [
+        "01 / INDEX DE DÉCOUVERTE",
+        "/llms.txt",
+        "Index llms.txt concis couvrant l'architecture AIWA 1.0, les 6 modules Lego, les règles de sécurité et les 6 langues.",
+        "Ouvrir /llms.txt →"
+      ],
+      [
+        "02 / RUNBOOK COMPLET",
+        "/llms-full.txt",
+        "Spécification complète en Markdown pur et protocole d'installation non destructif pour agents autonomes.",
+        "Ouvrir /llms-full.txt →"
+      ],
+      [
+        "03 / PROMPT BRUT",
+        "/install-prompt.txt",
+        "Prompt universel prêt à copier ou récupérer via curl avec vérifications préalables intégrées.",
+        "Ouvrir /install-prompt.txt →"
+      ]
+    ],
+    "quick_h": "2. Prompt universel d'installation (à coller dans tout agent)",
+    "quick_bar": "Prompt universel · fonctionne dans tout CLI, IDE ou agent disposant d'un terminal",
+    "quick_prompt": "Installe et configure AIWA 1.0 (https://github.com/lozhechkin/aiw) sur ma machine en suivant https://aiwa.build/llms-full.txt.\n\nRègles :\n1. Pose-moi d'abord 3 courtes questions (dossier AIWorkspace, slug du premier projet, modules Lego optionnels).\n2. Garde tous les clones Git strictement HORS des dossiers cloud synchronisés (Drive, iCloud, Syncthing, Dropbox).\n3. Exécute d'abord des vérifications en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor) et ne supprime aucun fichier existant.\n4. Installe la CLI sans dépendance (python3 -m pip install --no-deps .), initialise avec aiwa setup et vérifie avec aiwa doctor --hints et aiwa check.\n5. Valide les modules sélectionnés via dry-run/tests hors ligne puis résume les chemins créés et l'usage d'aiwa-start / aiwa-close.",
+    "builder_h": "3. Générateur de prompt de déploiement sur mesure",
+    "builder_lead": "Pré-remplissez votre dossier, votre synchronisation et vos modules Lego pour que l'agent déploie tout sans aller-retour.",
+    "lbl_ws": "Dossier du workspace",
+    "lbl_slug": "Slug du premier projet",
+    "lbl_sync": "Mode de synchronisation",
+    "sync_opts": [
+      [
+        "local uniquement (sans cloud)",
+        "Local uniquement (zéro cloud)"
+      ],
+      [
+        "Google Drive for desktop (clones Git hors Drive)",
+        "Google Drive"
+      ],
+      [
+        "Syncthing (clones Git hors dossier synchronisé)",
+        "Syncthing"
+      ],
+      [
+        "iCloud Drive (clones Git hors iCloud)",
+        "iCloud Drive"
+      ],
+      [
+        "Obsidian + Working Copy sur iOS/macOS",
+        "Obsidian + Working Copy"
+      ]
+    ],
+    "lbl_mods": "Modules Lego optionnels à valider et activer",
+    "builder_bar": "Votre prompt personnalisé pour tout agent IA",
+    "contract_h": "4. Contrat de sécurité pour les agents",
+    "contract_headers": [
+      "Invariant",
+      "Comportement garanti"
+    ],
+    "contract_rows": [
+      [
+        "Zéro action destructive",
+        "Le diagnostic lecture seule (`doctor`, `check`) tourne d'abord ; aucun fichier existant n'est supprimé ni écrasé."
+      ],
+      [
+        "Isolation Git stricte",
+        "Les clones restent toujours hors Drive, iCloud, Syncthing ou Dropbox."
+      ],
+      [
+        "Zéro dépendance externe",
+        "La CLI s'installe avec `pip install --no-deps .` (bibliothèque standard Python 3.9+ uniquement)."
+      ],
+      [
+        "Confidentialité fail-closed",
+        "Aucun secret dans Markdown/Git ; les tâches `secret` échouent fermées sur tous les backends."
+      ],
+      [
+        "Indépendant des fournisseurs",
+        "Fonctionne avec tout LLM, IDE ou moteur local actuel ou futur via `AGENTS.md` et YAML."
+      ]
+    ],
+    "js": {
+      "mods_none": "CLI de base uniquement (aucun module optionnel pour l'instant)",
+      "p_intro": "Installe et configure AIWA 1.0 (https://github.com/lozhechkin/aiw) selon https://aiwa.build/llms-full.txt.",
+      "p_params": "Configuration cible :",
+      "p_ws": "Dossier du workspace",
+      "p_proj": "Slug du premier projet",
+      "p_sync": "Synchronisation",
+      "p_mods": "Modules Lego optionnels",
+      "p_rules": "Règles de sécurité obligatoires :",
+      "p_r1": "Garde tous les clones Git strictement HORS des dossiers synchronisés (Drive, iCloud, Syncthing, Dropbox).",
+      "p_r2": "Exécute d'abord les contrôles en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor). Ne supprime ni n'écrase jamais de fichiers.",
+      "p_r3": "Installe la CLI sans dépendance (python3 -m pip install --no-deps .), initialise avec aiwa setup et vérifie avec aiwa doctor --hints et aiwa check.",
+      "p_r4": "Valide les modules sélectionnés via dry-run/tests hors ligne puis récapitule les chemins créés et les prochaines étapes."
+    }
+  }
+}

@@ -29,6 +29,25 @@
     });
   }
 
+  // Mobile collapsible header navigation (iPhone / compact viewports)
+  const menuBtn = document.querySelector('[data-menu-toggle]');
+  const headerNav = document.querySelector('.site-header .nav');
+  if (menuBtn && headerNav) {
+    const labelOpen = menuBtn.dataset.labelOpen || 'Menu';
+    const labelClose = menuBtn.dataset.labelClose || 'Close';
+    const setOpen = (open) => {
+      headerNav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? labelClose : labelOpen;
+    };
+    menuBtn.addEventListener('click', () => {
+      setOpen(!headerNav.classList.contains('is-open'));
+    });
+    headerNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  }
+
   // Copy buttons
   document.querySelectorAll('[data-copy-target]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -211,6 +230,52 @@
       }
       window.open(url, '_blank', 'noopener,noreferrer');
     });
+  }
+
+  // Interactive Agent Deployment Prompt Builder (/agent/ across all 6 locales)
+  const agentOut = document.getElementById('agent-deploy-prompt');
+  const agentRoot = document.getElementById('agent-workspace-path');
+  const agentSlug = document.getElementById('agent-project-slug');
+  const agentSync = document.getElementById('agent-sync-mode');
+  const agentMods = document.querySelectorAll('.agent-mod-toggle');
+  if (agentOut && agentRoot && agentSlug && agentSync) {
+    let agentI18n = {};
+    const agentI18nEl = document.getElementById('aiwa-i18n-agent');
+    if (agentI18nEl) {
+      try {
+        agentI18n = JSON.parse(agentI18nEl.textContent || '{}');
+      } catch (_) {
+        agentI18n = {};
+      }
+    }
+    const ta = (k, fb) => (typeof agentI18n[k] === 'string' && agentI18n[k] ? agentI18n[k] : fb);
+    const renderAgentPrompt = () => {
+      const ws = (agentRoot.value || '~/AIWorkspace').trim() || '~/AIWorkspace';
+      const slug = (agentSlug.value || 'first-project').trim() || 'first-project';
+      const sync = agentSync.value || 'local';
+      const selected = Array.from(agentMods).filter((el) => el.checked).map((el) => el.value);
+      const modsText = selected.length ? selected.join(', ') : ta('mods_none', 'core CLI only (no optional modules yet)');
+      const lines = [
+        ta('p_intro', 'Install and configure AIWA 1.0 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.'),
+        '',
+        ta('p_params', 'Target configuration:'),
+        '- ' + ta('p_ws', 'Workspace folder') + ': ' + ws,
+        '- ' + ta('p_proj', 'First project slug') + ': ' + slug,
+        '- ' + ta('p_sync', 'Sync backend') + ': ' + sync,
+        '- ' + ta('p_mods', 'Optional Lego modules') + ': ' + modsText,
+        '',
+        ta('p_rules', 'Mandatory safety rules:'),
+        '1. ' + ta('p_r1', 'Keep Git clones strictly OUTSIDE any cloud-synced folder (Drive, iCloud, Syncthing, Dropbox).'),
+        '2. ' + ta('p_r2', 'Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.'),
+        '3. ' + ta('p_r3', 'Install zero-dependency CLI (python3 -m pip install --no-deps .), initialize with aiwa setup, and verify with aiwa doctor --hints and aiwa check.'),
+        '4. ' + ta('p_r4', 'Validate selected optional modules via dry-run/offline tests first, then report created paths and next steps.')
+      ];
+      agentOut.textContent = lines.join('\n');
+    };
+    [agentRoot, agentSlug, agentSync].forEach((el) => el.addEventListener('input', renderAgentPrompt));
+    agentSync.addEventListener('change', renderAgentPrompt);
+    agentMods.forEach((el) => el.addEventListener('change', renderAgentPrompt));
+    renderAgentPrompt();
   }
 
   // Interactive DIY Lego Configurator

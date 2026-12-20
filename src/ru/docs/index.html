@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Документация — AIWA (Айва) Open AI Workspace</title>
+  <meta name="description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей AIWA 1.0.">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/ru/docs/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/docs/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/docs/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/docs/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/docs/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/docs/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/docs/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Документация — AIWA (Айва) Open AI Workspace">
+  <meta property="og:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей AIWA 1.0.">
+  <meta property="og:url" content="https://aiwa.build/ru/docs/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — геометрический логотип золотой айвы">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Документация — AIWA (Айва) Open AI Workspace">
+  <meta name="twitter:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей AIWA 1.0.">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/ru/" aria-label="AIWA (Айва) — Открытое AI-пространство">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA · АЙВА</span>
+        <span class="brand-tag">ДОКИ</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Меню ☰" data-label-close="Закрыть ✕">Меню ☰</button>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/ru/#install">Установить</a>
+        <a href="/ru/#demos">Демо</a>
+        <a href="/ru/#lego">Конструктор</a>
+        <a href="/ru/#community">Сообщество</a>
+        <a href="/ru/docs/" aria-current="page">Docs</a>
+        <a href="/ru/manifesto/">PR/FAQ</a>
+        <a href="/ru/agent/">Для агентов</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="Язык">
+          <a href="/docs/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/docs/" aria-current="page" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/docs/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/docs/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/docs/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/docs/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap prose">
+        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.0.0</div>
+        <h1>Архитектура AIWA и гид по модулям</h1>
+        <p class="lead">
+          Ядро AIWA — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 49 команд и ноль внешних зависимостей. Все шесть опциональных модулей лежат в <code>modules/</code> репозитория <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
+        </p>
+
+        <h2>1. Структура рабочего пространства</h2>
+        <div class="term" style="margin-bottom:24px;">
+          <div class="term-bar"><span>Переносимое дерево документов (Git-клоны лежат строго снаружи)</span></div>
+          <pre>AIWorkspace/
+├── AGENTS.md              # Переносимые правила и команды сессии (aiwa-start / aiwa-close)
+├── 00 Inbox/              # Входящие заметки, вырезки и отчёты
+├── 10 Projects/&lt;slug&gt;/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json
+├── 20 Library/            # Справочные материалы
+├── 30 Templates/          # Шаблоны проектов
+├── 90 Archive/            # Датированные handoff и снимки проектов
+└── 99 System/             # Указатель ACTIVE_PROJECT</pre>
+        </div>
+
+        <h2>2. Установка и базовые команды</h2>
+        <div class="term" style="margin-bottom:24px;">
+          <div class="term-bar">
+            <span>Установка без зависимостей (или развёртывание в 1 промпт на /ru/agent/)</span>
+            <button class="copy-btn" type="button" data-copy-target="doc-install">Копировать</button>
+          </div>
+          <pre id="doc-install">git clone https://github.com/lozhechkin/aiw.git
+cd aiw
+python3 -m pip install --no-deps .
+
+aiwa setup ~/AIWorkspace demo --github https://github.com/you/demo --checkout ~/Projects/demo
+aiwa doctor --root ~/AIWorkspace --hints
+aiwa check ~/AIWorkspace</pre>
+        </div>
+        <p>Полный список 49 команд: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Проверка подписанных релизов: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href="/ru/agent/">Для агентов и llms.txt</a>.</p>
+
+        <h2>3. Работает с любым провайдером LLM (сегодня и завтра)</h2>
+        <p>AIWA принципиально независима от вендоров — в ядре нет привязки ни к одной модели. Поскольку память хранится в Markdown и Git, вы свободно комбинируете сегодняшние инструменты и подключаете любые будущие модели без правки ядра:</p>
+        <ul>
+          <li><strong>Флагманские облака:</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity.</li>
+          <li><strong>Открытые веса, глобальные API и шлюзы:</strong> DeepSeek, Mistral, Qwen, Kimi, GLM / Z.ai, OpenRouter, AWS Bedrock, Google Vertex AI, Azure OpenAI.</li>
+          <li><strong>Агентные IDE и CLI:</strong> Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider.</li>
+          <li><strong>Локальные и self-hosted за $0:</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX.</li>
+          <li><strong>Подключение нового провайдера:</strong> любой инструмент, умеющий читать Markdown/Git, работает сразу через <code>AGENTS.md</code>; любой OpenAI-совместимый API, локальный сервер или CLI добавляется в <code>modules/llm-router/llm-pool.yaml</code> за ~5 строк YAML без правки ядра.</li>
+        </ul>
+
+        <h2>4. Все шесть DIY-модулей (Lego)</h2>
+        <div class="table-wrap" style="margin:20px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Модуль</th>
+                <th>Назначение</th>
+                <th>Код в lozhechkin/aiw</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Динамический и локальный LLM-роутер</strong></td>
+                <td>Многофакторная маршрутизация между локальными узлами Ollama / vLLM за <code>$0</code>, API и CLI-подписками с fail-closed классами доступа и предохранителем 92%.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener"><code>modules/llm-router/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>2. FinOps и реестр тарифов</strong></td>
+                <td>Валидатор тарифов и лимитов со ссылками на источники (обязательный <code>https://</code>, цитата и срок свежести) + расчёт месячного и годового TCO.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener"><code>modules/finops-registry/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>3. Вики «Второй мозг»</strong></td>
+                <td>Трёхслойная база знаний <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> с автосборкой обратных ссылок, <code>index.md</code>, линтером секретов и безопасной нарезкой контекста.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener"><code>modules/second-brain-wiki/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>4. Telegram Inbox Worker</strong></td>
+                <td>Cloudflare Worker (бесплатный тариф) для захвата текста, голосовых Whisper и пересланных <code>/task</code> прямо в <code>00 Inbox</code> с очисткой секретов.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener"><code>modules/telegram-inbox-worker/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>5. GitHub MCP Proxy</strong></td>
+                <td>OAuth 2.1 + PKCE Worker, дающий агентам строго ограниченный доступ к feature-веткам и PR при запрете прямых пушей в <code>main</code>, мержей и удалений.</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener"><code>modules/github-mcp-proxy/</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>6. Рецепты синхронизации и Software Factory</strong></td>
+                <td>Пошаговые рецепты синхронизации (Drive, Syncthing, iCloud, Obsidian + Working Copy) и переносимый навык <code>aiwa-build</code> (<code>SKILL.md</code> + Конституция проекта).</td>
+                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener"><code>modules/sync-and-factory/</code></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Безопасность, классы данных и уровни автономности</h2>
+        <ul>
+          <li><strong>Классы чувствительности:</strong> <code>public</code>, <code>personal</code>, <code>confidential</code>, <code>secret</code>. Неизвестные или <code>secret</code>-данные жёстко блокируются (fail-closed) и в LLM-роутере, и в нарезчике вики.</li>
+          <li><strong>Уровни автономности A / B / C:</strong> Уровень <strong>A</strong> (автономно в ветках: код, тесты, документация, PR), Уровень <strong>B</strong> (спросить владельца: деньги, внешние интеграции, правила безопасности/CI), Уровень <strong>C</strong> (только владелец: покупка доменов, биллинг, OAuth-согласия, прод-секреты).</li>
+          <li><strong>Preview перед продом:</strong> Статические сайты сверяют SHA-256 дайджест сборки через <code>aiwa deploy-preview</code>, прежде чем <code>aiwa deploy-promote</code> откроет продакшен.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA (Айва)</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · Лицензия MIT · Не связана с коммерческим <code>aiwa.codes</code> и электроникой Aiwa.
+      </div>
+      <div class="nav">
+        <a href="/ru/">AIWA · АЙВА</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Репозиторий ядра</a>
+        <a href="/ru/docs/">Docs</a>
+        <a href="/ru/manifesto/">PR/FAQ</a>
+        <a href="/ru/agent/">Для агентов</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

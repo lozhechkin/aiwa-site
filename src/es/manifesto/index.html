@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manifiesto PR/FAQ — AIWA Open AI Workspace</title>
+  <meta name="description" content="PR/FAQ estilo Amazon Working Backwards de AIWA: por qué tu memoria de IA pertenece a Markdown y Git y los LLM deben ser intercambiables.">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/es/manifesto/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/manifesto/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/manifesto/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/manifesto/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/manifesto/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/manifesto/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/manifesto/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/manifesto/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Manifiesto PR/FAQ — AIWA Open AI Workspace">
+  <meta property="og:description" content="PR/FAQ estilo Amazon Working Backwards de AIWA: por qué tu memoria de IA pertenece a Markdown y Git y los LLM deben ser intercambiables.">
+  <meta property="og:url" content="https://aiwa.build/es/manifesto/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — logotipo geométrico de membrillo dorado">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manifiesto PR/FAQ — AIWA Open AI Workspace">
+  <meta name="twitter:description" content="PR/FAQ estilo Amazon Working Backwards de AIWA: por qué tu memoria de IA pertenece a Markdown y Git y los LLM deben ser intercambiables.">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-locale="es" data-copied-label="Copiado" data-copy-fallback-label="Seleccionar texto" data-cc-on="CC: SÍ" data-cc-off="CC: NO">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/es/" aria-label="AIWA — Espacio de trabajo IA abierto">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">PR/FAQ</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menú ☰" data-label-close="Cerrar ✕">Menú ☰</button>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="/es/#install">Instalar</a>
+        <a href="/es/#demos">Demos</a>
+        <a href="/es/#lego">Constructor</a>
+        <a href="/es/#community">Comunidad</a>
+        <a href="/es/docs/">Docs</a>
+        <a href="/es/manifesto/" aria-current="page">PR/FAQ</a>
+        <a href="/es/agent/">Para Agentes</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="Idioma">
+          <a href="/manifesto/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/manifesto/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/manifesto/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/manifesto/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/manifesto/" aria-current="page" lang="es" hreflang="es">ES</a>
+          <a href="/fr/manifesto/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap prose">
+        <div class="eyebrow">Working Backwards · Nota de prensa y FAQ</div>
+        <h1>AIWA 1.0: Un sistema operativo abierto para trabajar con IA donde la memoria es tuya y los modelos se cambian al vuelo</h1>
+        <p class="lead">
+          Un kit DIY gratuito bajo licencia MIT convierte archivos Markdown, repositorios Git y tu carpeta de sincronización favorita en un único espacio portable para cualquier LLM o agente — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, OpenRouter, Ollama / llama.cpp / vLLM local y cualquier proveedor futuro.
+        </p>
+
+        <h2>El problema</h2>
+        <p>Los asistentes de IA se han vuelto esenciales para desarrolladores, fundadores y creadores. Pero casi todas las decisiones, borradores e instrucciones quedaron atrapadas en silos de chat cerrados. Si un proveedor suspende tu cuenta o recorta límites, mover tu trabajo se vuelve una operación manual dolorosa.</p>
+
+        <h2>La inversión</h2>
+        <p>AIWA invierte la arquitectura. Tu estado canónico vive en tu propio almacenamiento en Markdown legible (<code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, paquetes <code>SKILL.md</code> y wiki opcional) junto a repositorios Git fuera de carpetas sincronizadas. Cada modelo es un motor intercambiable.</p>
+        <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
+          «Nos acostumbramos a tratar la IA como una app a la que entramos como invitados. Cuando tus libros, código, investigación y decisiones viven en esos chats, ser invitado es peligroso. En AIWA el cerebro y la memoria son tuyos en texto plano y Git. Cualquier modelo en la nube o motor local se cambia en cinco minutos sin perder una línea de contexto.» — <strong>Alexander Lozhechkin</strong>
+        </blockquote>
+
+        <h2>Preguntas frecuentes (External FAQ)</h2>
+        <h3>1. ¿En qué se diferencia AIWA de frameworks como LangChain, CrewAI o AutoGPT?</h3>
+        <p>Los frameworks introducen un nuevo runtime, SDK y base de datos. AIWA es un protocolo de archivos y Git agnóstico al proveedor que funciona <em>entre</em> cualquier asistente que ya uses — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter u Ollama / llama.cpp / vLLM local — y añade modelos futuros en 5 líneas de YAML.</p>
+
+        <h3>2. ¿En qué se diferencia de Lovable, Bolt o Cursor?</h3>
+        <p>Cursor es un IDE; Lovable crea prototipos rápidos. Ninguno gestiona memoria duradera entre proyectos de escritura, investigación, bases de conocimiento y código a través de múltiples proveedores. AIWA trabaja junto a todos ellos como motores intercambiables.</p>
+
+        <h3>3. ¿Necesito ser ingeniero de software?</h3>
+        <p>No. Incluso puedes instalar AIWA pegando un solo prompt en cualquier agente IA (<a href="/es/agent/">Para Agentes</a>). En el día a día interactúas en lenguaje natural con <code>aiwa-start</code> y <code>aiwa-close</code>.</p>
+
+        <h3>4. ¿Cuál es el truco? ¿Cómo se monetiza?</h3>
+        <p>No hay truco ni SaaS oculto. AIWA se publica bajo licencia MIT. Solo pagas a los proveedores de IA que tú elijas (o $0 en local).</p>
+
+        <h3>5. ¿Tengo que usar Google Drive y GitHub?</h3>
+        <p>No. AIWA Core funciona totalmente en local e incluye recetas para Syncthing, iCloud Drive, Dropbox y Obsidian + Working Copy en iOS.</p>
+
+        <h3>6. ¿Por qué Python estándar puro con cero dependencias?</h3>
+        <p>Una capa personal pensada para sobrevivir ciclos de hype debe seguir funcionando en cinco años en macOS, Linux, Windows y CI sin romperse por 140 paquetes transitivos.</p>
+
+        <h3>7. ¿Tiene relación AIWA con aiwa.codes o la electrónica Aiwa?</h3>
+        <p>No. AIWA significa <em>Artificial Intelligence Workspace Assistant</em> (y adopta el membrillo del ruso <em>айва / Cydonia</em>). Es un proyecto open source MIT independiente.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code> — Artificial Intelligence Workspace Assistant · Licencia MIT · Sin afiliación con el sitio comercial <code>aiwa.codes</code> ni con la electrónica Aiwa.
+      </div>
+      <div class="nav">
+        <a href="/es/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Repo principal</a>
+        <a href="/es/docs/">Docs</a>
+        <a href="/es/manifesto/">PR/FAQ</a>
+        <a href="/es/agent/">Para Agentes</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

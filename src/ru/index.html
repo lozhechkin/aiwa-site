@@ -14,6 +14,7 @@
   <link rel="alternate" hreflang="es" href="https://aiwa.build/es/">
   <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/">
   <link rel="alternate" hreflang="x-default" href="https://aiwa.build/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
   <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
   <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
   <meta property="og:type" content="website">
@@ -60,13 +61,15 @@
         <span class="sr-only">AIWA · АЙВА</span>
         <span class="brand-tag">АЙВА · MIT</span>
       </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Меню ☰" data-label-close="Закрыть ✕">Меню ☰</button>
       <nav class="nav" aria-label="Основная навигация">
         <a href="#install">Установить</a>
         <a href="#demos">Демо</a>
         <a href="#lego">Конструктор</a>
         <a href="#community">Сообщество</a>
-        <a href="/docs/">Docs</a>
-        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/ru/docs/">Docs</a>
+        <a href="/ru/manifesto/">PR/FAQ</a>
+        <a href="/ru/agent/">Для агентов</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Язык">
           <a href="/" lang="en" hreflang="en">EN</a>
@@ -237,7 +240,7 @@
                   <option value="es">ES</option>
                   <option value="fr">FR</option>
                 </select>
-                <a href="/docs/">Открыть CLI-гайд</a>
+                <a href="/ru/docs/">Открыть CLI-гайд</a>
               </div>
             </div>
           </div>
@@ -285,17 +288,31 @@
             <h2>Установите один раз. Запустите за 5 минут.</h2>
             <p class="lead" style="margin-bottom:0;">Нужны только Python 3.9+ и Git — ноль внешних пакетов, ноль облачных ключей, ноль телеметрии. Выберите свою ОС, создайте первое рабочее пространство и вставьте стартовый промпт в любой ИИ-чат.</p>
           </div>
-          <a class="btn btn-secondary" href="/docs/">Быстрый старт →</a>
+          <a class="btn btn-secondary" href="/ru/docs/">Быстрый старт →</a>
         </div>
 
         <div class="install-tabs" role="tablist" aria-label="Способы установки">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">Через ИИ-агента (1 промпт)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
           <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
           <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Без pip (из папки)</button>
         </div>
 
         <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="unix">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>Вставьте в ЛЮБОГО ИИ-агента (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="/ru/agent/" style="color:var(--quince);">Конструктор промпта и llms.txt →</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Копировать</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Установи и настрой AIWA 1.0 (https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --hints и aiwa check.</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
             <div class="term">
               <div class="term-bar">
                 <span>macOS и Linux · только стандартная библиотека Python 3.9+</span>
@@ -425,7 +442,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             <div class="section-kicker">Восемь принципов</div>
             <h2>Создано против реального ежедневного трения, а не ради хайпа.</h2>
           </div>
-          <a class="btn btn-secondary" href="/manifesto/">Читать полный PR/FAQ →</a>
+          <a class="btn btn-secondary" href="/ru/manifesto/">Читать полный PR/FAQ →</a>
         </div>
         <div class="grid-4">
           <article class="card">
@@ -683,8 +700,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Репозиторий ядра</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Исходники сайта</a>
-        <a href="/docs/">Docs</a>
-        <a href="/manifesto/">PR/FAQ</a>
+        <a href="/ru/docs/">Docs</a>
+        <a href="/ru/manifesto/">PR/FAQ</a>
+        <a href="/ru/agent/">Для агентов</a>
+        <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
