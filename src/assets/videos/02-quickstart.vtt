@@ -1,21 +1,21 @@
 WEBVTT
 
 1
-00:00:00.250 --> 00:00:07.184
+00:00:00.250 --> 00:00:06.896
 Let's walk through a real AIWA workspace setup and switch models mid-task in under a minute.
 
 2
-00:00:07.584 --> 00:00:18.228
+00:00:07.296 --> 00:00:17.868
 First, aiwa setup initializes a clean portable Markdown workspace and registers our demo project passport with zero third-party packages.
 
 3
-00:00:18.628 --> 00:00:27.592
+00:00:18.268 --> 00:00:27.112
 When we finish a block in Claude, aiwa close writes a concise Markdown handoff with verified evidence and the exact next action.
 
 4
-00:00:27.992 --> 00:00:38.540
+00:00:27.512 --> 00:00:38.276
 In another assistant, aiwa start loads the last verified result, evidence, and task counts immediately, and aiwa check confirms workspace hygiene.
 
 5
-00:00:38.940 --> 00:00:45.198
+00:00:38.676 --> 00:00:45.006
 Try the 60-second quickstart and interactive Lego builder at aiwa dot build.
