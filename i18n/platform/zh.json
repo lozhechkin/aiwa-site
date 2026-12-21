@@ -167,31 +167,31 @@
         "id": "voice-to-tasks",
         "num": "07",
         "title": "把语音对话变成可执行任务",
-        "short": "今天可用：幂等语音交接与 Whisper 收集 · 即将推出：完整 Voice to Action",
-        "status": "partial",
+        "short": "0600 脱敏转录账本、A/B/C 自治分级、只读事实核查与 TASKS.md 摘要 (Beta)",
+        "status": "available",
         "difficulty": "中级",
         "setup_time": "5 分钟",
         "founder_running": true,
         "problem": "散步时的语音灵感和口头讨论往往变成杂乱的转写稿，从未真正沉淀为经过核验的任务和决策。",
-        "outcome": "今天可用：幂等 `aiwa voice-handoff` / `aiwa voice-lookup` + 可选 Whisper 收集。即将推出：完整 `Voice to Action` 流水线（本地语音转文字、A/B/C 分级、只读事实核查与结果摘要）。",
-        "example": "$ aiwa voice-handoff ~/AIWorkspace demo --id VH-20261221-a1b2c3d4 --decision \"Ship v1 catalog\" --next-action \"Verify CI\" --json\n$ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json",
-        "prereqs": "Python 3.9+ 标准库（可选 Whisper API 或本地 STT）。",
-        "prompt": "Install AIWA Core from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace, and rehearse an idempotent aiwa voice-handoff and aiwa voice-lookup workflow with a synthetic voice ID."
+        "outcome": "今天可用 (Beta)：`modules/voice-to-action/voice_to_action.py` 在写入 `0600` 不可变账本前自动脱敏密钥，将任务与决策按 A/B/C 分级，只读核验本地文件（`verified | mismatch | conflict | unverified`），仅幂等写入 Level-A 到 `TASKS.md` 与 `HANDOFF.md`（支持本地 Whisper `--stt-cmd`）。",
+        "example": "$ python3 modules/voice-to-action/voice_to_action.py demo\n# 核查结果: verified=2, unverified=3, mismatch=1, conflict=1\n# 写入 Level-A -> TASKS.md & HANDOFF.md | 拦截 mismatch 与 Level-B/C 决策分叉",
+        "prereqs": "Python 3.9+ 标准库（零第三方依赖；可选本地 Whisper CLI `--stt-cmd`）。",
+        "prompt": "Install AIWA Core and modules/voice-to-action from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/voice-to-action/voice_to_action.py demo` offline and verify dry-run pipeline."
       },
       {
         "id": "meetings-commitments",
         "num": "08",
         "title": "掌控会议、承诺与后续跟进",
-        "short": "Personal AI Chief of Staff（GTD、承诺雷达、会前简报）— 即将推出",
-        "status": "coming_next",
+        "short": "Personal AI Chief of Staff：基于 TASKS.md 的 GTD、承诺雷达与会前简报 (Beta)",
+        "status": "available",
         "difficulty": "中级",
-        "setup_time": "即将推出",
+        "setup_time": "5 分钟",
         "founder_running": true,
         "problem": "邮件中的承诺、久未回复的对话以及会前背景材料散落在日历、收件箱和项目文档中，极易遗漏。",
-        "outcome": "规划中的公开模块（`Personal AI Chief of Staff`）：晨间简报、承诺与待回复雷达、一页纸会前简报及草稿优先（draft-first）回复建议，并自带离线合成演示数据。已在创始人工作空间每日运行。",
-        "example": "# 合成晨间简报预览（规划中模块，已在创始人工作空间运行）：\n[08:30 Morning Brief] 今日聚焦：3 项任务 | 等待他人回复：2 封 (>48h)\n[Pre-Meeting Brief] 10:00 设计同步 -> 2 项待决事项 + 1 份跟进草稿（仅草稿，绝不自动发送）",
-        "prereqs": "尚未公开发布。今天可先用 AIWA Core（`TASKS.md` + `report`）并在 GitHub Discussions 投票关注。",
-        "prompt": "Today: install AIWA Core (https://github.com/lozhechkin/aiw) to track project tasks in TASKS.md and generate cross-project summaries with `aiwa report`. Follow Personal AI Chief of Staff extraction in docs/ROADMAP-MODULES.md."
+        "outcome": "今天可用 (Beta)：`modules/personal-chief-of-staff/chief_of_staff.py` 将 `TASKS.md` 同步到 `0600` SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（`Commitments Radar`），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（`draft_only: true`）。",
+        "example": "$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# 一屏晨报：GTD 聚焦 + 承诺雷达（仅草稿）+ 会前 1 页简报",
+        "prereqs": "Python 3.9+ 标准库（内置 SQLite WAL；可选邮件/日历 JSON 适配器）。",
+        "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md."
       }
     ]
   },
@@ -233,8 +233,8 @@
       {
         "id": "personal-productivity-assistant",
         "name": "个人效率助手 (Productivity Assistant)",
-        "badge": "部分可用 · 即将扩展",
-        "summary": "今天含核心 + Telegram 收件箱 + 语音交接；下一步将扩展 Chief of Staff 与 Voice to Action。"
+        "badge": "可用 · 10 分钟",
+        "summary": "核心 + Personal AI Chief of Staff (Beta) + Voice to Action (Beta) + Telegram Inbox Worker + Sync & Factory — 今天全部可用。"
       },
       {
         "id": "ai-software-factory",
@@ -249,8 +249,8 @@
     "heading": "今天可用、即将推出与远景规划一目了然。",
     "lead": "直接由与 lozhechkin/aiw 同步的机器可读模块目录渲染。绝不编造发布日期——每个模块独立标明公开可用性、成熟度，以及是否已核验运行于创始人工作空间。",
     "filter_all": "全部 (15)",
-    "filter_available": "今天可用 (9)",
-    "filter_next": "即将推出 (2)",
+    "filter_available": "今天可用 (11)",
+    "filter_next": "即将推出 (0)",
     "filter_horizon": "远景规划 (4)",
     "filter_founder": "已在创始人工作空间运行",
     "status_badges": {
@@ -341,15 +341,15 @@
         "name": "个人 AI 幕僚长 (Personal AI Chief of Staff)",
         "summary": "便携个人 GTD、承诺雷达（未回复消息与承诺追踪）与会前简报，支持草稿优先适配器与离线合成演示。",
         "user_problem": "邮件承诺、待跟进回复与会前准备散落在邮件、日历与文档中。",
-        "demonstrable_outcome": "从本地 JSON 或可插拔适配器生成一屏晨间简报与会前简报，外部回复严格草稿优先。",
-        "founder_notes": "私有对应组件（每日 GTD 简报、承诺雷达与会前简报）每日/每周运行于创始人系统。"
+        "demonstrable_outcome": "今天可用 (Beta)：`modules/personal-chief-of-staff/chief_of_staff.py` 将 `TASKS.md` 同步到 `0600` SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（`Commitments Radar`），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（`draft_only: true`）。",
+        "founder_notes": "v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — 公开 v1 基于标准 TASKS.md、0600 SQLite WAL 与可插拔邮件/日历 JSON 适配器"
       },
       "voice-to-action": {
         "name": "语音转行动 (Voice to Action)",
         "summary": "升级 `voice-handoff`：不可变转写账本、可插拔本地 STT、A/B/C 决策分级、只读事实核查与闭环摘要。",
         "user_problem": "长段语音想法往往沦为含幻觉的杂乱纪要，无法变成可追踪任务。",
-        "demonstrable_outcome": "本地转写录音、提取任务与决策、只读核验引用文件，并干净写入 `TASKS.md` 与 `HANDOFF.md`。",
-        "founder_notes": "基于公开 `aiwa voice-handoff`，抽取创始人私有 Voice-to-PO 流水线 的可移植流水线。"
+        "demonstrable_outcome": "今天可用 (Beta)：`modules/voice-to-action/voice_to_action.py` 在写入 `0600` 不可变账本前自动脱敏密钥，将任务与决策按 A/B/C 分级，只读核验本地文件（`verified | mismatch | conflict | unverified`），仅幂等写入 Level-A 到 `TASKS.md` 与 `HANDOFF.md`（支持本地 Whisper `--stt-cmd`）。",
+        "founder_notes": "v1 (Beta): modules/voice-to-action/voice_to_action.py — 公开 v1 提供 0600 脱敏账本、A/B/C 分级、只读核验与本地 STT/LLM 钩子"
       },
       "vault-and-secrets-guard": {
         "name": "密钥保险箱与卫生守卫 (Vault & Secrets Guard)",
@@ -483,19 +483,19 @@
         "id": "founder-chief-of-staff",
         "kicker": "05 · 日常运营 · 即将推出 (PERSONAL AI CHIEF OF STAFF)",
         "title": "晨间简报、承诺雷达与会前准备",
-        "status_badge": "已在创始人工作空间运行 · 即将推出",
+        "status_badge": "今天可用 (personal-chief-of-staff, Beta)",
         "body": "每天开工前，本地定时任务将项目任务、日程与收件箱快照合成一屏简报：今日 3 项聚焦、超 48 小时未回复对话、个人承诺与一页纸会前简报。所有对外回复严格草稿优先，绝不自动发出。",
         "sample_bar": "合成晨间简报（草稿优先，离线可复现）",
-        "sample": "08:30 Morning Brief (Synthetic Demo)\n- Today's Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync\n- Commitments Radar: 1 thread awaiting your reply (>48h), 2 waiting on others\n- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)"
+        "sample": "# Available today (Beta) — 100% offline synthetic demo (draft-first, never auto-sends):\n$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\nGTD Focus (3) | Commitments Radar: needs_reply=2, waiting_on_other=1 (draft_only=true)\nPre-Meeting 1-Pager: 10:00 Design Sync -> linked TASKS.md + safe wiki notes (secret skipped)"
       },
       {
         "id": "founder-mobile-voice",
         "kicker": "06 · 移动与语音 · 今天部分可用 + 即将推出 (VOICE TO ACTION)",
         "title": "手机随手收集，语音散步沉淀为可追踪任务",
-        "status_badge": "部分可用 (status-card, voice-handoff, TG Worker) · 完整流水线即将推出",
+        "status_badge": "今天可用 (voice-to-action, Beta)",
         "body": "移动端想法经文字或语音进入 `00 Inbox`。在创始人系统中，语音转写采用只增不改账本保存，按 A/B/C 分级并针对本地仓库只读核验事实，最终输出简洁执行摘要。",
         "sample_bar": "合成 Voice-to-Action 流程",
-        "sample": "[Voice Capture] -> append-only transcript ledger (0600, secret-scrubbed)\n  -> Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner\n  -> Write to TASKS.md + HANDOFF.md -> Follow-up digest with PR link & open fork"
+        "sample": "# Available today (Beta) — 100% offline demo with read-only fact-check & A/B/C triage:\n$ python3 modules/voice-to-action/voice_to_action.py demo\nLedger: 0600 SHA-256 secret-scrubbed | Fact-check: verified=2, mismatch=1, conflict=1\nApplied Level-A -> TASKS.md & HANDOFF.md | Held: 2 fact-check flags, 1 Level-B fork, 1 Level-C action"
       },
       {
         "id": "founder-autonomous-po",
@@ -565,9 +565,9 @@
       ],
       [
         "FinOps 与 AI 订阅管理器",
-        "注册表今天可用 · Manager #1 下一批",
-        "每日运行（15 分钟定时）",
-        "日志扫描、SQLite 遥测与 ROI 引擎将率先抽取"
+        "今天可用 (GA + Beta)",
+        "每日运行 (15 分钟定时)",
+        "公开 v1 提供 6 个日志采集器、SQLite WAL 遥测与诚实 ROI 信号"
       ],
       [
         "第二大脑维基",
@@ -577,15 +577,15 @@
       ],
       [
         "Personal AI Chief of Staff",
-        "即将推出",
+        "今天可用 (Beta)",
         "每日/每周运行",
-        "公开版以标准 TASKS.md 与 JSON 适配器替代私有表"
+        "公开 v1 基于标准 TASKS.md、0600 SQLite WAL 与可插拔邮件/日历 JSON 适配器"
       ],
       [
         "Voice to Action",
-        "部分可用 (`voice-handoff`) · 完整版即将推出",
+        "今天可用 (Beta)",
         "运行中",
-        "完整 STT + 事实核查 + A/B/C 流水线正在打包"
+        "公开 v1 提供 0600 脱敏账本、A/B/C 分级、只读核验与本地 STT/LLM 钩子"
       ],
       [
         "Vault & Secrets Guard",

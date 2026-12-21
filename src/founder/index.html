@@ -220,15 +220,15 @@ Live Quota X   n/a       unavailable       —                VERIFY
                 <div class="section-kicker">05 · DAILY OPS · COMING NEXT (PERSONAL AI CHIEF OF STAFF)</div>
                 <h3>Morning briefs, Commitments Radar &amp; pre-meeting prep</h3>
               </div>
-              <span class="badge-founder">Running in founder&#x27;s workspace · Coming next</span>
+              <span class="badge-founder">Available today (personal-chief-of-staff, Beta)</span>
             </div>
             <p>Every morning before the workday starts, scheduled local jobs combine project tasks, calendar events, and normalized inbox snapshots into a 1-screen brief: top 3 focus tasks, threads waiting on someone else (&gt;48h), promises made by the owner, and pre-meeting 1-pagers. All external replies stay strictly draft-first — nothing is ever sent automatically.</p>
             <div class="term">
               <div class="term-bar"><span>Synthetic Morning Brief (draft-first, offline-reproducible)</span></div>
-              <pre>08:30 Morning Brief (Synthetic Demo)
-- Today&#x27;s Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync
-- Commitments Radar: 1 thread awaiting your reply (&gt;48h), 2 waiting on others
-- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)</pre>
+              <pre># Available today (Beta) — 100% offline synthetic demo (draft-first, never auto-sends):
+$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo
+GTD Focus (3) | Commitments Radar: needs_reply=2, waiting_on_other=1 (draft_only=true)
+Pre-Meeting 1-Pager: 10:00 Design Sync -&gt; linked TASKS.md + safe wiki notes (secret skipped)</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-mobile-voice">
@@ -237,14 +237,15 @@ Live Quota X   n/a       unavailable       —                VERIFY
                 <div class="section-kicker">06 · MOBILE &amp; VOICE · PARTIAL TODAY + COMING NEXT (VOICE TO ACTION)</div>
                 <h3>Capturing ideas from a phone &amp; turning voice walks into tracked work</h3>
               </div>
-              <span class="badge-founder">Partial today (status-card, voice-handoff, TG worker) · Full pipeline next</span>
+              <span class="badge-founder">Available today (voice-to-action, Beta)</span>
             </div>
             <p>From a phone, ideas arrive via quick text/voice capture (<code>telegram-inbox-worker</code> today) or spoken sessions. In the founder&#x27;s workspace, raw voice transcripts are stored append-only, split into Autonomy A/B/C items, fact-checked read-only against local repos before task creation, and returned as a concise follow-up digest.</p>
             <div class="term">
               <div class="term-bar"><span>Synthetic Voice-to-Action flow</span></div>
-              <pre>[Voice Capture] -&gt; append-only transcript ledger (0600, secret-scrubbed)
-  -&gt; Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner
-  -&gt; Write to TASKS.md + HANDOFF.md -&gt; Follow-up digest with PR link &amp; open fork</pre>
+              <pre># Available today (Beta) — 100% offline demo with read-only fact-check &amp; A/B/C triage:
+$ python3 modules/voice-to-action/voice_to_action.py demo
+Ledger: 0600 SHA-256 secret-scrubbed | Fact-check: verified=2, mismatch=1, conflict=1
+Applied Level-A -&gt; TASKS.md &amp; HANDOFF.md | Held: 2 fact-check flags, 1 Level-B fork, 1 Level-C action</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-autonomous-po">
@@ -354,9 +355,9 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>FinOps &amp; AI Subscription Manager</strong></td>
-                <td>Registry today · Manager #1 next</td>
+                <td>Available today (GA + Beta)</td>
                 <td>Running daily (15m timer)</td>
-                <td>Log scanners, SQLite telemetry &amp; ROI engine being extracted next</td>
+                <td>Public v1 ships stdlib SQLite WAL collectors, renewal alerts &amp; ROI signals</td>
               </tr>
               <tr>
                 <td><strong>Second Brain Wiki</strong></td>
@@ -366,15 +367,15 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>Personal AI Chief of Staff</strong></td>
-                <td>Coming next</td>
+                <td>Available today (Beta)</td>
                 <td>Running daily/weekly</td>
-                <td>Public version replaces private task tables with standard TASKS.md + JSON adapters</td>
+                <td>Public v1 uses standard TASKS.md, 0600 SQLite WAL &amp; pluggable mail/calendar JSON adapters</td>
               </tr>
               <tr>
                 <td><strong>Voice to Action</strong></td>
-                <td>Partial today (<code>voice-handoff</code>) · Full next</td>
+                <td>Available today (Beta)</td>
                 <td>Running</td>
-                <td>Full STT + fact-check + A/B/C triage pipeline being packaged next</td>
+                <td>Public v1 ships 0600 secret-scrubbed ledger, A/B/C triage, read-only fact-check &amp; STT/LLM hooks</td>
               </tr>
               <tr>
                 <td><strong>Vault &amp; Secrets Guard</strong></td>
@@ -431,6 +432,6 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=daa79fe2"></script>
+  <script src="/assets/app.js?v=83a48553"></script>
 </body>
 </html>

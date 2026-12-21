@@ -220,15 +220,15 @@ Live Quota X   n/a       unavailable       —                VERIFY
                 <div class="section-kicker">05 · OPERATIVA DIARIA · PRÓXIMAMENTE (PERSONAL AI CHIEF OF STAFF)</div>
                 <h3>Resúmenes matutinos, Commitments Radar y preparación de reuniones</h3>
               </div>
-              <span class="badge-founder">En uso en el workspace del fundador · Próximamente</span>
+              <span class="badge-founder">Disponible hoy (personal-chief-of-staff, Beta)</span>
             </div>
             <p>Cada mañana trabajos locales combinan tareas, calendario y snapshots de bandeja en una sola pantalla: foco del día, hilos sin respuesta (&gt;48h), promesas hechas y fichas de 1 página por reunión. Toda comunicación externa permanece draft-first.</p>
             <div class="term">
               <div class="term-bar"><span>Morning Brief sintético (draft-first, reproducible offline)</span></div>
-              <pre>08:30 Morning Brief (Synthetic Demo)
-- Today&#x27;s Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync
-- Commitments Radar: 1 thread awaiting your reply (&gt;48h), 2 waiting on others
-- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)</pre>
+              <pre># Available today (Beta) — 100% offline synthetic demo (draft-first, never auto-sends):
+$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo
+GTD Focus (3) | Commitments Radar: needs_reply=2, waiting_on_other=1 (draft_only=true)
+Pre-Meeting 1-Pager: 10:00 Design Sync -&gt; linked TASKS.md + safe wiki notes (secret skipped)</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-mobile-voice">
@@ -237,14 +237,15 @@ Live Quota X   n/a       unavailable       —                VERIFY
                 <div class="section-kicker">06 · MÓVIL Y VOZ · PARCIAL HOY + VOICE TO ACTION PRÓXIMAMENTE</div>
                 <h3>Capturar ideas desde el móvil y transformar voz en trabajo trazable</h3>
               </div>
-              <span class="badge-founder">Parcial hoy (status-card, voice-handoff, TG Worker) · Pipeline completo próximamente</span>
+              <span class="badge-founder">Disponible hoy (voice-to-action, Beta)</span>
             </div>
             <p>Las ideas llegan desde el móvil a <code>00 Inbox</code>. En el workspace del fundador las transcripciones se guardan en un registro append-only, se clasifican en niveles A/B/C, se verifican contra archivos locales y vuelven en un resumen breve.</p>
             <div class="term">
               <div class="term-bar"><span>Flujo sintético Voice-to-Action</span></div>
-              <pre>[Voice Capture] -&gt; append-only transcript ledger (0600, secret-scrubbed)
-  -&gt; Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner
-  -&gt; Write to TASKS.md + HANDOFF.md -&gt; Follow-up digest with PR link &amp; open fork</pre>
+              <pre># Available today (Beta) — 100% offline demo with read-only fact-check &amp; A/B/C triage:
+$ python3 modules/voice-to-action/voice_to_action.py demo
+Ledger: 0600 SHA-256 secret-scrubbed | Fact-check: verified=2, mismatch=1, conflict=1
+Applied Level-A -&gt; TASKS.md &amp; HANDOFF.md | Held: 2 fact-check flags, 1 Level-B fork, 1 Level-C action</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-autonomous-po">
@@ -353,10 +354,10 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
                 <td>Público incluye planificador declarativo; fundador añade pasarela local</td>
               </tr>
               <tr>
-                <td><strong>FinOps &amp; AI Subscription Manager</strong></td>
-                <td>Registro hoy · Manager #1 siguiente</td>
-                <td>En uso diario (timer 15m)</td>
-                <td>Escáneres de logs, telemetría SQLite y ROI se extraen primero</td>
+                <td><strong>FinOps y AI Subscription Manager</strong></td>
+                <td>Disponible hoy (GA + Beta)</td>
+                <td>En uso diario (cada 15m)</td>
+                <td>v1 pública: 6 recolectores locales, SQLite WAL, alertas y ROI honesto</td>
               </tr>
               <tr>
                 <td><strong>Second Brain Wiki</strong></td>
@@ -366,15 +367,15 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>Personal AI Chief of Staff</strong></td>
-                <td>Próximamente</td>
+                <td>Disponible hoy (Beta)</td>
                 <td>En uso diario/semanal</td>
-                <td>Versión pública usa TASKS.md estándar + adaptadores JSON</td>
+                <td>v1 pública usa TASKS.md estándar, SQLite WAL 0600 y adaptadores JSON draft-first</td>
               </tr>
               <tr>
                 <td><strong>Voice to Action</strong></td>
-                <td>Parcial hoy (<code>voice-handoff</code>) · Completo próximamente</td>
+                <td>Disponible hoy (Beta)</td>
                 <td>En uso</td>
-                <td>Pipeline completo STT + fact-check + triaje A/B/C en preparación</td>
+                <td>v1 pública: registro 0600 sin secretos, triaje A/B/C, verificación read-only y hooks STT</td>
               </tr>
               <tr>
                 <td><strong>Vault &amp; Secrets Guard</strong></td>
@@ -431,6 +432,6 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=daa79fe2"></script>
+  <script src="/assets/app.js?v=83a48553"></script>
 </body>
 </html>

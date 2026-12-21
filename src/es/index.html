@@ -252,18 +252,18 @@ aiwa check ~/AIWorkspace
           <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
             <div class="scenario-card-top">
               <span class="card-num">07</span>
-              <span class="status-pill status-partial">Disponible hoy (parcial) · Próxima expansión</span>
+              <span class="status-pill status-available">Disponible hoy</span>
             </div>
             <div class="scenario-card-title">Convertir notas de voz en tareas accionables</div>
-            <div class="scenario-card-short">Voice-handoffs y Whisper hoy · Pipeline completo Voice to Action próximamente</div>
+            <div class="scenario-card-short">Registro 0600 sin secretos, triaje A/B/C, verificación read-only y TASKS.md (Beta)</div>
           </button>
           <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
             <div class="scenario-card-top">
               <span class="card-num">08</span>
-              <span class="status-pill status-coming_next">Próximamente</span>
+              <span class="status-pill status-available">Disponible hoy</span>
             </div>
             <div class="scenario-card-title">Controlar reuniones, compromisos y seguimientos</div>
-            <div class="scenario-card-short">Personal AI Chief of Staff (GTD, Commitments Radar, Meeting Briefs) — Próximamente</div>
+            <div class="scenario-card-short">Personal AI Chief of Staff: GTD sobre TASKS.md, Commitments Radar y briefs de reuniones (Beta)</div>
           </button>
         </div>
 
@@ -589,7 +589,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-partial">Disponible hoy (parcial) · Próxima expansión</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
                   <span class="badge-founder">En uso en el workspace del fundador</span>
                   <span class="badge-meta">Intermedio · 5 min</span>
                 </div>
@@ -608,33 +608,30 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Resultado esperado</span>
-                  <p>Disponible hoy: <code>aiwa voice-handoff</code> / <code>aiwa voice-lookup</code> idempotente + captura opcional con Whisper. Próximamente: pipeline completo <code>Voice to Action</code> con STT local, triaje A/B/C y verificación de hechos.</p>
+                  <p>Disponible hoy (Beta): <code>modules/voice-to-action/voice_to_action.py</code> limpia secretos antes de guardar en un registro inmutable <code>0600</code>, clasifica decisiones/tareas en niveles A/B/C, verifica archivos en solo lectura (<code>verified | mismatch | conflict | unverified</code>) y actualiza <code>TASKS.md</code> y <code>HANDOFF.md</code> de forma idempotente.</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Módulos necesarios</span>
-                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Telegram Inbox Worker</span></div>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Voice to Action</span><span class="mod-chip mod-chip-live">Telegram Inbox Worker</span></div>
                 </div>
-              <div class="scenario-meta-row">
-                <span class="scenario-meta-lbl">Módulos futuros que amplían este escenario</span>
-                <div class="chip-row"><span class="mod-chip mod-chip-next">Voice to Action</span></div>
-              </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Requisitos previos</span>
-                  <p>Python 3.9+ stdlib (opcional Whisper API o STT local).</p>
+                  <p>Python 3.9+ stdlib (cero dependencias; Whisper local opcional mediante <code>--stt-cmd</code>).</p>
                 </div>
               </div>
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Ejemplo / Vista previa</span></div>
-                  <pre>$ aiwa voice-handoff ~/AIWorkspace demo --id VH-20261221-a1b2c3d4 --decision &quot;Ship v1 catalog&quot; --next-action &quot;Verify CI&quot; --json
-$ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json</pre>
+                  <pre>$ python3 modules/voice-to-action/voice_to_action.py demo
+# Veredictos: verified=2, unverified=3, mismatch=1, conflict=1
+# Aplicado Level-A -&gt; TASKS.md &amp; HANDOFF.md | Bloqueados mismatch y forks B/C</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
                     <span>Prompt o comandos listos</span>
                     <button class="copy-btn" type="button" data-copy-target="scenario-prompt-voice-to-tasks">Copiar</button>
                   </div>
-                  <pre id="scenario-prompt-voice-to-tasks" class="install-prompt-pre">Install AIWA Core from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace, and rehearse an idempotent aiwa voice-handoff and aiwa voice-lookup workflow with a synthetic voice ID.</pre>
+                  <pre id="scenario-prompt-voice-to-tasks" class="install-prompt-pre">Install AIWA Core and modules/voice-to-action from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/voice-to-action/voice_to_action.py demo` offline and dry-run pipeline.</pre>
                 </div>
               </div>
             </div>
@@ -643,14 +640,14 @@ $ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json</pre>
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-coming_next">Próximamente</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
                   <span class="badge-founder">En uso en el workspace del fundador</span>
-                  <span class="badge-meta">Intermedio · Próximamente</span>
+                  <span class="badge-meta">Intermedio · 5 min</span>
                 </div>
                 <h3>08. Controlar reuniones, compromisos y seguimientos</h3>
               </div>
               <div class="scenario-head-actions">
-                <button class="btn btn-primary" type="button" data-load-preset="portable-ai-memory">Cargar en el Constructor ↓</button>
+                <button class="btn btn-primary" type="button" data-load-preset="personal-productivity-assistant">Cargar en el Constructor ↓</button>
                 <a class="btn btn-secondary" href="#roadmap">Ver en el Roadmap ↓</a>
               </div>
             </div>
@@ -662,34 +659,29 @@ $ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json</pre>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Resultado esperado</span>
-                  <p>Módulo planificado (<code>Personal AI Chief of Staff</code>): resúmenes matutinos, radar de compromisos, fichas pre-reunión y borradores de respuesta (draft-first) con demo sintética offline. Ya funciona a diario en el workspace del fundador.</p>
+                  <p>Disponible hoy (Beta): <code>modules/personal-chief-of-staff/chief_of_staff.py</code> sincroniza <code>TASKS.md</code> en SQLite WAL (<code>0600</code>), detecta promesas e hilos sin responder (<code>Commitments Radar</code>), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (<code>draft_only: true</code>, sin autoenvío).</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Módulos necesarios</span>
-                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span></div>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Personal AI Chief of Staff</span></div>
                 </div>
-              <div class="scenario-meta-row">
-                <span class="scenario-meta-lbl">Módulos futuros que amplían este escenario</span>
-                <div class="chip-row"><span class="mod-chip mod-chip-next">Personal AI Chief of Staff</span></div>
-              </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Requisitos previos</span>
-                  <p>Aún no publicado. Puedes empezar hoy con AIWA Core (<code>TASKS.md</code> + <code>report</code>) y votar en GitHub Discussions.</p>
+                  <p>Python 3.9+ stdlib (SQLite WAL integrado; adaptadores JSON opcionales para correo/calendario).</p>
                 </div>
               </div>
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Ejemplo / Vista previa</span></div>
-                  <pre># Vista previa sintética de Morning Brief (módulo planificado, activo en el workspace del fundador):
-[08:30 Morning Brief] Foco: 3 tareas | Esperando respuesta: 2 hilos (&gt;48h)
-[Pre-Meeting Brief] 10:00 Design Sync -&gt; 2 decisiones abiertas + 1 borrador (nunca autoenviado)</pre>
+                  <pre>$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo
+# Resumen matutino: Foco GTD + Commitments Radar (solo borrador) + Briefs previos a reuniones</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
                     <span>Prompt o comandos listos</span>
                     <button class="copy-btn" type="button" data-copy-target="scenario-prompt-meetings-commitments">Copiar</button>
                   </div>
-                  <pre id="scenario-prompt-meetings-commitments" class="install-prompt-pre">Today: install AIWA Core (https://github.com/lozhechkin/aiw) to track project tasks in TASKS.md and generate cross-project summaries with `aiwa report`. Follow Personal AI Chief of Staff extraction in docs/ROADMAP-MODULES.md.</pre>
+                  <pre id="scenario-prompt-meetings-commitments" class="install-prompt-pre">Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md.</pre>
                 </div>
               </div>
             </div>
@@ -864,11 +856,11 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <button class="preset-card" type="button" data-preset-id="personal-productivity-assistant">
                 <div class="preset-head">
                   <span class="preset-name">Personal Productivity Assistant</span>
-                  <span class="lego-badge">Parcial · Siguiente</span>
+                  <span class="lego-badge">Disponible · 10 min</span>
                 </div>
-                <div class="preset-summary">Core + Telegram Inbox Worker + voice handoffs hoy; se amplía con Chief of Staff y Voice to Action.</div>
-                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Telegram Inbox Worker</span><span class="mod-chip mod-chip-live">Sync Recipes &amp; Software Factory</span></div>
-                <div class="preset-upcoming">Extensión futura en roadmap: Personal AI Chief of Staff, Voice to Action</div>
+                <div class="preset-summary">Core + Personal AI Chief of Staff (Beta) + Voice to Action (Beta) + Telegram Inbox Worker + Sync &amp; Factory — todo disponible hoy.</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Personal AI Chief of Staff</span><span class="mod-chip mod-chip-live">Voice to Action</span><span class="mod-chip mod-chip-live">Telegram Inbox Worker</span><span class="mod-chip mod-chip-live">Sync Recipes &amp; Software Factory</span></div>
+                
               </button>
               <button class="preset-card" type="button" data-preset-id="ai-software-factory">
                 <div class="preset-head">
@@ -973,8 +965,8 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
 
         <div class="roadmap-filters" role="group" aria-label="Roadmap Modular Público · Fuente única (catalog/modules.json)">
           <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">Todos (15)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Disponible hoy (9)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Próximamente (2)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Disponible hoy (11)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Próximamente (0)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">En el horizonte (4)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">En el workspace del fundador</button>
         </div>
@@ -1180,52 +1172,52 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">Verificado: 2026-12-21</span>
             </div>
           </article>
-          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-personal-chief-of-staff">
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-personal-chief-of-staff">
             <div class="roadmap-badges">
-              <span class="status-pill status-planned_next">Próximamente</span>
-              <span class="badge-meta">Madurez: Diseñado</span>
+              <span class="status-pill status-available">Disponible hoy</span>
+              <span class="badge-meta">Madurez: Beta</span>
               <span class="badge-founder">En uso en el workspace del fundador</span>
             </div>
             <h3>Personal AI Chief of Staff</h3>
             <p class="roadmap-summary">GTD personal portable, Commitments Radar (respuestas pendientes y promesas) y Meeting Briefs con adaptadores draft-first.</p>
             <dl class="roadmap-dl">
               <div><dt>Problema</dt><dd>Compromisos, respuestas pendientes y preparación de reuniones se pierden entre correo, calendario y docs.</dd></div>
-              <div><dt>Resultado</dt><dd>Resumen matutino de 1 pantalla y ficha pre-reunión desde JSON local o adaptadores, siempre en modo borrador.</dd></div>
+              <div><dt>Resultado</dt><dd>Disponible hoy (Beta): <code>modules/personal-chief-of-staff/chief_of_staff.py</code> sincroniza <code>TASKS.md</code> en SQLite WAL (<code>0600</code>), detecta promesas e hilos sin responder (<code>Commitments Radar</code>), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (<code>draft_only: true</code>, sin autoenvío).</dd></div>
               <div><dt>Dependencias</dt><dd>AIWA Core</dd></div>
-              <div><dt>Entorno</dt><dd>Python 3.10+ stdlib (SQLite WAL)</dd></div>
+              <div><dt>Entorno</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
             </dl>
-            <div class="roadmap-founder-note">Equivalentes privados (GTD-Briefing, Commitments Radar, Meeting Briefs) activos diaria y semanalmente.</div>
+            <div class="roadmap-founder-note">v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — v1 pública usa TASKS.md estándar, SQLite WAL 0600 y adaptadores JSON draft-first</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#2-personal-ai-chief-of-staff" target="_blank" rel="noopener">Código / Spec →</a>
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/personal-chief-of-staff" target="_blank" rel="noopener">Código / Spec →</a>
                 <a href="/es/founder/#founder-chief-of-staff">Ver en Founder OS →</a>
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Votar / Debatir</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">Proponer / Issue</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">Proponer / Issue</a>
               </div>
               <span class="roadmap-verified">Verificado: 2026-12-21</span>
             </div>
           </article>
-          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-voice-to-action">
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-voice-to-action">
             <div class="roadmap-badges">
-              <span class="status-pill status-planned_next">Próximamente</span>
-              <span class="badge-meta">Madurez: Diseñado</span>
+              <span class="status-pill status-available">Disponible hoy</span>
+              <span class="badge-meta">Madurez: Beta</span>
               <span class="badge-founder">En uso en el workspace del fundador</span>
             </div>
             <h3>Voice to Action</h3>
             <p class="roadmap-summary">Evolución de <code>voice-handoff</code>: registro inmutable de transcripciones, STT local conectable, triaje A/B/C y verificación de hechos.</p>
             <dl class="roadmap-dl">
               <div><dt>Problema</dt><dd>Las notas de voz largas producen resúmenes imprecisos que rara vez se convierten en tareas verificadas.</dd></div>
-              <div><dt>Resultado</dt><dd>Transcribe voz en local, extrae tareas y decisiones, verifica archivos en modo lectura y actualiza <code>TASKS.md</code>.</dd></div>
+              <div><dt>Resultado</dt><dd>Disponible hoy (Beta): <code>modules/voice-to-action/voice_to_action.py</code> limpia secretos antes de guardar en un registro inmutable <code>0600</code>, clasifica decisiones/tareas en niveles A/B/C, verifica archivos en solo lectura (<code>verified | mismatch | conflict | unverified</code>) y actualiza <code>TASKS.md</code> y <code>HANDOFF.md</code> de forma idempotente.</dd></div>
               <div><dt>Dependencias</dt><dd>AIWA Core</dd></div>
-              <div><dt>Entorno</dt><dd>Python 3.10+ stdlib (optional local Whisper STT CLI)</dd></div>
+              <div><dt>Entorno</dt><dd>Python 3.9+ stdlib (optional local Whisper STT / LLM hook)</dd></div>
             </dl>
-            <div class="roadmap-founder-note">Extiende <code>aiwa voice-handoff</code> extrayendo el pipeline portable del pipeline privado Voice-to-PO del fundador.</div>
+            <div class="roadmap-founder-note">v1 (Beta): modules/voice-to-action/voice_to_action.py — v1 pública: registro 0600 sin secretos, triaje A/B/C, verificación read-only y hooks STT</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#3-voice-to-action" target="_blank" rel="noopener">Código / Spec →</a>
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/voice-to-action" target="_blank" rel="noopener">Código / Spec →</a>
                 <a href="/es/founder/#founder-mobile-voice">Ver en Founder OS →</a>
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Votar / Debatir</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Voice+to+Action" target="_blank" rel="noopener">Proponer / Issue</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Voice+to+Action" target="_blank" rel="noopener">Proponer / Issue</a>
               </div>
               <span class="roadmap-verified">Verificado: 2026-12-21</span>
             </div>
@@ -1744,7 +1736,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
     </div>
   </footer>
   <script id="aiwa-i18n-lego" type="application/json">{"bp_core": "Núcleo: aiwa-core (requerido, cero dependencias)", "bp_custom": "Stack modular personalizado", "bp_intro": "Instala y verifica AIWA (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt y https://aiwa.build/catalog/modules.json.", "bp_kit": "Kit inicial", "bp_none": "solo AIWA Core (sin módulos opcionales)", "bp_opt": "Módulos opcionales a validar offline", "bp_r1": "Mantén los clones Git estrictamente FUERA de carpetas sincronizadas en la nube (Drive, iCloud, Syncthing, Dropbox).", "bp_r2": "Ejecuta primero comprobaciones de solo lectura (python3 >= 3.9, git, aiworkspace.py doctor). No borres ni sobrescribas archivos.", "bp_r3": "Instala Core (python3 -m pip install --no-deps .), inicializa ~/AIWorkspace con el proyecto 'demo' y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.", "bp_r4": "Valida en offline/dry-run solo los módulos disponibles elegidos y resume las rutas creadas.", "bp_rules": "Reglas de seguridad:", "bp_sel": "Configuración seleccionada:", "bp_up": "Extensiones futuras del roadmap (aún no publicadas)", "clone_header": "# 1. Clona AIWA Core (MIT, Python 3.9+ stdlib puro, cero dependencias externas)", "mod_finops_registry": "# Audita tarifas con fuentes citadas y TCO mensual/anual", "mod_github_mcp_proxy": "# Prueba y despliega el proxy MCP GitHub OAuth 2.1 + PKCE (Cloudflare Workers Free)", "mod_llm_router": "# Valida el pool declarativo de LLM (Ollama local $0 + suscripciones)", "mod_second_brain_wiki": "# Inicializa Second Brain Wiki y genera un corte de contexto fail-closed", "mod_sync_and_factory": "# Empaqueta y verifica el skill portable Software Factory aiwa-build", "mod_telegram_inbox_worker": "# Prueba y despliega el Worker de captura Telegram (Cloudflare Workers Free)", "tree_agents": "Reglas compartidas para cualquier LLM, CLI, IDE o proveedor futuro", "tree_archive": "Historial de snapshots y handoffs", "tree_inbox": "Capturas entrantes de texto y voz", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "Puntero ACTIVE_PROJECT"}</script>
-  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI Software Factory", "status": "partial", "upcoming": ["Multi-Agent Orchestrator", "Autonomous Product Owner"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI Subscription Optimizer", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router", "vault-and-secrets-guard"], "name": "Local & Private AI", "status": "available", "upcoming": []}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "Personal Knowledge Workspace", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "Personal Productivity Assistant", "status": "partial", "upcoming": ["Personal AI Chief of Staff", "Voice to Action"]}, "portable-ai-memory": {"modules": [], "name": "Portable AI Memory", "status": "available", "upcoming": []}}</script>
-  <script src="/assets/app.js?v=daa79fe2"></script>
+  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI Software Factory", "status": "partial", "upcoming": ["Multi-Agent Orchestrator", "Autonomous Product Owner"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI Subscription Optimizer", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router", "vault-and-secrets-guard"], "name": "Local & Private AI", "status": "available", "upcoming": []}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "Personal Knowledge Workspace", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["personal-chief-of-staff", "voice-to-action", "telegram-inbox-worker", "sync-and-factory"], "name": "Personal Productivity Assistant", "status": "available", "upcoming": []}, "portable-ai-memory": {"modules": [], "name": "Portable AI Memory", "status": "available", "upcoming": []}}</script>
+  <script src="/assets/app.js?v=83a48553"></script>
 </body>
 </html>

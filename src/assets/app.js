@@ -456,6 +456,27 @@
         'python3 aiworkspace.py skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build-bundle --revision v1.0.0 --json',
         'python3 aiworkspace.py skills-verify --bundle /tmp/aiwa-build-bundle --json'
       ]
+    },
+    'vault-and-secrets-guard': {
+      dir: 'modules/vault-and-secrets-guard/',
+      cmd: [
+        '# Run read-only .env/Git secrets audit & sanitized search staging offline demo (Beta)',
+        'python3 modules/vault-and-secrets-guard/vault_guard.py demo'
+      ]
+    },
+    'personal-chief-of-staff': {
+      dir: 'modules/personal-chief-of-staff/',
+      cmd: [
+        '# Run Personal AI Chief of Staff offline demo (GTD, Commitments Radar, Meeting Briefs — Beta)',
+        'python3 modules/personal-chief-of-staff/chief_of_staff.py demo'
+      ]
+    },
+    'voice-to-action': {
+      dir: 'modules/voice-to-action/',
+      cmd: [
+        '# Run Voice to Action offline demo (0600 ledger, A/B/C triage, read-only fact-check — Beta)',
+        'python3 modules/voice-to-action/voice_to_action.py demo'
+      ]
     }
   };
 
@@ -465,6 +486,12 @@
     const selected = Array.from(legoChecks)
       .filter((el) => el.checked)
       .map((el) => el.value);
+    const presetForExtras = activePresetId && presetsMap[activePresetId] ? presetsMap[activePresetId] : null;
+    if (presetForExtras && Array.isArray(presetForExtras.modules)) {
+      presetForExtras.modules.forEach((m) => {
+        if (MODULES[m] && !selected.includes(m)) selected.push(m);
+      });
+    }
 
     const lines = [
       t('clone_header', '# 1. Clone AIWA Core (MIT, pure Python 3.9+ stdlib, zero external deps)'),
