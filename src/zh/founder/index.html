@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我如何用 AIWA 搭建自己的个人 AI 操作系统</title>
+  <meta name="description" content="已脱敏的创始人个人 AI 操作系统架构拆解：多厂商路由、本地模型、订阅遥测、第二大脑维基、幕僚长、语音转行动、Mission Control 与软件工厂。">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/zh/founder/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/founder/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/founder/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/founder/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/founder/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/founder/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/founder/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/founder/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="我如何用 AIWA 搭建自己的个人 AI 操作系统">
+  <meta property="og:description" content="已脱敏的创始人个人 AI 操作系统架构拆解：多厂商路由、本地模型、订阅遥测、第二大脑维基、幕僚长、语音转行动、Mission Control 与软件工厂。">
+  <meta property="og:url" content="https://aiwa.build/zh/founder/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — 几何金色榅桲标志">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="我如何用 AIWA 搭建自己的个人 AI 操作系统">
+  <meta name="twitter:description" content="已脱敏的创始人个人 AI 操作系统架构拆解：多厂商路由、本地模型、订阅遥测、第二大脑维基、幕僚长、语音转行动、Mission Control 与软件工厂。">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+</head>
+<body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="AIWA — 开放式 AI 工作区">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">创始人系统</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#scenarios">使用场景</a>
+        <a href="/zh/#lego">模块拼装</a>
+        <a href="/zh/#roadmap">路线图</a>
+        <a href="/zh/founder/" aria-current="page">创始人系统</a>
+        <a href="/zh/docs/">文档</a>
+        <a class="nav-agent" href="/zh/agent/">Agent</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="语言">
+          <a href="/founder/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/founder/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/founder/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/founder/" aria-current="page" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/founder/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/founder/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="☾ 深色" data-label-light="☀ 浅色">☾ 深色</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="prose" style="max-width:860px;">
+          <div class="eyebrow">真实参考架构 · 脱敏展示与合成示例数据</div>
+          <h1>我如何用 AIWA 搭建自己的个人 AI 操作系统</h1>
+          <p class="lead">从一个 2 分钟痛点——便携 AI 记忆——出发，按你自己的节奏演进。本页展示同一套纯 Markdown + Git 核心在创始人日常系统中的完整延伸，并如实标明哪些今天已开源、哪些正在抽取。</p>
+        </div>
+
+        <div class="layer-callout" style="max-width:920px; margin-top:20px;">
+          <strong>透明与隐私边界：</strong>以下所有架构图与输出均采用<strong>合成演示数据</strong>，绝不公开任何私有主机名、个人域名、密钥或未公开项目。每个章节均明确区分<strong>今天已在 lozhechkin/aiw 开源</strong>与创始人私有运行中的对应模块。
+        </div>
+
+        <h2 style="margin-top:38px; margin-bottom:18px;">各层如何协同工作（无需一开始全量部署）</h2>
+        <div class="grid-2 founder-arch-grid">
+          <article class="card">
+            <div class="card-num">第 01 层 · 核心（今天可用）</div>
+            <h3>Markdown + Git 规范记忆层</h3>
+            <ul class="arch-list">
+              <li>AGENTS.md + PROJECT.md + TASKS.md + HANDOFF.md</li>
+              <li>严格隔离：Git 克隆始终位于云同步文件夹之外</li>
+              <li>经 SHA-256 校验的便携 SKILL.md 技能包</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-num">第 02 层 · 模型与成本（可用 + 下一个 #1）</div>
+            <h3>多厂商路由、本地模型与订阅遥测</h3>
+            <ul class="arch-list">
+              <li>云端前沿 CLI/API + 局域网 $0 本地 Ollama 节点</li>
+              <li>每 15 分钟 SQLite WAL 用量遥测与 TCO/ROI 分析</li>
+              <li>密级默认阻断（<code>secret</code> 永不离开本机）</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-num">第 03 层 · 知识与日常运营（可用 + 即将推出）</div>
+            <h3>第二大脑维基、个人幕僚长与语音转行动</h3>
+            <ul class="arch-list">
+              <li>三层 Markdown 维基（<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>）与隐私切片</li>
+              <li>每日 GTD 晨报、承诺雷达与一页纸会前简报</li>
+              <li>手机/语音收集 -&gt; 事实核查 -&gt; 任务落库（外部沟通草稿优先）</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-num">第 04 层 · 自治与观测（部分可用 + 远景）</div>
+            <h3>软件工厂、自治 PO 与 Mission Control</h3>
+            <ul class="arch-list">
+              <li>特性分支 PR、独立批评审查与预览-生产双门禁</li>
+              <li>按项目固化的 PO 宪章与隔离 worktree 工作器</li>
+              <li>基于本地 API 的轻量网页 Mission Control</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="founder-sections">
+          <article class="founder-block" id="founder-core">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">01 · 基石 · 今天已在公开版 AIWA 可用</div>
+                <h3>纯 Markdown + Git 承载多厂商项目组合</h3>
+              </div>
+              <span class="badge-founder">今天可用 (AIWA Core)</span>
+            </div>
+            <p>无论代码、写作、调研还是网站，每个项目都遵循相同的四文件契约（<code>PROJECT.md</code>、<code>TASKS.md</code>、<code>HANDOFF.md</code>、<code>AGENTS.md</code>）。从 Claude 切到 Codex、Gemini、Cursor 或本地 Ollama 只需一条 <code>aiwa start</code>，因为模型不再充当数据库。</p>
+            <div class="term">
+              <div class="term-bar"><span>合成 HANDOFF.md 检查点（与公开版 AIWA Core 完全一致）</span></div>
+              <pre># HANDOFF — example-project
+- Date: 2026-12-21
+- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)
+- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py
+- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures
+- Next action: Open second model and implement Subscription Manager pricing.py</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-local-llm">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">02 · 本地算力 · 规划器今天可用 + 创始人系统含本地网关</div>
+                <h3>用 $0 本地模型承担日常与隐私任务</h3>
+              </div>
+              <span class="badge-founder">今天可用 (llm-router) · 创始人系统扩展了网关</span>
+            </div>
+            <p>两台本地 Apple Silicon 主机通过加密隧道以 $0 边际成本提供 Qwen3 与向量模型。笔记本暂停时路由器自动跳过并故障转移，<code>secret</code> 任务全后端阻断。公开 <code>modules/llm-router</code> 已包含完整的声明式 YAML 规划器。</p>
+            <div class="term">
+              <div class="term-bar"><span>合成路由计划（公开 modules/llm-router 真实输出格式）</span></div>
+              <pre>$ python3 modules/llm-router/llm_router.py plan \
+  --pool modules/llm-router/llm-pool.example.yaml \
+  --quotas-json modules/llm-router/quotas.example.json \
+  --profile aiwa-fast
+Profile=aiwa-fast ok=True candidates=2
+  1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local
+  2. sub-api-primary (prepaid_coding/frontier-coding-api) score=0.8521 lane=http_prepaid_api
+Rejected: local-large=node_paused, sub-cli-frontier=no_oauth_proxy, payg-vision-overflow=disabled_in_pool</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-finops">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">03 · FINOPS · 注册表今天可用 + 优先级 #1 (AI SUBSCRIPTION MANAGER)</div>
+                <h3>追踪 AI 订阅、额度与真实利用率</h3>
+              </div>
+              <span class="badge-founder">已在创始人工作空间运行 · 优先级 #1 公开抽取</span>
+            </div>
+            <p>缺乏遥测的多订阅很容易悄悄浪费预算。创始人系统中每 15 分钟运行的 SQLite WAL 收集器只扫描本地 CLI 日志的 token 计数（零聊天正文），并与已核验的 API 定价对比，严格区分实测数据、等效估算与不可用指标。</p>
+            <div class="term">
+              <div class="term-bar"><span>合成 AI Subscription Manager 报告（优先级 #1）</span></div>
+              <pre>AI Subscription Summary (30-day window · synthetic data)
+------------------------------------------------------------------
+Provider       Plan/mo   Measured Tokens   Est. API Equiv*  Signal
+------------------------------------------------------------------
+Plan A (CLI)   $20 USD   14.2M (measured)  ~$46 USD (est.)  RENEW
+Plan B (IDE)   $20 USD    1.1M (measured)   ~$5 USD (est.)  DOWNGRADE
+Local Ollama    $0 USD   28.6M (measured)  ~$31 avoided*    KEEP
+Live Quota X   n/a       unavailable       —                VERIFY
+* API equivalent is a benchmark estimate, not guaranteed cash savings.</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-wiki">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">04 · 知识库 · 今天已在公开版 AIWA 可用</div>
+                <h3>所有助手安全共享的第二大脑维基</h3>
+              </div>
+              <span class="badge-founder">今天可用 (second-brain-wiki)</span>
+            </div>
+            <p>笔记、对话沉淀与常青页面存放在三层 Git 仓库中（<code>raw/</code> 原始来源 → <code>atoms/</code> 原子观点 → <code>wiki/</code> 综合页面）。确定性脚本自动生成反向链接、检查密钥，并按隐私级别切片提供给外部模型。</p>
+            <div class="term">
+              <div class="term-bar"><span>合成维基切片命令（今天可用）</span></div>
+              <pre>$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal
+-&gt; Exported 42 public/personal pages; skipped confidential &amp; secret entries (fail-closed).</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-chief-of-staff">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">05 · 日常运营 · 即将推出 (PERSONAL AI CHIEF OF STAFF)</div>
+                <h3>晨间简报、承诺雷达与会前准备</h3>
+              </div>
+              <span class="badge-founder">已在创始人工作空间运行 · 即将推出</span>
+            </div>
+            <p>每天开工前，本地定时任务将项目任务、日程与收件箱快照合成一屏简报：今日 3 项聚焦、超 48 小时未回复对话、个人承诺与一页纸会前简报。所有对外回复严格草稿优先，绝不自动发出。</p>
+            <div class="term">
+              <div class="term-bar"><span>合成晨间简报（草稿优先，离线可复现）</span></div>
+              <pre>08:30 Morning Brief (Synthetic Demo)
+- Today&#x27;s Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync
+- Commitments Radar: 1 thread awaiting your reply (&gt;48h), 2 waiting on others
+- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-mobile-voice">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">06 · 移动与语音 · 今天部分可用 + 即将推出 (VOICE TO ACTION)</div>
+                <h3>手机随手收集，语音散步沉淀为可追踪任务</h3>
+              </div>
+              <span class="badge-founder">部分可用 (status-card, voice-handoff, TG Worker) · 完整流水线即将推出</span>
+            </div>
+            <p>移动端想法经文字或语音进入 <code>00 Inbox</code>。在创始人系统中，语音转写采用只增不改账本保存，按 A/B/C 分级并针对本地仓库只读核验事实，最终输出简洁执行摘要。</p>
+            <div class="term">
+              <div class="term-bar"><span>合成 Voice-to-Action 流程</span></div>
+              <pre>[Voice Capture] -&gt; append-only transcript ledger (0600, secret-scrubbed)
+  -&gt; Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner
+  -&gt; Write to TASKS.md + HANDOFF.md -&gt; Follow-up digest with PR link &amp; open fork</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-autonomous-po">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">07 · 产品连续性 · 远景规划</div>
+                <h3>自带持久项目记忆的自治 Product Owner</h3>
+              </div>
+              <span class="badge-founder">已在创始人工作空间运行 · 远景规划</span>
+            </div>
+            <p>每个长期项目都维护一份 PO 宪章，定义目标、质量红线、指标与 A/B/C 自治边界。定期巡检追踪竞品、更新假设与待办，并向负责人提交 2–3 选项的简洁决策分叉，记忆归属项目而非某个模型。</p>
+            <div class="term">
+              <div class="term-bar"><span>合成 PO 宪章节选</span></div>
+              <pre>project: example-product
+autonomy:
+  level_a: [code, tests, docs, feature_branch_pr, self_merge_on_green_ci]
+  level_b: [pricing_changes, external_integrations, security_rules]
+  level_c: [domain_purchases, billing, oauth_consent, prod_secrets]</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-software-factory">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">08 · 软件工厂 · 部分可用 + 编排器远景规划</div>
+                <h3>个人 AI 软件工厂：分支 -&gt; 测试 -&gt; 审查 -&gt; 预览 -&gt; 上线</h3>
+              </div>
+              <span class="badge-founder">部分可用 (sync-and-factory, github-mcp-proxy) · 编排器远景规划</span>
+            </div>
+            <p>本网站和公开 CLI 本身都通过同一工厂闭环构建：项目宪法（<code>aiwa-build</code>）、隔离 Git worktree、自动单测与密钥扫描、受限 GitHub 写入以及字节级 SHA-256 预览门禁。</p>
+            <div class="term">
+              <div class="term-bar"><span>软件工厂不变量闭环</span></div>
+              <pre>Constitution -&gt; Feature Branch Worktree -&gt; Local Tests + Secret Scan
+  -&gt; Independent Critic Review -&gt; PR + Green CI -&gt; Preview SHA-256 Gate -&gt; Production</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-mission-control">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">09 · 可观测性 · 远景规划</div>
+                <h3>Mission Control：单屏掌握模块、额度与运行状态</h3>
+              </div>
+              <span class="badge-founder">已在创始人工作空间运行 · 轻量本地面板远景规划</span>
+            </div>
+            <p>当项目、模型和订阅增多后，简洁的网页面板可让人一眼扫清健康度、额度、任务与待决分叉。公开版设计为纯 <code>127.0.0.1</code> 本地运行，无需云主机，按启用模块自动扩展。</p>
+            <div class="term">
+              <div class="term-bar"><span>模块化 localhost 面板设计（规划中的公开版）</span></div>
+              <pre>http://127.0.0.1:7682 (localhost-only, Python stdlib HTTP + vanilla JS)
+Enabled cards auto-discovered: [Core Projects] [Subscriptions &amp; TCO] [Local LLM Pool]</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-security">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">10 · 安全与卫生 · 即将推出（额外抽取候选）</div>
+                <h3>加密保险箱、密钥卫生审计器与脱敏搜索镜像</h3>
+              </div>
+              <span class="badge-founder">已在创始人工作空间运行 · 即将推出</span>
+            </div>
+            <p>多 Agent 协作需要严格的密钥纪律：<code>age</code> 加密保险箱把凭据与 Git 隔离并提供无密钥元索引，只读审计器检查宽松 <code>.env</code> 权限与 Git 泄漏，搜索镜像在建索引前剔除敏感片段。</p>
+            <div class="term">
+              <div class="term-bar"><span>合成 secrets-audit 输出（绝不打印任何密钥值）</span></div>
+              <pre># 规划中 CLI 预览（Vault &amp; Secrets Guard — 即将推出，已在创始人工作空间运行）：
+$ aiwa secrets-audit --read-only
+Checked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -&gt; 0600)</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-horizon">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">11 · 研究方向 · 尚未构建</div>
+                <h3>Dynamic Workflow Engine 与组合级动态编排</h3>
+              </div>
+              <span class="badge-founder">概念 / 研究中（尚未上线）</span>
+            </div>
+            <p>更长远的方向：根据任务复杂度、模型专长、本地硬件、隐私边界、剩余额度、额度重置窗口和项目优先级进行动态拆解与中途重规划。在出现已验证实现前，明确标注为研究方向。</p>
+            <div class="term">
+              <div class="term-bar"><span>研究方向 — 尚未发布</span></div>
+              <pre>Status: Concept / RFC phase · Track &amp; shape this direction in GitHub Discussions.</pre>
+            </div>
+          </article>
+        </div>
+
+        <h2 id="founder-matrix" style="margin-top:48px; margin-bottom:16px;">公开版 AIWA 与创始人工作空间能力对照表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>能力模块</th>
+                <th>公开版 AIWA 状态</th>
+                <th>创始人工作空间</th>
+                <th>核心差异</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Core Markdown + Git 交接</strong></td>
+                <td>今天可用 (GA)</td>
+                <td>每日运行</td>
+                <td>完全一致的核心协议与 CLI 命令</td>
+              </tr>
+              <tr>
+                <td><strong>动态与本地 LLM 路由器</strong></td>
+                <td>今天可用 (GA)</td>
+                <td>每日运行</td>
+                <td>公开版含声明式规划器；创始人系统另含实时本地网关</td>
+              </tr>
+              <tr>
+                <td><strong>FinOps 与 AI 订阅管理器</strong></td>
+                <td>注册表今天可用 · Manager #1 下一批</td>
+                <td>每日运行（15 分钟定时）</td>
+                <td>日志扫描、SQLite 遥测与 ROI 引擎将率先抽取</td>
+              </tr>
+              <tr>
+                <td><strong>第二大脑维基</strong></td>
+                <td>今天可用 (GA)</td>
+                <td>每日运行</td>
+                <td>一致的三层 raw/atoms/wiki 与隐私切片模型</td>
+              </tr>
+              <tr>
+                <td><strong>Personal AI Chief of Staff</strong></td>
+                <td>即将推出</td>
+                <td>每日/每周运行</td>
+                <td>公开版以标准 TASKS.md 与 JSON 适配器替代私有表</td>
+              </tr>
+              <tr>
+                <td><strong>Voice to Action</strong></td>
+                <td>部分可用 (<code>voice-handoff</code>) · 完整版即将推出</td>
+                <td>运行中</td>
+                <td>完整 STT + 事实核查 + A/B/C 流水线正在打包</td>
+              </tr>
+              <tr>
+                <td><strong>Vault &amp; Secrets Guard</strong></td>
+                <td>即将推出（额外候选）</td>
+                <td>运行中</td>
+                <td>100% 通用标准库 + age，适合干净抽取</td>
+              </tr>
+              <tr>
+                <td><strong>多 Agent 编排器与自治 PO</strong></td>
+                <td>远景规划</td>
+                <td>运行中</td>
+                <td>公开版以本地优先与通用配置起步</td>
+              </tr>
+              <tr>
+                <td><strong>Mission Control</strong></td>
+                <td>远景规划</td>
+                <td>运行中</td>
+                <td>公开版定位轻量纯 localhost（无需云 VM）</td>
+              </tr>
+              <tr>
+                <td><strong>Dynamic Workflow Engine</strong></td>
+                <td>概念 / 研究中</td>
+                <td>尚未构建</td>
+                <td>远期研究方向——明确不宣传为已可用</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="actions" style="margin-top:32px;">
+          <a class="btn btn-primary" href="/zh/#install">立即试用</a>
+          <a class="btn btn-secondary" href="/zh/#roadmap">路线图 →</a>
+          <a class="btn btn-secondary" href="/zh/docs/">文档</a>
+          <a class="btn btn-secondary" href="/zh/manifesto/">为何选择 AIWA</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code>（<em>Cydonia / 榅桲</em>）— Artificial Intelligence Workspace Assistant · MIT 协议 · 与商业项目 <code>aiwa.codes</code> 及 Aiwa 电子品牌无关。
+      </div>
+      <div class="nav">
+        <a href="/zh/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
+        <a href="/zh/founder/">创始人系统</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/manifesto/">设计理念</a>
+        <a href="/zh/agent/">Agent</a>
+        <a href="/catalog/modules.json">modules.json</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js?v=50a060e1"></script>
+</body>
+</html>

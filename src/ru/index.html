@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.</title>
-  <meta name="description" content="AGENTS.md объясняет агенту, как устроен репозиторий. Айва управляет тем, что происходит между сессиями и моделями — чистый Markdown + Git, без векторных БД и vendor lock-in.">
+  <title>Айва (AIWA) — Соберите свой AI Workspace. Начните с одной задачи сегодня.</title>
+  <meta name="description" content="Память — ваша, нейросети — сменные двигатели. Айва — открытый модульный конструктор на чистом Markdown и Git: решите задачу переноса контекста за 2 минуты и расширяйте систему по мере роста.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/ru/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/">
@@ -25,21 +25,21 @@
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:title" content="AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.">
-  <meta property="og:description" content="AGENTS.md объясняет агенту, как устроен репозиторий. Айва управляет тем, что происходит между сессиями и моделями — чистый Markdown + Git, без векторных БД и vendor lock-in.">
+  <meta property="og:title" content="Айва (AIWA) — Соберите свой AI Workspace. Начните с одной задачи сегодня.">
+  <meta property="og:description" content="Память — ваша, нейросети — сменные двигатели. Айва — открытый модульный конструктор на чистом Markdown и Git: решите задачу переноса контекста за 2 минуты и расширяйте систему по мере роста.">
   <meta property="og:url" content="https://aiwa.build/ru/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AIWA Open AI Workspace — геометрический логотип золотой айвы">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.">
-  <meta name="twitter:description" content="AGENTS.md объясняет агенту, как устроен репозиторий. Айва управляет тем, что происходит между сессиями и моделями — чистый Markdown + Git, без векторных БД и vendor lock-in.">
+  <meta name="twitter:title" content="Айва (AIWA) — Соберите свой AI Workspace. Начните с одной задачи сегодня.">
+  <meta name="twitter:description" content="Память — ваша, нейросети — сменные двигатели. Айва — открытый модульный конструктор на чистом Markdown и Git: решите задачу переноса контекста за 2 минуты и расширяйте систему по мере роста.">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=db1ae451">
+  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -63,12 +63,12 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Меню ☰" data-label-close="Закрыть ✕">Меню ☰</button>
       <nav class="nav" aria-label="Основная навигация">
-        <a href="#install">Быстрый старт</a>
-        <a class="nav-agent" href="/ru/agent/">Агентам (llms.txt)</a>
-        <a href="#demos">Демо</a>
-        <a href="#lego">Модули</a>
+        <a href="#scenarios">Сценарии</a>
+        <a href="#lego">Конструктор</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="/ru/founder/">ОС автора</a>
         <a href="/ru/docs/">Документация</a>
-        <a href="/ru/manifesto/">Зачем Айва</a>
+        <a class="nav-agent" href="/ru/agent/">Агентам</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Язык">
           <a href="/" lang="en" hreflang="en">EN</a>
@@ -78,24 +78,25 @@
           <a href="/es/" lang="es" hreflang="es">ES</a>
           <a href="/fr/" lang="fr" hreflang="fr">FR</a>
         </span>
-        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="☾ Тёмная" data-label-light="☀ Светлая">☾ Тёмная</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Layer 1: Hero -->
+    <!-- Hero: Arduino-Model Positioning + Real 4-Step Handoff Demo -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">Слой 1 · Протокол кросс-модельной памяти</div>
-          <h1>Память — ваша.<br>Нейросети — сменные двигатели.</h1>
+          <div class="eyebrow">Открытый конструктор персонального AI Workspace · Модель Arduino</div>
+          <h1>Соберите свой AI Workspace.<br>Начните с одной задачи сегодня.</h1>
+          <div class="hero-subhook">Память — ваша. Нейросети — сменные двигатели.</div>
           <p class="lead">
-            <strong><code>AGENTS.md</code> объясняет агенту, как устроен репозиторий. Айва управляет тем, что происходит между сессиями и моделями</strong> — чистый Markdown + Git, без векторных БД и привязки к вендору. Передавайте живую задачу из Claude в Codex, Gemini, Cursor или локальный Ollama четырьмя командами.
+            <strong>Айва (AIWA)</strong> — открытый конструктор на чистом <strong>Markdown и Git</strong> без внешних зависимостей и привязки к вендору. Решите одну реальную задачу за две минуты — передайте работу между Claude, Codex, Gemini, Cursor и локальным Ollama — и пристёгивайте роутинг, учёт подписок, вики и автоматизацию по мере роста.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#install">Старт за 60 сек</a>
-            <a class="btn btn-secondary" href="/ru/agent/">Промпт для ИИ-агента</a>
+            <a class="btn btn-primary" href="#install">Попробовать Айву</a>
+            <a class="btn btn-secondary" href="#scenarios">Что можно собрать ↓</a>
           </div>
           <div class="meta-strip">
             <span>Python 3.9+ stdlib · Ноль зависимостей</span>
@@ -104,34 +105,614 @@
           </div>
         </div>
 
-        <div class="term" aria-label="Терминал быстрого старта за 60 секунд">
-          <div class="term-bar">
-            <span>4 базовые команды · чистый Markdown + Git</span>
-            <button class="copy-btn" type="button" data-copy-target="hero-code">Копировать</button>
+        <div id="hero-walkthrough" class="walkthrough" aria-label="Интерактивное демо · Реальный кросс-модельный handoff">
+          <div class="wt-head">
+            <span class="wt-title">Интерактивное демо · Реальный кросс-модельный handoff</span>
+            <button class="wt-play-btn" type="button" data-wt-play data-label-play="Запустить демо (4 шага) ▸" data-label-pause="Пауза ❚❚">Запустить демо (4 шага) ▸</button>
           </div>
-          <pre id="hero-code"><span class="c-prompt">$</span> aiwa setup ~/AIWorkspace demo
-<span class="c-ok">Workspace ready: ~/AIWorkspace/10 Projects/demo</span>
-
-<span class="c-dim"># Закройте сессию в Claude, Cursor или любой модели</span>
-<span class="c-prompt">$</span> aiwa close ~/AIWorkspace demo --next-action "Implement tests"
-<span class="c-ok">HANDOFF.md written · previous handoff archived</span>
-
-<span class="c-dim"># Продолжите в Codex, Gemini или локальном Ollama</span>
-<span class="c-prompt">$</span> aiwa start ~/AIWorkspace demo
-<span class="c-prompt">$</span> aiwa check ~/AIWorkspace
-<span class="c-ok">Workspace layout is valid · ready for next model</span></pre>
+          <div class="wt-tabs" role="tablist" aria-label="Интерактивное демо · Реальный кросс-модельный handoff">
+            <button class="wt-tab is-active" type="button" role="tab" aria-selected="true" data-wt-step="0">
+              <span class="wt-tab-num">01</span>
+              <span class="wt-tab-label">Работа в Claude</span>
+            </button>
+            <button class="wt-tab" type="button" role="tab" aria-selected="false" data-wt-step="1">
+              <span class="wt-tab-num">02</span>
+              <span class="wt-tab-label">Сохранение (aiwa close)</span>
+            </button>
+            <button class="wt-tab" type="button" role="tab" aria-selected="false" data-wt-step="2">
+              <span class="wt-tab-num">03</span>
+              <span class="wt-tab-label">Прозрачный HANDOFF.md</span>
+            </button>
+            <button class="wt-tab" type="button" role="tab" aria-selected="false" data-wt-step="3">
+              <span class="wt-tab-num">04</span>
+              <span class="wt-tab-label">Продолжение в Модели B</span>
+            </button>
+          </div>
+          <div class="wt-stage">
+            <div class="wt-pane is-active" data-wt-pane="0">
+              <div class="wt-caption">Вы проектируете API в Claude. Посреди задачи заканчивается лимит — или хочется отдать написание тестов в Codex или локальный Ollama.</div>
+              <div class="term">
+                <div class="term-bar">
+                  <span>01 · Работа в Claude — Модель A · Упёрлись в квоту</span>
+                  
+                </div>
+                <pre id="hero-wt-code-0"># Активная сессия в Claude (Модель A)
+# Цель: спроектировать API и зафиксировать задачи в 10 Projects/demo
+✓ Спецификация готова в 10 Projects/demo/TASKS.md
+! Лимит сессии Claude исчерпан — пора чисто передать задачу.</pre>
+              </div>
+            </div>
+            <div class="wt-pane" data-wt-pane="1" hidden>
+              <div class="wt-caption">Одна реальная команда CLI проверяет структуру, обновляет TASKS.md, архивирует прошлый handoff и записывает свежий HANDOFF.md.</div>
+              <div class="term">
+                <div class="term-bar">
+                  <span>02 · Сохранение (aiwa close) — Проверенный чекпоинт</span>
+                  <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">Копировать</button>
+                </div>
+                <pre id="hero-wt-code-1"># (Если пространство новое, выполните один раз: aiwa setup ~/AIWorkspace demo)
+aiwa close ~/AIWorkspace demo \
+  --result &quot;API spec drafted and reviewed&quot; \
+  --evidence &quot;10 Projects/demo/TASKS.md&quot; \
+  --next-action &quot;Implement unit tests in Codex or local Ollama&quot;</pre>
+              </div>
+            </div>
+            <div class="wt-pane" data-wt-pane="2" hidden>
+              <div class="wt-caption">Никаких чёрных ящиков и векторных БД. Каждое решение, подтверждение и следующий шаг — чистый Markdown, который видно в git diff.</div>
+              <div class="term">
+                <div class="term-bar">
+                  <span>03 · Прозрачный HANDOFF.md — Обычный текст · git diff</span>
+                  
+                </div>
+                <pre id="hero-wt-code-2"># HANDOFF — demo
+- Date: 2026-12-21
+- Last verified result: API spec drafted and reviewed
+- Evidence: 10 Projects/demo/TASKS.md
+- Next action: Implement unit tests in Codex or local Ollama</pre>
+              </div>
+            </div>
+            <div class="wt-pane" data-wt-pane="3" hidden>
+              <div class="wt-caption">Открываете любой другой ассистент и запускаете aiwa start + aiwa check. Модель B мгновенно продолжает с проверенного шага.</div>
+              <div class="term">
+                <div class="term-bar">
+                  <span>04 · Продолжение в Модели B — Codex / Gemini / Ollama</span>
+                  <button class="copy-btn" type="button" data-copy-target="hero-wt-code-3">Копировать</button>
+                </div>
+                <pre id="hero-wt-code-3">aiwa start ~/AIWorkspace demo
+aiwa check ~/AIWorkspace
+# -&gt; Workspace layout is valid (1 project(s)).
+# -&gt; Готово для Codex, Gemini, Cursor или локального Ollama за $0.</pre>
+              </div>
+            </div>
+          </div>
+          <div class="wt-note">Честное уточнение: Айва не копирует скрытую историю чужого чата. Она передаёт компактный, проверяемый в Git снимок (PROJECT.md, TASKS.md, HANDOFF.md).</div>
         </div>
       </div>
     </section>
 
-    <!-- Layer 1: Quickstart (Human & AI Agent) -->
+    <!-- Central Section: What do you want to do? (8 User Scenarios) -->
+    <section id="scenarios" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Что вы хотите сделать?</div>
+            <h2>Выберите одну задачу, которая болит сегодня.</h2>
+            <p class="lead" style="margin-bottom:0; max-width:74ch;">По принципу Arduino: на базе Айвы можно вырастить целую персональную ИИ-операционную систему, но начать можно с одного полезного результата за пару минут. Нажмите на любой сценарий, чтобы увидеть путь, модули и честный статус готовности.</p>
+          </div>
+        </div>
+
+        <div class="scenario-grid" role="tablist" aria-label="Что вы хотите сделать?">
+          <button class="scenario-card is-active" type="button" role="tab" aria-selected="true" data-scenario-btn="switch-models">
+            <div class="scenario-card-top">
+              <span class="card-num">01</span>
+              <span class="status-pill status-available">Доступно сегодня</span>
+            </div>
+            <div class="scenario-card-title">Переключать ИИ-модели без потери контекста</div>
+            <div class="scenario-card-short">Переносимые Markdown-handoff между Claude, Codex, Gemini и Ollama</div>
+          </button>
+          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
+            <div class="scenario-card-top">
+              <span class="card-num">02</span>
+              <span class="status-pill status-partial">Доступно частично · Расширяется в следующем релизе</span>
+            </div>
+            <div class="scenario-card-title">Получать больше пользы от моих ИИ-подписок</div>
+            <div class="scenario-card-short">Реестр цен и TCO сегодня · AI Subscription Manager — приоритет №1</div>
+          </button>
+          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
+            <div class="scenario-card-top">
+              <span class="card-num">03</span>
+              <span class="status-pill status-available">Доступно сегодня</span>
+            </div>
+            <div class="scenario-card-title">Собрать персональную базу знаний для всех ИИ-ассистентов</div>
+            <div class="scenario-card-short">Markdown-вики в Git с обратными ссылками и безопасными срезами</div>
+          </button>
+          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
+            <div class="scenario-card-top">
+              <span class="card-num">04</span>
+              <span class="status-pill status-available">Доступно сегодня</span>
+            </div>
+            <div class="scenario-card-title">Использовать локальный ИИ для приватной и рутинной работы</div>
+            <div class="scenario-card-short">Маршрутизация на Ollama / llama.cpp / vLLM за $0 с блокировкой секретов</div>
+          </button>
+          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
+            <div class="scenario-card-top">
+              <span class="card-num">05</span>
+              <span class="status-pill status-available">Доступно сегодня</span>
+            </div>
+            <div class="scenario-card-title">Управлять проектами с телефона</div>
+            <div class="scenario-card-short">Мобильные карточки статуса, захват из Telegram и безопасная синхронизация</div>
+          </button>
+          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
+            <div class="scenario-card-top">
+              <span class="card-num">06</span>
+              <span class="status-pill status-partial_horizon">Доступно частично · Расширяется на горизонте</span>
+            </div>
+            <div class="scenario-card-title">Создавать софт с командой ИИ-агентов</div>
+            <div class="scenario-card-short">Конституция, ограниченный MCP-прокси и preview-шлюз сегодня · Оркестратор в плане</div>
+          </button>
+          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
+            <div class="scenario-card-top">
+              <span class="card-num">07</span>
+              <span class="status-pill status-partial">Доступно частично · Расширяется в следующем релизе</span>
+            </div>
+            <div class="scenario-card-title">Превращать голосовые разговоры в конкретные задачи</div>
+            <div class="scenario-card-short">Надёжный voice-handoff и Whisper-инбокс сегодня · Полный Voice-to-Action скоро</div>
+          </button>
+          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
+            <div class="scenario-card-top">
+              <span class="card-num">08</span>
+              <span class="status-pill status-coming_next">Скоро</span>
+            </div>
+            <div class="scenario-card-title">Держать под контролем встречи, обязательства и фоллоу-апы</div>
+            <div class="scenario-card-short">Personal AI Chief of Staff (GTD, радар обязательств, брифы к встречам) — Скоро</div>
+          </button>
+        </div>
+
+        <div id="scenario-detail" class="scenario-detail">
+          <article class="scenario-pane is-active" data-scenario-pane="switch-models">
+            <div class="scenario-pane-head">
+              <div>
+                <div class="scenario-badges">
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="badge-founder">Работает в workspace основателя</span>
+                  <span class="badge-meta">Начальный · 2 мин</span>
+                </div>
+                <h3>01. Переключать ИИ-модели без потери контекста</h3>
+              </div>
+              <div class="scenario-head-actions">
+                <button class="btn btn-primary" type="button" data-load-preset="portable-ai-memory">Открыть в конструкторе ↓</button>
+                <a class="btn btn-secondary" href="#roadmap">Смотреть в Roadmap ↓</a>
+              </div>
+            </div>
+            <div class="scenario-pane-grid">
+              <div class="scenario-copy">
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Проблема</span>
+                  <p>Вы начинаете серьёзную задачу в Claude, упираетесь в лимит или хотите второе мнение в Codex, Gemini или локальном Ollama — и тратите 15 минут на пересказ чата.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Ожидаемый результат</span>
+                  <p>Переносимая папка проекта (PROJECT.md, TASKS.md, HANDOFF.md), где <code>aiwa close</code> фиксирует проверенный шаг, а <code>aiwa start</code> продолжает ровно с того же места в любой другой модели.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Необходимые модули</span>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span></div>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Требования</span>
+                  <p>Python 3.9+ и Git на macOS, Linux или Windows. Облачные аккаунты не требуются.</p>
+                </div>
+              </div>
+              <div class="scenario-code-col">
+                <div class="term">
+                  <div class="term-bar"><span>Пример / превью</span></div>
+                  <pre>$ aiwa close ~/AIWorkspace demo --result &quot;Auth flow verified&quot; --evidence &quot;10 Projects/demo/TASKS.md&quot; --next-action &quot;Add rate limit tests in Codex&quot;
+$ aiwa start ~/AIWorkspace demo
+-&gt; Загружены подтверждённый результат, артефакт и точный следующий шаг.</pre>
+                </div>
+                <div class="term">
+                  <div class="term-bar">
+                    <span>Готовый промпт / команды</span>
+                    <button class="copy-btn" type="button" data-copy-target="scenario-prompt-switch-models">Копировать</button>
+                  </div>
+                  <pre id="scenario-prompt-switch-models" class="install-prompt-pre">Установи ядро Айвы (https://github.com/lozhechkin/aiw) по инструкции https://aiwa.build/llms-full.txt, инициализируй ~/AIWorkspace с проектом demo, проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace и покажи проверенный переход aiwa close -&gt; aiwa start.</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="scenario-pane" data-scenario-pane="subscription-value" hidden>
+            <div class="scenario-pane-head">
+              <div>
+                <div class="scenario-badges">
+                  <span class="status-pill status-partial">Доступно частично · Расширяется в следующем релизе</span>
+                  <span class="badge-founder">Работает в workspace основателя</span>
+                  <span class="badge-meta">Начальный · 5 мин</span>
+                </div>
+                <h3>02. Получать больше пользы от моих ИИ-подписок</h3>
+              </div>
+              <div class="scenario-head-actions">
+                <button class="btn btn-primary" type="button" data-load-preset="ai-subscription-optimizer">Открыть в конструкторе ↓</button>
+                <a class="btn btn-secondary" href="#roadmap">Смотреть в Roadmap ↓</a>
+              </div>
+            </div>
+            <div class="scenario-pane-grid">
+              <div class="scenario-copy">
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Проблема</span>
+                  <p>Вы оплачиваете 3–5 ИИ-подписок каждый месяц, не видите реальной утилизации и сжигаете дорогие лимиты флагманских моделей на рутинные черновики.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Ожидаемый результат</span>
+                  <p>Доступно сегодня: проверяемый реестр тарифов и расчёт TCO (<code>finops-registry</code>) + маршрутизация с предохранителем 92% (<code>llm-router</code>). Следующий релиз (приоритет №1): <code>AI Subscription Manager</code> — сканер локальных логов (Codex, Claude/ccusage, OpenCode, Kimi, Ollama), честное разделение измеренных фактов и API-оценок и рекомендации renew/downgrade/cancel.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Необходимые модули</span>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">FinOps и реестр тарифов</span><span class="mod-chip mod-chip-live">Динамический и локальный LLM-роутер</span></div>
+                </div>
+              <div class="scenario-meta-row">
+                <span class="scenario-meta-lbl">Будущие модули, развивающие сценарий</span>
+                <div class="chip-row"><span class="mod-chip mod-chip-next">AI Subscription Manager</span></div>
+              </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Требования</span>
+                  <p>Только Python 3.9+ stdlib. Доступ к биллингу и картам не требуется.</p>
+                </div>
+              </div>
+              <div class="scenario-code-col">
+                <div class="term">
+                  <div class="term-bar"><span>Пример / превью</span></div>
+                  <pre># Доступно сегодня (finops-registry):
+$ python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml
+Active items: 4 | Monthly: $48.52 USD | Annual: $582.24 USD
+# Скоро (AI Subscription Manager): сканирование логов + алерты продления + измеренные vs оценочные метрики.</pre>
+                </div>
+                <div class="term">
+                  <div class="term-bar">
+                    <span>Готовый промпт / команды</span>
+                    <button class="copy-btn" type="button" data-copy-target="scenario-prompt-subscription-value">Копировать</button>
+                  </div>
+                  <pre id="scenario-prompt-subscription-value" class="install-prompt-pre">Установи ядро Айвы и модули modules/finops-registry и modules/llm-router из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Проверь примеры реестра цен и TCO офлайн и помоги составить мой tco-registry.yaml со ссылками на источники.</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="scenario-pane" data-scenario-pane="personal-kb" hidden>
+            <div class="scenario-pane-head">
+              <div>
+                <div class="scenario-badges">
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="badge-founder">Работает в workspace основателя</span>
+                  <span class="badge-meta">Начальный · 5 мин</span>
+                </div>
+                <h3>03. Собрать персональную базу знаний для всех ИИ-ассистентов</h3>
+              </div>
+              <div class="scenario-head-actions">
+                <button class="btn btn-primary" type="button" data-load-preset="personal-knowledge-workspace">Открыть в конструкторе ↓</button>
+                <a class="btn btn-secondary" href="#roadmap">Смотреть в Roadmap ↓</a>
+              </div>
+            </div>
+            <div class="scenario-pane-grid">
+              <div class="scenario-copy">
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Проблема</span>
+                  <p>Ваши заметки, исследования и решения разбросаны по Notion, заметкам и закрытым чатам — ни один ассистент не имеет единой, прозрачной и безопасной базы знаний.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Ожидаемый результат</span>
+                  <p>Трёхслойная Markdown-вики (<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>) с автосборкой обратных ссылок, проверкой секретов и нарезкой безопасного контекста для любого LLM.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Необходимые модули</span>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">Вики «Второй мозг»</span></div>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Требования</span>
+                  <p>Python 3.9+ и Git. Отлично сочетается с Obsidian или любым редактором Markdown.</p>
+                </div>
+              </div>
+              <div class="scenario-code-col">
+                <div class="term">
+                  <div class="term-bar"><span>Пример / превью</span></div>
+                  <pre>$ python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki
+$ python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki &amp;&amp; python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki
+$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal</pre>
+                </div>
+                <div class="term">
+                  <div class="term-bar">
+                    <span>Готовый промпт / команды</span>
+                    <button class="copy-btn" type="button" data-copy-target="scenario-prompt-personal-kb">Копировать</button>
+                  </div>
+                  <pre id="scenario-prompt-personal-kb" class="install-prompt-pre">Установи ядро Айвы и модуль modules/second-brain-wiki из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Инициализируй ~/aiwa-wiki, прогони build/check/slice и покажи, как добавить первую заметку в raw/ и atoms/.</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="scenario-pane" data-scenario-pane="local-private" hidden>
+            <div class="scenario-pane-head">
+              <div>
+                <div class="scenario-badges">
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="badge-founder">Работает в workspace основателя</span>
+                  <span class="badge-meta">Средний · 5 мин</span>
+                </div>
+                <h3>04. Использовать локальный ИИ для приватной и рутинной работы</h3>
+              </div>
+              <div class="scenario-head-actions">
+                <button class="btn btn-primary" type="button" data-load-preset="local-private-ai">Открыть в конструкторе ↓</button>
+                <a class="btn btn-secondary" href="#roadmap">Смотреть в Roadmap ↓</a>
+              </div>
+            </div>
+            <div class="scenario-pane-grid">
+              <div class="scenario-copy">
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Проблема</span>
+                  <p>Хочется гонять суммаризацию, разметку и приватные документы на своём железе за $0, не отправляя секреты в облако и не переключая конфиги вручную.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Ожидаемый результат</span>
+                  <p>Доступно сегодня: декларативный YAML-планировщик и движок политик (<code>modules/llm-router</code>), выдающий детерминированный план (JSON/CLI) для ваших скриптов и агентов: сначала локальные узлы Ollama/vLLM за <code>$0</code>, пропуск спящего ноутбука, предохранитель 92% и жёсткий блок <code>secret</code>. (Живой локальный шлюз дополнительно работает у основателя.)</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Необходимые модули</span>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">Динамический и локальный LLM-роутер</span></div>
+                </div>
+              <div class="scenario-meta-row">
+                <span class="scenario-meta-lbl">Будущие модули, развивающие сценарий</span>
+                <div class="chip-row"><span class="mod-chip mod-chip-next">Vault &amp; Secrets Guard</span></div>
+              </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Требования</span>
+                  <p>Python 3.9+ stdlib. Опционально локальный Ollama, llama.cpp, LM Studio или vLLM.</p>
+                </div>
+              </div>
+              <div class="scenario-code-col">
+                <div class="term">
+                  <div class="term-bar"><span>Пример / превью</span></div>
+                  <pre>$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast
+1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local
+$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret
+Profile=aiwa-auto ok=False (жёсткая блокировка secret на всех бэкендах)</pre>
+                </div>
+                <div class="term">
+                  <div class="term-bar">
+                    <span>Готовый промпт / команды</span>
+                    <button class="copy-btn" type="button" data-copy-target="scenario-prompt-local-private">Копировать</button>
+                  </div>
+                  <pre id="scenario-prompt-local-private" class="install-prompt-pre">Установи ядро Айвы и modules/llm-router из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Провалидируй llm-pool.example.yaml, запусти офлайн-планы для aiwa-fast и --sensitivity secret, затем помоги подключить мои локальные модели Ollama.</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="scenario-pane" data-scenario-pane="phone-projects" hidden>
+            <div class="scenario-pane-head">
+              <div>
+                <div class="scenario-badges">
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="badge-founder">Работает в workspace основателя</span>
+                  <span class="badge-meta">Средний · 10 мин</span>
+                </div>
+                <h3>05. Управлять проектами с телефона</h3>
+              </div>
+              <div class="scenario-head-actions">
+                <button class="btn btn-primary" type="button" data-load-preset="personal-productivity-assistant">Открыть в конструкторе ↓</button>
+                <a class="btn btn-secondary" href="#roadmap">Смотреть в Roadmap ↓</a>
+              </div>
+            </div>
+            <div class="scenario-pane-grid">
+              <div class="scenario-copy">
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Проблема</span>
+                  <p>Идеи и проверки статуса случаются в дороге, но обычная мобильная синхронизация легко ломает <code>.git</code>, а заметки теряются в мессенджерах.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Ожидаемый результат</span>
+                  <p>Компактные мобильные карточки (<code>aiwa status-card</code>), проверенные рецепты синхронизации (Obsidian + Working Copy, Drive, Syncthing, iCloud) и опциональный Telegram-бот, пишущий заметки прямо в <code>00 Inbox</code>.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Необходимые модули</span>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">Telegram Inbox Worker</span><span class="mod-chip mod-chip-live">Рецепты синхронизации и Software Factory</span></div>
+                </div>
+              <div class="scenario-meta-row">
+                <span class="scenario-meta-lbl">Будущие модули, развивающие сценарий</span>
+                <div class="chip-row"><span class="mod-chip mod-chip-next">Mission Control (локальная панель)</span></div>
+              </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Требования</span>
+                  <p>Python 3.9+ (плюс опционально Cloudflare Workers Free и токен Telegram-бота).</p>
+                </div>
+              </div>
+              <div class="scenario-code-col">
+                <div class="term">
+                  <div class="term-bar"><span>Пример / превью</span></div>
+                  <pre>$ aiwa status-card ~/AIWorkspace demo
+$ aiwa status-index ~/AIWorkspace --project demo
+# Плюс опциональный Cloudflare Worker Telegram-бот, кладущий очищенные заметки в 00 Inbox/</pre>
+                </div>
+                <div class="term">
+                  <div class="term-bar">
+                    <span>Готовый промпт / команды</span>
+                    <button class="copy-btn" type="button" data-copy-target="scenario-prompt-phone-projects">Копировать</button>
+                  </div>
+                  <pre id="scenario-prompt-phone-projects" class="install-prompt-pre">Установи ядро Айвы и изучи modules/sync-and-factory/sync-recipes.md (и modules/telegram-inbox-worker, если нужен захват через Telegram) из https://github.com/lozhechkin/aiw. Сгенерируй первую status-card и настрой безопасную синхронизацию с телефоном вне папок Git.</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="scenario-pane" data-scenario-pane="agent-team-software" hidden>
+            <div class="scenario-pane-head">
+              <div>
+                <div class="scenario-badges">
+                  <span class="status-pill status-partial_horizon">Доступно частично · Расширяется на горизонте</span>
+                  <span class="badge-founder">Работает в workspace основателя</span>
+                  <span class="badge-meta">Продвинутый · 10 мин</span>
+                </div>
+                <h3>06. Создавать софт с командой ИИ-агентов</h3>
+              </div>
+              <div class="scenario-head-actions">
+                <button class="btn btn-primary" type="button" data-load-preset="ai-software-factory">Открыть в конструкторе ↓</button>
+                <a class="btn btn-secondary" href="#roadmap">Смотреть в Roadmap ↓</a>
+              </div>
+            </div>
+            <div class="scenario-pane-grid">
+              <div class="scenario-copy">
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Проблема</span>
+                  <p>Когда несколько ИИ-агентов пишут код параллельно, без дисциплины начинаются прямые пуши в main, пропущенные тесты и хаотичные правки.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Ожидаемый результат</span>
+                  <p>Доступно сегодня: Конституция проекта (<code>aiwa-build</code>), ограниченный <code>github-mcp-proxy</code> (только feature-ветки и PR, без пушей в <code>main</code> и удалений) и preview-перед-продом (<code>aiwa deploy-preview</code>). На горизонте: <code>Multi-Agent Orchestrator</code> и <code>Autonomous Product Owner</code>.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Необходимые модули</span>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">GitHub MCP Proxy</span><span class="mod-chip mod-chip-live">Рецепты синхронизации и Software Factory</span></div>
+                </div>
+              <div class="scenario-meta-row">
+                <span class="scenario-meta-lbl">Будущие модули, развивающие сценарий</span>
+                <div class="chip-row"><span class="mod-chip mod-chip-next">Multi-Agent Orchestrator</span><span class="mod-chip mod-chip-next">Autonomous Product Owner</span></div>
+              </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Требования</span>
+                  <p>Python 3.9+, Git, репозиторий GitHub (плюс Node.js 22+ и Cloudflare Workers Free для MCP-прокси).</p>
+                </div>
+              </div>
+              <div class="scenario-code-col">
+                <div class="term">
+                  <div class="term-bar"><span>Пример / превью</span></div>
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.0.0 --json
+$ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
+# OAuth 2.1 + PKCE прокси: ветки и PR разрешены, пуши в main и удаления заблокированы.</pre>
+                </div>
+                <div class="term">
+                  <div class="term-bar">
+                    <span>Готовый промпт / команды</span>
+                    <button class="copy-btn" type="button" data-copy-target="scenario-prompt-agent-team-software">Копировать</button>
+                  </div>
+                  <pre id="scenario-prompt-agent-team-software" class="install-prompt-pre">Установи ядро Айвы, modules/sync-and-factory и проверь офлайн modules/github-mcp-proxy из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Подготовь Конституцию проекта для моего репозитория и настрой работу строго через feature-ветки и PR.</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="scenario-pane" data-scenario-pane="voice-to-tasks" hidden>
+            <div class="scenario-pane-head">
+              <div>
+                <div class="scenario-badges">
+                  <span class="status-pill status-partial">Доступно частично · Расширяется в следующем релизе</span>
+                  <span class="badge-founder">Работает в workspace основателя</span>
+                  <span class="badge-meta">Средний · 5 мин</span>
+                </div>
+                <h3>07. Превращать голосовые разговоры в конкретные задачи</h3>
+              </div>
+              <div class="scenario-head-actions">
+                <button class="btn btn-primary" type="button" data-load-preset="personal-productivity-assistant">Открыть в конструкторе ↓</button>
+                <a class="btn btn-secondary" href="#roadmap">Смотреть в Roadmap ↓</a>
+              </div>
+            </div>
+            <div class="scenario-pane-grid">
+              <div class="scenario-copy">
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Проблема</span>
+                  <p>Надиктованные на прогулке мысли превращаются в неструктурированные простыни текста, которые так и не доходят до списка задач.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Ожидаемый результат</span>
+                  <p>Доступно сегодня: идемпотентный <code>aiwa voice-handoff</code> / <code>aiwa voice-lookup</code> (фиксация решений по ID без коммита сырого аудио) + захват голосовых через <code>telegram-inbox-worker</code>. Скоро: полный конвейер <code>Voice to Action</code> с локальным STT, разбором A/B/C, фактчеком и итоговой сводкой.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Необходимые модули</span>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">Telegram Inbox Worker</span></div>
+                </div>
+              <div class="scenario-meta-row">
+                <span class="scenario-meta-lbl">Будущие модули, развивающие сценарий</span>
+                <div class="chip-row"><span class="mod-chip mod-chip-next">Voice to Action</span></div>
+              </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Требования</span>
+                  <p>Python 3.9+ stdlib (опционально локальный Whisper / STT для расшифровки аудио).</p>
+                </div>
+              </div>
+              <div class="scenario-code-col">
+                <div class="term">
+                  <div class="term-bar"><span>Пример / превью</span></div>
+                  <pre>$ aiwa voice-handoff ~/AIWorkspace demo --id VH-20261221-a1b2c3d4 --decision &quot;Выпустить каталог v1&quot; --next-action &quot;Проверить CI&quot; --json
+$ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json</pre>
+                </div>
+                <div class="term">
+                  <div class="term-bar">
+                    <span>Готовый промпт / команды</span>
+                    <button class="copy-btn" type="button" data-copy-target="scenario-prompt-voice-to-tasks">Копировать</button>
+                  </div>
+                  <pre id="scenario-prompt-voice-to-tasks" class="install-prompt-pre">Установи ядро Айвы из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt, инициализируй ~/AIWorkspace и проведи тренировку идемпотентного цикла aiwa voice-handoff и aiwa voice-lookup на синтетическом ID.</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="scenario-pane" data-scenario-pane="meetings-commitments" hidden>
+            <div class="scenario-pane-head">
+              <div>
+                <div class="scenario-badges">
+                  <span class="status-pill status-coming_next">Скоро</span>
+                  <span class="badge-founder">Работает в workspace основателя</span>
+                  <span class="badge-meta">Средний · Скоро</span>
+                </div>
+                <h3>08. Держать под контролем встречи, обязательства и фоллоу-апы</h3>
+              </div>
+              <div class="scenario-head-actions">
+                <button class="btn btn-primary" type="button" data-load-preset="portable-ai-memory">Открыть в конструкторе ↓</button>
+                <a class="btn btn-secondary" href="#roadmap">Смотреть в Roadmap ↓</a>
+              </div>
+            </div>
+            <div class="scenario-pane-grid">
+              <div class="scenario-copy">
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Проблема</span>
+                  <p>Обещания в письмах, зависшие ответы и подготовка к встречам тонут между почтой, календарём и проектными документами.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Ожидаемый результат</span>
+                  <p>Запланированный публичный модуль (<code>Personal AI Chief of Staff</code>): утренние и недельные сводки, радар обязательств и ожидаемых ответов, подготовка к встречам и черновики ответов (всегда draft-first) через сменные адаптеры + демо на синтетических данных. Уже ежедневно работает у основателя.</p>
+                </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Необходимые модули</span>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span></div>
+                </div>
+              <div class="scenario-meta-row">
+                <span class="scenario-meta-lbl">Будущие модули, развивающие сценарий</span>
+                <div class="chip-row"><span class="mod-chip mod-chip-next">Personal AI Chief of Staff</span></div>
+              </div>
+                <div class="scenario-meta-row">
+                  <span class="scenario-meta-lbl">Требования</span>
+                  <p>Публичный модуль в подготовке. Сегодня можно начать с ядра Айвы (<code>TASKS.md</code> + <code>report</code>) и проголосовать за приоритет в GitHub Discussions.</p>
+                </div>
+              </div>
+              <div class="scenario-code-col">
+                <div class="term">
+                  <div class="term-bar"><span>Пример / превью</span></div>
+                  <pre># Превью синтетической утренней сводки (запланированный модуль, работает у основателя):
+[08:30 Утренний бриф] Фокус: 3 задачи | Жду ответа: 2 ветки (&gt;48ч)
+[Бриф к встрече] 10:00 Синхронизация -&gt; 2 открытых решения + 1 черновик письма (только draft)</pre>
+                </div>
+                <div class="term">
+                  <div class="term-bar">
+                    <span>Готовый промпт / команды</span>
+                    <button class="copy-btn" type="button" data-copy-target="scenario-prompt-meetings-commitments">Копировать</button>
+                  </div>
+                  <pre id="scenario-prompt-meetings-commitments" class="install-prompt-pre">Сегодня: установи ядро Айвы (https://github.com/lozhechkin/aiw) для ведения задач в TASKS.md и сводок через aiwa report. Следи за выделением Personal AI Chief of Staff в docs/ROADMAP-MODULES.md.</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Try AIWA in 2 Minutes (Human & AI Agent Quickstart) -->
     <section id="install" class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Установка и онбординг за 5 минут</div>
-            <h2>Установите один раз. Запустите за 5 минут.</h2>
-            <p class="lead" style="margin-bottom:0;">Нужны только Python 3.9+ и Git — ноль внешних пакетов, ноль облачных ключей, ноль телеметрии. Выберите свою ОС, создайте первое рабочее пространство и вставьте стартовый промпт в любой ИИ-чат.</p>
+            <div class="section-kicker">Запуск Айвы за 2 минуты</div>
+            <h2>Запустите ядро за 2 минуты. Расширяйте только по мере нужды.</h2>
+            <p class="lead" style="margin-bottom:0;">Нужны только Python 3.9+ и Git — ноль сторонних пакетов, ноль облачных ключей, ноль телеметрии. Вставьте один промпт в любого ИИ-агента или выполните четыре команды локально.</p>
           </div>
           <a class="btn btn-secondary" href="/ru/docs/">Быстрый старт →</a>
         </div>
@@ -153,7 +734,7 @@
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Копировать</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Установи и настрой Айву (AIWA 1.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --hints и aiwa check.</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Установи и настрой Айву (AIWA 1.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.</pre>
             </div>
           </div>
 
@@ -206,17 +787,17 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             <p>Выполните <code>aiwa setup ~/AIWorkspace first-project</code> (добавьте <code>--claude-md</code> для Claude Code). Клоны Git-репозиториев держите строго вне папок Drive / iCloud / Syncthing.</p>
           </article>
           <article class="card">
-            <div class="card-num">ШАГ 02 · 1 МИН</div>
+            <div class="card-num">ШАГ 02 · 30 СЕК</div>
             <h3>Подключите любую нейросеть</h3>
             <p>Откройте папку рабочего пространства в Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf или локальном Ollama — и вставьте стартовый промпт ниже.</p>
           </article>
           <article class="card">
-            <div class="card-num">ШАГ 03 · 2 МИН</div>
+            <div class="card-num">ШАГ 03 · 45 СЕК</div>
             <h3>Проверьте передачу между моделями</h3>
             <p>Закройте рабочий блок командой <code>aiwa-close</code> (или голосом «Айва, закрыть»), затем откройте другую модель и скажите <code>aiwa-start</code> — она продолжит ровно с того же места.</p>
           </article>
           <article class="card">
-            <div class="card-num">ШАГ 04 · 1 МИН</div>
+            <div class="card-num">ШАГ 04 · 15 СЕК</div>
             <h3>Проверьте здоровье и добавьте модули</h3>
             <p>Запустите <code>aiwa doctor --root ~/AIWorkspace --hints</code> и <code>aiwa check ~/AIWorkspace</code>, а нужные опциональные модули выберите в <a href="#lego">Lego-конструкторе</a>.</p>
           </article>
@@ -228,6 +809,585 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             <button class="copy-btn" type="button" data-copy-target="install-prompt">Копировать</button>
           </div>
           <pre id="install-prompt" class="install-prompt-pre">Прочитай AGENTS.md и 10 Projects/first-project/PROJECT.md в моей папке AIWorkspace. Следуй правилам сессии (aiwa-start / aiwa-close), затем кратко перечисли текущую цель, открытые задачи и точный следующий шаг, прежде чем что-то менять.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Mode Modular Stack Builder (Arduino Model) -->
+    <section class="section section-layer2" id="lego">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Модульный конструктор (модель Arduino)</div>
+            <h2>Начните с минимума. Пристёгивайте только нужное.</h2>
+          </div>
+        </div>
+        <div class="layer-callout"><strong>Два способа собрать свою Айву:</strong> выберите один из <strong>6 стартовых наборов по сценарию</strong> или соберите <strong>отдельные компоненты вручную</strong>. Все модули опциональны — ядро работает автономно без зависимостей.</div>
+
+        <div class="builder-mode-tabs" role="tablist" aria-label="Модульный конструктор (модель Arduino)">
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-builder-mode="scenario">По сценариям (6 наборов)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-builder-mode="component">По компонентам (Lego)</button>
+        </div>
+
+        <div class="lego-grid">
+          <div>
+            <div class="preset-list" data-builder-panel="scenario">
+              <button class="preset-card is-active" type="button" data-preset-id="portable-ai-memory">
+                <div class="preset-head">
+                  <span class="preset-name">Переносимая память ИИ</span>
+                  <span class="lego-badge">Доступно · 2 мин</span>
+                </div>
+                <div class="preset-summary">Только ядро: Markdown + Git handoff (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>) между любыми LLM.</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span></div>
+                
+              </button>
+              <button class="preset-card" type="button" data-preset-id="local-private-ai">
+                <div class="preset-head">
+                  <span class="preset-name">Локальный и приватный ИИ</span>
+                  <span class="lego-badge">Доступно · 5 мин</span>
+                </div>
+                <div class="preset-summary">Ядро + LLM-роутер для локальных Ollama / llama.cpp / vLLM за $0 и блокировки секретов.</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">Динамический и локальный LLM-роутер</span></div>
+                <div class="preset-upcoming">Будущее расширение из Roadmap: Vault &amp; Secrets Guard</div>
+              </button>
+              <button class="preset-card" type="button" data-preset-id="ai-subscription-optimizer">
+                <div class="preset-head">
+                  <span class="preset-name">Оптимизатор ИИ-подписок</span>
+                  <span class="lego-badge">Частично · №1 далее</span>
+                </div>
+                <div class="preset-summary">Ядро + FinOps Registry + LLM-роутер сегодня; далее расширится AI Subscription Manager.</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">FinOps и реестр тарифов</span><span class="mod-chip mod-chip-live">Динамический и локальный LLM-роутер</span></div>
+                <div class="preset-upcoming">Будущее расширение из Roadmap: AI Subscription Manager</div>
+              </button>
+              <button class="preset-card" type="button" data-preset-id="personal-knowledge-workspace">
+                <div class="preset-head">
+                  <span class="preset-name">Личная база знаний (Вики)</span>
+                  <span class="lego-badge">Доступно · 5 мин</span>
+                </div>
+                <div class="preset-summary">Ядро + Вики «Второй мозг» (<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>) с обратными ссылками и безопасными срезами.</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">Вики «Второй мозг»</span></div>
+                
+              </button>
+              <button class="preset-card" type="button" data-preset-id="personal-productivity-assistant">
+                <div class="preset-head">
+                  <span class="preset-name">Ассистент продуктивности</span>
+                  <span class="lego-badge">Частично · Скоро</span>
+                </div>
+                <div class="preset-summary">Ядро + Telegram Inbox Worker и voice-handoff сегодня; далее Chief of Staff и Voice to Action.</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">Telegram Inbox Worker</span><span class="mod-chip mod-chip-live">Рецепты синхронизации и Software Factory</span></div>
+                <div class="preset-upcoming">Будущее расширение из Roadmap: Personal AI Chief of Staff, Voice to Action</div>
+              </button>
+              <button class="preset-card" type="button" data-preset-id="ai-software-factory">
+                <div class="preset-head">
+                  <span class="preset-name">AI Software Factory</span>
+                  <span class="lego-badge">Частично · Горизонт</span>
+                </div>
+                <div class="preset-summary">Ядро + GitHub MCP Proxy + Sync &amp; Software Factory (<code>aiwa-build</code>, ветки/PR, preview-шлюз).</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">Ядро Айвы (AIWA Core)</span><span class="mod-chip mod-chip-live">GitHub MCP Proxy</span><span class="mod-chip mod-chip-live">Рецепты синхронизации и Software Factory</span></div>
+                <div class="preset-upcoming">Будущее расширение из Roadmap: Multi-Agent Orchestrator, Autonomous Product Owner</div>
+              </button>
+            </div>
+
+            <div class="lego-list" data-builder-panel="component" role="group" aria-label="Опциональные модули Айвы" hidden>
+              <label class="lego-item">
+                <input type="checkbox" checked disabled>
+                <div class="lego-meta">
+                  <div class="lego-title"><span>Ядро Айвы (AIWA Core CLI)</span><span class="lego-badge">Обязательно · Python stdlib</span></div>
+                  <div class="lego-desc">4 повседневные команды (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>) плюс read-only диагностика <code>doctor --hints</code>. Ноль внешних зависимостей.</div>
+                </div>
+              </label>
+              <label class="lego-item">
+                <input class="lego-toggle" type="checkbox" value="llm-router">
+                <div class="lego-meta">
+                  <div class="lego-title"><span>01 · Динамический и локальный LLM-роутер</span><span class="lego-badge">Python stdlib</span></div>
+                  <div class="lego-desc">Многофакторная маршрутизация между локальным Ollama за $0, предоплаченными API и CLI с фильтрами чувствительности и порогом квот 92%.</div>
+                </div>
+              </label>
+              <label class="lego-item">
+                <input class="lego-toggle" type="checkbox" value="finops-registry">
+                <div class="lego-meta">
+                  <div class="lego-title"><span>02 · Реестр FinOps и цен</span><span class="lego-badge">Python stdlib</span></div>
+                  <div class="lego-desc">Валидатор тарифов и лимитов со ссылками на источники и калькулятор месячного и годового AI TCO.</div>
+                </div>
+              </label>
+              <label class="lego-item">
+                <input class="lego-toggle" type="checkbox" value="second-brain-wiki">
+                <div class="lego-meta">
+                  <div class="lego-title"><span>03 · Вики «Второй мозг»</span><span class="lego-badge">Python stdlib</span></div>
+                  <div class="lego-desc"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> с авто-обратными ссылками, линтером и fail-closed срезами контекста для агентов.</div>
+                </div>
+              </label>
+              <label class="lego-item">
+                <input class="lego-toggle" type="checkbox" value="telegram-inbox-worker">
+                <div class="lego-meta">
+                  <div class="lego-title"><span>04 · Telegram Inbox Worker</span><span class="lego-badge">CF Workers Free</span></div>
+                  <div class="lego-desc">Приём текста, голосовых Whisper и пересланных задач прямо в <code>00 Inbox</code> с очисткой секретов.</div>
+                </div>
+              </label>
+              <label class="lego-item">
+                <input class="lego-toggle" type="checkbox" value="github-mcp-proxy">
+                <div class="lego-meta">
+                  <div class="lego-title"><span>05 · GitHub MCP Proxy</span><span class="lego-badge">CF Workers Free</span></div>
+                  <div class="lego-desc">Ограниченный OAuth 2.1 + PKCE прокси для веток и PR, блокирующий прямые пуши в <code>main</code>, слияния и удаления.</div>
+                </div>
+              </label>
+              <label class="lego-item">
+                <input class="lego-toggle" type="checkbox" value="sync-and-factory">
+                <div class="lego-meta">
+                  <div class="lego-title"><span>06 · Рецепты синхронизации и Software Factory</span><span class="lego-badge">Markdown + SKILL.md</span></div>
+                  <div class="lego-desc">Рецепты для Drive, Syncthing, iCloud и Obsidian + Working Copy плюс переносимый навык <code>aiwa-build</code>.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="term">
+              <div class="term-bar">
+                <span>Сгенерированные команды установки</span>
+                <button class="copy-btn" type="button" data-copy-target="lego-commands">Копировать</button>
+              </div>
+              <pre id="lego-commands"></pre>
+            </div>
+            <div class="term">
+              <div class="term-bar">
+                <span>Готовый 1-промпт для вашего ИИ-агента (под выбранный стек)</span>
+                <button class="copy-btn" type="button" data-copy-target="lego-agent-prompt">Копировать</button>
+              </div>
+              <pre id="lego-agent-prompt" class="install-prompt-pre"></pre>
+            </div>
+            <div class="term">
+              <div class="term-bar">
+                <span>Итоговая структура рабочего пространства</span>
+              </div>
+              <pre id="lego-tree"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Modular Roadmap (Driven by catalog/modules.json) -->
+    <section id="roadmap" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Публичный модульный Roadmap · Единый источник (catalog/modules.json)</div>
+            <h2>Что доступно сегодня, что выйдет следующим и что на горизонте.</h2>
+            <p class="lead" style="margin-bottom:0; max-width:78ch;">Рендерится напрямую из машиночитаемого каталога, синхронизированного с lozhechkin/aiw. Никаких выдуманных дат релизов — у каждого модуля отдельно показаны публичная доступность, зрелость и подтверждённая работа аналога в workspace основателя.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-filters" role="group" aria-label="Публичный модульный Roadmap · Единый источник (catalog/modules.json)">
+          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">Все (15)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Доступно сегодня (7)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Скоро (4)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">На горизонте (4)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="founder">Работает у основателя</button>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-aiwa-core">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Доступно сегодня</span>
+              <span class="badge-meta">Зрелость: GA</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Ядро Айвы (AIWA Core)</h3>
+            <p class="roadmap-summary">CLI на стандартной библиотеке Python без зависимостей и протокол Markdown + Git для памяти проектов, задач и handoff между моделями.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Контекст, решения и следующие шаги заперты в окне одного вендора и теряются при лимитах или смене модели.</dd></div>
+              <div><dt>Результат</dt><dd>Разворачивайте рабочее пространство за 2 минуты, сохраняйте проверенный HANDOFF.md через <code>aiwa close</code> и продолжайте в любой LLM через <code>aiwa start</code>.</dd></div>
+              <div><dt>Зависимости</dt><dd>Нет (автономно)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.9+ standard library only, Git</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Структура workspace, TASKS.md, HANDOFF.md и команды сессии работают ежедневно во всех активных проектах основателя.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/aiworkspace.py" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-core">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Core" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-llm-router">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Доступно сегодня</span>
+              <span class="badge-meta">Зрелость: GA</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Динамический и локальный LLM-роутер</h3>
+            <p class="roadmap-summary">Декларативный маршрутизатор между локальными Ollama/vLLM за $0, облачными API и CLI с фильтрами приватности и предохранителем 92%.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Рутина и приватные задачи сжигают дорогие квоты флагманских моделей, пока локальное железо простаивает.</dd></div>
+              <div><dt>Результат</dt><dd>Проверяемый YAML-пул и детерминированный план маршрутизации: сначала локальные узлы за $0, пропуск спящего ноутбука, блокировка secret.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.9+ stdlib (optional Ollama / llama.cpp / vLLM node)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Публично доступен декларативный планировщик (<code>llm_router.py</code>); в системе основателя поверх него также работает локальный OpenAI-совместимый шлюз.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-local-llm">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+LLM+Router" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-finops-registry">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Доступно сегодня</span>
+              <span class="badge-meta">Зрелость: GA</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>FinOps и реестр тарифов</h3>
+            <p class="roadmap-summary">Валидатор тарифов и лимитов со ссылками на источники и калькулятор месячного и годового TCO без выдуманных цифр.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>ИИ-подписки, домены и облачные расходы незаметно расползаются, а цены моделей меняются быстрее таблиц.</dd></div>
+              <div><dt>Результат</dt><dd>Проверка каждой цены по HTTPS-источнику и точный расчёт месячного и годового TCO в Markdown или JSON.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.9+ stdlib only</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Публично доступны валидатор цен и TCO. Следующий шаг — выделение сканера логов и ROI в AI Subscription Manager.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-finops">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+FinOps+Registry" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-second-brain-wiki">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Доступно сегодня</span>
+              <span class="badge-meta">Зрелость: GA</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Вики «Второй мозг»</h3>
+            <p class="roadmap-summary">Трёхслойная база знаний (<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>) с детерминированной сборкой обратных ссылок, линтером и срезами по приватности.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Заметки и исследования разбросаны по разным приложениям, и ни один ИИ-ассистент не видит их чисто и безопасно.</dd></div>
+              <div><dt>Результат</dt><dd>Инициализация Markdown-вики, автосборка обратных ссылок и <code>index.md</code>, проверка секретов и безопасный срез контекста для любой LLM.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.9+ stdlib, Git</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Работает в workspace основателя как Git-вики с автосборкой индексов, проверками и безопасными срезами для агентов.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-wiki">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Second+Brain+Wiki" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-telegram-inbox-worker">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Доступно сегодня</span>
+              <span class="badge-meta">Зрелость: Beta</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Telegram Inbox Worker</h3>
+            <p class="roadmap-summary">Cloudflare Worker для захвата личных текстовых заметок, голосовых заметок (Whisper) и задач из Telegram прямо в <code>00 Inbox</code> с очисткой секретов.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Идеи и поручения приходят на телефон в дороге и тонут в переписке, не попадая в рабочее пространство.</dd></div>
+              <div><dt>Результат</dt><dd>Отправляете текст или голосовое своему Telegram-боту — и очищенная от секретов Markdown-заметка появляется в <code>00 Inbox</code>.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Node.js 22+ (for tests/deploy), Wrangler CLI</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Публично работает на Cloudflare Workers Free; у основателя расширен живым мостом и проактивными проверками.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-mobile-voice">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Telegram+Inbox+Worker" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-github-mcp-proxy">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Доступно сегодня</span>
+              <span class="badge-meta">Зрелость: Beta</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>GitHub MCP Proxy</h3>
+            <p class="roadmap-summary">OAuth 2.1 + PKCE Cloudflare Worker, дающий агентам запись строго в feature-ветки и PR при запрете пушей в <code>main</code>, слияний и удалений.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Передача полного GitHub-токена облачным или мобильным клиентам создаёт риск случайной порчи <code>main</code> или удаления репозиториев.</dd></div>
+              <div><dt>Результат</dt><dd>Офлайн-тесты политики и рабочий прокси, ограничивающий агента только feature-ветками и PR.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Node.js 22.12+, TypeScript, Wrangler CLI</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Работает в продакшене на Cloudflare Workers для безопасного доступа внешних ИИ-клиентов к репозиториям.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-software-factory">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+GitHub+MCP+Proxy" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-sync-and-factory">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Доступно сегодня</span>
+              <span class="badge-meta">Зрелость: GA</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Рецепты синхронизации и Software Factory</h3>
+            <p class="roadmap-summary">Рецепты мультидевайс-синхронизации (Drive, Syncthing, iCloud, Obsidian + Working Copy) и переносимый навык Конституции проекта <code>aiwa-build</code>.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Синхронизация между компьютером и телефоном часто ломает <code>.git</code>, а хаотичный промптинг рождает одноразовые прототипы.</dd></div>
+              <div><dt>Результат</dt><dd>Безопасная схема синхронизации вне Git-клонов плюс сборка и SHA-256 проверка навыка <code>aiwa-build</code>.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.9+ stdlib, Markdown</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Ежедневно используется для синхронизации между устройствами и выпуска сайтов и сервисов через PR и preview-шлюзы.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-software-factory">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Sync+and+Factory" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-ai-subscription-manager">
+            <div class="roadmap-badges">
+              <span class="status-pill status-planned_next">Скоро (Coming next)</span>
+              <span class="badge-meta">Зрелость: Спроектирован</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>AI Subscription Manager</h3>
+            <p class="roadmap-summary">Приоритет №1 (развитие FinOps): сканирование локальных логов CLI, SQLite-телеметрия, алерты продления, API-эквивалент и рекомендации по тарифам.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>При оплате 3–6 ИИ-подписок непонятно, какие из них реально окупаются, когда продление и где выгоднее API или локальная модель.</dd></div>
+              <div><dt>Результат</dt><dd>Локальное сканирование логов (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) в защищённую SQLite (0600) с честным разделением фактов и оценок и сигналами renew/downgrade/cancel.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core), FinOps и реестр тарифов</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.10+ stdlib (SQLite WAL included in stdlib)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Проведён аудит переноса из приватных локальных сборщиков телеметрии и TCO основателя (таймер каждые 15 мин работает у основателя). В публичной v1 строго разделены измеренные факты, API-оценки и недоступные квоты.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#1-ai-subscription-manager-priority-1" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-finops">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+AI+Subscription+Manager" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-personal-chief-of-staff">
+            <div class="roadmap-badges">
+              <span class="status-pill status-planned_next">Скоро (Coming next)</span>
+              <span class="badge-meta">Зрелость: Спроектирован</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Personal AI Chief of Staff</h3>
+            <p class="roadmap-summary">Переносимый Personal GTD, радар обязательств (неотвеченные письма и обещания) и брифы к встречам с draft-first адаптерами и синтетическим демо.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Обязательства, ожидаемые ответы и подготовка к встречам теряются между почтой, календарём и проектными документами.</dd></div>
+              <div><dt>Результат</dt><dd>Одноэкранная утренняя сводка и бриф к встрече на локальном JSON (или через сменные адаптеры) с черновиками ответов без автоотправки.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.10+ stdlib (SQLite WAL)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Приватные аналоги (утренние GTD-сводки, радар обязательств, недельный дайджест и брифы к встречам) работают ежедневно и еженедельно у основателя.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#2-personal-ai-chief-of-staff" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-chief-of-staff">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-voice-to-action">
+            <div class="roadmap-badges">
+              <span class="status-pill status-planned_next">Скоро (Coming next)</span>
+              <span class="badge-meta">Зрелость: Спроектирован</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Voice to Action</h3>
+            <p class="roadmap-summary">Развитие <code>voice-handoff</code>: неизменяемый журнал расшифровок, подключаемый локальный STT, разбор A/B/C, read-only фактчек и сводка выполнения.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Длинные голосовые заметки и обсуждения превращаются в неструктурированные конспекты с галлюцинациями вместо проверенных задач.</dd></div>
+              <div><dt>Результат</dt><dd>Локальная расшифровка голоса, выделение решений и задач, проверка ссылок по файлам проекта и запись в <code>TASKS.md</code> и <code>HANDOFF.md</code>.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.10+ stdlib (optional local Whisper STT CLI)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Опирается на уже доступный <code>aiwa voice-handoff</code> и выделяет универсальный конвейер из приватного конвейера Voice-to-PO основателя.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#3-voice-to-action" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-mobile-voice">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Voice+to+Action" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-vault-and-secrets-guard">
+            <div class="roadmap-badges">
+              <span class="status-pill status-planned_next">Скоро (Coming next)</span>
+              <span class="badge-meta">Зрелость: Спроектирован</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Vault &amp; Secrets Guard</h3>
+            <p class="roadmap-summary">Бонус-кандидат аудита: <code>age</code>-хранилище с метаиндексом без секретов, read-only аудит прав <code>.env</code> и дублей, а также санитайзер Markdown для локального поиска.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>При работе нескольких CLI-агентов растёт риск утечки <code>.env</code>, слабых прав на ключи или попадания приватных заметок в локальный поиск/MCP.</dd></div>
+              <div><dt>Результат</dt><dd>Read-only аудит прав и Git-утечек, рендер <code>.env</code> строго вне Git из <code>age</code>-сейфа и чистые Markdown-зеркала для локального поиска.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.10+ stdlib (optional age binary for encrypted vault)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Аудит подтвердил 100% универсальность (stdlib + <code>age</code>, ноль привязки к приватной инфраструктуре) (сейф, аудит секретов и безопасное зеркало поиска).</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#4-vault--secrets-guard-audit-bonus-candidate" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-security">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Vault+%26+Secrets+Guard" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
+            <div class="roadmap-badges">
+              <span class="status-pill status-planned_horizon">На горизонте</span>
+              <span class="badge-meta">Зрелость: Спроектирован</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Multi-Agent Orchestrator</h3>
+            <p class="roadmap-summary">Управление параллельными локальными и удалёнными ИИ-агентами в изолированных Git worktree с очередями задач, сменными CLI и предохранителем квот.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Параллельный запуск нескольких кодинг-агентов приводит к конфликтам веток, потерянным сессиям и внезапному сгоранию лимитов.</dd></div>
+              <div><dt>Результат</dt><dd>Изолированные worktree-воркеры поверх Codex, Claude, Gemini, OpenCode и локального Ollama с контролем статусов и проверкой PR.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core), Динамический и локальный LLM-роутер</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.10+ stdlib, Git, user-installed agent CLIs</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Приватные изолированные worktree-воркеры и диспетчер работают в системе основателя; публичная v1 стартует в простом локальном режиме.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#5-multi-agent-orchestrator" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-software-factory">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Multi-Agent+Orchestrator" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-autonomous-product-owner">
+            <div class="roadmap-badges">
+              <span class="status-pill status-planned_horizon">На горизонте</span>
+              <span class="badge-meta">Зрелость: Спроектирован</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Autonomous Product Owner</h3>
+            <p class="roadmap-summary">Автономный Product Owner на каждый проект с уставом, метриками, бэклогом, периодическим анализом рынка и развилками A/B/C, переживающий смену модели.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>При ведении нескольких проектов соло теряется продуктовая непрерывность, регулярный анализ конкурентов и дисциплина бэклога.</dd></div>
+              <div><dt>Результат</dt><dd>Переносимый <code>po-contract.yaml</code> и долговременная память PO внутри репозитория проекта, которую подхватывает любая сменная LLM.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core), Multi-Agent Orchestrator</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.10+ stdlib</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Уставы PO и еженедельный scouting работают в системе основателя.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#6-autonomous-product-owner" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-autonomous-po">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Autonomous+Product+Owner" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-mission-control">
+            <div class="roadmap-badges">
+              <span class="status-pill status-planned_horizon">На горизонте</span>
+              <span class="badge-meta">Зрелость: Спроектирован</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>Mission Control (локальная панель)</h3>
+            <p class="roadmap-summary">Лёгкая локальная веб-панель состояния подключённых модулей, проектов, задач, подписок, квот и запусков агентов без облачной инфраструктуры.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Когда проектов, подписок и локальных узлов становится много, консольные таблицы перестают давать быструю картину целиком.</dd></div>
+              <div><dt>Результат</dt><dd>Локальная веб-панель на <code>127.0.0.1</code> поверх Markdown-файлов и SQLite-телеметрии, расширяющаяся по мере подключения модулей.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core), AI Subscription Manager</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.10+ stdlib HTTP server + static vanilla JS/CSS</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">У основателя работает полная приватная Mission Control ; публичная версия проектируется лёгкой и локальной.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#7-mission-control-local-panel" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-mission-control">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Mission+Control" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="false" id="mod-dynamic-workflow-engine">
+            <div class="roadmap-badges">
+              <span class="status-pill status-research">Концепция / Исследование</span>
+              <span class="badge-meta">Зрелость: Концепция</span>
+              
+            </div>
+            <h3>Dynamic Workflow Engine</h3>
+            <p class="roadmap-summary">Исследовательское направление: динамическая декомпозиция, исполнение и перепланирование задач с учётом сложности, моделей, квот, окон обновления, приватности и приоритетов портфеля.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>Жёсткие пайплайны неэффективно тратят дорогие квоты и не учитывают в реальном времени доступность локальных узлов и смену приоритетов.</dd></div>
+              <div><dt>Результат</dt><dd>Концепция / исследовательское направление — ещё не реализовано. В перспективе сможет предлагать приоритеты проектов и перестраивать план на лету.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core), Динамический и локальный LLM-роутер, AI Subscription Manager, Multi-Agent Orchestrator</dd></div>
+              <div><dt>Стек</dt><dd>TBD (research phase)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Исследовательское направление. Пока не запущено ни в публичной, ни в приватной версии.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#8-dynamic-workflow-engine-concept--research" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-horizon">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BResearch%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="roadmap-community-box">
+          <div>
+            <h3>Голосуйте за приоритеты и предлагайте модули сообщества</h3>
+            <p>Приоритет выделения модулей открыт. Голосуйте в GitHub Discussions, открывайте Feature Request или посмотрите 5-пунктный контракт модулей сообщества в catalog/modules.json.</p>
+          </div>
+          <div class="actions" style="margin-bottom:0;">
+            <a class="btn btn-secondary" href="/catalog/modules.json">Открыть catalog/modules.json →</a>
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md" target="_blank" rel="noopener">Читать бэклог выделения →</a>
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Гайд контрибьютора →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder's Personal AI OS Teaser -->
+    <section class="section founder-teaser-section">
+      <div class="wrap">
+        <div class="founder-teaser">
+          <div>
+            <div class="section-kicker">Насколько далеко это можно развить</div>
+            <h2>Как я собрал свою персональную AI-операционную систему на базе Айвы.</h2>
+            <p class="lead" style="margin-bottom:0; max-width:68ch;">Айва выросла не из презентации, а из реальной ежедневной системы основателя: несколько ИИ-провайдеров, локальные узлы Apple Silicon, телеметрия подписок, вики «Второй мозг», мобильный и голосовой захват, Mission Control и персональная AI Software Factory. Посмотрите обезличенный разбор всех слоёв.</p>
+          </div>
+          <a class="btn btn-primary" href="/ru/founder/">Смотреть ОС основателя →</a>
         </div>
       </div>
     </section>
@@ -378,7 +1538,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       </div>
     </section>
 
-    <!-- Layer 1: Architecture Diagram -->
+    <!-- Architecture Diagram -->
     <section class="section">
       <div class="wrap">
         <div class="section-head">
@@ -514,88 +1674,6 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       </div>
     </section>
 
-    <!-- Layer 2: Optional Stack (Visually Separated Opt-In Modules) -->
-    <section class="section section-layer2" id="lego">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Слой 2 · Опциональный стек (Opt-In модули)</div>
-            <h2>Подключайте дополнительные модули, только когда перерастёте ядро.</h2>
-          </div>
-        </div>
-        <div class="layer-callout"><strong>90% пользователей достаточно ядра Айвы (Core)</strong> — чистый Markdown + Git + 4 команды (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>). Всё ниже — строго <em>опциональные</em> модули для продвинутых сетапов (локальный LLM-роутер, FinOps TCO, Вики «Второй мозг», воркеры Cloudflare).</div>
-        <div class="lego-grid">
-          <div class="lego-list" role="group" aria-label="Опциональные модули Айвы">
-            <label class="lego-item">
-              <input type="checkbox" checked disabled>
-              <div class="lego-meta">
-                <div class="lego-title"><span>Ядро Айвы (AIWA Core CLI)</span><span class="lego-badge">Обязательно · Python stdlib</span></div>
-                <div class="lego-desc">4 повседневные команды (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>) плюс read-only диагностика <code>doctor --hints</code>. Ноль внешних зависимостей.</div>
-              </div>
-            </label>
-            <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="llm-router">
-              <div class="lego-meta">
-                <div class="lego-title"><span>01 · Динамический и локальный LLM-роутер</span><span class="lego-badge">Python stdlib</span></div>
-                <div class="lego-desc">Многофакторная маршрутизация между локальным Ollama за $0, предоплаченными API и CLI с фильтрами чувствительности и порогом квот 92%.</div>
-              </div>
-            </label>
-            <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="finops-registry">
-              <div class="lego-meta">
-                <div class="lego-title"><span>02 · Реестр FinOps и цен</span><span class="lego-badge">Python stdlib</span></div>
-                <div class="lego-desc">Валидатор тарифов и лимитов со ссылками на источники и калькулятор месячного и годового AI TCO.</div>
-              </div>
-            </label>
-            <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="second-brain-wiki">
-              <div class="lego-meta">
-                <div class="lego-title"><span>03 · Вики «Второй мозг»</span><span class="lego-badge">Python stdlib</span></div>
-                <div class="lego-desc"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> с авто-обратными ссылками, линтером и fail-closed срезами контекста для агентов.</div>
-              </div>
-            </label>
-            <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="telegram-inbox-worker">
-              <div class="lego-meta">
-                <div class="lego-title"><span>04 · Telegram Inbox Worker</span><span class="lego-badge">CF Workers Free</span></div>
-                <div class="lego-desc">Приём текста, голосовых Whisper и пересланных задач прямо в <code>00 Inbox</code> с очисткой секретов.</div>
-              </div>
-            </label>
-            <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="github-mcp-proxy">
-              <div class="lego-meta">
-                <div class="lego-title"><span>05 · GitHub MCP Proxy</span><span class="lego-badge">CF Workers Free</span></div>
-                <div class="lego-desc">Ограниченный OAuth 2.1 + PKCE прокси для веток и PR, блокирующий прямые пуши в <code>main</code>, слияния и удаления.</div>
-              </div>
-            </label>
-            <label class="lego-item">
-              <input class="lego-toggle" type="checkbox" value="sync-and-factory">
-              <div class="lego-meta">
-                <div class="lego-title"><span>06 · Рецепты синхронизации и Software Factory</span><span class="lego-badge">Markdown + SKILL.md</span></div>
-                <div class="lego-desc">Рецепты для Drive, Syncthing, iCloud и Obsidian + Working Copy плюс переносимый навык <code>aiwa-build</code>.</div>
-              </div>
-            </label>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:16px;">
-            <div class="term">
-              <div class="term-bar">
-                <span>Сгенерированные команды установки</span>
-                <button class="copy-btn" type="button" data-copy-target="lego-commands">Копировать</button>
-              </div>
-              <pre id="lego-commands"></pre>
-            </div>
-            <div class="term">
-              <div class="term-bar">
-                <span>Итоговая структура рабочего пространства</span>
-              </div>
-              <pre id="lego-tree"></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Community, Ideas & Feedback (Live Channels Only) -->
     <section class="section" id="community">
       <div class="wrap">
@@ -663,14 +1741,17 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Репозиторий ядра</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Исходники сайта</a>
-        <a href="/ru/docs/">Docs</a>
+        <a href="/ru/founder/">ОС автора</a>
+        <a href="/ru/docs/">Документация</a>
         <a href="/ru/manifesto/">Зачем Айва</a>
-        <a href="/ru/agent/">Агентам (llms.txt)</a>
+        <a href="/ru/agent/">Агентам</a>
+        <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-lego" type="application/json">{"clone_header": "# 1. Клонируйте ядро Айвы (MIT, чистый Python 3.9+ stdlib, ноль внешних зависимостей)", "mod_finops_registry": "# Проведите аудит тарифов с источниками и месячного/годового TCO", "mod_github_mcp_proxy": "# Протестируйте и разверните OAuth 2.1 + PKCE GitHub MCP-прокси (Cloudflare Workers Free)", "mod_llm_router": "# Проверьте декларативный пул LLM (локальный Ollama за $0 + подписки)", "mod_second_brain_wiki": "# Инициализируйте Second Brain Wiki и соберите fail-closed срез контекста", "mod_sync_and_factory": "# Соберите и проверьте переносимый навык Software Factory aiwa-build", "mod_telegram_inbox_worker": "# Протестируйте и разверните Telegram Inbox Worker (Cloudflare Workers Free)", "tree_agents": "Общие правила для любой LLM, IDE, CLI или будущего провайдера", "tree_archive": "История снимков и handoff", "tree_inbox": "Входящие текстовые и голосовые заметки", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "Указатель ACTIVE_PROJECT"}</script>
-  <script src="/assets/app.js?v=0e7e543b"></script>
+  <script id="aiwa-i18n-lego" type="application/json">{"bp_core": "Ядро: aiwa-core (обязательно, ноль зависимостей)", "bp_custom": "Собранный вручную стек", "bp_intro": "Установи и проверь Айву (https://github.com/lozhechkin/aiw) по инструкции https://aiwa.build/llms-full.txt и каталогу https://aiwa.build/catalog/modules.json.", "bp_kit": "Стартовый набор", "bp_none": "только ядро AIWA Core (без доп. модулей)", "bp_opt": "Дополнительные модули для офлайн-проверки", "bp_r1": "Держи Git-клоны строго ВНЕ папок облачной синхронизации (Drive, iCloud, Syncthing, Dropbox).", "bp_r2": "Сначала запусти read-only проверки (python3 >= 3.9, git, aiworkspace.py doctor). Ничего не удаляй и не перезаписывай.", "bp_r3": "Установи ядро (python3 -m pip install --no-deps .), инициализируй ~/AIWorkspace с проектом 'demo' и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.", "bp_r4": "Проверь только выбранные доступные модули в офлайн/dry-run режиме и выдай сводку путей и следующих шагов.", "bp_rules": "Обязательные правила безопасности:", "bp_sel": "Выбранная конфигурация:", "bp_up": "Запланированные расширения в roadmap (ещё не выпущены)", "clone_header": "# 1. Клонируйте ядро Айвы (MIT, чистый Python 3.9+ stdlib, ноль внешних зависимостей)", "mod_finops_registry": "# Проведите аудит тарифов с источниками и месячного/годового TCO", "mod_github_mcp_proxy": "# Протестируйте и разверните OAuth 2.1 + PKCE GitHub MCP-прокси (Cloudflare Workers Free)", "mod_llm_router": "# Проверьте декларативный пул LLM (локальный Ollama за $0 + подписки)", "mod_second_brain_wiki": "# Инициализируйте Second Brain Wiki и соберите fail-closed срез контекста", "mod_sync_and_factory": "# Соберите и проверьте переносимый навык Software Factory aiwa-build", "mod_telegram_inbox_worker": "# Протестируйте и разверните Telegram Inbox Worker (Cloudflare Workers Free)", "tree_agents": "Общие правила для любой LLM, IDE, CLI или будущего провайдера", "tree_archive": "История снимков и handoff", "tree_inbox": "Входящие текстовые и голосовые заметки", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "Указатель ACTIVE_PROJECT"}</script>
+  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI Software Factory", "status": "partial", "upcoming": ["Multi-Agent Orchestrator", "Autonomous Product Owner"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "llm-router"], "name": "Оптимизатор ИИ-подписок", "status": "partial", "upcoming": ["AI Subscription Manager"]}, "local-private-ai": {"modules": ["llm-router"], "name": "Локальный и приватный ИИ", "status": "available", "upcoming": ["Vault & Secrets Guard"]}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "Личная база знаний (Вики)", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "Ассистент продуктивности", "status": "partial", "upcoming": ["Personal AI Chief of Staff", "Voice to Action"]}, "portable-ai-memory": {"modules": [], "name": "Переносимая память ИИ", "status": "available", "upcoming": []}}</script>
+  <script src="/assets/app.js?v=50a060e1"></script>
 </body>
 </html>

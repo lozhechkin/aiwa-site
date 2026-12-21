@@ -1,0 +1,616 @@
+{
+  "hero": {
+    "eyebrow": "开源个人 AI 工作空间 · Arduino 式模块化架构",
+    "h1_line1": "打造你自己的 AI 工作空间。",
+    "h1_line2": "今天从一个问题开始。",
+    "subhook": "掌控你的 AI 记忆。自由切换任何模型。",
+    "lead_html": "<strong>AIWA</strong> 是一款零外部依赖的开源工具箱，完全建立在纯 <strong>Markdown + Git</strong> 之上。2 分钟解决一个真实痛点——在 Claude、Codex、Gemini、Cursor 和本地 Ollama 之间无缝交接任务——再按需加装本地模型路由、订阅追踪、第二大脑维基与自动化模块。",
+    "cta_try": "试用 AIWA",
+    "cta_explore": "探索你能搭建什么",
+    "meta_strip": [
+      "Python 3.9+ 标准库 · 零依赖",
+      "纯 Markdown + Git",
+      "MIT 协议 · 零遥测"
+    ],
+    "walkthrough_title": "交互式演示 · 真实跨模型交接",
+    "walkthrough_play": "播放 4 步演示 ▸",
+    "walkthrough_pause": "暂停 ❚❚",
+    "walkthrough_note": "诚实说明：AIWA 不会窃取或搬运厂商隐藏的聊天记录，而是交接简洁、可 diff 的 Markdown 检查点（PROJECT.md、TASKS.md、HANDOFF.md）。",
+    "walkthrough_steps": [
+      {
+        "num": "01",
+        "title": "在 Claude 中工作",
+        "badge": "模型 A · 触及额度上限",
+        "caption": "你在 Claude 中起草 API 规范，中途遇到额度限制，或者想把测试编写交给 Codex 或本地 Ollama。",
+        "code": "# Claude (模型 A) 当前会话\n# 目标：起草 API 规范并在 10 Projects/demo 记录任务\n✓ 规范已写入 10 Projects/demo/TASKS.md\n! Claude 会话额度已满 — 准备干净交接。",
+        "copyable": false
+      },
+      {
+        "num": "02",
+        "title": "用 aiwa close 保存",
+        "badge": "已验证检查点",
+        "caption": "一条真实 CLI 命令会校验工作空间、更新 TASKS.md、归档旧交接记录，并生成全新的 HANDOFF.md。",
+        "code": "# （若是全新工作空间，先运行一次：aiwa setup ~/AIWorkspace demo）\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"",
+        "copyable": true
+      },
+      {
+        "num": "03",
+        "title": "检查 HANDOFF.md",
+        "badge": "纯文本 · git diff",
+        "caption": "没有黑盒向量数据库。每条决策、证据路径和下一步都以纯 Markdown 保存，随时可读、可 diff、可版本控制。",
+        "code": "# HANDOFF — demo\n- Date: 2026-12-21\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md\n- Next action: Implement unit tests in Codex or local Ollama",
+        "copyable": false
+      },
+      {
+        "num": "04",
+        "title": "在模型 B 中继续",
+        "badge": "Codex / Gemini / Ollama",
+        "caption": "打开任意另一个助手，运行 aiwa start 和 aiwa check，模型 B 几秒钟即可接续已验证的准确状态。",
+        "code": "aiwa start ~/AIWorkspace demo\naiwa check ~/AIWorkspace\n# -> Workspace layout is valid (1 project(s)).\n# -> 已就绪，可切换至 Codex、Gemini、Cursor 或 $0 本地 Ollama。",
+        "copyable": true
+      }
+    ]
+  },
+  "scenarios_section": {
+    "kicker": "你今天想解决什么问题？",
+    "heading": "先挑一个你现在遇到的痛点。",
+    "lead": "像 Arduino 一样，AIWA 可以逐步成长为完整的个人 AI 操作系统，但绝不强迫你第一天装全套。点击下方任意场景，查看具体路径、所需模块和真实的可用状态。",
+    "lbl_problem": "面临的问题",
+    "lbl_outcome": "预期成果",
+    "lbl_example": "示例 / 预览",
+    "lbl_modules": "所需模块",
+    "lbl_prereqs": "前置条件",
+    "lbl_effort": "难度与配置耗时",
+    "lbl_prompt": "现成提示词 / 命令",
+    "lbl_upcoming": "后续将扩展此场景的路线图模块",
+    "lbl_open_builder": "载入模块拼装器 ↓",
+    "lbl_view_roadmap": "在路线图中查看 ↓",
+    "status_labels": {
+      "available": "今天可用",
+      "partial": "今天部分可用 · 即将扩展",
+      "coming_next": "即将推出",
+      "partial_horizon": "今天部分可用 · 远景规划扩展"
+    },
+    "founder_badge": "已在创始人工作空间运行",
+    "items": [
+      {
+        "id": "switch-models",
+        "num": "01",
+        "title": "切换 AI 模型而不丢失上下文",
+        "short": "在 Claude、Codex、Gemini 和 Ollama 之间进行便携 Markdown 交接",
+        "status": "available",
+        "difficulty": "入门",
+        "setup_time": "2 分钟",
+        "founder_running": true,
+        "problem": "你在 Claude 中推进深度任务，突然遇到额度上限，或想换 Codex、Gemini、本地 Ollama 检查，却要花 15 分钟来回复制粘贴聊天记录。",
+        "outcome": "一个便携项目目录（PROJECT.md、TASKS.md、HANDOFF.md）：`aiwa close` 记录已验证进度，`aiwa start` 在任意其他模型无缝续接。",
+        "example": "$ aiwa close ~/AIWorkspace demo --result \"Auth flow verified\" --evidence \"10 Projects/demo/TASKS.md\" --next-action \"Add rate limit tests in Codex\"\n$ aiwa start ~/AIWorkspace demo\n-> 已加载已验证结果、证据路径与明确下一步。",
+        "prereqs": "macOS、Linux 或 Windows 上的 Python 3.9+ 和 Git，无需任何云账号。",
+        "prompt": "Install AIWA Core (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace with project 'demo', run aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace, and demonstrate a verified aiwa close -> aiwa start handoff."
+      },
+      {
+        "id": "subscription-value",
+        "num": "02",
+        "title": "把我的多个 AI 订阅用得更值",
+        "short": "今天可用：定价与 TCO 校验 · 即将推出：基于本地日志的 ROI 管理器",
+        "status": "partial",
+        "difficulty": "入门",
+        "setup_time": "5 分钟",
+        "founder_running": true,
+        "problem": "你每月同时付费 3–5 个 AI 订阅，却不知道哪些真正值回票价，还经常把顶级额度浪费在简单草稿上。",
+        "outcome": "今天可用：带来源引用的定价/TCO 校验器（`finops-registry`）与额度感知路由（`llm-router`）。即将推出（优先级 #1）：`AI Subscription Manager`，扫描本地 CLI 日志并输出实测与估算分离的续费/降级建议。",
+        "example": "# 今天可用 (finops-registry):\n$ python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml\nActive items: 4 | Monthly: $48.52 USD | Annual: $582.24 USD\n# 即将推出 (AI Subscription Manager): 本地日志扫描 + 续费提醒 + 实测 vs API 等效估算。",
+        "prereqs": "Python 3.9+ 标准库，无需任何账单凭证。",
+        "prompt": "Install AIWA Core plus modules/finops-registry and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate the example TCO and pricing registries offline, then help me create my own tco-registry.yaml with source-cited URLs."
+      },
+      {
+        "id": "personal-kb",
+        "num": "03",
+        "title": "为所有 AI 助手建立个人知识库",
+        "short": "基于 Git 的 Markdown 维基，支持反向链接与隐私安全切片",
+        "status": "available",
+        "difficulty": "入门",
+        "setup_time": "5 分钟",
+        "founder_running": true,
+        "problem": "你的笔记、调研与决策散落在不同笔记软件和封闭聊天里，没有哪个 AI 助手能安全、可靠地共享同一份记忆。",
+        "outcome": "三层 Markdown 维基（`raw/` + `atoms/` + `wiki/`），具备确定性反向链接、断链/密钥检查及按隐私级别过滤的上下文切片。",
+        "example": "$ python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki\n$ python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki\n$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal",
+        "prereqs": "Python 3.9+ 和 Git，天然兼容 Obsidian 或任意 Markdown 编辑器。",
+        "prompt": "Install AIWA Core and modules/second-brain-wiki from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Initialize ~/aiwa-wiki, run build/check/slice offline, and show me how to ingest my first note into raw/ and atoms/."
+      },
+      {
+        "id": "local-private",
+        "num": "04",
+        "title": "用本地 AI 处理隐私与日常重复工作",
+        "short": "$0 Ollama / llama.cpp / vLLM 智能路由 + 密级任务默认阻断",
+        "status": "available",
+        "difficulty": "中级",
+        "setup_time": "5 分钟",
+        "founder_running": true,
+        "problem": "你想用本地模型以 $0 成本完成摘要、分类和敏感个人文档处理，又不想把机密传给云端 API 或手动来回切换端点。",
+        "outcome": "今天可用：声明式 YAML 路由规划器与策略引擎（`modules/llm-router`），输出确定性 JSON/CLI 路由计划供脚本和 Agent 调用——优先 `$0` 本地 Ollama/vLLM 节点、跳过暂停笔记本、92% 云额度熔断并强制阻断 `secret`。（实时本地网关另在创始人工作空间运行。）",
+        "example": "$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast\n1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local\n$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret\nProfile=aiwa-auto ok=False (secret_blocked across all backends)",
+        "prereqs": "Python 3.9+ 标准库；可选本地 Ollama、llama.cpp、LM Studio 或 vLLM。",
+        "prompt": "Install AIWA Core and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate llm-pool.example.yaml, run offline routing plans for aiwa-fast and --sensitivity secret, then help me register my local Ollama models."
+      },
+      {
+        "id": "phone-projects",
+        "num": "05",
+        "title": "在手机上管理我的项目",
+        "short": "移动端状态卡、Telegram 收件箱收集与安全跨端同步",
+        "status": "available",
+        "difficulty": "中级",
+        "setup_time": "10 分钟",
+        "founder_running": true,
+        "problem": "灵感和跟进常常出现在离开电脑时，但直接云同步很容易破坏 `.git` 仓库或让笔记埋没在聊天里。",
+        "outcome": "适配手机的 Markdown 状态卡（`aiwa status-card`）、安全多设备同步方案（Obsidian + Working Copy、Drive、Syncthing、iCloud）及可选 Telegram 收集机器人直达 `00 Inbox`。",
+        "example": "$ aiwa status-card ~/AIWorkspace demo\n$ aiwa status-index ~/AIWorkspace --project demo\n# 可选 Cloudflare Workers Free Telegram 机器人，脱敏后直接写入 00 Inbox/",
+        "prereqs": "Python 3.9+（可选 Cloudflare Workers Free 与 Telegram 机器人令牌）。",
+        "prompt": "Install AIWA Core and inspect modules/sync-and-factory/sync-recipes.md (plus modules/telegram-inbox-worker if I want Telegram capture) from https://github.com/lozhechkin/aiw. Generate my first mobile status-card and walk me through safe phone sync with Git clones kept outside synced folders."
+      },
+      {
+        "id": "agent-team-software",
+        "num": "06",
+        "title": "用一支 AI Agent 团队开发软件",
+        "short": "今天可用：项目宪法、受限 MCP 代理与预览门禁 · 远景：多 Agent 编排器",
+        "status": "partial_horizon",
+        "difficulty": "进阶",
+        "setup_time": "10 分钟",
+        "founder_running": true,
+        "problem": "让多个编程 Agent 同时修改仓库容易造成误推 `main`、跳过测试以及原型代码失控。",
+        "outcome": "今天可用：项目宪法技能（`aiwa-build`）、仅限特性分支的 `github-mcp-proxy`（禁止直推 `main` 与删除）和 SHA-256 预览门禁。远景规划：`Multi-Agent Orchestrator` 与 `Autonomous Product Owner`。",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.0.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
+        "prereqs": "Python 3.9+、Git、GitHub 仓库（MCP Proxy 需 Node.js 22+ 与 Cloudflare Workers Free）。",
+        "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
+      },
+      {
+        "id": "voice-to-tasks",
+        "num": "07",
+        "title": "把语音对话变成可执行任务",
+        "short": "今天可用：幂等语音交接与 Whisper 收集 · 即将推出：完整 Voice to Action",
+        "status": "partial",
+        "difficulty": "中级",
+        "setup_time": "5 分钟",
+        "founder_running": true,
+        "problem": "散步时的语音灵感和口头讨论往往变成杂乱的转写稿，从未真正沉淀为经过核验的任务和决策。",
+        "outcome": "今天可用：幂等 `aiwa voice-handoff` / `aiwa voice-lookup` + 可选 Whisper 收集。即将推出：完整 `Voice to Action` 流水线（本地语音转文字、A/B/C 分级、只读事实核查与结果摘要）。",
+        "example": "$ aiwa voice-handoff ~/AIWorkspace demo --id VH-20261221-a1b2c3d4 --decision \"Ship v1 catalog\" --next-action \"Verify CI\" --json\n$ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json",
+        "prereqs": "Python 3.9+ 标准库（可选 Whisper API 或本地 STT）。",
+        "prompt": "Install AIWA Core from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace, and rehearse an idempotent aiwa voice-handoff and aiwa voice-lookup workflow with a synthetic voice ID."
+      },
+      {
+        "id": "meetings-commitments",
+        "num": "08",
+        "title": "掌控会议、承诺与后续跟进",
+        "short": "Personal AI Chief of Staff（GTD、承诺雷达、会前简报）— 即将推出",
+        "status": "coming_next",
+        "difficulty": "中级",
+        "setup_time": "即将推出",
+        "founder_running": true,
+        "problem": "邮件中的承诺、久未回复的对话以及会前背景材料散落在日历、收件箱和项目文档中，极易遗漏。",
+        "outcome": "规划中的公开模块（`Personal AI Chief of Staff`）：晨间简报、承诺与待回复雷达、一页纸会前简报及草稿优先（draft-first）回复建议，并自带离线合成演示数据。已在创始人工作空间每日运行。",
+        "example": "# 合成晨间简报预览（规划中模块，已在创始人工作空间运行）：\n[08:30 Morning Brief] 今日聚焦：3 项任务 | 等待他人回复：2 封 (>48h)\n[Pre-Meeting Brief] 10:00 设计同步 -> 2 项待决事项 + 1 份跟进草稿（仅草稿，绝不自动发送）",
+        "prereqs": "尚未公开发布。今天可先用 AIWA Core（`TASKS.md` + `report`）并在 GitHub Discussions 投票关注。",
+        "prompt": "Today: install AIWA Core (https://github.com/lozhechkin/aiw) to track project tasks in TASKS.md and generate cross-project summaries with `aiwa report`. Follow Personal AI Chief of Staff extraction in docs/ROADMAP-MODULES.md."
+      }
+    ]
+  },
+  "builder_section": {
+    "kicker": "模块化栈拼装器（Arduino 模式）",
+    "heading": "从极简核心起步，只加装你需要的模块。",
+    "callout_html": "<strong>两种配置方式：</strong>按场景一键选用 <strong>6 套起步组合</strong>，或自由勾选 <strong>单个组件</strong>。每个模块都完全可选——AIWA Core 零依赖即可独立运行。",
+    "mode_scenario": "按场景（6 套起步组合）",
+    "mode_component": "按组件（自由拼装）",
+    "preset_note_available": "今天可用",
+    "preset_note_partial": "今天部分可用 + 即将扩展",
+    "upcoming_prefix": "后续路线图扩展：",
+    "agent_prompt_bar": "为你的 AI Agent 生成的一键安装提示词（随你的选择动态更新）",
+    "presets": [
+      {
+        "id": "portable-ai-memory",
+        "name": "便携 AI 记忆 (Portable AI Memory)",
+        "badge": "今天可用 · 2 分钟",
+        "summary": "仅核心 CLI：纯 Markdown + Git 交接（`setup`、`close`、`start`、`check`），兼容任意大模型。"
+      },
+      {
+        "id": "local-private-ai",
+        "name": "本地与隐私 AI (Local & Private AI)",
+        "badge": "今天可用 · 5 分钟",
+        "summary": "核心 + LLM 路由器，优先 `$0` 本地 Ollama / llama.cpp / vLLM，密级任务默认阻断。"
+      },
+      {
+        "id": "ai-subscription-optimizer",
+        "name": "AI 订阅优化器 (Subscription Optimizer)",
+        "badge": "部分可用 · 下一个 #1",
+        "summary": "今天含核心 + FinOps 注册表 + LLM 路由；下一步将扩展 AI Subscription Manager 日志与 ROI 分析。"
+      },
+      {
+        "id": "personal-knowledge-workspace",
+        "name": "个人知识工作空间 (Knowledge Workspace)",
+        "badge": "今天可用 · 5 分钟",
+        "summary": "核心 + 第二大脑维基（`raw/` + `atoms/` + `wiki/`），自动反向链接、检查器与隐私切片。"
+      },
+      {
+        "id": "personal-productivity-assistant",
+        "name": "个人效率助手 (Productivity Assistant)",
+        "badge": "部分可用 · 即将扩展",
+        "summary": "今天含核心 + Telegram 收件箱 + 语音交接；下一步将扩展 Chief of Staff 与 Voice to Action。"
+      },
+      {
+        "id": "ai-software-factory",
+        "name": "AI 软件工厂 (AI Software Factory)",
+        "badge": "部分可用 · 远景",
+        "summary": "核心 + GitHub MCP 代理 + 同步与软件工厂（`aiwa-build` 宪法、特性分支 PR、预览门禁）。"
+      }
+    ]
+  },
+  "roadmap_section": {
+    "kicker": "公开模块化路线图 · 单一数据源 (catalog/modules.json)",
+    "heading": "今天可用、即将推出与远景规划一目了然。",
+    "lead": "直接由与 lozhechkin/aiw 同步的机器可读模块目录渲染。绝不编造发布日期——每个模块独立标明公开可用性、成熟度，以及是否已核验运行于创始人工作空间。",
+    "filter_all": "全部 (15)",
+    "filter_available": "今天可用 (7)",
+    "filter_next": "即将推出 (4)",
+    "filter_horizon": "远景规划 (4)",
+    "filter_founder": "已在创始人工作空间运行",
+    "status_badges": {
+      "available": "今天可用",
+      "planned_next": "即将推出",
+      "planned_horizon": "远景规划",
+      "research": "概念 / 研究中"
+    },
+    "maturity_badges": {
+      "ga": "成熟度：GA",
+      "beta": "成熟度：Beta",
+      "design": "成熟度：已界定",
+      "concept": "成熟度：概念"
+    },
+    "founder_badge": "已在创始人工作空间运行",
+    "lbl_problem": "解决的问题",
+    "lbl_outcome": "可验证成果",
+    "lbl_deps": "依赖项",
+    "lbl_runtime": "运行环境",
+    "lbl_verified": "最近核验",
+    "lbl_founder_link": "查看创始人系统 →",
+    "lbl_code": "代码 / 规范 →",
+    "lbl_vote": "投票 / 讨论",
+    "lbl_issue": "提议 / Issue",
+    "none_deps": "无（独立运行）",
+    "community_box_title": "为优先级投票，或提议社区模块",
+    "community_box_body": "路线图优先级向社区开放。可在 GitHub Discussions 为下一个抽取模块投票、提交 Feature Request，或查看 catalog/modules.json 中的 5 条社区模块契约。",
+    "community_cta_catalog": "查看 catalog/modules.json →",
+    "community_cta_backlog": "阅读模块抽取待办清单 →",
+    "module_copy": {
+      "aiwa-core": {
+        "name": "AIWA Core 核心",
+        "summary": "零依赖 Python 标准库 CLI 与纯 Markdown + Git 协议，管理项目记忆、任务与跨模型交接。",
+        "user_problem": "项目上下文、决策和下一步被困在单一厂商聊天框里，换模型或限流即断链。",
+        "demonstrable_outcome": "2 分钟初始化工作空间，用 `aiwa close` 保存已验证的 HANDOFF.md，用 `aiwa start` 在任意模型继续。",
+        "founder_notes": "核心目录、TASKS.md、HANDOFF.md 和会话命令每日运行于创始人的所有活跃项目中。"
+      },
+      "llm-router": {
+        "name": "动态与本地 LLM 路由器",
+        "summary": "声明式多模型路由，将 $0 本地 Ollama/vLLM 节点与云端 API/CLI 结合，内置隐私门禁与 92% 额度熔断。",
+        "user_problem": "简单日常和隐私任务白白消耗昂贵旗舰额度，而本地硬件闲置或切换繁琐。",
+        "demonstrable_outcome": "校验开放 YAML 模型池，生成确定性路由计划：本地 $0 优先、跳过暂停笔记本、阻断 secret。",
+        "founder_notes": "公开版提供声明式规划器（`llm_router.py`）；创始人工作空间还运行了本地 OpenAI 兼容网关。"
+      },
+      "finops-registry": {
+        "name": "FinOps 与定价注册表",
+        "summary": "带来源链接的 AI 价格/额度 YAML 校验器与精确月度/年度 TCO 计算器，绝不杜撰数字。",
+        "user_problem": "AI 订阅和工具支出悄悄膨胀，而模型定价变化远快于手工表格。",
+        "demonstrable_outcome": "核验每条价格的 HTTPS 来源，并输出精确的月度与年度 TCO（Markdown 或 JSON）。",
+        "founder_notes": "公开版已覆盖定价校验与 TCO；基于真实日志的使用率与 ROI 将在 AI Subscription Manager 中推出。"
+      },
+      "second-brain-wiki": {
+        "name": "第二大脑维基 (Second Brain Wiki)",
+        "summary": "三层 Markdown 知识库（`raw/` + `atoms/` + `wiki/`），支持确定性反向链接、密钥检查与隐私过滤切片。",
+        "user_problem": "笔记与调研分散在多个应用和聊天中，AI 助手无法安全共享同一份可信知识。",
+        "demonstrable_outcome": "初始化维基、自动重建反向链接和 `index.md`、检查断链和密钥，并导出安全上下文切片。",
+        "founder_notes": "已在创始人工作空间作为 Git 个人知识库日常运行。"
+      },
+      "telegram-inbox-worker": {
+        "name": "Telegram 收件箱 Worker",
+        "summary": "基于 Cloudflare Workers 的私人机器人，支持文本、可选 Whisper 语音与任务转发脱敏写入 `00 Inbox`。",
+        "user_problem": "手机上的灵感和待办埋没在聊天记录里，无法进入项目工作空间。",
+        "demonstrable_outcome": "给私人机器人发文字或语音，即可在 `00 Inbox` 收到已脱敏的 Markdown 笔记。",
+        "founder_notes": "公开版运行在 Cloudflare Workers Free；创始人系统还扩展了实时桥接和心跳检查。"
+      },
+      "github-mcp-proxy": {
+        "name": "GitHub MCP 代理",
+        "summary": "OAuth 2.1 + PKCE Cloudflare Worker，只授予 Agent 特性分支与 PR 权限，严格禁止直推 `main`、合并和删除。",
+        "user_problem": "把完整 GitHub 令牌交给云端或移动端 Agent 存在误改主分支或删库风险。",
+        "demonstrable_outcome": "运行离线策略测试并部署受限代理，强制特性分支与 PR 工作流。",
+        "founder_notes": "已在 Cloudflare Workers 生产运行，为远程 AI 客户端提供安全受限的仓库访问。"
+      },
+      "sync-and-factory": {
+        "name": "多端同步方案与软件工厂",
+        "summary": "多设备安全同步配方（Drive、Syncthing、iCloud、Obsidian + Working Copy）及便携项目宪法技能 `aiwa-build`。",
+        "user_problem": "跨设备同步容易损坏 `.git` 目录，而随意提示词开发容易产生难以维护的一次性原型。",
+        "demonstrable_outcome": "将 Git 克隆安全隔离在同步目录之外，并以 SHA-256 打包校验 `aiwa-build` 技能。",
+        "founder_notes": "每日用于多端同步，并通过 PR 与预览门禁构建和发布网站与服务。"
+      },
+      "ai-subscription-manager": {
+        "name": "AI 订阅管理器 (AI Subscription Manager)",
+        "summary": "优先级 #1（FinOps 扩展）：本地 CLI 日志扫描、SQLite 时间序列遥测、续费提醒、API 等效对比与套餐建议。",
+        "user_problem": "同时付费 3–6 个 AI 订阅却不清楚实际利用率、续费日期以及相比 API 或本地模型是否划算。",
+        "demonstrable_outcome": "扫描本地日志（Codex、Claude/ccusage、OpenCode、Kimi、Ollama）写入 0600 SQLite，区分实测与估算并给出续费/降级信号。",
+        "founder_notes": "已从创始人私有本地遥测与 TCO 收集器（每 15 分钟定时运行）完成抽取审计。"
+      },
+      "personal-chief-of-staff": {
+        "name": "个人 AI 幕僚长 (Personal AI Chief of Staff)",
+        "summary": "便携个人 GTD、承诺雷达（未回复消息与承诺追踪）与会前简报，支持草稿优先适配器与离线合成演示。",
+        "user_problem": "邮件承诺、待跟进回复与会前准备散落在邮件、日历与文档中。",
+        "demonstrable_outcome": "从本地 JSON 或可插拔适配器生成一屏晨间简报与会前简报，外部回复严格草稿优先。",
+        "founder_notes": "私有对应组件（每日 GTD 简报、承诺雷达与会前简报）每日/每周运行于创始人系统。"
+      },
+      "voice-to-action": {
+        "name": "语音转行动 (Voice to Action)",
+        "summary": "升级 `voice-handoff`：不可变转写账本、可插拔本地 STT、A/B/C 决策分级、只读事实核查与闭环摘要。",
+        "user_problem": "长段语音想法往往沦为含幻觉的杂乱纪要，无法变成可追踪任务。",
+        "demonstrable_outcome": "本地转写录音、提取任务与决策、只读核验引用文件，并干净写入 `TASKS.md` 与 `HANDOFF.md`。",
+        "founder_notes": "基于公开 `aiwa voice-handoff`，抽取创始人私有 Voice-to-PO 流水线 的可移植流水线。"
+      },
+      "vault-and-secrets-guard": {
+        "name": "密钥保险箱与卫生守卫 (Vault & Secrets Guard)",
+        "summary": "审计额外候选：`age` 加密保险箱与无密钥元索引、主机 `.env` 权限/重复审计器、本地搜索脱敏镜像。",
+        "user_problem": "多 CLI Agent 并行增加了 `.env` 泄漏、宽松密钥权限或隐私笔记进入本地搜索索引的风险。",
+        "demonstrable_outcome": "只读审计权限与 Git 泄漏、在 Git 外从 `age` 渲染 `.env`，并生成无密钥 Markdown 搜索镜像。",
+        "founder_notes": "经审计 100% 通用（标准库 + `age`），零私有基础设施依赖。"
+      },
+      "multi-agent-orchestrator": {
+        "name": "多 Agent 编排器 (Multi-Agent Orchestrator)",
+        "summary": "在隔离的 Git worktree 中并行管理本地与远程编程 Agent，支持可切换 CLI、任务队列与额度熔断。",
+        "user_problem": "并行运行多个编程 Agent 容易引发分支冲突、任务失控与额度悄悄耗尽。",
+        "demonstrable_outcome": "跨 Codex、Claude、Gemini、OpenCode 与 Ollama 启动隔离 worktree 工作器，追踪状态并校验 PR。",
+        "founder_notes": "私有隔离 worktree 工作器与调度器 已在创始人系统运行；公开 v1 将以本地优先起步。"
+      },
+      "autonomous-product-owner": {
+        "name": "自治产品负责人 (Autonomous Product Owner)",
+        "summary": "每个项目拥有独立持久的 PO 宪章、指标、待办池、定期市场调研与 A/B/C 决策分叉，换模型不失忆。",
+        "user_problem": "独立开发者同时推进多个项目时，很难保持产品连续性、竞品追踪与待办纪律。",
+        "demonstrable_outcome": "为项目挂载便携 `po-contract.yaml` 与持久 PO 记忆，任何模型都能无缝接任 PO。",
+        "founder_notes": "PO 宪章与每周市场巡检已在创始人工作空间运行。"
+      },
+      "mission-control": {
+        "name": "Mission Control（本地控制面板）",
+        "summary": "轻量级 localhost 网页控制台，集中展示已启用模块、项目、任务、订阅、额度与 Agent 运行状态。",
+        "user_problem": "当项目、订阅与本地节点增多后，纯终端表格难以一眼看清全局。",
+        "demonstrable_outcome": "零云端依赖的 `127.0.0.1` 网页控制台，随你启用的模块自动扩展卡片。",
+        "founder_notes": "创始人系统运行完整私有 Mission Control；公开版定位轻量本地优先。"
+      },
+      "dynamic-workflow-engine": {
+        "name": "动态工作流引擎 (Dynamic Workflow Engine)",
+        "summary": "研究方向：结合任务复杂度、模型专长、本地算力、隐私边界、剩余额度、重置窗口与项目优先级进行动态拆解与重规划。",
+        "user_problem": "静态流水线浪费稀缺推理额度，也无法实时响应本地节点状态与优先级变化。",
+        "demonstrable_outcome": "概念 / 研究方向——尚未实现。远期目标为动态组合编排与自动优先级建议。",
+        "founder_notes": "仅属研究方向，目前在私有与公开工作空间均未上线。"
+      }
+    },
+    "community_cta_contributing": "贡献指南 (CONTRIBUTING) →"
+  },
+  "founder_teaser": {
+    "kicker": "看看这套体系能走多远",
+    "heading": "我如何用 AIWA 搭建自己的个人 AI 操作系统。",
+    "body": "AIWA 并非纸上谈兵，而是从创始人每日真实运行的系统中提炼而来：多 AI 厂商协作、本地 Apple Silicon 模型、订阅遥测、第二大脑维基、手机与语音流、Mission Control 与 AI 软件工厂。查看已脱敏的逐层拆解。",
+    "cta": "探索创始人工作空间 →"
+  },
+  "founder_page": {
+    "title": "我如何用 AIWA 搭建自己的个人 AI 操作系统",
+    "description": "已脱敏的创始人个人 AI 操作系统架构拆解：多厂商路由、本地模型、订阅遥测、第二大脑维基、幕僚长、语音转行动、Mission Control 与软件工厂。",
+    "brand_tag": "创始人系统",
+    "eyebrow": "真实参考架构 · 脱敏展示与合成示例数据",
+    "h1": "我如何用 AIWA 搭建自己的个人 AI 操作系统",
+    "lead": "从一个 2 分钟痛点——便携 AI 记忆——出发，按你自己的节奏演进。本页展示同一套纯 Markdown + Git 核心在创始人日常系统中的完整延伸，并如实标明哪些今天已开源、哪些正在抽取。",
+    "disclaimer_html": "<strong>透明与隐私边界：</strong>以下所有架构图与输出均采用<strong>合成演示数据</strong>，绝不公开任何私有主机名、个人域名、密钥或未公开项目。每个章节均明确区分<strong>今天已在 lozhechkin/aiw 开源</strong>与创始人私有运行中的对应模块。",
+    "arch_h": "各层如何协同工作（无需一开始全量部署）",
+    "arch_layers": [
+      {
+        "num": "第 01 层 · 核心（今天可用）",
+        "title": "Markdown + Git 规范记忆层",
+        "items": [
+          "AGENTS.md + PROJECT.md + TASKS.md + HANDOFF.md",
+          "严格隔离：Git 克隆始终位于云同步文件夹之外",
+          "经 SHA-256 校验的便携 SKILL.md 技能包"
+        ]
+      },
+      {
+        "num": "第 02 层 · 模型与成本（可用 + 下一个 #1）",
+        "title": "多厂商路由、本地模型与订阅遥测",
+        "items": [
+          "云端前沿 CLI/API + 局域网 $0 本地 Ollama 节点",
+          "每 15 分钟 SQLite WAL 用量遥测与 TCO/ROI 分析",
+          "密级默认阻断（`secret` 永不离开本机）"
+        ]
+      },
+      {
+        "num": "第 03 层 · 知识与日常运营（可用 + 即将推出）",
+        "title": "第二大脑维基、个人幕僚长与语音转行动",
+        "items": [
+          "三层 Markdown 维基（`raw/` + `atoms/` + `wiki/`）与隐私切片",
+          "每日 GTD 晨报、承诺雷达与一页纸会前简报",
+          "手机/语音收集 -> 事实核查 -> 任务落库（外部沟通草稿优先）"
+        ]
+      },
+      {
+        "num": "第 04 层 · 自治与观测（部分可用 + 远景）",
+        "title": "软件工厂、自治 PO 与 Mission Control",
+        "items": [
+          "特性分支 PR、独立批评审查与预览-生产双门禁",
+          "按项目固化的 PO 宪章与隔离 worktree 工作器",
+          "基于本地 API 的轻量网页 Mission Control"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "founder-core",
+        "kicker": "01 · 基石 · 今天已在公开版 AIWA 可用",
+        "title": "纯 Markdown + Git 承载多厂商项目组合",
+        "status_badge": "今天可用 (AIWA Core)",
+        "body": "无论代码、写作、调研还是网站，每个项目都遵循相同的四文件契约（`PROJECT.md`、`TASKS.md`、`HANDOFF.md`、`AGENTS.md`）。从 Claude 切到 Codex、Gemini、Cursor 或本地 Ollama 只需一条 `aiwa start`，因为模型不再充当数据库。",
+        "sample_bar": "合成 HANDOFF.md 检查点（与公开版 AIWA Core 完全一致）",
+        "sample": "# HANDOFF — example-project\n- Date: 2026-12-21\n- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)\n- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py\n- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures\n- Next action: Open second model and implement Subscription Manager pricing.py"
+      },
+      {
+        "id": "founder-local-llm",
+        "kicker": "02 · 本地算力 · 规划器今天可用 + 创始人系统含本地网关",
+        "title": "用 $0 本地模型承担日常与隐私任务",
+        "status_badge": "今天可用 (llm-router) · 创始人系统扩展了网关",
+        "body": "两台本地 Apple Silicon 主机通过加密隧道以 $0 边际成本提供 Qwen3 与向量模型。笔记本暂停时路由器自动跳过并故障转移，`secret` 任务全后端阻断。公开 `modules/llm-router` 已包含完整的声明式 YAML 规划器。",
+        "sample_bar": "合成路由计划（公开 modules/llm-router 真实输出格式）",
+        "sample": "$ python3 modules/llm-router/llm_router.py plan \\\n  --pool modules/llm-router/llm-pool.example.yaml \\\n  --quotas-json modules/llm-router/quotas.example.json \\\n  --profile aiwa-fast\nProfile=aiwa-fast ok=True candidates=2\n  1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local\n  2. sub-api-primary (prepaid_coding/frontier-coding-api) score=0.8521 lane=http_prepaid_api\nRejected: local-large=node_paused, sub-cli-frontier=no_oauth_proxy, payg-vision-overflow=disabled_in_pool"
+      },
+      {
+        "id": "founder-finops",
+        "kicker": "03 · FINOPS · 注册表今天可用 + 优先级 #1 (AI SUBSCRIPTION MANAGER)",
+        "title": "追踪 AI 订阅、额度与真实利用率",
+        "status_badge": "已在创始人工作空间运行 · 优先级 #1 公开抽取",
+        "body": "缺乏遥测的多订阅很容易悄悄浪费预算。创始人系统中每 15 分钟运行的 SQLite WAL 收集器只扫描本地 CLI 日志的 token 计数（零聊天正文），并与已核验的 API 定价对比，严格区分实测数据、等效估算与不可用指标。",
+        "sample_bar": "合成 AI Subscription Manager 报告（优先级 #1）",
+        "sample": "AI Subscription Summary (30-day window · synthetic data)\n------------------------------------------------------------------\nProvider       Plan/mo   Measured Tokens   Est. API Equiv*  Signal\n------------------------------------------------------------------\nPlan A (CLI)   $20 USD   14.2M (measured)  ~$46 USD (est.)  RENEW\nPlan B (IDE)   $20 USD    1.1M (measured)   ~$5 USD (est.)  DOWNGRADE\nLocal Ollama    $0 USD   28.6M (measured)  ~$31 avoided*    KEEP\nLive Quota X   n/a       unavailable       —                VERIFY\n* API equivalent is a benchmark estimate, not guaranteed cash savings."
+      },
+      {
+        "id": "founder-wiki",
+        "kicker": "04 · 知识库 · 今天已在公开版 AIWA 可用",
+        "title": "所有助手安全共享的第二大脑维基",
+        "status_badge": "今天可用 (second-brain-wiki)",
+        "body": "笔记、对话沉淀与常青页面存放在三层 Git 仓库中（`raw/` 原始来源 → `atoms/` 原子观点 → `wiki/` 综合页面）。确定性脚本自动生成反向链接、检查密钥，并按隐私级别切片提供给外部模型。",
+        "sample_bar": "合成维基切片命令（今天可用）",
+        "sample": "$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal\n-> Exported 42 public/personal pages; skipped confidential & secret entries (fail-closed)."
+      },
+      {
+        "id": "founder-chief-of-staff",
+        "kicker": "05 · 日常运营 · 即将推出 (PERSONAL AI CHIEF OF STAFF)",
+        "title": "晨间简报、承诺雷达与会前准备",
+        "status_badge": "已在创始人工作空间运行 · 即将推出",
+        "body": "每天开工前，本地定时任务将项目任务、日程与收件箱快照合成一屏简报：今日 3 项聚焦、超 48 小时未回复对话、个人承诺与一页纸会前简报。所有对外回复严格草稿优先，绝不自动发出。",
+        "sample_bar": "合成晨间简报（草稿优先，离线可复现）",
+        "sample": "08:30 Morning Brief (Synthetic Demo)\n- Today's Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync\n- Commitments Radar: 1 thread awaiting your reply (>48h), 2 waiting on others\n- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)"
+      },
+      {
+        "id": "founder-mobile-voice",
+        "kicker": "06 · 移动与语音 · 今天部分可用 + 即将推出 (VOICE TO ACTION)",
+        "title": "手机随手收集，语音散步沉淀为可追踪任务",
+        "status_badge": "部分可用 (status-card, voice-handoff, TG Worker) · 完整流水线即将推出",
+        "body": "移动端想法经文字或语音进入 `00 Inbox`。在创始人系统中，语音转写采用只增不改账本保存，按 A/B/C 分级并针对本地仓库只读核验事实，最终输出简洁执行摘要。",
+        "sample_bar": "合成 Voice-to-Action 流程",
+        "sample": "[Voice Capture] -> append-only transcript ledger (0600, secret-scrubbed)\n  -> Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner\n  -> Write to TASKS.md + HANDOFF.md -> Follow-up digest with PR link & open fork"
+      },
+      {
+        "id": "founder-autonomous-po",
+        "kicker": "07 · 产品连续性 · 远景规划",
+        "title": "自带持久项目记忆的自治 Product Owner",
+        "status_badge": "已在创始人工作空间运行 · 远景规划",
+        "body": "每个长期项目都维护一份 PO 宪章，定义目标、质量红线、指标与 A/B/C 自治边界。定期巡检追踪竞品、更新假设与待办，并向负责人提交 2–3 选项的简洁决策分叉，记忆归属项目而非某个模型。",
+        "sample_bar": "合成 PO 宪章节选",
+        "sample": "project: example-product\nautonomy:\n  level_a: [code, tests, docs, feature_branch_pr, self_merge_on_green_ci]\n  level_b: [pricing_changes, external_integrations, security_rules]\n  level_c: [domain_purchases, billing, oauth_consent, prod_secrets]"
+      },
+      {
+        "id": "founder-software-factory",
+        "kicker": "08 · 软件工厂 · 部分可用 + 编排器远景规划",
+        "title": "个人 AI 软件工厂：分支 -> 测试 -> 审查 -> 预览 -> 上线",
+        "status_badge": "部分可用 (sync-and-factory, github-mcp-proxy) · 编排器远景规划",
+        "body": "本网站和公开 CLI 本身都通过同一工厂闭环构建：项目宪法（`aiwa-build`）、隔离 Git worktree、自动单测与密钥扫描、受限 GitHub 写入以及字节级 SHA-256 预览门禁。",
+        "sample_bar": "软件工厂不变量闭环",
+        "sample": "Constitution -> Feature Branch Worktree -> Local Tests + Secret Scan\n  -> Independent Critic Review -> PR + Green CI -> Preview SHA-256 Gate -> Production"
+      },
+      {
+        "id": "founder-mission-control",
+        "kicker": "09 · 可观测性 · 远景规划",
+        "title": "Mission Control：单屏掌握模块、额度与运行状态",
+        "status_badge": "已在创始人工作空间运行 · 轻量本地面板远景规划",
+        "body": "当项目、模型和订阅增多后，简洁的网页面板可让人一眼扫清健康度、额度、任务与待决分叉。公开版设计为纯 `127.0.0.1` 本地运行，无需云主机，按启用模块自动扩展。",
+        "sample_bar": "模块化 localhost 面板设计（规划中的公开版）",
+        "sample": "http://127.0.0.1:7682 (localhost-only, Python stdlib HTTP + vanilla JS)\nEnabled cards auto-discovered: [Core Projects] [Subscriptions & TCO] [Local LLM Pool]"
+      },
+      {
+        "id": "founder-security",
+        "kicker": "10 · 安全与卫生 · 即将推出（额外抽取候选）",
+        "title": "加密保险箱、密钥卫生审计器与脱敏搜索镜像",
+        "status_badge": "已在创始人工作空间运行 · 即将推出",
+        "body": "多 Agent 协作需要严格的密钥纪律：`age` 加密保险箱把凭据与 Git 隔离并提供无密钥元索引，只读审计器检查宽松 `.env` 权限与 Git 泄漏，搜索镜像在建索引前剔除敏感片段。",
+        "sample_bar": "合成 secrets-audit 输出（绝不打印任何密钥值）",
+        "sample": "# 规划中 CLI 预览（Vault & Secrets Guard — 即将推出，已在创始人工作空间运行）：\n$ aiwa secrets-audit --read-only\nChecked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -> 0600)"
+      },
+      {
+        "id": "founder-horizon",
+        "kicker": "11 · 研究方向 · 尚未构建",
+        "title": "Dynamic Workflow Engine 与组合级动态编排",
+        "status_badge": "概念 / 研究中（尚未上线）",
+        "body": "更长远的方向：根据任务复杂度、模型专长、本地硬件、隐私边界、剩余额度、额度重置窗口和项目优先级进行动态拆解与中途重规划。在出现已验证实现前，明确标注为研究方向。",
+        "sample_bar": "研究方向 — 尚未发布",
+        "sample": "Status: Concept / RFC phase · Track & shape this direction in GitHub Discussions."
+      }
+    ],
+    "matrix_h": "公开版 AIWA 与创始人工作空间能力对照表",
+    "matrix_headers": [
+      "能力模块",
+      "公开版 AIWA 状态",
+      "创始人工作空间",
+      "核心差异"
+    ],
+    "matrix_rows": [
+      [
+        "Core Markdown + Git 交接",
+        "今天可用 (GA)",
+        "每日运行",
+        "完全一致的核心协议与 CLI 命令"
+      ],
+      [
+        "动态与本地 LLM 路由器",
+        "今天可用 (GA)",
+        "每日运行",
+        "公开版含声明式规划器；创始人系统另含实时本地网关"
+      ],
+      [
+        "FinOps 与 AI 订阅管理器",
+        "注册表今天可用 · Manager #1 下一批",
+        "每日运行（15 分钟定时）",
+        "日志扫描、SQLite 遥测与 ROI 引擎将率先抽取"
+      ],
+      [
+        "第二大脑维基",
+        "今天可用 (GA)",
+        "每日运行",
+        "一致的三层 raw/atoms/wiki 与隐私切片模型"
+      ],
+      [
+        "Personal AI Chief of Staff",
+        "即将推出",
+        "每日/每周运行",
+        "公开版以标准 TASKS.md 与 JSON 适配器替代私有表"
+      ],
+      [
+        "Voice to Action",
+        "部分可用 (`voice-handoff`) · 完整版即将推出",
+        "运行中",
+        "完整 STT + 事实核查 + A/B/C 流水线正在打包"
+      ],
+      [
+        "Vault & Secrets Guard",
+        "即将推出（额外候选）",
+        "运行中",
+        "100% 通用标准库 + age，适合干净抽取"
+      ],
+      [
+        "多 Agent 编排器与自治 PO",
+        "远景规划",
+        "运行中",
+        "公开版以本地优先与通用配置起步"
+      ],
+      [
+        "Mission Control",
+        "远景规划",
+        "运行中",
+        "公开版定位轻量纯 localhost（无需云 VM）"
+      ],
+      [
+        "Dynamic Workflow Engine",
+        "概念 / 研究中",
+        "尚未构建",
+        "远期研究方向——明确不宣传为已可用"
+      ]
+    ]
+  }
+}

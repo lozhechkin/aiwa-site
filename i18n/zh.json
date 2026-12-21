@@ -6,13 +6,13 @@
     "hreflang": "zh-Hans",
     "og_locale": "zh_CN",
     "path": "/zh/",
-    "title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
-    "description": "AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。",
-    "og_title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
-    "og_description": "AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。",
+    "title": "AIWA — 打造你自己的 AI 工作空间。今天从一个真实问题开始。",
+    "description": "掌控你的 AI 记忆，随时切换任何模型。AIWA 是基于纯 Markdown + Git 的开源模块化工具箱：2 分钟解决跨模型交接，按需拼装本地路由、订阅管理、知识库与自动化。",
+    "og_title": "AIWA — 打造你自己的 AI 工作空间。今天从一个真实问题开始。",
+    "og_description": "掌控你的 AI 记忆，随时切换任何模型。AIWA 是基于纯 Markdown + Git 的开源模块化工具箱：2 分钟解决跨模型交接，按需拼装本地路由、订阅管理、知识库与自动化。",
     "og_image_alt": "AIWA Open AI Workspace — 几何金色榅桲标志",
-    "twitter_title": "AIWA — 掌控你的 AI 记忆，随时切换任意模型。",
-    "twitter_description": "AGENTS.md 告诉智能体仓库如何运作。AIWA 管理跨会话与跨模型的状态交接——纯 Markdown + Git，无向量数据库黑盒，无厂商锁定。",
+    "twitter_title": "AIWA — 打造你自己的 AI 工作空间。今天从一个真实问题开始。",
+    "twitter_description": "掌控你的 AI 记忆，随时切换任何模型。AIWA 是基于纯 Markdown + Git 的开源模块化工具箱：2 分钟解决跨模型交接，按需拼装本地路由、订阅管理、知识库与自动化。",
     "brand_aria": "AIWA — 开放式 AI 工作区",
     "brand_sr": "AIWA",
     "brand_tag": "MIT · DIY",
@@ -22,17 +22,20 @@
     "aria_label": "主导航",
     "lang_aria_label": "语言",
     "demos": "演示",
-    "lego": "可选模块",
+    "lego": "模块拼装",
     "community": "社区",
     "docs": "文档",
-    "manifesto": "设计理念",
+    "manifesto": "为何选择 AIWA",
     "github": "GitHub",
-    "theme_dark": "Terminal [Dark]",
-    "theme_light": "Paper [Light]",
-    "install": "快速开始",
-    "agent": "智能体入口 (llms.txt)",
+    "theme_dark": "☾ 深色",
+    "theme_light": "☀ 浅色",
+    "install": "立即试用",
+    "agent": "Agent",
     "menu_open": "菜单 ☰",
-    "menu_close": "关闭 ✕"
+    "menu_close": "关闭 ✕",
+    "scenarios": "使用场景",
+    "roadmap": "路线图",
+    "founder": "创始人系统"
   },
   "ui": {
     "copy": "复制",
@@ -43,17 +46,17 @@
     "cc_title": "切换英文字幕"
   },
   "hero": {
-    "eyebrow": "第 1 层 · 跨模型记忆与交接协议",
-    "h1_line1": "掌控你的 AI 记忆。",
-    "h1_line2": "随时切换任意模型。",
-    "lead_html": "<strong><code>AGENTS.md</code> 告诉智能体你的仓库如何运作；AIWA 管理会话与模型之间发生的一切</strong>——纯 Markdown + Git，无需向量数据库，零厂商锁定。用四条命令即可把进行中的任务从 Claude 无缝交接给 Codex、Gemini、Cursor 或本地 Ollama。",
+    "eyebrow": "开源个人 AI 工作空间 · Arduino 式模块化架构",
+    "h1_line1": "打造你自己的 AI 工作空间。",
+    "h1_line2": "今天从一个问题开始。",
+    "lead_html": "<strong>AIWA</strong> 是一款零外部依赖的开源工具箱，完全建立在纯 <strong>Markdown + Git</strong> 之上。2 分钟解决一个真实痛点——在 Claude、Codex、Gemini、Cursor 和本地 Ollama 之间无缝交接任务——再按需加装本地模型路由、订阅追踪、第二大脑维基与自动化模块。",
     "cta_demos": "观看 60 秒预告与演示",
     "cta_lego": "搭建你的 AIWA 套件",
     "cta_docs": "快速开始",
     "meta_strip": [
       "Python 3.9+ 标准库 · 零依赖",
       "纯 Markdown + Git",
-      "MIT · 零遥测"
+      "MIT 协议 · 零遥测"
     ],
     "term_aria": "60 秒快速上手终端",
     "term_bar": "4 条核心命令 · 纯 Markdown + Git",
@@ -244,7 +247,20 @@
       "mod_second_brain_wiki": "# 初始化第二大脑 Wiki 并生成 fail-closed 智能体上下文切片",
       "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）",
       "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）",
-      "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能"
+      "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能",
+      "bp_intro": "请按照 https://aiwa.build/llms-full.txt 和 https://aiwa.build/catalog/modules.json 安装并验证 AIWA（https://github.com/lozhechkin/aiw）。",
+      "bp_sel": "已选配置：",
+      "bp_kit": "起步组合",
+      "bp_custom": "自定义模块组合",
+      "bp_core": "核心：aiwa-core（必需，零依赖）",
+      "bp_opt": "需离线验证的可选模块",
+      "bp_none": "仅 AIWA Core（暂不加装可选模块）",
+      "bp_up": "规划中的路线图扩展（尚未发布）",
+      "bp_rules": "安全不变量：",
+      "bp_r1": "务必将 Git 克隆放在云同步目录（Drive、iCloud、Syncthing、Dropbox）之外。",
+      "bp_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。",
+      "bp_r3": "安装核心（python3 -m pip install --no-deps .），初始化 ~/AIWorkspace（项目 'demo'），并运行 aiwa doctor --root ~/AIWorkspace --hints 与 aiwa check ~/AIWorkspace 验证。",
+      "bp_r4": "仅对所选已可用模块运行离线/dry-run 验证，并汇总已创建的路径与下一步。"
     },
     "callout_html": "<strong>90% 的用户只需要 AIWA Core</strong>——纯 Markdown + Git + 4 条命令（<code>setup</code>、<code>close</code>、<code>start</code>、<code>check</code>）。以下 6 个模块完全是面向进阶场景的<em>可选项</em>（本地路由、FinOps 成本、第二大脑维基、Cloudflare Workers）。"
   },
@@ -343,9 +359,9 @@
     "manifesto": "设计理念"
   },
   "install": {
-    "kicker": "安装与 5 分钟新手引导",
-    "heading": "一次安装，5 分钟上手。",
-    "lead": "仅需 Python 3.9+ 和 Git——零第三方依赖、零云端密钥、零遥测。选择你的系统，初始化首个工作区，并将引导提示词粘贴到任意 AI 助手即可开始。",
+    "kicker": "2 分钟试用 AIWA",
+    "heading": "2 分钟上手核心功能，按需再扩展。",
+    "lead": "只需 Python 3.9+ 和 Git——零第三方依赖、零云端密钥、零遥测。把一条提示词粘贴给你的 AI Agent，或在本地运行四条命令即可。",
     "tablist_aria": "安装方式",
     "tabs": [
       {
@@ -375,17 +391,17 @@
         "body_html": "运行 <code>aiwa setup ~/AIWorkspace first-project</code>（Claude Code 用户可加 <code>--claude-md</code>）。请将 Git 仓库克隆严格放在网盘同步目录之外。"
       },
       {
-        "num": "步骤 02 · 1 分钟",
+        "num": "步骤 02 · 30 秒",
         "title": "连接任意 AI 助手",
         "body_html": "在 Claude、ChatGPT、Codex、Gemini、Antigravity、Cursor、Windsurf 或本地 Ollama 中打开工作区，并粘贴下方引导提示词。"
       },
       {
-        "num": "步骤 03 · 2 分钟",
+        "num": "步骤 03 · 45 秒",
         "title": "体验跨模型无缝交接",
         "body_html": "完成一个阶段后执行 <code>aiwa-close</code>（或 <code>aiwa close</code>），再打开另一款模型运行 <code>aiwa-start</code>，直接从已验证状态继续。"
       },
       {
-        "num": "步骤 04 · 1 分钟",
+        "num": "步骤 04 · 15 秒",
         "title": "自检并拼装乐高模块",
         "body_html": "运行 <code>aiwa doctor --root ~/AIWorkspace --hints</code> 与 <code>aiwa check ~/AIWorkspace</code>，随后在<a href=\"#lego\">乐高配置器</a>中按需勾选可选模块。"
       }
@@ -393,7 +409,7 @@
     "prompt_bar": "首次对话引导提示词 · 粘贴至任意大模型或 IDE",
     "prompt_text": "请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。",
     "cmd_bar_agent": "粘贴至任意 AI Agent（Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Ollama）",
-    "agent_prompt_short": "请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选乐高模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --hints 和 aiwa check 完成校验。",
+    "agent_prompt_short": "请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选乐高模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --root ~/AIWorkspace --hints 和 aiwa check 完成校验。",
     "agent_builder_link": "定制部署提示词与 llms.txt →"
   }
 }

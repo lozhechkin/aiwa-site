@@ -1,0 +1,616 @@
+{
+  "hero": {
+    "eyebrow": "Open-Source Personal AI Workspace · Arduino-Style Modularity",
+    "h1_line1": "Build your own AI workspace.",
+    "h1_line2": "Start with one problem today.",
+    "subhook": "Own your AI memory. Swap any model.",
+    "lead_html": "<strong>AIWA</strong> is a zero-dependency open-source toolkit built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.",
+    "cta_try": "Try AIWA",
+    "cta_explore": "Explore what you can build",
+    "meta_strip": [
+      "Python 3.9+ stdlib · Zero deps",
+      "Plain Markdown + Git",
+      "MIT · Zero telemetry"
+    ],
+    "walkthrough_title": "Interactive Demo · Real Cross-Model Handoff",
+    "walkthrough_play": "Play 4-step demo ▸",
+    "walkthrough_pause": "Pause ❚❚",
+    "walkthrough_note": "Honest note: AIWA does not copy hidden vendor chat logs. It hands off concise, diffable Markdown checkpoints (PROJECT.md, TASKS.md, HANDOFF.md).",
+    "walkthrough_steps": [
+      {
+        "num": "01",
+        "title": "Work in Claude",
+        "badge": "Model A · Hit quota cap",
+        "caption": "You draft an API spec in Claude. Halfway through, you hit a rate limit — or simply want Codex or local Ollama to implement the tests.",
+        "code": "# Active session in Claude (Model A)\n# Goal: Draft API spec & verify schema in 10 Projects/demo\n✓ Spec drafted in 10 Projects/demo/TASKS.md\n! Claude session quota reached — time to hand off cleanly.",
+        "copyable": false
+      },
+      {
+        "num": "02",
+        "title": "Save via aiwa close",
+        "badge": "Verified checkpoint",
+        "caption": "One real CLI command validates your workspace, updates TASKS.md, archives any prior handoff, and writes a fresh HANDOFF.md.",
+        "code": "# (If starting a new workspace, run once: aiwa setup ~/AIWorkspace demo)\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"",
+        "copyable": true
+      },
+      {
+        "num": "03",
+        "title": "Inspect HANDOFF.md",
+        "badge": "Plain text · git diff",
+        "caption": "No black-box vector DB. Every decision, evidence path, and next action is plain Markdown you can read, diff, and version in Git.",
+        "code": "# HANDOFF — demo\n- Date: 2026-12-21\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md\n- Next action: Implement unit tests in Codex or local Ollama",
+        "copyable": false
+      },
+      {
+        "num": "04",
+        "title": "Resume in Model B",
+        "badge": "Codex / Gemini / Ollama",
+        "caption": "Open any other assistant and run aiwa start + aiwa check. Model B picks up the exact verified state in seconds.",
+        "code": "aiwa start ~/AIWorkspace demo\naiwa check ~/AIWorkspace\n# -> Workspace layout is valid (1 project(s)).\n# -> Ready for Codex, Gemini, Cursor, or $0 local Ollama.",
+        "copyable": true
+      }
+    ]
+  },
+  "scenarios_section": {
+    "kicker": "What do you want to do?",
+    "heading": "Pick one problem you have today.",
+    "lead": "Like Arduino, AIWA lets you build a complete personal AI operating system over time — without forcing you to install everything on day one. Click any scenario below for the exact path, modules, and honest availability status.",
+    "lbl_problem": "The problem",
+    "lbl_outcome": "Expected result",
+    "lbl_example": "Example / Preview",
+    "lbl_modules": "Required modules",
+    "lbl_prereqs": "Prerequisites",
+    "lbl_effort": "Difficulty & setup time",
+    "lbl_prompt": "Ready-to-use prompt / commands",
+    "lbl_upcoming": "Planned modules extending this scenario",
+    "lbl_open_builder": "Load in Stack Builder ↓",
+    "lbl_view_roadmap": "View on Roadmap ↓",
+    "status_labels": {
+      "available": "Available today",
+      "partial": "Available today (partial) · Extending next",
+      "coming_next": "Coming next",
+      "partial_horizon": "Available today (partial) · Extending on horizon"
+    },
+    "founder_badge": "Running in founder's workspace",
+    "items": [
+      {
+        "id": "switch-models",
+        "num": "01",
+        "title": "Switch AI models without losing context",
+        "short": "Portable Markdown handoffs across Claude, Codex, Gemini & Ollama",
+        "status": "available",
+        "difficulty": "Beginner",
+        "setup_time": "2 min",
+        "founder_running": true,
+        "problem": "You start deep work in Claude, hit a quota limit or want a second opinion from Codex, Gemini, or local Ollama — and waste 15 minutes copy-pasting chat history.",
+        "outcome": "A portable project folder (PROJECT.md, TASKS.md, HANDOFF.md) where `aiwa close` records verified progress and `aiwa start` resumes cleanly in any other model.",
+        "example": "$ aiwa close ~/AIWorkspace demo --result \"Auth flow verified\" --evidence \"10 Projects/demo/TASKS.md\" --next-action \"Add rate limit tests in Codex\"\n$ aiwa start ~/AIWorkspace demo\n-> Loaded verified result, evidence, and exact next action.",
+        "prereqs": "Python 3.9+ and Git on macOS, Linux, or Windows. Zero cloud accounts required.",
+        "prompt": "Install AIWA Core (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace with project 'demo', run aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace, and demonstrate a verified aiwa close -> aiwa start handoff."
+      },
+      {
+        "id": "subscription-value",
+        "num": "02",
+        "title": "Get more value from my AI subscriptions",
+        "short": "Verified TCO & pricing today · Log-based ROI manager coming next",
+        "status": "partial",
+        "difficulty": "Beginner",
+        "setup_time": "5 min",
+        "founder_running": true,
+        "problem": "You pay for 3–5 AI subscriptions and tools every month, have no idea which ones are actually paying for themselves, and routinely burn frontier limits on trivial drafts.",
+        "outcome": "Available today: source-cited pricing/TCO validation (`finops-registry`) + quota-aware routing (`llm-router`). Coming next (Priority #1): `AI Subscription Manager` scanning local CLI logs (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) with measured-vs-estimated ROI and renew/downgrade/cancel signals.",
+        "example": "# Available today (finops-registry):\n$ python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml\nActive items: 4 | Monthly: $48.52 USD | Annual: $582.24 USD\n# Coming next (AI Subscription Manager): local log scan + renewal alerts + measured vs estimated API equivalent.",
+        "prereqs": "Python 3.9+ stdlib. No billing credentials required.",
+        "prompt": "Install AIWA Core plus modules/finops-registry and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate the example TCO and pricing registries offline, then help me create my own tco-registry.yaml with source-cited URLs."
+      },
+      {
+        "id": "personal-kb",
+        "num": "03",
+        "title": "Build a personal knowledge base for all my AI assistants",
+        "short": "Git-backed Markdown wiki with backlinks & privacy-safe slices",
+        "status": "available",
+        "difficulty": "Beginner",
+        "setup_time": "5 min",
+        "founder_running": true,
+        "problem": "Your notes, research, and decisions are fragmented across Notion, Apple Notes, and closed chats — none of your AI assistants share one trustworthy, auditable memory.",
+        "outcome": "A three-layer Markdown wiki (`raw/` + `atoms/` + `wiki/`) with deterministic backlinks, broken-link/secret linting, and privacy-filtered context slices any LLM can read safely.",
+        "example": "$ python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki\n$ python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki\n$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal",
+        "prereqs": "Python 3.9+ and Git. Works natively with Obsidian or any Markdown editor.",
+        "prompt": "Install AIWA Core and modules/second-brain-wiki from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Initialize ~/aiwa-wiki, run build/check/slice offline, and show me how to ingest my first note into raw/ and atoms/."
+      },
+      {
+        "id": "local-private",
+        "num": "04",
+        "title": "Use local AI for private and routine work",
+        "short": "$0 Ollama / llama.cpp / vLLM routing with fail-closed secret gates",
+        "status": "available",
+        "difficulty": "Intermediate",
+        "setup_time": "5 min",
+        "founder_running": true,
+        "problem": "You want to run summaries, classification, and sensitive personal documents locally for $0 without sending secrets to cloud APIs or manually toggling endpoints.",
+        "outcome": "Available today: declarative YAML routing planner & policy engine (`modules/llm-router`) outputting deterministic JSON/CLI plans that prioritize `$0` local Ollama/vLLM nodes, skip paused laptops, enforce a 92% cloud quota fuse, and hard-block `secret`-tagged tasks. (A live OpenAI-compatible local gateway wrapper runs in the founder's workspace.)",
+        "example": "$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast\n1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local\n$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret\nProfile=aiwa-auto ok=False (secret_blocked across all backends)",
+        "prereqs": "Python 3.9+ stdlib. Optional local Ollama, llama.cpp, LM Studio, or vLLM server.",
+        "prompt": "Install AIWA Core and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate llm-pool.example.yaml, run offline routing plans for aiwa-fast and --sensitivity secret, then help me register my local Ollama models."
+      },
+      {
+        "id": "phone-projects",
+        "num": "05",
+        "title": "Manage my projects from my phone",
+        "short": "Phone status cards, Telegram inbox capture & safe iOS/Android sync",
+        "status": "available",
+        "difficulty": "Intermediate",
+        "setup_time": "10 min",
+        "founder_running": true,
+        "problem": "Ideas, follow-ups, and project checks happen away from your desk, but mobile sync easily corrupts `.git` repos or turns into lost chat notes.",
+        "outcome": "Phone-friendly Markdown status cards (`aiwa status-card`), safe multi-device sync recipes (Obsidian + Working Copy, Drive, Syncthing, iCloud), and optional Telegram text/voice capture straight into `00 Inbox`.",
+        "example": "$ aiwa status-card ~/AIWorkspace demo\n$ aiwa status-index ~/AIWorkspace --project demo\n# Plus optional Cloudflare Workers Free Telegram bot writing scrubbed notes to 00 Inbox/",
+        "prereqs": "Python 3.9+ (plus optional Cloudflare Workers Free + Telegram bot token for Telegram capture).",
+        "prompt": "Install AIWA Core and inspect modules/sync-and-factory/sync-recipes.md (plus modules/telegram-inbox-worker if I want Telegram capture) from https://github.com/lozhechkin/aiw. Generate my first mobile status-card and walk me through safe phone sync with Git clones kept outside synced folders."
+      },
+      {
+        "id": "agent-team-software",
+        "num": "06",
+        "title": "Build software with a team of AI agents",
+        "short": "Constitutions, scoped MCP proxy & preview gates today · Orchestrator on horizon",
+        "status": "partial_horizon",
+        "difficulty": "Advanced",
+        "setup_time": "10 min",
+        "founder_running": true,
+        "problem": "Letting multiple AI coding agents touch your repo leads to main-branch accidents, skipped tests, and unmaintainable prototype sprawl.",
+        "outcome": "Available today: Project Constitution (`aiwa-build`), scoped branch-only `github-mcp-proxy` (blocks pushes to `main` and deletions), and SHA-256 preview-before-production static deploy gates (`aiwa deploy-preview`). On the horizon: `Multi-Agent Orchestrator` and `Autonomous Product Owner`.",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.0.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE proxy: feature branches & PRs allowed, main pushes & deletes blocked.",
+        "prereqs": "Python 3.9+, Git, GitHub repo (plus Node.js 22+ and Cloudflare Workers Free for github-mcp-proxy).",
+        "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
+      },
+      {
+        "id": "voice-to-tasks",
+        "num": "07",
+        "title": "Turn voice conversations into actionable tasks",
+        "short": "Durable voice handoffs & Whisper inbox today · Full Voice-to-Action coming next",
+        "status": "partial",
+        "difficulty": "Intermediate",
+        "setup_time": "5 min",
+        "founder_running": true,
+        "problem": "Walking voice notes and spoken brainstorms turn into messy transcripts that never become verified tasks or decisions.",
+        "outcome": "Available today: idempotent `aiwa voice-handoff` / `aiwa voice-lookup` (records decisions by durable ID without committing raw audio) + optional Whisper capture via `telegram-inbox-worker`. Coming next: full `Voice to Action` pipeline with local STT, A/B/C triage, read-only fact-checking, and follow-up digests.",
+        "example": "$ aiwa voice-handoff ~/AIWorkspace demo --id VH-20261221-a1b2c3d4 --decision \"Ship v1 catalog\" --next-action \"Verify CI\" --json\n$ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json",
+        "prereqs": "Python 3.9+ stdlib (optional Whisper API/local STT for audio transcription).",
+        "prompt": "Install AIWA Core from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace, and rehearse an idempotent aiwa voice-handoff and aiwa voice-lookup workflow with a synthetic voice ID."
+      },
+      {
+        "id": "meetings-commitments",
+        "num": "08",
+        "title": "Stay on top of meetings, commitments and follow-ups",
+        "short": "Personal AI Chief of Staff (GTD, Commitments Radar, Meeting Briefs) — Coming next",
+        "status": "coming_next",
+        "difficulty": "Intermediate",
+        "setup_time": "Coming next",
+        "founder_running": true,
+        "problem": "Promises made in emails, unanswered threads, and meeting prep details get buried across calendars, inboxes, and project docs.",
+        "outcome": "Planned public module (`Personal AI Chief of Staff`): daily morning briefs, unanswered-message & promise tracking (`Commitments Radar`), pre-meeting 1-pagers, and draft-first reply suggestions via pluggable mail/calendar adapters — with an offline synthetic demo mode. Already running daily in the founder's workspace.",
+        "example": "# Preview of synthetic Morning Brief output (planned module, running in founder's workspace):\n[08:30 Morning Brief] Focus: 3 tasks | Waiting On Others: 2 threads (>48h)\n[Pre-Meeting Brief] 10:00 Design Sync -> 2 open decisions + 1 draft follow-up (draft-first, never auto-sent)",
+        "prereqs": "Not yet released publicly. You can start with AIWA Core (`TASKS.md` + `report`) today and follow/vote in GitHub Discussions.",
+        "prompt": "Today: install AIWA Core (https://github.com/lozhechkin/aiw) to track project tasks in TASKS.md and generate cross-project summaries with `aiwa report`. Follow Personal AI Chief of Staff extraction in docs/ROADMAP-MODULES.md."
+      }
+    ]
+  },
+  "builder_section": {
+    "kicker": "Modular Stack Builder (Arduino Model)",
+    "heading": "Start minimal. Snap on only what you need.",
+    "callout_html": "<strong>Two ways to configure AIWA:</strong> pick one of <strong>6 starter kits by scenario</strong>, or assemble <strong>individual components</strong>. Every module is optional — AIWA Core works standalone with zero dependencies.",
+    "mode_scenario": "By Scenario (6 Starter Kits)",
+    "mode_component": "By Component (Custom Lego)",
+    "preset_note_available": "Available today",
+    "preset_note_partial": "Partial today + Coming next",
+    "upcoming_prefix": "Upcoming roadmap extension:",
+    "agent_prompt_bar": "Generated 1-prompt install for your AI agent (tailored to your selection)",
+    "presets": [
+      {
+        "id": "portable-ai-memory",
+        "name": "Portable AI Memory",
+        "badge": "Available · 2 min",
+        "summary": "Core CLI only: plain Markdown + Git handoffs (`setup`, `close`, `start`, `check`) across any LLM."
+      },
+      {
+        "id": "local-private-ai",
+        "name": "Local & Private AI",
+        "badge": "Available · 5 min",
+        "summary": "Core + Dynamic & Local LLM Router for `$0` Ollama / llama.cpp / vLLM routing and fail-closed secret gates."
+      },
+      {
+        "id": "ai-subscription-optimizer",
+        "name": "AI Subscription Optimizer",
+        "badge": "Partial · #1 Next",
+        "summary": "Core + FinOps Registry + LLM Router today; expands with AI Subscription Manager (log scanning & ROI) next."
+      },
+      {
+        "id": "personal-knowledge-workspace",
+        "name": "Personal Knowledge Workspace",
+        "badge": "Available · 5 min",
+        "summary": "Core + Second Brain Wiki (`raw/` + `atoms/` + `wiki/`) with backlinks, linter, and privacy-safe agent slices."
+      },
+      {
+        "id": "personal-productivity-assistant",
+        "name": "Personal Productivity Assistant",
+        "badge": "Partial · Next",
+        "summary": "Core + Telegram Inbox Worker + voice handoffs today; expands with Chief of Staff & Voice to Action next."
+      },
+      {
+        "id": "ai-software-factory",
+        "name": "AI Software Factory",
+        "badge": "Partial · Horizon",
+        "summary": "Core + GitHub MCP Proxy + Sync & Software Factory (`aiwa-build` Constitution, branch-only PRs, preview gates)."
+      }
+    ]
+  },
+  "roadmap_section": {
+    "kicker": "Public Modular Roadmap · Single Source of Truth (catalog/modules.json)",
+    "heading": "What ships today, what comes next, and what is on the horizon.",
+    "lead": "Rendered directly from the machine-readable public module catalog synced with lozhechkin/aiw. No fabricated release dates — every module separately shows public availability, maturity, and whether a private counterpart is verified as running in the founder's workspace.",
+    "filter_all": "All (15)",
+    "filter_available": "Available today (7)",
+    "filter_next": "Coming next (4)",
+    "filter_horizon": "On the horizon (4)",
+    "filter_founder": "Running in founder's workspace",
+    "status_badges": {
+      "available": "Available today",
+      "planned_next": "Coming next",
+      "planned_horizon": "On the horizon",
+      "research": "Concept / Research"
+    },
+    "maturity_badges": {
+      "ga": "Maturity: GA",
+      "beta": "Maturity: Beta",
+      "design": "Maturity: Scoped",
+      "concept": "Maturity: Concept"
+    },
+    "founder_badge": "Running in the founder's workspace",
+    "lbl_problem": "Problem",
+    "lbl_outcome": "Outcome",
+    "lbl_deps": "Dependencies",
+    "lbl_runtime": "Runtime",
+    "lbl_verified": "Verified",
+    "lbl_founder_link": "See in Founder's OS →",
+    "lbl_code": "Code / Spec →",
+    "lbl_vote": "Vote / Discuss",
+    "lbl_issue": "Request / Issue",
+    "none_deps": "None (standalone)",
+    "community_box_title": "Vote on priorities & propose community modules",
+    "community_box_body": "Roadmap priority is open. Vote on upcoming extractions in GitHub Discussions, open a structured Feature Request, or check the 5-point Community Module Contract in catalog/modules.json.",
+    "community_cta_catalog": "Inspect catalog/modules.json →",
+    "community_cta_backlog": "Read Extraction Backlog →",
+    "module_copy": {
+      "aiwa-core": {
+        "name": "AIWA Core",
+        "summary": "Zero-dependency Python CLI and plain Markdown + Git protocol for portable project memory, tasks, and cross-model handoffs.",
+        "user_problem": "Project context, decisions, and next steps stay trapped inside one vendor's chat window and break whenever you hit a quota cap or switch models.",
+        "demonstrable_outcome": "Initialize a portable workspace in 2 minutes, save a verified HANDOFF.md with `aiwa close`, and resume in any other LLM with `aiwa start`.",
+        "founder_notes": "Core workspace layout, TASKS.md, HANDOFF.md, and session commands run daily across all active projects in the founder's workspace."
+      },
+      "llm-router": {
+        "name": "Dynamic & Local LLM Router",
+        "summary": "Declarative multi-provider router scoring $0 local Ollama/vLLM nodes alongside cloud APIs and CLI lanes with privacy gates and a 92% quota fuse.",
+        "user_problem": "Routine and private tasks burn expensive frontier quotas while capable local models sit idle or require manual switching.",
+        "demonstrable_outcome": "Validate an open YAML pool and inspect a deterministic routing plan that prioritizes $0 local models, skips paused laptops, and blocks secret-tagged work.",
+        "founder_notes": "Public module provides the declarative stdlib routing planner (`llm_router.py`). Founder's workspace also runs a live OpenAI-compatible local gateway across multiple local Apple Silicon nodes."
+      },
+      "finops-registry": {
+        "name": "FinOps & Pricing Registry",
+        "summary": "Source-cited AI pricing/limit YAML validator and monthly/annual TCO calculator with zero fabricated numbers.",
+        "user_problem": "AI subscriptions, domains, and cloud tools quietly pile up while model prices change faster than spreadsheets.",
+        "demonstrable_outcome": "Validate every price against a verified HTTPS quote and compute exact monthly and annualized TCO in Markdown or JSON.",
+        "founder_notes": "Public module covers verified pricing registries and TCO rollups. Live log-based utilization and ROI recommendations are being extracted next into AI Subscription Manager."
+      },
+      "second-brain-wiki": {
+        "name": "Second Brain Wiki",
+        "summary": "Three-layer Markdown knowledge base (`raw/` + `atoms/` + `wiki/`) with deterministic backlinks, linter, and privacy-filtered agent context slices.",
+        "user_problem": "Personal notes, research, and decisions scatter across chat apps and note tools so no AI assistant has clean, safe access to them.",
+        "demonstrable_outcome": "Initialize a Markdown wiki, auto-build deterministic backlinks and `index.md`, lint for broken links/secrets, and slice safe context for any LLM.",
+        "founder_notes": "Runs in the founder's workspace as a git-backed personal knowledge base with automated backlink indexing, lint gates, and privacy-bounded agent slices."
+      },
+      "telegram-inbox-worker": {
+        "name": "Telegram Inbox Worker",
+        "summary": "Cloudflare Worker capturing private Telegram text, optional Whisper voice notes, and forwarded tasks into `00 Inbox` with secret scrubbing.",
+        "user_problem": "Ideas and tasks arrive while you are on your phone and disappear in chat history instead of reaching your workspace.",
+        "demonstrable_outcome": "Send a text or voice message to your private Telegram bot and see a secret-scrubbed Markdown note land in `00 Inbox`.",
+        "founder_notes": "Public module deploys on Cloudflare Workers Free with Drive/GitHub writeback. Founder's workspace extends it with a live Telegram bridge and proactive heartbeat checks."
+      },
+      "github-mcp-proxy": {
+        "name": "GitHub MCP Proxy",
+        "summary": "OAuth 2.1 + PKCE Cloudflare Worker granting AI assistants strictly scoped feature-branch and PR writes while blocking main pushes, merges, and deletions.",
+        "user_problem": "Giving cloud or mobile AI clients full GitHub tokens risks accidental force-pushes to main or repository deletions.",
+        "demonstrable_outcome": "Run offline policy tests and deploy a scoped MCP proxy that enforces branch-only writes and PR creation.",
+        "founder_notes": "Deployed in production behind Cloudflare Workers to give remote AI clients guarded branch/PR access without exposing full PATs."
+      },
+      "sync-and-factory": {
+        "name": "Sync Recipes & Software Factory",
+        "summary": "Multi-device sync recipes (Drive, Syncthing, iCloud, Obsidian + Working Copy) and the portable `aiwa-build` Project Constitution skill.",
+        "user_problem": "Syncing Markdown across Mac and iPhone risks corrupting `.git` folders, while ad-hoc prompting produces unmaintainable prototypes.",
+        "demonstrable_outcome": "Set up safe multi-device sync outside Git clones and bundle/verify the portable `aiwa-build` skill with SHA-256 checksums.",
+        "founder_notes": "Used daily to sync documents across workstations and phones while building and deploying static sites and services via feature-branch PRs and preview gates."
+      },
+      "ai-subscription-manager": {
+        "name": "AI Subscription Manager",
+        "summary": "Priority #1 extension to FinOps Registry: local usage log scanning, SQLite time-series telemetry, renewal alerts, API-equivalent comparison, and tier recommendations.",
+        "user_problem": "Power users paying for 3-6 AI subscriptions have no clear view of actual utilization, renewal dates, or whether a plan is underused versus API or local models.",
+        "demonstrable_outcome": "Scan local CLI logs (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) into a local 0600 SQLite DB and generate a clear measured-vs-estimated ROI report with renew/downgrade/cancel signals.",
+        "founder_notes": "Audited as ready for extraction from the founder's private local telemetry and TCO collectors (running every 15 minutes). Public v1 separates measured logs, API-equivalent estimates, and unavailable live quotas."
+      },
+      "personal-chief-of-staff": {
+        "name": "Personal AI Chief of Staff",
+        "summary": "Portable Personal GTD buckets, Commitments Radar (unanswered messages & promises), and Meeting Briefs with draft-first adapters and synthetic offline demo mode.",
+        "user_problem": "Commitments, expected replies, and meeting preparation get buried across email, calendars, and project docs.",
+        "demonstrable_outcome": "Run a 1-screen morning brief and pre-meeting brief from normalized local JSON (or pluggable mail/calendar adapters) with draft-only reply suggestions.",
+        "founder_notes": "Private counterparts for daily GTD briefs, unanswered-message radar, weekly digests, and pre-meeting briefs run daily and weekly in the founder's workspace. Public release replaces internal task tables with standard `TASKS.md` and pluggable JSON adapters."
+      },
+      "voice-to-action": {
+        "name": "Voice to Action",
+        "summary": "Upgrade to `voice-handoff`: immutable transcript ledger, pluggable local speech-to-text, A/B/C decision triage, read-only fact-checking, and closed-loop follow-up digests.",
+        "user_problem": "Spoken ideas and long voice walks turn into unstructured summaries that hallucinate facts or never become tracked tasks.",
+        "demonstrable_outcome": "Transcribe a voice recording locally, extract tasks/decisions, verify referenced files read-only, and write clean updates to `TASKS.md` and `HANDOFF.md`.",
+        "founder_notes": "Builds on existing public `aiwa voice-handoff` / `voice-lookup` and extracts the portable intake, read-only fact-check, and follow-up digest pipeline from the founder's private Voice-to-PO workflow."
+      },
+      "vault-and-secrets-guard": {
+        "name": "Vault & Secrets Guard",
+        "summary": "Bonus extraction candidate: `age`-encrypted vault with a secret-free metadata index, host `.env` permission/duplicate hygiene auditor, and sanitized Markdown search staging.",
+        "user_problem": "Using multiple AI CLI agents increases the risk of accidentally leaking `.env` tokens, loose key permissions, or private notes into local search/MCP indexes.",
+        "demonstrable_outcome": "Audit host secret file permissions and Git leaks read-only, render `.env` outside Git from an `age` vault, and stage secret-free Markdown mirrors for local search.",
+        "founder_notes": "Audited as 100% generic stdlib + age encryption (encrypted vault, read-only host secrets auditor, and sanitized search staging) with zero dependency on personal infrastructure."
+      },
+      "multi-agent-orchestrator": {
+        "name": "Multi-Agent Orchestrator",
+        "summary": "Manage parallel local and remote AI coding agents across isolated Git worktrees, swappable CLI harnesses, task queues, and quota fuses.",
+        "user_problem": "Running several coding agents in parallel causes branch collisions, untracked background runs, and silent quota exhaustion.",
+        "demonstrable_outcome": "Launch isolated Git worktree workers across swappable CLIs (Codex, Claude, Gemini, OpenCode, local Ollama) with structured status tracking and PR verification.",
+        "founder_notes": "Private isolated-worktree workers and dispatch orchestration run across multiple agent harnesses in the founder's workspace. Public v1 will start local-first with generic host/harness configs."
+      },
+      "autonomous-product-owner": {
+        "name": "Autonomous Product Owner",
+        "summary": "Per-project durable Product Owner with its own Charter, metrics, backlog, periodic market scouting, and A/B/C owner decision forks that survive model swaps.",
+        "user_problem": "Solo builders juggling multiple projects lose product continuity, skip competitive research, and restart product thinking every session.",
+        "demonstrable_outcome": "Attach a portable `po-contract.yaml` and durable PO memory to a project so any swapped model can maintain hypotheses, backlog priorities, and structured decision forks.",
+        "founder_notes": "PO Charters and weekly round-robin market scouting run in the founder's workspace. Public release will package the portable contract and provider-neutral PO loop."
+      },
+      "mission-control": {
+        "name": "Mission Control (Local Panel)",
+        "summary": "Lightweight, localhost-first web dashboard showing enabled modules, projects, tasks, subscriptions, quotas, and agent runs — expanding only as you add modules.",
+        "user_problem": "Once you manage multiple projects, subscriptions, and local nodes, plain terminal tables become hard to scan at a glance.",
+        "demonstrable_outcome": "Launch a zero-cloud localhost web dashboard reading your workspace Markdown and local telemetry SQLite DB with zero personal infrastructure setup.",
+        "founder_notes": "Founder's workspace runs a full private web Mission Control panel and browser terminal cockpit. The public edition will be a clean, localhost-only modular panel with no cloud VM assumptions."
+      },
+      "dynamic-workflow-engine": {
+        "name": "Dynamic Workflow Engine",
+        "summary": "Research direction: dynamic task decomposition, execution, and replanning across models, local hardware, privacy bounds, remaining quotas, reset windows, and portfolio priorities.",
+        "user_problem": "Static pipelines waste scarce reasoning quotas and ignore real-time model availability, quota reset windows, and shifting project priorities.",
+        "demonstrable_outcome": "Concept / research direction — not yet shipped. Will eventually propose portfolio priorities and dynamically replan execution based on live telemetry and intermediate results.",
+        "founder_notes": "Research direction only. Not yet implemented in either the private or public workspace."
+      }
+    },
+    "community_cta_contributing": "Contributing Guide →"
+  },
+  "founder_teaser": {
+    "kicker": "See How Far You Can Take It",
+    "heading": "How I built my personal AI operating system with AIWA.",
+    "body": "AIWA is not a speculative slide deck — its architecture grew out of a real daily personal workspace spanning multiple AI providers, local Apple Silicon models, subscription telemetry, a Second Brain Wiki, mobile/voice capture, Mission Control, and an AI Software Factory. Read the sanitized, component-by-component walkthrough.",
+    "cta": "Explore the Founder's Workspace →"
+  },
+  "founder_page": {
+    "title": "How I Built My Personal AI Operating System With AIWA",
+    "description": "Sanitized architectural walkthrough of the founder's real personal AI operating system built on AIWA: multi-provider routing, local models, subscription telemetry, Second Brain Wiki, Chief of Staff, Voice-to-Action, Mission Control, and Software Factory.",
+    "brand_tag": "FOUNDER OS",
+    "eyebrow": "Real-World Reference · Sanitized Architecture & Synthetic Examples",
+    "h1": "How I built my personal AI operating system with AIWA",
+    "lead": "Start with one 2-minute problem — portable AI memory — and grow at your own pace. This page shows how far the same plain-Markdown + Git core has been extended in the founder's real daily workspace, with full honesty about what is already open-source today versus what is being extracted next.",
+    "disclaimer_html": "<strong>Transparency &amp; privacy boundary:</strong> Every architecture diagram and output below uses <strong>synthetic demonstration data</strong>. Zero private hostnames, personal domains, secrets, or closed project details are published here. Each section explicitly separates what is <strong>Available today in lozhechkin/aiw</strong> from private counterparts currently running in the founder's workspace.",
+    "arch_h": "How the layers connect (without forcing you to install everything)",
+    "arch_layers": [
+      {
+        "num": "LAYER 01 · CORE (AVAILABLE TODAY)",
+        "title": "Markdown + Git Canonical Memory",
+        "items": [
+          "AGENTS.md + PROJECT.md + TASKS.md + HANDOFF.md",
+          "Strict isolation: Git clones live outside cloud-synced folders",
+          "Portable SKILL.md bundles verified by SHA-256"
+        ]
+      },
+      {
+        "num": "LAYER 02 · INTELLIGENCE & COST (AVAILABLE + #1 NEXT)",
+        "title": "Multi-Provider Routing, Local Models & Subscription Telemetry",
+        "items": [
+          "Frontier cloud CLIs & APIs + $0 local Ollama nodes on LAN",
+          "15-minute SQLite WAL usage/quota telemetry & TCO/ROI engine",
+          "Fail-closed privacy gates (`secret` never leaves local machine)"
+        ]
+      },
+      {
+        "num": "LAYER 03 · KNOWLEDGE & DAILY OPS (AVAILABLE + NEXT)",
+        "title": "Second Brain Wiki, Chief of Staff & Voice-to-Action",
+        "items": [
+          "Three-layer Markdown Wiki (`raw/` + `atoms/` + `wiki/`) with safe slices",
+          "Daily GTD morning brief, Commitments Radar & pre-meeting 1-pagers",
+          "Mobile/voice intake -> fact-check -> tracked tasks (draft-first comms)"
+        ]
+      },
+      {
+        "num": "LAYER 04 · AUTONOMY & CONTROL (PARTIAL + HORIZON)",
+        "title": "Software Factory, Autonomous POs & Mission Control",
+        "items": [
+          "Feature-branch PRs, independent review, preview-before-production gates",
+          "Per-project Product Owner Charters & isolated worktree workers",
+          "Lightweight web Mission Control & mobile cockpit over local APIs"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "founder-core",
+        "kicker": "01 · FOUNDATION · AVAILABLE TODAY IN PUBLIC AIWA",
+        "title": "Multi-provider project portfolio on plain Markdown + Git",
+        "status_badge": "Available today (AIWA Core)",
+        "body": "Every project — code, books, research, websites — has the exact same four-file contract (`PROJECT.md`, `TASKS.md`, `HANDOFF.md`, `AGENTS.md`). Switching from Claude to Codex, Gemini, Cursor, or local Ollama takes one command (`aiwa start`) because the model is never the database.",
+        "sample_bar": "Synthetic HANDOFF.md checkpoint (works identically in public AIWA Core)",
+        "sample": "# HANDOFF — example-project\n- Date: 2026-12-21\n- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)\n- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py\n- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures\n- Next action: Open second model and implement Subscription Manager pricing.py"
+      },
+      {
+        "id": "founder-local-llm",
+        "kicker": "02 · LOCAL COMPUTE · AVAILABLE TODAY (PLANNER) + LOCAL GATEWAY IN FOUNDER'S OS",
+        "title": "Local models for $0 routine & private work",
+        "status_badge": "Available today (llm-router) · Extended in founder's workspace",
+        "body": "Two local Apple Silicon machines serve Qwen3 and embedding models over encrypted tunnels for $0 marginal cost. When a laptop goes on pause or battery, the router automatically skips it and fails over cleanly — while `secret`-tagged tasks fail closed across every backend. Public `modules/llm-router` ships the complete declarative YAML planner; the live local gateway wrapper is an optional next step.",
+        "sample_bar": "Synthetic routing plan (verbatim format from public modules/llm-router)",
+        "sample": "$ python3 modules/llm-router/llm_router.py plan \\\n  --pool modules/llm-router/llm-pool.example.yaml \\\n  --quotas-json modules/llm-router/quotas.example.json \\\n  --profile aiwa-fast\nProfile=aiwa-fast ok=True candidates=2\n  1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local\n  2. sub-api-primary (prepaid_coding/frontier-coding-api) score=0.8521 lane=http_prepaid_api\nRejected: local-large=node_paused, sub-cli-frontier=no_oauth_proxy, payg-vision-overflow=disabled_in_pool"
+      },
+      {
+        "id": "founder-finops",
+        "kicker": "03 · FINOPS · AVAILABLE (REGISTRY) + COMING NEXT #1 (AI SUBSCRIPTION MANAGER)",
+        "title": "Tracking AI subscriptions, quotas & real utilization",
+        "status_badge": "Running in founder's workspace · Priority #1 public extraction",
+        "body": "Paying for several AI subscriptions without telemetry leads to silent waste. In the founder's workspace, a 15-minute SQLite WAL collector scans local CLI session logs (token counts only, zero prompt text) and compares subscription spend against verified API rates — strictly separating measured facts, API-equivalent estimates, and unavailable live metrics.",
+        "sample_bar": "Synthetic AI Subscription Manager report (Priority #1 extraction)",
+        "sample": "AI Subscription Summary (30-day window · synthetic data)\n------------------------------------------------------------------\nProvider       Plan/mo   Measured Tokens   Est. API Equiv*  Signal\n------------------------------------------------------------------\nPlan A (CLI)   $20 USD   14.2M (measured)  ~$46 USD (est.)  RENEW\nPlan B (IDE)   $20 USD    1.1M (measured)   ~$5 USD (est.)  DOWNGRADE\nLocal Ollama    $0 USD   28.6M (measured)  ~$31 avoided*    KEEP\nLive Quota X   n/a       unavailable       —                VERIFY\n* API equivalent is a benchmark estimate, not guaranteed cash savings."
+      },
+      {
+        "id": "founder-wiki",
+        "kicker": "04 · KNOWLEDGE · AVAILABLE TODAY IN PUBLIC AIWA",
+        "title": "Second Brain Wiki shared safely across every assistant",
+        "status_badge": "Available today (second-brain-wiki)",
+        "body": "Notes, imported conversation insights, and evergreen pages live in a three-layer Git repository (`raw/` immutable sources → `atoms/` single ideas → `wiki/` synthesized pages). Deterministic scripts rebuild backlinks and `index.md`, lint for secrets, and generate privacy-bounded context slices so external assistants only ever see authorized knowledge.",
+        "sample_bar": "Synthetic wiki slice command (available today)",
+        "sample": "$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal\n-> Exported 42 public/personal pages; skipped confidential & secret entries (fail-closed)."
+      },
+      {
+        "id": "founder-chief-of-staff",
+        "kicker": "05 · DAILY OPS · COMING NEXT (PERSONAL AI CHIEF OF STAFF)",
+        "title": "Morning briefs, Commitments Radar & pre-meeting prep",
+        "status_badge": "Running in founder's workspace · Coming next",
+        "body": "Every morning before the workday starts, scheduled local jobs combine project tasks, calendar events, and normalized inbox snapshots into a 1-screen brief: top 3 focus tasks, threads waiting on someone else (>48h), promises made by the owner, and pre-meeting 1-pagers. All external replies stay strictly draft-first — nothing is ever sent automatically.",
+        "sample_bar": "Synthetic Morning Brief (draft-first, offline-reproducible)",
+        "sample": "08:30 Morning Brief (Synthetic Demo)\n- Today's Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync\n- Commitments Radar: 1 thread awaiting your reply (>48h), 2 waiting on others\n- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)"
+      },
+      {
+        "id": "founder-mobile-voice",
+        "kicker": "06 · MOBILE & VOICE · PARTIAL TODAY + COMING NEXT (VOICE TO ACTION)",
+        "title": "Capturing ideas from a phone & turning voice walks into tracked work",
+        "status_badge": "Partial today (status-card, voice-handoff, TG worker) · Full pipeline next",
+        "body": "From a phone, ideas arrive via quick text/voice capture (`telegram-inbox-worker` today) or spoken sessions. In the founder's workspace, raw voice transcripts are stored append-only, split into Autonomy A/B/C items, fact-checked read-only against local repos before task creation, and returned as a concise follow-up digest.",
+        "sample_bar": "Synthetic Voice-to-Action flow",
+        "sample": "[Voice Capture] -> append-only transcript ledger (0600, secret-scrubbed)\n  -> Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner\n  -> Write to TASKS.md + HANDOFF.md -> Follow-up digest with PR link & open fork"
+      },
+      {
+        "id": "founder-autonomous-po",
+        "kicker": "07 · PRODUCT CONTINUITY · ON THE HORIZON",
+        "title": "Autonomous Product Owners with durable project memory",
+        "status_badge": "Running in founder's workspace · On the horizon",
+        "body": "Each long-lived project carries a Product Owner Charter defining goals, quality bar, metrics, and A/B/C autonomy limits. Periodic scouting runs research competitors, record testable hypotheses, maintain the backlog, and present short 2–3 option forks to the owner — while keeping all PO memory in the project repo so any LLM can play the PO role.",
+        "sample_bar": "Synthetic PO Charter excerpt",
+        "sample": "project: example-product\nautonomy:\n  level_a: [code, tests, docs, feature_branch_pr, self_merge_on_green_ci]\n  level_b: [pricing_changes, external_integrations, security_rules]\n  level_c: [domain_purchases, billing, oauth_consent, prod_secrets]"
+      },
+      {
+        "id": "founder-software-factory",
+        "kicker": "08 · SOFTWARE FACTORY · PARTIAL TODAY + ORCHESTRATOR ON HORIZON",
+        "title": "Personal AI Software Factory: branch -> test -> review -> preview -> ship",
+        "status_badge": "Partial today (sync-and-factory, github-mcp-proxy) · Orchestrator on horizon",
+        "body": "This very website and the public CLI are built through the same factory loop: Project Constitution (`aiwa-build`), isolated Git worktrees, mandatory unit tests + secret scanning, scoped GitHub access blocking direct pushes to `main`, and byte-verified preview-before-production deploy gates.",
+        "sample_bar": "Factory invariant loop",
+        "sample": "Constitution -> Feature Branch Worktree -> Local Tests + Secret Scan\n  -> Independent Critic Review -> PR + Green CI -> Preview SHA-256 Gate -> Production"
+      },
+      {
+        "id": "founder-mission-control",
+        "kicker": "09 · OBSERVABILITY · ON THE HORIZON",
+        "title": "Mission Control: single-pane visibility over modules, quotas & runs",
+        "status_badge": "Running in founder's workspace · Local lightweight panel on horizon",
+        "body": "When your workspace grows past a handful of projects and models, a clean web dashboard makes health, quotas, tasks, and pending owner decisions scannable in seconds. The public Mission Control module is designed to run locally on `127.0.0.1` with zero cloud VM requirements and expand automatically as you snap on modules.",
+        "sample_bar": "Modular localhost dashboard design (planned public edition)",
+        "sample": "http://127.0.0.1:7682 (localhost-only, Python stdlib HTTP + vanilla JS)\nEnabled cards auto-discovered: [Core Projects] [Subscriptions & TCO] [Local LLM Pool]"
+      },
+      {
+        "id": "founder-security",
+        "kicker": "10 · SECURITY & HYGIENE · COMING NEXT (BONUS EXTRACTION)",
+        "title": "Encrypted Vault, Secrets Hygiene Auditor & Sanitized Search",
+        "status_badge": "Running in founder's workspace · Coming next",
+        "body": "Running many AI agents demands strict secret hygiene: an `age`-encrypted vault separates credentials from Git while exposing a secret-free metadata index for rotation checks, a read-only host auditor flags loose `.env` permissions or Git-tracked keys, and a staging mirror strips sensitive blocks before local search indexing.",
+        "sample_bar": "Synthetic secrets-audit output (zero secret values printed)",
+        "sample": "# Planned CLI preview (Vault & Secrets Guard — Coming next, running in founder's workspace):\n$ aiwa secrets-audit --read-only\nChecked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -> 0600)"
+      },
+      {
+        "id": "founder-horizon",
+        "kicker": "11 · RESEARCH DIRECTION · NOT YET BUILT",
+        "title": "Dynamic Workflow Engine & Portfolio Orchestration",
+        "status_badge": "Concept / Research (not yet running)",
+        "body": "Looking further ahead: dynamic task decomposition and mid-flight replanning that automatically weighs task complexity, model specialization, local hardware availability, privacy bounds, remaining quotas, quota reset windows, and portfolio priorities. Marked strictly as a research direction until a verified implementation exists.",
+        "sample_bar": "Research direction — not yet shipped",
+        "sample": "Status: Concept / RFC phase · Track & shape this direction in GitHub Discussions."
+      }
+    ],
+    "matrix_h": "Public vs. Founder's Workspace Availability Matrix",
+    "matrix_headers": [
+      "Capability",
+      "Public AIWA Status",
+      "Founder's Workspace",
+      "Key Difference"
+    ],
+    "matrix_rows": [
+      [
+        "Core Markdown + Git Handoffs",
+        "Available today (GA)",
+        "Running daily",
+        "Same core protocol and CLI commands"
+      ],
+      [
+        "Dynamic & Local LLM Router",
+        "Available today (GA)",
+        "Running daily",
+        "Public ships declarative planner; founder also runs live local gateway"
+      ],
+      [
+        "FinOps & AI Subscription Manager",
+        "Registry today · Manager #1 next",
+        "Running daily (15m timer)",
+        "Log scanners, SQLite telemetry & ROI engine being extracted next"
+      ],
+      [
+        "Second Brain Wiki",
+        "Available today (GA)",
+        "Running daily",
+        "Same 3-layer raw/atoms/wiki + privacy-filtered slice model"
+      ],
+      [
+        "Personal AI Chief of Staff",
+        "Coming next",
+        "Running daily/weekly",
+        "Public version replaces private task tables with standard TASKS.md + JSON adapters"
+      ],
+      [
+        "Voice to Action",
+        "Partial today (`voice-handoff`) · Full next",
+        "Running",
+        "Full STT + fact-check + A/B/C triage pipeline being packaged next"
+      ],
+      [
+        "Vault & Secrets Guard",
+        "Coming next (bonus)",
+        "Running",
+        "100% generic stdlib + age; ready for clean extraction"
+      ],
+      [
+        "Multi-Agent Orchestrator & PO",
+        "On the horizon",
+        "Running",
+        "Public version starts local-first with generic harness configs"
+      ],
+      [
+        "Mission Control",
+        "On the horizon",
+        "Running",
+        "Public edition will be lightweight localhost-only (no cloud VM setup)"
+      ],
+      [
+        "Dynamic Workflow Engine",
+        "Concept / Research",
+        "Not yet built",
+        "Future research direction — explicitly not promised as available"
+      ]
+    ]
+  }
+}

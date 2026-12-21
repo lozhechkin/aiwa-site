@@ -1,4 +1,4 @@
-/* AIWA site interactions: theme toggle, 1-click copy, and DIY Lego Configurator */
+/* AIWA site interactions: theme toggle, 1-click copy, walkthrough, scenarios, 2-mode Builder, Roadmap filters */
 (function () {
   const root = document.documentElement;
   const saved = localStorage.getItem('aiwa-theme');
@@ -54,7 +54,7 @@
       const target = document.getElementById(btn.getAttribute('data-copy-target'));
       if (!target) return;
       try {
-        await navigator.clipboard.writeText(target.innerText.trim());
+        await navigator.clipboard.writeText((target.innerText || target.textContent || '').trim());
         const old = btn.textContent;
         btn.textContent = copiedLabel;
         setTimeout(() => { btn.textContent = old; }, 1600);
@@ -63,6 +63,106 @@
       }
     });
   });
+
+  // Hero 4-Step Interactive Handoff Walkthrough
+  const wtTabs = document.querySelectorAll('[data-wt-step]');
+  const wtPanes = document.querySelectorAll('[data-wt-pane]');
+  const wtPlayBtn = document.querySelector('[data-wt-play]');
+  if (wtTabs.length && wtPanes.length) {
+    let wtIndex = 0;
+    let wtTimer = null;
+
+    const showWtStep = (idx) => {
+      wtIndex = idx % wtTabs.length;
+      wtTabs.forEach((tab, i) => {
+        const active = i === wtIndex;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      wtPanes.forEach((pane, i) => {
+        const active = i === wtIndex;
+        pane.classList.toggle('is-active', active);
+        pane.hidden = !active;
+      });
+    };
+
+    const stopWtTimer = () => {
+      if (wtTimer) {
+        clearInterval(wtTimer);
+        wtTimer = null;
+      }
+      if (wtPlayBtn) {
+        wtPlayBtn.classList.remove('is-playing');
+        wtPlayBtn.textContent = wtPlayBtn.dataset.labelPlay || 'Play demo';
+      }
+    };
+
+    wtTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        stopWtTimer();
+        showWtStep(i);
+      });
+    });
+
+    if (wtPlayBtn) {
+      wtPlayBtn.addEventListener('click', () => {
+        if (wtTimer) {
+          stopWtTimer();
+          return;
+        }
+        wtPlayBtn.classList.add('is-playing');
+        wtPlayBtn.textContent = wtPlayBtn.dataset.labelPause || 'Pause';
+        showWtStep(wtIndex + 1);
+        wtTimer = setInterval(() => {
+          showWtStep(wtIndex + 1);
+        }, 3800);
+      });
+    }
+  }
+
+  // Central "What do you want to do?" Scenario Selector
+  const scenarioBtns = document.querySelectorAll('[data-scenario-btn]');
+  const scenarioPanes = document.querySelectorAll('[data-scenario-pane]');
+  if (scenarioBtns.length && scenarioPanes.length) {
+    scenarioBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-scenario-btn');
+        scenarioBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        scenarioPanes.forEach((pane) => {
+          const match = pane.getAttribute('data-scenario-pane') === key;
+          pane.classList.toggle('is-active', match);
+          pane.hidden = !match;
+        });
+      });
+    });
+  }
+
+  // Roadmap Interactive Horizon & Founder Filters
+  const roadmapFilters = document.querySelectorAll('[data-roadmap-filter]');
+  const roadmapCards = document.querySelectorAll('.roadmap-card');
+  if (roadmapFilters.length && roadmapCards.length) {
+    roadmapFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-roadmap-filter');
+        roadmapFilters.forEach((b) => b.classList.toggle('is-active', b === btn));
+        roadmapCards.forEach((card) => {
+          const horizon = card.getAttribute('data-horizon');
+          const founder = card.getAttribute('data-founder') === 'true';
+          let show = true;
+          if (mode === 'founder') {
+            show = founder;
+          } else if (mode && mode !== 'all') {
+            show = horizon === mode;
+          }
+          card.hidden = !show;
+        });
+      });
+    });
+  }
 
   // Install OS Method Tabs
   const installTabs = document.querySelectorAll('[data-install-tab]');
@@ -200,7 +300,6 @@
     ccSelects.forEach((sel) => {
       sel.addEventListener('change', () => applyCC(true, sel.value));
     });
-    // Also re-enforce CC state whenever the user switches demo tabs
     demoTabs.forEach((tab) => {
       tab.addEventListener('click', () => applyCC(ccEnabled));
     });
@@ -215,12 +314,12 @@
       ev.preventDefault();
       const kind = (document.getElementById('idea-kind') || {}).value || 'idea';
       const title = ((document.getElementById('idea-title') || {}).value || '').trim();
-      const body = ((document.getElementById('idea-body') || {}).value || '').trim();
+      const bodyText = ((document.getElementById('idea-body') || {}).value || '').trim();
       const base = 'https://github.com/lozhechkin/aiw';
       let url = base + '/discussions/new?category=ideas';
       const params = new URLSearchParams();
       if (title) params.set('title', title);
-      if (body) params.set('body', body);
+      if (bodyText) params.set('body', bodyText);
       if (kind === 'bug') {
         params.set('template', 'bug_report.yml');
         url = base + '/issues/new?' + params.toString();
@@ -270,7 +369,7 @@
         ta('p_rules', 'Mandatory safety rules:'),
         '1. ' + ta('p_r1', 'Keep Git clones strictly OUTSIDE any cloud-synced folder (Drive, iCloud, Syncthing, Dropbox).'),
         '2. ' + ta('p_r2', 'Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.'),
-        '3. ' + ta('p_r3', 'Install zero-dependency CLI (python3 -m pip install --no-deps .), initialize with aiwa setup, and verify with aiwa doctor --hints and aiwa check.'),
+        '3. ' + ta('p_r3', 'Install zero-dependency CLI (python3 -m pip install --no-deps .), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check <workspace>.'),
         '4. ' + ta('p_r4', 'Validate selected optional modules via dry-run/offline tests first, then report created paths and next steps.')
       ];
       agentOut.textContent = lines.join('\n');
@@ -281,9 +380,10 @@
     renderAgentPrompt();
   }
 
-  // Interactive DIY Lego Configurator
+  // Two-Mode Modular Stack Builder (By Scenario Starter Kits + By Component Custom Lego)
   const legoOutput = document.getElementById('lego-commands');
   const legoTree = document.getElementById('lego-tree');
+  const legoAgentPrompt = document.getElementById('lego-agent-prompt');
   const legoChecks = document.querySelectorAll('.lego-toggle');
   if (!legoOutput || !legoChecks.length) return;
 
@@ -296,6 +396,16 @@
       legoI18n = {};
     }
   }
+  let presetsMap = {};
+  const presetsEl = document.getElementById('aiwa-builder-presets');
+  if (presetsEl) {
+    try {
+      presetsMap = JSON.parse(presetsEl.textContent || '{}');
+    } catch (_) {
+      presetsMap = {};
+    }
+  }
+
   const t = (key, fallback) => (typeof legoI18n[key] === 'string' && legoI18n[key] ? legoI18n[key] : fallback);
 
   const MODULES = {
@@ -348,6 +458,8 @@
     }
   };
 
+  let activePresetId = 'portable-ai-memory';
+
   function renderLego() {
     const selected = Array.from(legoChecks)
       .filter((el) => el.checked)
@@ -356,8 +468,9 @@
     const lines = [
       t('clone_header', '# 1. Clone AIWA Core (MIT, pure Python 3.9+ stdlib, zero external deps)'),
       'git clone https://github.com/lozhechkin/aiw.git && cd aiw',
-      'python3 aiworkspace.py setup ~/AIWorkspace demo',
-      'python3 aiworkspace.py check ~/AIWorkspace'
+      'python3 -m pip install --no-deps .',
+      'aiwa setup ~/AIWorkspace demo',
+      'aiwa doctor --root ~/AIWorkspace --hints && aiwa check ~/AIWorkspace'
     ];
     const tree = [
       '~/AIWorkspace/',
@@ -377,8 +490,107 @@
 
     legoOutput.textContent = lines.join('\n');
     if (legoTree) legoTree.textContent = tree.join('\n');
+
+    if (legoAgentPrompt) {
+      const modsList = selected.length
+        ? selected.map((m) => 'modules/' + m).join(', ')
+        : t('bp_none', 'AIWA Core only (no optional modules yet)');
+      const presetObj = activePresetId && presetsMap[activePresetId] ? presetsMap[activePresetId] : null;
+      const presetLine = presetObj
+        ? ('- ' + t('bp_kit', 'Starter kit') + ': ' + presetObj.name)
+        : ('- ' + t('bp_kit', 'Starter kit') + ': ' + t('bp_custom', 'Custom modular stack'));
+      const upcomingLine = (presetObj && presetObj.upcoming && presetObj.upcoming.length)
+        ? ('- ' + t('bp_up', 'Planned roadmap extensions (not yet shipped)') + ': ' + presetObj.upcoming.join(', '))
+        : null;
+      const promptLines = [
+        t('bp_intro', 'Install and verify AIWA (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt and https://aiwa.build/catalog/modules.json.'),
+        '',
+        t('bp_sel', 'Selected configuration:'),
+        presetLine,
+        '- ' + t('bp_core', 'Core: aiwa-core (required, zero deps)'),
+        '- ' + t('bp_opt', 'Optional modules to validate offline') + ': ' + modsList
+      ];
+      if (upcomingLine) promptLines.push(upcomingLine);
+      promptLines.push(
+        '',
+        t('bp_rules', 'Safety invariants:'),
+        '1. ' + t('bp_r1', 'Keep Git clones strictly outside cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).'),
+        '2. ' + t('bp_r2', 'Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.'),
+        '3. ' + t('bp_r3', 'Install Core (python3 -m pip install --no-deps .), initialize ~/AIWorkspace with project "demo", and verify with aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace.'),
+        '4. ' + t('bp_r4', 'Validate only the selected available modules offline/dry-run and summarize created paths and next steps.')
+      );
+      legoAgentPrompt.textContent = promptLines.join('\n');
+    }
   }
 
-  legoChecks.forEach((el) => el.addEventListener('change', renderLego));
-  renderLego();
+  // Mode tabs: By Scenario (6 Starter Kits) vs By Component (Custom Lego)
+  const modeTabs = document.querySelectorAll('[data-builder-mode]');
+  const modePanels = document.querySelectorAll('[data-builder-panel]');
+  const presetBtns = document.querySelectorAll('[data-preset-id]');
+
+  const switchBuilderMode = (mode) => {
+    modeTabs.forEach((tab) => {
+      const active = tab.getAttribute('data-builder-mode') === mode;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    modePanels.forEach((panel) => {
+      const match = panel.getAttribute('data-builder-panel') === mode;
+      panel.hidden = !match;
+    });
+  };
+
+  const applyPreset = (presetId) => {
+    const preset = presetsMap[presetId];
+    if (!preset) return;
+    activePresetId = presetId;
+    presetBtns.forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-preset-id') === presetId);
+    });
+    const wanted = new Set(preset.modules || []);
+    legoChecks.forEach((cb) => {
+      cb.checked = wanted.has(cb.value);
+    });
+    renderLego();
+  };
+
+  modeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      switchBuilderMode(tab.getAttribute('data-builder-mode'));
+    });
+  });
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyPreset(btn.getAttribute('data-preset-id'));
+    });
+  });
+
+  legoChecks.forEach((el) => {
+    el.addEventListener('change', () => {
+      activePresetId = null;
+      presetBtns.forEach((b) => b.classList.remove('is-active'));
+      renderLego();
+    });
+  });
+
+  // Scenario -> Builder deep link ("Load in Stack Builder")
+  document.querySelectorAll('[data-load-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const presetId = btn.getAttribute('data-load-preset');
+      switchBuilderMode('scenario');
+      applyPreset(presetId);
+      const legoEl = document.getElementById('lego');
+      if (legoEl && legoEl.scrollIntoView) {
+        legoEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Initialize Builder cleanly with first starter kit ("Portable AI Memory")
+  if (presetsMap['portable-ai-memory']) {
+    applyPreset('portable-ai-memory');
+  } else {
+    renderLego();
+  }
 })();
