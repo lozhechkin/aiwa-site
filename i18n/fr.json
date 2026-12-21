@@ -10,7 +10,7 @@
     "description": "Maîtrisez votre mémoire IA et changez de modèle librement. AIWA est une boîte à outils open source modulaire sur Markdown + Git : résolvez un premier problème en 2 minutes et ajoutez des briques à votre rythme.",
     "og_title": "AIWA — Construisez votre propre AI Workspace. Commencez par un problème aujourd'hui.",
     "og_description": "Maîtrisez votre mémoire IA et changez de modèle librement. AIWA est une boîte à outils open source modulaire sur Markdown + Git : résolvez un premier problème en 2 minutes et ajoutez des briques à votre rythme.",
-    "og_image_alt": "AIWA Open AI Workspace — logo géométrique de coing doré",
+    "og_image_alt": "AIWA Open-Source AI Workspace — logo géométrique de coing doré",
     "twitter_title": "AIWA — Construisez votre propre AI Workspace. Commencez par un problème aujourd'hui.",
     "twitter_description": "Maîtrisez votre mémoire IA et changez de modèle librement. AIWA est une boîte à outils open source modulaire sur Markdown + Git : résolvez un premier problème en 2 minutes et ajoutez des briques à votre rythme.",
     "brand_aria": "AIWA — Espace de travail IA ouvert",
@@ -352,7 +352,7 @@
     }
   },
   "footer": {
-    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Coing</em>) — Artificial Intelligence Workspace Assistant · Licence MIT · Sans affiliation avec <code>aiwa.codes</code> ni Aiwa Electronics.",
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Coing</em>) — AI Workspace AIWA · Licence MIT · Sans affiliation avec <code>aiwa.codes</code> ni Aiwa Electronics.",
     "core_repo": "Dépôt principal",
     "site_source": "Sources du site",
     "docs": "Docs",

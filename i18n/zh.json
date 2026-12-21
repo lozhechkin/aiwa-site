@@ -10,7 +10,7 @@
     "description": "掌控你的 AI 记忆，随时切换任何模型。AIWA 是基于纯 Markdown + Git 的开源模块化工具箱：2 分钟解决跨模型交接，按需拼装本地路由、订阅管理、知识库与自动化。",
     "og_title": "AIWA — 打造你自己的 AI 工作空间。今天从一个真实问题开始。",
     "og_description": "掌控你的 AI 记忆，随时切换任何模型。AIWA 是基于纯 Markdown + Git 的开源模块化工具箱：2 分钟解决跨模型交接，按需拼装本地路由、订阅管理、知识库与自动化。",
-    "og_image_alt": "AIWA Open AI Workspace — 几何金色榅桲标志",
+    "og_image_alt": "AIWA Open-Source AI Workspace — 几何金色榅桲标志",
     "twitter_title": "AIWA — 打造你自己的 AI 工作空间。今天从一个真实问题开始。",
     "twitter_description": "掌控你的 AI 记忆，随时切换任何模型。AIWA 是基于纯 Markdown + Git 的开源模块化工具箱：2 分钟解决跨模型交接，按需拼装本地路由、订阅管理、知识库与自动化。",
     "brand_aria": "AIWA — 开放式 AI 工作区",
@@ -352,7 +352,7 @@
     }
   },
   "footer": {
-    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code>（<em>Cydonia / 榅桲</em>）— Artificial Intelligence Workspace Assistant · MIT 协议 · 与商业项目 <code>aiwa.codes</code> 及 Aiwa 电子品牌无关。",
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code>（<em>Cydonia / 榅桲</em>）— AI Workspace AIWA · MIT 协议 · 与商业项目 <code>aiwa.codes</code> 及 Aiwa 电子品牌无关。",
     "core_repo": "核心仓库",
     "site_source": "站点源码",
     "docs": "文档",

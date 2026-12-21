@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" fill="none" role="img" aria-label="AIWA — Open AI Workspace (Paper Light)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" fill="none" role="img" aria-label="AIWA — Open-Source AI Workspace (Paper Light)">
   <!-- Modular vector v6 golden quince -->
   <g transform="translate(10, 3) scale(0.95)">
     <path d="M57 22 C59 20 62 19 64 21 L65 33 L60 33 Z" fill="#4A453B" stroke="#181816" stroke-width="2.6" stroke-linejoin="round"/>
@@ -22,5 +22,5 @@
     <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="#181816"/>
     <polygon points="219,6 239,66 228,66 213.5,22.5" fill="#181816"/>
   </g>
-  <text x="152" y="109" fill="#181816" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" letter-spacing="2.8">AIWA · OPEN AI WORKSPACE</text>
+  <text x="152" y="109" fill="#181816" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.2" font-weight="600" letter-spacing="1.75">AIWA · OPEN SOURCE WORKSPACE</text>
 </svg>

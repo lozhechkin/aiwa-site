@@ -10,7 +10,7 @@
     "description": "Eigener KI-Speicher, frei austauschbare Modelle. AIWA ist ein Open-Source-Baukasten auf reinem Markdown + Git: starte in 2 Minuten mit Cross-Model-Handoffs und erweitere modular nach Bedarf.",
     "og_title": "AIWA — Baue deinen eigenen AI Workspace. Starte mit einem Problem heute.",
     "og_description": "Eigener KI-Speicher, frei austauschbare Modelle. AIWA ist ein Open-Source-Baukasten auf reinem Markdown + Git: starte in 2 Minuten mit Cross-Model-Handoffs und erweitere modular nach Bedarf.",
-    "og_image_alt": "AIWA Open AI Workspace — geometrisches goldenes Quitten-Logo",
+    "og_image_alt": "AIWA Open-Source AI Workspace — geometrisches goldenes Quitten-Logo",
     "twitter_title": "AIWA — Baue deinen eigenen AI Workspace. Starte mit einem Problem heute.",
     "twitter_description": "Eigener KI-Speicher, frei austauschbare Modelle. AIWA ist ein Open-Source-Baukasten auf reinem Markdown + Git: starte in 2 Minuten mit Cross-Model-Handoffs und erweitere modular nach Bedarf.",
     "brand_aria": "AIWA — Offener KI-Arbeitsbereich",
@@ -352,7 +352,7 @@
     }
   },
   "footer": {
-    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Quitte</em>) — Artificial Intelligence Workspace Assistant · MIT-Lizenz · Nicht verbunden mit <code>aiwa.codes</code> oder Aiwa Electronics.",
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Quitte</em>) — AI Workspace AIWA · MIT-Lizenz · Nicht verbunden mit <code>aiwa.codes</code> oder Aiwa Electronics.",
     "core_repo": "Core-Repo",
     "site_source": "Website-Quellcode",
     "docs": "Docs",
