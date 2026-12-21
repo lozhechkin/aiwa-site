@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
 </head>
 <body data-locale="de" data-copied-label="Kopiert" data-copy-fallback-label="Text markieren" data-cc-on="CC: AN" data-cc-off="CC: AUS">
   <header class="site-header">
@@ -105,22 +105,25 @@
         <h3>1. Wie unterscheidet sich AIWA von Agent-Frameworks wie LangChain oder CrewAI?</h3>
         <p>Frameworks bringen eine neue Runtime, ein SDK und eine Datenbank mit. AIWA ist ein anbieterunabhängiges Datei-und-Git-Protokoll, das <em>über alle</em> bestehenden Assistenten hinweg arbeitet — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter oder lokales Ollama / llama.cpp / vLLM — und neue Anbieter in 5 Zeilen YAML integriert.</p>
 
-        <h3>2. Wie unterscheidet sich AIWA von Lovable, Bolt oder Cursor?</h3>
+        <h3>2. Wie unterscheidet sich AIWA von AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti oder Letta?</h3>
+        <p><strong>AGENTS.md</strong> definiert statische Repo-Regeln — AIWA läuft <em>darauf</em> und verwaltet den laufenden Session-Status. <strong>Cline Memory Bank</strong> nutzt 5–6 Markdown-Dateien innerhalb einer IDE, während AIWA ein anbieterunabhängiges CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) über alle Modelle hinweg bietet. <strong>Basic Memory</strong> fokussiert auf MCP-Notizgraphen, <strong>Mem0 / Graphiti</strong> auf Vektor-/Graph-Datenbanken und <strong>Letta</strong> auf eine eigene Agent-Runtime — AIWA hält Checkpoints als reines, per <code>git diff</code> prüfbares Markdown ohne Datenbank-Lock-in.</p>
+
+        <h3>3. Wie unterscheidet sich AIWA von Lovable, Bolt oder Cursor?</h3>
         <p>Cursor ist eine IDE, Lovable erzeugt schnelle Prototypen. Keines verwaltet langlebigen projektübergreifenden Speicher über Texte, Forschung, Wissensdatenbanken und Code bei mehreren Anbietern hinweg. AIWA kombiniert sich direkt mit Cursor, Claude Code, Codex und jedem anderen Tool.</p>
 
-        <h3>3. Muss ich Softwareentwickler sein?</h3>
+        <h3>4. Muss ich Softwareentwickler sein?</h3>
         <p>Nein. Du kannst AIWA sogar mit einem einzigen Prompt über einen KI-Agenten einrichten (<a href="/de/agent/">Für Agenten</a>). Im Alltag steuerst du den Ablauf in natürlicher Sprache mit <code>aiwa-start</code> und <code>aiwa-close</code>.</p>
 
-        <h3>4. Wo ist der Haken? Wie wird AIWA monetarisiert?</h3>
+        <h3>5. Wo ist der Haken? Wie wird AIWA monetarisiert?</h3>
         <p>Es gibt keinen Haken und kein SaaS-Upsell. AIWA steht unter der MIT-Lizenz. Du zahlst nur für die KI-Anbieter, die du selbst wählst (oder 0 $ lokal).</p>
 
-        <h3>5. Muss ich Google Drive und GitHub verwenden?</h3>
+        <h3>6. Muss ich Google Drive und GitHub verwenden?</h3>
         <p>Nein. AIWA Core läuft komplett lokal und enthält Sync-Rezepte für Syncthing, iCloud Drive, Dropbox sowie Obsidian + Working Copy auf iOS.</p>
 
-        <h3>6. Warum reine Python-Standardbibliothek ohne externe Pakete?</h3>
+        <h3>7. Warum reine Python-Standardbibliothek ohne externe Pakete?</h3>
         <p>Eine persönliche Arbeitsschicht, die KI-Hypes überdauern soll, muss auch in fünf Jahren auf macOS, Linux, Windows und in CI ohne 140 transitive Abhängigkeiten laufen.</p>
 
-        <h3>7. Gehört AIWA zu aiwa.codes oder Aiwa-Elektronik?</h3>
+        <h3>8. Gehört AIWA zu aiwa.codes oder Aiwa-Elektronik?</h3>
         <p>Nein. AIWA ist ein rekursives Akronym für <em>AI Workspace AIWA</em> (in der GNU-Tradition) und nutzt die Quitte (russ. <em>айва / Cydonia</em>) als Zeichen. Es ist ein unabhängiges MIT-Open-Source-Projekt.</p>
       </div>
     </section>

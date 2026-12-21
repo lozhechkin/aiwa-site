@@ -838,11 +838,58 @@ video.cc-off::cue {
 }
 
 /* Central "What do you want to do?" Scenario Explorer */
+.scenario-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.scenario-group-ext {
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-strong);
+}
+.scenario-group-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+.scenario-group-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--quince);
+  color: #181816;
+}
+.scenario-group-badge.is-ext {
+  background: var(--surface-strong);
+  color: var(--ink-muted);
+  border-color: var(--border);
+}
+.scenario-group-sub {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+.scenario-group-ext .scenario-card {
+  background: var(--bg);
+}
+.scenario-group-ext .scenario-card.is-active {
+  background: var(--surface-strong);
+}
 .scenario-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
+}
+.compare-ritual-box {
+  margin-top: 18px;
+  margin-bottom: 0;
 }
 .scenario-card {
   display: flex;

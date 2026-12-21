@@ -115,8 +115,26 @@
           </div>
         </div>
 
-        <div class="scenario-grid" role="tablist" aria-label="{{scenarios_kicker}}">
-{{scenario_cards_html}}
+        <div class="scenario-groups" role="tablist" aria-label="{{scenarios_kicker}}">
+          <div class="scenario-group scenario-group-core">
+            <div class="scenario-group-head">
+              <span class="scenario-group-badge">{{scenarios_group_core_title}}</span>
+              <span class="scenario-group-sub">{{scenarios_group_core_sub}}</span>
+            </div>
+            <div class="scenario-grid">
+{{scenario_cards_core_html}}
+            </div>
+          </div>
+
+          <div class="scenario-group scenario-group-ext">
+            <div class="scenario-group-head">
+              <span class="scenario-group-badge is-ext">{{scenarios_group_ext_title}}</span>
+              <span class="scenario-group-sub">{{scenarios_group_ext_sub}}</span>
+            </div>
+            <div class="scenario-grid">
+{{scenario_cards_ext_html}}
+            </div>
+          </div>
         </div>
 
         <div id="scenario-detail" class="scenario-detail">
@@ -487,6 +505,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             </tbody>
           </table>
         </div>
+        <div class="layer-callout compare-ritual-box">{{compare_ritual_html}}</div>
       </div>
     </section>
 

@@ -297,8 +297,9 @@ def render_home_html(
             f'            </div>'
         )
 
-    # 8 User Scenarios ("What do you want to do?")
-    scenario_cards: list[str] = []
+    # 8 User Scenarios ("What do you want to do?") split into Core (01-04) & Optional Extensions (05-08)
+    scenario_cards_core: list[str] = []
+    scenario_cards_ext: list[str] = []
     scenario_panes: list[str] = []
     for idx, sc in enumerate(scenarios_sec["items"]):
         sc_id = sc["id"]
@@ -317,17 +318,21 @@ def render_home_html(
             else ""
         )
 
-        scenario_cards.append(
-            f'          <button class="{btn_cls}" type="button" role="tab" '
+        card_html = (
+            f'              <button class="{btn_cls}" type="button" role="tab" '
             f'aria-selected="{sel}" data-scenario-btn="{_esc(sc_id)}">\n'
-            f'            <div class="scenario-card-top">\n'
-            f'              <span class="card-num">{_esc(sc["num"])}</span>\n'
-            f'              <span class="{st_cls}">{_esc(st_label)}</span>\n'
-            f'            </div>\n'
-            f'            <div class="scenario-card-title">{_esc(sc["title"])}</div>\n'
-            f'            <div class="scenario-card-short">{_esc(sc["short"])}</div>\n'
-            f'          </button>'
+            f'                <div class="scenario-card-top">\n'
+            f'                  <span class="card-num">{_esc(sc["num"])}</span>\n'
+            f'                  <span class="{st_cls}">{_esc(st_label)}</span>\n'
+            f'                </div>\n'
+            f'                <div class="scenario-card-title">{_esc(sc["title"])}</div>\n'
+            f'                <div class="scenario-card-short">{_esc(sc["short"])}</div>\n'
+            f'              </button>'
         )
+        if idx < 4:
+            scenario_cards_core.append(card_html)
+        else:
+            scenario_cards_ext.append(card_html)
 
         cur_chips = "".join(
             f'<span class="mod-chip mod-chip-live">{_esc(_mod_name(mid))}</span>'
@@ -644,7 +649,12 @@ def render_home_html(
         "scenarios_kicker": _esc(scenarios_sec["kicker"]),
         "scenarios_heading": _esc(scenarios_sec["heading"]),
         "scenarios_lead": _esc(scenarios_sec["lead"]),
-        "scenario_cards_html": "\n".join(scenario_cards),
+        "scenarios_group_core_title": _esc(scenarios_sec["group_core_title"]),
+        "scenarios_group_core_sub": _esc(scenarios_sec["group_core_sub"]),
+        "scenarios_group_ext_title": _esc(scenarios_sec["group_ext_title"]),
+        "scenarios_group_ext_sub": _esc(scenarios_sec["group_ext_sub"]),
+        "scenario_cards_core_html": "\n".join(scenario_cards_core),
+        "scenario_cards_ext_html": "\n".join(scenario_cards_ext),
         "scenario_panes_html": "\n".join(scenario_panes),
         "install_kicker": _esc(install["kicker"]),
         "install_heading": _esc(install["heading"]),
@@ -717,6 +727,7 @@ def render_home_html(
         "compare_heading": _esc(compare["heading"]),
         "compare_headers_html": compare_headers,
         "compare_rows_html": "\n".join(compare_rows),
+        "compare_ritual_html": compare["ritual_html"],
         "community_kicker": _esc(community["kicker"]),
         "community_heading": _esc(community["heading"]),
         "community_cta_discussions": _esc(community["cta_discussions"]),

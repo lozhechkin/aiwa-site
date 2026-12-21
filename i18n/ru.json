@@ -266,7 +266,7 @@
   },
   "compare": {
     "kicker": "Честное сравнение",
-    "heading": "Чем Айва отличается от статичных правил и чёрных ящиков памяти.",
+    "heading": "Честное сравнение Айвы со статичными правилами, IDE Memory Bank, MCP-базами и агентскими рантаймами.",
     "headers": [
       "Подход",
       "Где живёт состояние",
@@ -277,41 +277,60 @@
     "rows": [
       {
         "name": "AGENTS.md / .cursorrules",
-        "sub": "Статичные инструкции репо",
+        "sub": "Статичные правила репозитория (стандарт AAIF)",
         "memory": "Статичные правила в Git",
-        "switch_html": "Нет состояния сессии (Айва работает <em>поверх</em>)",
-        "audit": "Git diff только по правилам",
-        "fit": "Объяснить агенту конвенции репозитория",
+        "switch_html": "Нет состояния сессии (Айва работает <em>поверх</em> <code>AGENTS.md</code>)",
+        "audit": "Git diff только на правила",
+        "fit": "Инструкции по стилю и сборке репо",
         "highlight": false
       },
       {
         "name": "Cline Memory Bank",
-        "sub": "Markdown внутри одной IDE",
-        "memory": "Markdown внутри одной IDE",
-        "switch_html": "Вручную за пределами IDE",
-        "audit": "Текст без CLI-проверки схемы",
-        "fit": "Одиночная работа внутри одной IDE",
+        "sub": "Конвенция memory-bank/ в Markdown",
+        "memory": "5–6 .md файлов внутри одной IDE",
+        "switch_html": "Ручной ритуал <code>update memory bank</code>; привязка к IDE",
+        "audit": "Обычный текст, без CLI-проверки схемы и фактов",
+        "fit": "Соло-разработка внутри одной IDE",
         "highlight": false
       },
       {
-        "name": "MCP / Vector Memory",
-        "sub": "Mem0 / OpenMemory / Graphiti",
-        "memory": "Чёрный ящик векторной / графовой БД",
-        "switch_html": "Авто-recall через MCP-сервер",
-        "audit": "Сложно делать git diff · риск memory rot",
-        "fit": "Нечёткий семантический поиск на больших объёмах",
+        "name": "Basic Memory",
+        "sub": "Локальный Markdown + WikiLinks поверх MCP",
+        "memory": "Markdown + локальный SQLite-граф через MCP",
+        "switch_html": "Только MCP-клиенты; нет протокола передачи сессии",
+        "audit": "Читаемые файлы, но нет проверки handoff и задач",
+        "fit": "Поиск по личным заметкам в MCP-клиентах",
         "highlight": false
       },
       {
-        "name": "Айва / AIWA Core (MIT)",
-        "sub": "",
+        "name": "MCP / Векторные и графовые БД",
+        "sub": "Mem0 / OpenMemory / Graphiti (Zep)",
+        "memory": "Векторная или темпоральная графовая БД",
+        "switch_html": "Автоматический recall через MCP-сервер / API",
+        "audit": "«Чёрный ящик»; сложно делать git diff; риск memory rot",
+        "fit": "Нечёткий семантический поиск и multi-user сервисы",
+        "highlight": false
+      },
+      {
+        "name": "Агентские рантаймы",
+        "sub": "Letta (бывш. MemGPT)",
+        "memory": "Собственный рантайм + постраничная БД памяти",
+        "switch_html": "Внутри рантайма Letta, а не в привычных CLI/IDE",
+        "audit": "API рантайма / MemFS; высокий порог внедрения",
+        "fit": "Создание кастомных долгоживущих AI-сервисов",
+        "highlight": false
+      },
+      {
+        "name": "AIWA Core (MIT DIY)",
+        "sub": "Поверх AGENTS.md · Ноль зависимостей",
         "memory": "HANDOFF.md + TASKS.md + Git",
-        "switch_html": "Детерминированно (<code>aiwa start / close</code>)",
-        "audit": "Полный git diff + aiwa check",
-        "fit": "Кросс-модельная непрерывность, которой владеете вы",
+        "switch_html": "Детерминированно (<code>aiwa close</code> → <code>aiwa start</code>)",
+        "audit": "Полный git diff + факты + aiwa check",
+        "fit": "Свободная смена Claude, Codex, Gemini, Cursor и Ollama",
         "highlight": true
       }
-    ]
+    ],
+    "ritual_html": "<strong>Как агент не забывает обновлять память (без «магии»):</strong> Айва работает <em>поверх</em> вашего <code>AGENTS.md</code>. Добавьте две строки — <em>«В начале сессии читай <code>aiwa start</code>; перед сменой модели фиксируй итог через <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — и любой CLI или IDE будет писать одинаковый прозрачный чекпоинт в Git."
   },
   "community": {
     "kicker": "Сообщество · Запросы фич · Открытый roadmap",

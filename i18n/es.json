@@ -266,7 +266,7 @@
   },
   "compare": {
     "kicker": "Posicionamiento honesto",
-    "heading": "AIWA frente a reglas estáticas y memoria de caja negra.",
+    "heading": "Comparativa honesta: reglas estáticas, Memory Banks de IDE, bases MCP y runtimes de agentes.",
     "headers": [
       "Enfoque",
       "Dónde vive el estado",
@@ -277,41 +277,60 @@
     "rows": [
       {
         "name": "AGENTS.md / .cursorrules",
-        "sub": "Instrucciones estáticas del repo",
+        "sub": "Instrucciones estáticas del repo (estándar AAIF)",
         "memory": "Reglas estáticas en Git",
-        "switch_html": "Sin estado de sesión (AIWA opera <em>encima</em>)",
+        "switch_html": "Sin estado de sesión (AIWA corre <em>encima</em> de <code>AGENTS.md</code>)",
         "audit": "Git diff solo sobre reglas",
-        "fit": "Enseñar convenciones del repo a agentes",
+        "fit": "Enseñar convenciones del repositorio",
         "highlight": false
       },
       {
         "name": "Cline Memory Bank",
-        "sub": "Markdown dentro de un IDE",
-        "memory": "Markdown en un solo IDE",
-        "switch_html": "Manual fuera de ese IDE",
-        "audit": "Texto plano sin validación CLI",
+        "sub": "Convención Markdown memory-bank/",
+        "memory": "5–6 archivos Markdown en un solo IDE",
+        "switch_html": "Ritual manual <code>update memory bank</code>; ligado al IDE",
+        "audit": "Texto plano, sin validación CLI de esquema ni evidencia",
         "fit": "Flujos individuales en un único IDE",
         "highlight": false
       },
       {
-        "name": "MCP / Memoria vectorial",
-        "sub": "Mem0 / OpenMemory / Graphiti",
-        "memory": "Caja negra vectorial / de grafos",
-        "switch_html": "Recall automático vía servidor MCP",
-        "audit": "Difícil hacer git diff · riesgo de memory rot",
-        "fit": "Búsqueda semántica difusa a gran escala",
+        "name": "Basic Memory",
+        "sub": "Markdown local + WikiLinks sobre MCP",
+        "memory": "Markdown + grafo SQLite local vía MCP",
+        "switch_html": "Solo clientes MCP; sin protocolo de handoff de sesión",
+        "audit": "Archivos legibles, sin verificador de tareas/handoff",
+        "fit": "Búsqueda de notas personales nativa en MCP",
         "highlight": false
       },
       {
-        "name": "AIWA Core (MIT)",
-        "sub": "",
+        "name": "MCP / Bases vectoriales y de grafos",
+        "sub": "Mem0 / OpenMemory / Graphiti (Zep)",
+        "memory": "Base vectorial o grafo temporal",
+        "switch_html": "Recuperación automática vía servidor MCP / API",
+        "audit": "Caja negra; difícil de auditar con git diff; riesgo de memory rot",
+        "fit": "Recuperación semántica difusa a escala",
+        "highlight": false
+      },
+      {
+        "name": "Runtimes de agentes con estado",
+        "sub": "Letta (ex-MemGPT)",
+        "memory": "Runtime dedicado + BD de memoria paginada",
+        "switch_html": "Vive dentro de Letta, no en tus CLI/IDE habituales",
+        "audit": "API de runtime / MemFS; mayor infraestructura",
+        "fit": "Construir apps autónomas de larga duración",
+        "highlight": false
+      },
+      {
+        "name": "AIWA Core (MIT DIY)",
+        "sub": "Encima de AGENTS.md · Cero dependencias",
         "memory": "HANDOFF.md + TASKS.md + Git",
-        "switch_html": "Determinista (<code>aiwa start / close</code>)",
-        "audit": "git diff completo + aiwa check",
-        "fit": "Continuidad entre modelos bajo tu control",
+        "switch_html": "Determinista (<code>aiwa close</code> → <code>aiwa start</code>)",
+        "audit": "git diff completo + evidencia + aiwa check",
+        "fit": "Cambiar libremente entre Claude, Codex, Gemini, Cursor y Ollama",
         "highlight": true
       }
-    ]
+    ],
+    "ritual_html": "<strong>Cómo recuerda el agente actualizar la memoria (sin magia):</strong> AIWA funciona <em>encima</em> de tu <code>AGENTS.md</code>. Añade dos líneas — <em>«Ejecuta <code>aiwa start</code> al abrir sesión; antes de cambiar de modelo guarda estado con <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — y cualquier CLI o IDE escribirá el mismo checkpoint auditable en Git."
   },
   "community": {
     "kicker": "Comunidad · Solicitudes · Hoja de ruta abierta",

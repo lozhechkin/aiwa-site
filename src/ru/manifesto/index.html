@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -105,22 +105,25 @@
         <h3>1. Чем Айва отличается от агентных фреймворков вроде LangChain, CrewAI или AutoGPT?</h3>
         <p>Агентные фреймворки тащат за собой новый рантайм, SDK и базу данных. Айва — это независимый от вендоров файлово-Git протокол, который работает <em>поверх</em> любых ассистентов, которыми вы уже пользуетесь (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter, локальные Ollama / llama.cpp / LM Studio / vLLM), и позволяет подключить любую будущую модель через <code>AGENTS.md</code> или 5 строк в <code>llm-pool.yaml</code> без правок ядра.</p>
 
-        <h3>2. Чем Айва отличается от Lovable, Bolt или Cursor?</h3>
+        <h3>2. Чем AIWA отличается от AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti и Letta?</h3>
+        <p><strong>AGENTS.md</strong> хранит статичные правила репозитория — Айва работает <em>поверх</em> него и управляет живым состоянием между сессиями. <strong>Cline Memory Bank</strong> держит 5–6 Markdown-файлов внутри одной IDE с ручным ритуалом <code>update memory bank</code>, тогда как Айва даёт кросс-модельный CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) для Claude Code, Codex, Gemini, Cursor и Ollama. <strong>Basic Memory</strong> хорош как MCP-граф заметок, <strong>Mem0 / Graphiti</strong> решают векторный и темпоральный поиск в БД, а <strong>Letta</strong> — это полноценный агентский рантайм; Айва же держит канонические чекпоинты в прозрачном Markdown + Git без векторных БД и привязки к рантайму.</p>
+
+        <h3>3. Чем Айва отличается от Lovable, Bolt или Cursor?</h3>
         <p>Cursor — это IDE; Lovable делает быстрые прототипы. Ни один из них не ведёт долгоживущую кросс-проектную память между текстами, исследованиями, базами знаний и кодом сразу у нескольких провайдеров. Айва работает в связке с Cursor, Claude Code, Codex, Antigravity и любыми другими инструментами как сменными воркерами.</p>
 
-        <h3>3. Нужно ли быть программистом?</h3>
+        <h3>4. Нужно ли быть программистом?</h3>
         <p>Нет. Вы можете развернуть Айву вообще одним промптом через любого ИИ-агента (<a href="/ru/agent/">Для агентов</a>). В повседневной работе достаточно обычного языка или голоса с командами <code>aiwa-start</code> и <code>aiwa-close</code>. Инженеры могут дополнительно пристегнуть очереди PR, динамический LLM-роутер, Cloudflare Workers и OpenSSH-подписи релизов.</p>
 
-        <h3>4. В чём подвох? Как это монетизируется?</h3>
+        <h3>5. В чём подвох? Как это монетизируется?</h3>
         <p>Никакого подвоха и скрытого SaaS. Айва выпущена под лицензией MIT, чтобы поделиться проверенным на себе рабочим процессом. Вы платите только тем ИИ-провайдерам, которых сами выбрали (или $0 при работе на локальных моделях).</p>
 
-        <h3>5. Обязательно ли использовать Google Drive и GitHub?</h3>
+        <h3>6. Обязательно ли использовать Google Drive и GitHub?</h3>
         <p>Нет. Google Drive + GitHub — лишь один из референсных вариантов. Ядро Айвы работает полностью локально и включает рецепты синхронизации для Syncthing, iCloud Drive, Dropbox и связки Obsidian + Working Copy на iOS.</p>
 
-        <h3>6. Почему чистая стандартная библиотека Python без внешних зависимостей?</h3>
+        <h3>7. Почему чистая стандартная библиотека Python без внешних зависимостей?</h3>
         <p>Личный операционный слой, который должен пережить очередную волну хайпа, обязан запускаться и через пять лет на macOS, Linux, Windows и в CI, не ломаясь из-за 140 транзитивных пакетов.</p>
 
-        <h3>7. Связана ли Айва с aiwa.codes или электроникой Aiwa?</h3>
+        <h3>8. Связана ли Айва с aiwa.codes или электроникой Aiwa?</h3>
         <p>Нет. AIWA (Айва) — это рекурсивный акроним <em>AI Workspace AIWA</em> (в традиции GNU), а символ плода взят от русского слова <em>айва / Cydonia</em>. Это независимый некоммерческий open-source проект под лицензией MIT.</p>
       </div>
     </section>

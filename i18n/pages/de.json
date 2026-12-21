@@ -85,27 +85,31 @@
         "Frameworks bringen eine neue Runtime, ein SDK und eine Datenbank mit. AIWA ist ein anbieterunabhängiges Datei-und-Git-Protokoll, das <em>über alle</em> bestehenden Assistenten hinweg arbeitet — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter oder lokales Ollama / llama.cpp / vLLM — und neue Anbieter in 5 Zeilen YAML integriert."
       ],
       [
-        "2. Wie unterscheidet sich AIWA von Lovable, Bolt oder Cursor?",
+        "2. Wie unterscheidet sich AIWA von AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti oder Letta?",
+        "<strong>AGENTS.md</strong> definiert statische Repo-Regeln — AIWA läuft <em>darauf</em> und verwaltet den laufenden Session-Status. <strong>Cline Memory Bank</strong> nutzt 5–6 Markdown-Dateien innerhalb einer IDE, während AIWA ein anbieterunabhängiges CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) über alle Modelle hinweg bietet. <strong>Basic Memory</strong> fokussiert auf MCP-Notizgraphen, <strong>Mem0 / Graphiti</strong> auf Vektor-/Graph-Datenbanken und <strong>Letta</strong> auf eine eigene Agent-Runtime — AIWA hält Checkpoints als reines, per <code>git diff</code> prüfbares Markdown ohne Datenbank-Lock-in."
+      ],
+      [
+        "3. Wie unterscheidet sich AIWA von Lovable, Bolt oder Cursor?",
         "Cursor ist eine IDE, Lovable erzeugt schnelle Prototypen. Keines verwaltet langlebigen projektübergreifenden Speicher über Texte, Forschung, Wissensdatenbanken und Code bei mehreren Anbietern hinweg. AIWA kombiniert sich direkt mit Cursor, Claude Code, Codex und jedem anderen Tool."
       ],
       [
-        "3. Muss ich Softwareentwickler sein?",
+        "4. Muss ich Softwareentwickler sein?",
         "Nein. Du kannst AIWA sogar mit einem einzigen Prompt über einen KI-Agenten einrichten (<a href=\"/de/agent/\">Für Agenten</a>). Im Alltag steuerst du den Ablauf in natürlicher Sprache mit <code>aiwa-start</code> und <code>aiwa-close</code>."
       ],
       [
-        "4. Wo ist der Haken? Wie wird AIWA monetarisiert?",
+        "5. Wo ist der Haken? Wie wird AIWA monetarisiert?",
         "Es gibt keinen Haken und kein SaaS-Upsell. AIWA steht unter der MIT-Lizenz. Du zahlst nur für die KI-Anbieter, die du selbst wählst (oder 0 $ lokal)."
       ],
       [
-        "5. Muss ich Google Drive und GitHub verwenden?",
+        "6. Muss ich Google Drive und GitHub verwenden?",
         "Nein. AIWA Core läuft komplett lokal und enthält Sync-Rezepte für Syncthing, iCloud Drive, Dropbox sowie Obsidian + Working Copy auf iOS."
       ],
       [
-        "6. Warum reine Python-Standardbibliothek ohne externe Pakete?",
+        "7. Warum reine Python-Standardbibliothek ohne externe Pakete?",
         "Eine persönliche Arbeitsschicht, die KI-Hypes überdauern soll, muss auch in fünf Jahren auf macOS, Linux, Windows und in CI ohne 140 transitive Abhängigkeiten laufen."
       ],
       [
-        "7. Gehört AIWA zu aiwa.codes oder Aiwa-Elektronik?",
+        "8. Gehört AIWA zu aiwa.codes oder Aiwa-Elektronik?",
         "Nein. AIWA ist ein rekursives Akronym für <em>AI Workspace AIWA</em> (in der GNU-Tradition) und nutzt die Quitte (russ. <em>айва / Cydonia</em>) als Zeichen. Es ist ein unabhängiges MIT-Open-Source-Projekt."
       ]
     ]

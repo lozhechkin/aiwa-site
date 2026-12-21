@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -105,22 +105,25 @@
         <h3>1. AIWA 与 LangChain、CrewAI 或 AutoGPT 等框架有何不同？</h3>
         <p>Agent 框架会引入新的运行时、SDK 和数据库。AIWA 是一套与厂商无关的文件 + Git 协议，直接横跨你现有的所有助手——Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Windsurf、Cline、OpenCode、DeepSeek、Mistral、Grok、Qwen、OpenRouter 以及本地 Ollama / llama.cpp / vLLM——并可在 5 行 YAML 内接入任意未来模型。</p>
 
-        <h3>2. AIWA 与 Lovable、Bolt 或 Cursor 有何不同？</h3>
+        <h3>2. AIWA 与 AGENTS.md、Cline Memory Bank、Basic Memory、Mem0/Graphiti 或 Letta 有何不同？</h3>
+        <p><strong>AGENTS.md</strong> 负责静态仓库规范——AIWA 运行在其<em>之上</em>管理会话状态。<strong>Cline Memory Bank</strong> 将 5–6 个 Markdown 文件绑定在单一 IDE 内，而 AIWA 提供跨模型 CLI（<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>）。<strong>Basic Memory</strong> 擅长 MCP 笔记图谱，<strong>Mem0 / Graphiti</strong> 专注向量/时序数据库召回，<strong>Letta</strong> 提供完整 Agent 运行时——AIWA 坚持用可 <code>git diff</code> 的纯 Markdown + Git 保存核心检查点，零数据库与运行时锁定。</p>
+
+        <h3>3. AIWA 与 Lovable、Bolt 或 Cursor 有何不同？</h3>
         <p>Cursor 是 IDE，Lovable 擅长快速原型，它们都不负责跨写作、调研、知识库与代码的多服务商长期记忆。AIWA 可直接搭配 Cursor、Claude Code、Codex 等作为可互换执行引擎。</p>
 
-        <h3>3. 我需要是软件工程师才能用吗？</h3>
+        <h3>4. 我需要是软件工程师才能用吗？</h3>
         <p>不需要。你甚至只需向任意 AI Agent 粘贴一条提示词即可自动完成安装（见<a href="/zh/agent/">面向 Agent</a>）。日常工作只需用自然语言或语音执行 <code>aiwa-start</code> 与 <code>aiwa-close</code>。</p>
 
-        <h3>4. 有什么套路或商业化收费吗？</h3>
+        <h3>5. 有什么套路或商业化收费吗？</h3>
         <p>没有任何套路或付费 SaaS 升级。AIWA 以 MIT 协议完全开源，你只需为你自选的模型服务商付费（使用本地模型则为 $0）。</p>
 
-        <h3>5. 必须使用 Google Drive 和 GitHub 吗？</h3>
+        <h3>6. 必须使用 Google Drive 和 GitHub 吗？</h3>
         <p>不必。AIWA 核心完全支持纯本地运行，并内置 Syncthing、iCloud Drive、Dropbox 及 iOS 上 Obsidian + Working Copy 的同步配方。</p>
 
-        <h3>6. 为什么坚持纯 Python 标准库、零第三方依赖？</h3>
+        <h3>7. 为什么坚持纯 Python 标准库、零第三方依赖？</h3>
         <p>一个旨在穿越 AI 炒作周期的个人工作层，五年后仍应在 macOS、Linux、Windows 与 CI 上稳定运行，而不会因为 140 个传递依赖崩溃。</p>
 
-        <h3>7. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？</h3>
+        <h3>8. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？</h3>
         <p>无关。AIWA 是递归缩写 <em>AI Workspace AIWA</em>（致敬 GNU 传统），榅桲果实徽标源自俄语 <em>айва / Cydonia</em>，是独立、非商业的 MIT 开源项目。</p>
       </div>
     </section>

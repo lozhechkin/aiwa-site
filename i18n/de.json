@@ -266,7 +266,7 @@
   },
   "compare": {
     "kicker": "Ehrliche Einordnung",
-    "heading": "AIWA im Vergleich zu statischen Regeln und Black-Box-Speichern.",
+    "heading": "Ehrlicher Vergleich: statische Regeln, IDE Memory Banks, MCP-Datenbanken und Agent-Runtimes.",
     "headers": [
       "Ansatz",
       "Wo der Zustand liegt",
@@ -277,41 +277,60 @@
     "rows": [
       {
         "name": "AGENTS.md / .cursorrules",
-        "sub": "Statische Repo-Regeln",
+        "sub": "Statische Repo-Regeln (AAIF-Standard)",
         "memory": "Statische Regeln in Git",
-        "switch_html": "Kein Sitzungszustand (AIWA läuft <em>darüber</em>)",
+        "switch_html": "Kein Session-Status (AIWA läuft <em>auf</em> <code>AGENTS.md</code>)",
         "audit": "Git diff nur für Regeln",
-        "fit": "Agenten Repo-Konventionen erklären",
+        "fit": "Repo-Konventionen für Agenten",
         "highlight": false
       },
       {
         "name": "Cline Memory Bank",
-        "sub": "IDE-gebundenes Markdown",
-        "memory": "Markdown in einer IDE",
-        "switch_html": "Manuell außerhalb der IDE",
-        "audit": "Klartext ohne CLI-Schemaprüfung",
-        "fit": "Einzel-IDE-Workflows",
+        "sub": "memory-bank/ Markdown-Konvention",
+        "memory": "5–6 Markdown-Dateien in einer IDE",
+        "switch_html": "Manuelles <code>update memory bank</code>; IDE-gebunden",
+        "audit": "Klartext ohne CLI-Schema- oder Belegprüfung",
+        "fit": "Solo-Workflows in einer einzelnen IDE",
         "highlight": false
       },
       {
-        "name": "MCP / Vector Memory",
-        "sub": "Mem0 / OpenMemory / Graphiti",
-        "memory": "Vektor- / Graph-DB-Blackbox",
-        "switch_html": "Auto-Recall über MCP-Server",
-        "audit": "Schwer per git diff prüfbar · Risiko für Memory Rot",
-        "fit": "Unscharfer semantischer Abruf im großen Maßstab",
+        "name": "Basic Memory",
+        "sub": "Lokales Markdown + WikiLinks über MCP",
+        "memory": "Markdown + lokaler SQLite-Graph via MCP",
+        "switch_html": "Nur MCP-Clients; kein Session-Handoff-Protokoll",
+        "audit": "Lesbare Dateien, kein Handoff-/Task-Prüfer",
+        "fit": "MCP-nativer Zugriff auf persönliche Notizen",
         "highlight": false
       },
       {
-        "name": "AIWA Core (MIT)",
-        "sub": "",
+        "name": "MCP / Vektor- & Graph-DBs",
+        "sub": "Mem0 / OpenMemory / Graphiti (Zep)",
+        "memory": "Vektor- oder temporale Graph-DB",
+        "switch_html": "Automatischer Recall über MCP-Server / API",
+        "audit": "Blackbox; schwer per git diff prüfbar; Memory-Rot-Risiko",
+        "fit": "Unscharfe semantische Suche & Multi-User-Apps",
+        "highlight": false
+      },
+      {
+        "name": "Stateful Agent Runtimes",
+        "sub": "Letta (ex-MemGPT)",
+        "memory": "Eigene Runtime + virtuelle Speicher-DB",
+        "switch_html": "Läuft im Letta-Harness statt in deinen CLI/IDE-Tools",
+        "audit": "Runtime-API / MemFS; schwerere Infrastruktur",
+        "fit": "Eigene dauerhaft laufende Agenten-Anwendungen",
+        "highlight": false
+      },
+      {
+        "name": "AIWA Core (MIT DIY)",
+        "sub": "Auf AGENTS.md · Zero Dependencies",
         "memory": "HANDOFF.md + TASKS.md + Git",
-        "switch_html": "Deterministisch (<code>aiwa start / close</code>)",
-        "audit": "Volles git diff + aiwa check",
-        "fit": "Modellübergreifende Kontinuität in deiner Hand",
+        "switch_html": "Deterministisch (<code>aiwa close</code> → <code>aiwa start</code>)",
+        "audit": "Voller git diff + Belege + aiwa check",
+        "fit": "Freier Wechsel zwischen Claude, Codex, Gemini, Cursor & Ollama",
         "highlight": true
       }
-    ]
+    ],
+    "ritual_html": "<strong>Wie Agenten das Speicher-Update nicht vergessen (ohne Magie):</strong> AIWA läuft <em>auf</em> deiner bestehenden <code>AGENTS.md</code>. Zwei Zeilen genügen — <em>„Starte mit <code>aiwa start</code>; vor Modellwechsel sichere den Stand mit <code>aiwa close --result ... --evidence ... --next-action ...</code>“</em> — und jedes CLI/IDE schreibt denselben Git-prüfbaren Checkpoint."
   },
   "community": {
     "kicker": "Community · Feature-Wünsche · Offene Roadmap",

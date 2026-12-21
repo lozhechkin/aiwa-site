@@ -266,7 +266,7 @@
   },
   "compare": {
     "kicker": "Honest Positioning",
-    "heading": "How AIWA compares to static rules and black-box memory.",
+    "heading": "How AIWA compares to static rules, IDE memory banks, MCP databases, and agent runtimes.",
     "headers": [
       "Approach",
       "Where state lives",
@@ -277,41 +277,60 @@
     "rows": [
       {
         "name": "AGENTS.md / .cursorrules",
-        "sub": "Static repo instructions",
+        "sub": "Static repo instructions (AAIF standard)",
         "memory": "Static rules in Git",
-        "switch_html": "No session state (AIWA runs <em>on top</em>)",
+        "switch_html": "No session state (AIWA runs <em>on top</em> of <code>AGENTS.md</code>)",
         "audit": "Git diff on rules only",
         "fit": "Teaching agents repo conventions",
         "highlight": false
       },
       {
         "name": "Cline Memory Bank",
-        "sub": "IDE-scoped Markdown",
-        "memory": "Markdown inside one IDE",
-        "switch_html": "Manual outside that IDE",
-        "audit": "Plain text, no CLI schema check",
-        "fit": "Single-IDE solo workflows",
+        "sub": "memory-bank/ Markdown convention",
+        "memory": "5–6 Markdown files inside one IDE",
+        "switch_html": "Manual <code>update memory bank</code> ritual; IDE-bound",
+        "audit": "Plain text, no CLI schema or evidence check",
+        "fit": "Single-IDE solo coding loops",
         "highlight": false
       },
       {
-        "name": "MCP / Vector Memory",
-        "sub": "Mem0 / OpenMemory / Graphiti",
-        "memory": "Vector / graph DB black box",
-        "switch_html": "Auto-recall via MCP server",
-        "audit": "Hard to git diff · risk of memory rot",
-        "fit": "Fuzzy semantic recall at scale",
+        "name": "Basic Memory",
+        "sub": "Local Markdown + WikiLinks over MCP",
+        "memory": "Markdown + local SQLite graph via MCP",
+        "switch_html": "MCP clients only; no session handoff protocol",
+        "audit": "Human-readable files, no task/handoff verifier",
+        "fit": "MCP-native personal note recall",
         "highlight": false
       },
       {
-        "name": "AIWA Core (MIT)",
-        "sub": "",
+        "name": "MCP / Vector & Graph DBs",
+        "sub": "Mem0 / OpenMemory / Graphiti (Zep)",
+        "memory": "Vector store or temporal graph DB",
+        "switch_html": "Automatic semantic/temporal recall via MCP/API",
+        "audit": "Black-box state; hard to git diff; risk of memory rot",
+        "fit": "Fuzzy recall & multi-user apps at scale",
+        "highlight": false
+      },
+      {
+        "name": "Stateful Agent Runtimes",
+        "sub": "Letta (ex-MemGPT)",
+        "memory": "Dedicated runtime + paged core/archival DB",
+        "switch_html": "Lives inside Letta harness, not your daily CLIs/IDEs",
+        "audit": "Runtime API / MemFS; heavier infra commitment",
+        "fit": "Building custom long-running autonomous apps",
+        "highlight": false
+      },
+      {
+        "name": "AIWA Core (MIT DIY)",
+        "sub": "On top of AGENTS.md · Zero deps",
         "memory": "HANDOFF.md + TASKS.md + Git",
-        "switch_html": "Deterministic (<code>aiwa start / close</code>)",
-        "audit": "Full git diff + aiwa check",
-        "fit": "Cross-model continuity you actually own",
+        "switch_html": "Deterministic (<code>aiwa close</code> → <code>aiwa start</code>)",
+        "audit": "Full git diff + evidence + aiwa check",
+        "fit": "Swapping Claude, Codex, Gemini, Cursor & Ollama freely",
         "highlight": true
       }
-    ]
+    ],
+    "ritual_html": "<strong>How agents remember to update memory (zero magic):</strong> AIWA runs <em>on top</em> of your existing <code>AGENTS.md</code>. Add two lines — <em>“Run <code>aiwa start</code> at session open; before switching models or ending, save verified state with <code>aiwa close --result ... --evidence ... --next-action ...</code>”</em> — and every CLI or IDE writes the exact same Git-diffable checkpoint."
   },
   "community": {
     "kicker": "Community · Feature Requests · Open Roadmap",

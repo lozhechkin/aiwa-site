@@ -85,27 +85,31 @@
         "Agent frameworks introduce a new runtime, SDK, and database. AIWA is a provider-agnostic file-and-Git protocol that works <em>across</em> any assistant you already use — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter, or local Ollama / llama.cpp / LM Studio / vLLM — and lets you wire in any future model via <code>AGENTS.md</code> or 5 lines of YAML in <code>llm-pool.yaml</code> without touching core code."
       ],
       [
-        "2. How is AIWA different from Lovable, Bolt, or Cursor?",
+        "2. How is AIWA different from AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti, or Letta?",
+        "<strong>AGENTS.md</strong> defines static repo rules — AIWA runs <em>on top</em> of it to manage live session state. <strong>Cline Memory Bank</strong> uses 5–6 Markdown files inside one IDE with a manual <code>update memory bank</code> ritual, whereas AIWA adds a provider-neutral CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) across Claude Code, Codex, Gemini, Cursor, and Ollama. <strong>Basic Memory</strong> excels at MCP note graphs, while <strong>Mem0 / Graphiti</strong> provide vector/temporal DB recall and <strong>Letta</strong> supplies a full stateful agent runtime — AIWA keeps your canonical checkpoints in plain Git-diffable Markdown with zero database or runtime lock-in."
+      ],
+      [
+        "3. How is AIWA different from Lovable, Bolt, or Cursor?",
         "Cursor is an IDE; Lovable generates quick prototypes. Neither manages durable cross-project memory across writing, research, knowledge bases, and code across multiple providers. AIWA pairs directly with Cursor, Claude Code, Codex, Antigravity, and any other assistant as interchangeable workers."
       ],
       [
-        "3. Do I need to be a software engineer?",
+        "4. Do I need to be a software engineer?",
         "No. You can even install AIWA by pasting one prompt into any AI agent (<a href=\"/agent/\">For Agents</a>). For daily work, you interact in plain language (or voice) using <code>aiwa-start</code> and <code>aiwa-close</code>. Engineers can layer on GitHub PR queues, dynamic LLM routing, Cloudflare Workers, and OpenSSH-signed releases."
       ],
       [
-        "4. What is the catch? How is this monetized?",
+        "5. What is the catch? How is this monetized?",
         "There is no catch and no SaaS upsell. AIWA is released under the MIT license to share a battle-tested personal workflow. You pay only the AI providers you already choose (or $0 with local models)."
       ],
       [
-        "5. Do I have to use Google Drive and GitHub?",
+        "6. Do I have to use Google Drive and GitHub?",
         "No. Google Drive + GitHub is one reference setup, but AIWA Core works completely locally and includes multi-host sync recipes for Syncthing, iCloud Drive, Dropbox, and Obsidian + Working Copy on iOS."
       ],
       [
-        "6. Why pure Python standard library with zero external dependencies?",
+        "7. Why pure Python standard library with zero external dependencies?",
         "A personal operating layer meant to outlive AI hype cycles should still run cleanly in five years on macOS, Linux, Windows, or CI without breaking on 140 transitive packages."
       ],
       [
-        "7. Is AIWA affiliated with aiwa.codes or Aiwa electronics?",
+        "8. Is AIWA affiliated with aiwa.codes or Aiwa electronics?",
         "No. AIWA is a recursive acronym for <em>AI Workspace AIWA</em> (in the GNU tradition) and borrows its quince fruit emblem from the Russian word <em>айва / Cydonia</em>. It is an independent, non-commercial MIT open-source project."
       ]
     ]

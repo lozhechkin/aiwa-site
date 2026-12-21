@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
 </head>
 <body data-locale="fr" data-copied-label="Copié" data-copy-fallback-label="Sélectionner le texte" data-cc-on="CC : ON" data-cc-off="CC : OFF">
   <header class="site-header">
@@ -105,22 +105,25 @@
         <h3>1. En quoi AIWA diffère-t-elle de LangChain, CrewAI ou AutoGPT ?</h3>
         <p>Les frameworks imposent un nouveau runtime, SDK et base de données. AIWA est un protocole fichiers + Git agnostique qui fonctionne <em>entre</em> vos assistants existants — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter ou Ollama / llama.cpp / vLLM local — et branche tout futur modèle en 5 lignes YAML.</p>
 
-        <h3>2. En quoi AIWA diffère-t-elle de Lovable, Bolt ou Cursor ?</h3>
+        <h3>2. En quoi AIWA diffère-t-il de AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti ou Letta ?</h3>
+        <p><strong>AGENTS.md</strong> fixe des règles statiques de dépôt — AIWA tourne <em>au-dessus</em> pour gérer l'état de session. <strong>Cline Memory Bank</strong> utilise 5–6 fichiers Markdown dans un seul IDE, tandis qu'AIWA apporte une CLI neutre (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) entre tous les modèles. <strong>Basic Memory</strong> excelle sur les graphes de notes MCP, <strong>Mem0 / Graphiti</strong> sur les bases vectorielles/temporelles et <strong>Letta</strong> comme runtime complet — AIWA garde vos checkpoints en Markdown + Git lisibles au <code>git diff</code>, sans verrouillage de base ni de runtime.</p>
+
+        <h3>3. En quoi AIWA diffère-t-elle de Lovable, Bolt ou Cursor ?</h3>
         <p>Cursor est un IDE ; Lovable produit des prototypes rapides. Aucun ne gère une mémoire durable multi-projets entre écriture, recherche, base de connaissances et code sur plusieurs fournisseurs. AIWA s'associe directement à eux.</p>
 
-        <h3>3. Faut-il être développeur ?</h3>
+        <h3>4. Faut-il être développeur ?</h3>
         <p>Non. Vous pouvez même installer AIWA en collant un seul prompt dans n'importe quel agent IA (<a href="/fr/agent/">Pour Agents</a>). Au quotidien, utilisez simplement <code>aiwa-start</code> et <code>aiwa-close</code>.</p>
 
-        <h3>4. Quel est le piège ? Comment est-ce monétisé ?</h3>
+        <h3>5. Quel est le piège ? Comment est-ce monétisé ?</h3>
         <p>Aucun piège ni SaaS caché. AIWA est distribuée sous licence MIT. Vous ne payez que les fournisseurs IA de votre choix (ou 0 $ en local).</p>
 
-        <h3>5. Faut-il utiliser Google Drive et GitHub ?</h3>
+        <h3>6. Faut-il utiliser Google Drive et GitHub ?</h3>
         <p>Non. AIWA Core tourne entièrement en local et inclut des recettes pour Syncthing, iCloud Drive, Dropbox et Obsidian + Working Copy sur iOS.</p>
 
-        <h3>6. Pourquoi Python standard pur sans dépendance externe ?</h3>
+        <h3>7. Pourquoi Python standard pur sans dépendance externe ?</h3>
         <p>Une couche personnelle conçue pour survivre aux cycles de hype doit tourner dans cinq ans sur macOS, Linux, Windows et CI sans casser sur 140 paquets transitifs.</p>
 
-        <h3>7. AIWA est-elle liée à aiwa.codes ou à l&#x27;électronique Aiwa ?</h3>
+        <h3>8. AIWA est-elle liée à aiwa.codes ou à l&#x27;électronique Aiwa ?</h3>
         <p>Non. AIWA est un acronyme récursif pour <em>AI Workspace AIWA</em> (dans la tradition GNU), et son emblème de coing vient du russe <em>айва / Cydonia</em>. C'est un projet open source MIT indépendant.</p>
       </div>
     </section>
