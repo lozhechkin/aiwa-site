@@ -92,16 +92,16 @@
         "id": "subscription-value",
         "num": "02",
         "title": "Получать больше пользы от моих ИИ-подписок",
-        "short": "Реестр цен и TCO сегодня · AI Subscription Manager — приоритет №1",
-        "status": "partial",
+        "short": "Сканирование локальных логов CLI, SQLite 0600, алерты продления и честный ROI",
+        "status": "available",
         "difficulty": "Начальный",
         "setup_time": "5 мин",
         "founder_running": true,
         "problem": "Вы оплачиваете 3–5 ИИ-подписок каждый месяц, не видите реальной утилизации и сжигаете дорогие лимиты флагманских моделей на рутинные черновики.",
-        "outcome": "Доступно сегодня: проверяемый реестр тарифов и расчёт TCO (`finops-registry`) + маршрутизация с предохранителем 92% (`llm-router`). Следующий релиз (приоритет №1): `AI Subscription Manager` — сканер локальных логов (Codex, Claude/ccusage, OpenCode, Kimi, Ollama), честное разделение измеренных фактов и API-оценок и рекомендации renew/downgrade/cancel.",
-        "example": "# Доступно сегодня (finops-registry):\n$ python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml\nActive items: 4 | Monthly: $48.52 USD | Annual: $582.24 USD\n# Скоро (AI Subscription Manager): сканирование логов + алерты продления + измеренные vs оценочные метрики.",
+        "outcome": "Доступно сегодня: валидатор тарифов и TCO (`finops-registry`) + `AI Subscription Manager` (`sub_manager.py`, Beta) со сканированием логов Codex, Claude/ccusage, OpenCode, Kimi и Ollama, разделением фактов/оценок и сигналами renew/downgrade/cancel + роутинг (`llm-router`).",
+        "example": "# Офлайн-демо на синтетических логах и подписках (доступно сегодня):\n$ python3 modules/finops-registry/sub_manager.py demo\n| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |\n| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |\n| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |",
         "prereqs": "Только Python 3.9+ stdlib. Доступ к биллингу и картам не требуется.",
-        "prompt": "Установи ядро Айвы и модули modules/finops-registry и modules/llm-router из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Проверь примеры реестра цен и TCO офлайн и помоги составить мой tco-registry.yaml со ссылками на источники."
+        "prompt": "Установи AIWA Core, modules/finops-registry (включая sub_manager.py) и modules/llm-router из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Запусти `python3 modules/finops-registry/sub_manager.py demo`, а затем помоги создать мой приватный ~/.config/aiwa/subscriptions.yaml и просканировать локальные логи CLI."
       },
       {
         "id": "personal-kb",
@@ -221,8 +221,8 @@
       {
         "id": "ai-subscription-optimizer",
         "name": "Оптимизатор ИИ-подписок",
-        "badge": "Частично · №1 далее",
-        "summary": "Ядро + FinOps Registry + LLM-роутер сегодня; далее расширится AI Subscription Manager."
+        "badge": "Доступно · 5 мин",
+        "summary": "Ядро + FinOps Registry + AI Subscription Manager (`sub_manager.py`, Beta) + LLM-роутер для анализа логов и разгрузки на `$0`."
       },
       {
         "id": "personal-knowledge-workspace",
@@ -249,8 +249,8 @@
     "heading": "Что доступно сегодня, что выйдет следующим и что на горизонте.",
     "lead": "Рендерится напрямую из машиночитаемого каталога, синхронизированного с lozhechkin/aiw. Никаких выдуманных дат релизов — у каждого модуля отдельно показаны публичная доступность, зрелость и подтверждённая работа аналога в workspace основателя.",
     "filter_all": "Все (15)",
-    "filter_available": "Доступно сегодня (7)",
-    "filter_next": "Скоро (4)",
+    "filter_available": "Доступно сегодня (8)",
+    "filter_next": "Скоро (3)",
     "filter_horizon": "На горизонте (4)",
     "filter_founder": "Работает у основателя",
     "status_badges": {
@@ -332,10 +332,10 @@
       },
       "ai-subscription-manager": {
         "name": "AI Subscription Manager",
-        "summary": "Приоритет №1 (развитие FinOps): сканирование локальных логов CLI, SQLite-телеметрия, алерты продления, API-эквивалент и рекомендации по тарифам.",
+        "summary": "Расширение FinOps Registry (Beta): read-only сканирование локальных логов CLI, SQLite WAL (0600), алерты продления, квоты и честный отчёт Measured / Estimated / Unavailable.",
         "user_problem": "При оплате 3–6 ИИ-подписок непонятно, какие из них реально окупаются, когда продление и где выгоднее API или локальная модель.",
-        "demonstrable_outcome": "Локальное сканирование логов (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) в защищённую SQLite (0600) с честным разделением фактов и оценок и сигналами renew/downgrade/cancel.",
-        "founder_notes": "Проведён аудит переноса из приватных локальных сборщиков телеметрии и TCO основателя (таймер каждые 15 мин работает у основателя). В публичной v1 строго разделены измеренные факты, API-оценки и недоступные квоты."
+        "demonstrable_outcome": "Запустите `sub_manager.py demo` (или просканируйте логи Codex, Claude/ccusage, OpenCode, Kimi и Ollama) в защищённую SQLite (0600) для 30-дневного отчёта с сигналами renew/downgrade/cancel.",
+        "founder_notes": "Публичная v1 (Beta) уже доступна в `modules/finops-registry/sub_manager.py` (6 коллекторов, SQLite WAL, разделение фактов и оценок). У основателя дополнительно работает 15-минутный таймер сбора."
       },
       "personal-chief-of-staff": {
         "name": "Personal AI Chief of Staff",
