@@ -212,10 +212,10 @@ aiwa check ~/AIWorkspace
           <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
             <div class="scenario-card-top">
               <span class="card-num">02</span>
-              <span class="status-pill status-partial">Available today (partial) · Extending next</span>
+              <span class="status-pill status-available">Available today</span>
             </div>
             <div class="scenario-card-title">Get more value from my AI subscriptions</div>
-            <div class="scenario-card-short">Verified TCO &amp; pricing today · Log-based ROI manager coming next</div>
+            <div class="scenario-card-short">Local CLI log scanning, 0600 SQLite telemetry, renewal alerts &amp; honest ROI signals</div>
           </button>
           <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
             <div class="scenario-card-top">
@@ -323,7 +323,7 @@ $ aiwa start ~/AIWorkspace demo
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-partial">Available today (partial) · Extending next</span>
+                  <span class="status-pill status-available">Available today</span>
                   <span class="badge-founder">Running in founder&#x27;s workspace</span>
                   <span class="badge-meta">Beginner · 5 min</span>
                 </div>
@@ -342,16 +342,12 @@ $ aiwa start ~/AIWorkspace demo
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Expected result</span>
-                  <p>Available today: source-cited pricing/TCO validation (<code>finops-registry</code>) + quota-aware routing (<code>llm-router</code>). Coming next (Priority #1): <code>AI Subscription Manager</code> scanning local CLI logs (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) with measured-vs-estimated ROI and renew/downgrade/cancel signals.</p>
+                  <p>Available today: source-cited pricing/TCO (<code>finops-registry</code>) + <code>AI Subscription Manager</code> (<code>sub_manager.py</code>, Beta) scanning Codex, Claude/ccusage, OpenCode, Kimi, and Ollama logs with strict Measured / Estimated / Unavailable ROI signals + quota-aware routing (<code>llm-router</code>).</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Required modules</span>
-                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">FinOps &amp; Pricing Registry</span><span class="mod-chip mod-chip-live">Dynamic &amp; Local LLM Router</span></div>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">FinOps &amp; Pricing Registry</span><span class="mod-chip mod-chip-live">AI Subscription Manager</span><span class="mod-chip mod-chip-live">Dynamic &amp; Local LLM Router</span></div>
                 </div>
-              <div class="scenario-meta-row">
-                <span class="scenario-meta-lbl">Planned modules extending this scenario</span>
-                <div class="chip-row"><span class="mod-chip mod-chip-next">AI Subscription Manager</span></div>
-              </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Prerequisites</span>
                   <p>Python 3.9+ stdlib. No billing credentials required.</p>
@@ -360,17 +356,18 @@ $ aiwa start ~/AIWorkspace demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre># Available today (finops-registry):
-$ python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml
-Active items: 4 | Monthly: $48.52 USD | Annual: $582.24 USD
-# Coming next (AI Subscription Manager): local log scan + renewal alerts + measured vs estimated API equivalent.</pre>
+                  <pre># Run the 100% offline demo on synthetic logs &amp; subscriptions:
+$ python3 modules/finops-registry/sub_manager.py demo
+| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |
+| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |
+| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
                     <span>Ready-to-use prompt / commands</span>
                     <button class="copy-btn" type="button" data-copy-target="scenario-prompt-subscription-value">Copy</button>
                   </div>
-                  <pre id="scenario-prompt-subscription-value" class="install-prompt-pre">Install AIWA Core plus modules/finops-registry and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate the example TCO and pricing registries offline, then help me create my own tco-registry.yaml with source-cited URLs.</pre>
+                  <pre id="scenario-prompt-subscription-value" class="install-prompt-pre">Install AIWA Core plus modules/finops-registry (including sub_manager.py) and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/finops-registry/sub_manager.py demo`, then help me set up my private ~/.config/aiwa/subscriptions.yaml and scan my local CLI logs.</pre>
                 </div>
               </div>
             </div>
@@ -853,11 +850,11 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <button class="preset-card" type="button" data-preset-id="ai-subscription-optimizer">
                 <div class="preset-head">
                   <span class="preset-name">AI Subscription Optimizer</span>
-                  <span class="lego-badge">Partial · #1 Next</span>
+                  <span class="lego-badge">Available · 5 min</span>
                 </div>
-                <div class="preset-summary">Core + FinOps Registry + LLM Router today; expands with AI Subscription Manager (log scanning &amp; ROI) next.</div>
-                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">FinOps &amp; Pricing Registry</span><span class="mod-chip mod-chip-live">Dynamic &amp; Local LLM Router</span></div>
-                <div class="preset-upcoming">Upcoming roadmap extension: AI Subscription Manager</div>
+                <div class="preset-summary">Core + FinOps Registry + AI Subscription Manager (<code>sub_manager.py</code>, Beta) + LLM Router for local log ROI &amp; <code>$0</code> offloading.</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">FinOps &amp; Pricing Registry</span><span class="mod-chip mod-chip-live">AI Subscription Manager</span><span class="mod-chip mod-chip-live">Dynamic &amp; Local LLM Router</span></div>
+                
               </button>
               <button class="preset-card" type="button" data-preset-id="personal-knowledge-workspace">
                 <div class="preset-head">
@@ -980,8 +977,8 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
 
         <div class="roadmap-filters" role="group" aria-label="Public Modular Roadmap · Single Source of Truth (catalog/modules.json)">
           <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">All (15)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Available today (7)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Coming next (4)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Available today (8)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Coming next (3)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">On the horizon (4)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">Running in founder&#x27;s workspace</button>
         </div>
@@ -1162,27 +1159,27 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
             </div>
           </article>
-          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-ai-subscription-manager">
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-ai-subscription-manager">
             <div class="roadmap-badges">
-              <span class="status-pill status-planned_next">Coming next</span>
-              <span class="badge-meta">Maturity: Scoped</span>
+              <span class="status-pill status-available">Available today</span>
+              <span class="badge-meta">Maturity: Beta</span>
               <span class="badge-founder">Running in the founder&#x27;s workspace</span>
             </div>
             <h3>AI Subscription Manager</h3>
-            <p class="roadmap-summary">Priority #1 extension to FinOps Registry: local usage log scanning, SQLite time-series telemetry, renewal alerts, API-equivalent comparison, and tier recommendations.</p>
+            <p class="roadmap-summary">Extends FinOps Registry with read-only local CLI log scanning, 0600 SQLite WAL telemetry, renewal alerts, pluggable quota snapshots, and honest Measured/Estimated/Unavailable ROI signals.</p>
             <dl class="roadmap-dl">
               <div><dt>Problem</dt><dd>Power users paying for 3-6 AI subscriptions have no clear view of actual utilization, renewal dates, or whether a plan is underused versus API or local models.</dd></div>
-              <div><dt>Outcome</dt><dd>Scan local CLI logs (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) into a local 0600 SQLite DB and generate a clear measured-vs-estimated ROI report with renew/downgrade/cancel signals.</dd></div>
+              <div><dt>Outcome</dt><dd>Run <code>sub_manager.py demo</code> (or scan your real Codex, Claude/ccusage, OpenCode, Kimi, and Ollama logs) into a 0600 SQLite DB for a 30-day measured-vs-estimated ROI report with renew/downgrade/cancel signals.</dd></div>
               <div><dt>Dependencies</dt><dd>AIWA Core, FinOps &amp; Pricing Registry</dd></div>
-              <div><dt>Runtime</dt><dd>Python 3.10+ stdlib (SQLite WAL included in stdlib)</dd></div>
+              <div><dt>Runtime</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
             </dl>
-            <div class="roadmap-founder-note">Audited as ready for extraction from the founder&#x27;s private local telemetry and TCO collectors (running every 15 minutes). Public v1 separates measured logs, API-equivalent estimates, and unavailable live quotas.</div>
+            <div class="roadmap-founder-note">Public v1 ships in <code>modules/finops-registry/sub_manager.py</code> with stdlib SQLite WAL, 6 collectors, renewal alerts, and strict Measured/Estimated/Unavailable provenance separation. Founder&#x27;s workspace runs a 15-minute scheduled telemetry collector.</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#1-ai-subscription-manager-priority-1" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="https://github.com/lozhechkin/aiw/blob/main/modules/finops-registry/sub_manager.py" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/founder/#founder-finops">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Vote / Discuss</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+AI+Subscription+Manager" target="_blank" rel="noopener">Request / Issue</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AI+Subscription+Manager" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
             </div>
@@ -1206,7 +1203,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#2-personal-ai-chief-of-staff" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/founder/#founder-chief-of-staff">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
@@ -1231,7 +1228,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#3-voice-to-action" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/founder/#founder-mobile-voice">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Voice+to+Action" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
@@ -1256,7 +1253,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#4-vault--secrets-guard-audit-bonus-candidate" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/founder/#founder-security">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Vault+%26+Secrets+Guard" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
@@ -1281,7 +1278,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#5-multi-agent-orchestrator" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/founder/#founder-software-factory">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Multi-Agent+Orchestrator" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
@@ -1306,7 +1303,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#6-autonomous-product-owner" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/founder/#founder-autonomous-po">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Autonomous+Product+Owner" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
@@ -1331,7 +1328,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#7-mission-control-local-panel" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/founder/#founder-mission-control">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Mission+Control" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
@@ -1356,7 +1353,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#8-dynamic-workflow-engine-concept--research" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/founder/#founder-horizon">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BResearch%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
@@ -1751,7 +1748,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
     </div>
   </footer>
   <script id="aiwa-i18n-lego" type="application/json">{"bp_core": "Core: aiwa-core (required, zero deps)", "bp_custom": "Custom modular stack", "bp_intro": "Install and verify AIWA (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt and https://aiwa.build/catalog/modules.json.", "bp_kit": "Starter kit", "bp_none": "AIWA Core only (no optional modules yet)", "bp_opt": "Optional modules to validate offline", "bp_r1": "Keep Git clones strictly outside cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).", "bp_r2": "Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.", "bp_r3": "Install Core (python3 -m pip install --no-deps .), initialize ~/AIWorkspace with project 'demo', and verify with aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace.", "bp_r4": "Validate only the selected available modules offline/dry-run and summarize created paths and next steps.", "bp_rules": "Safety invariants:", "bp_sel": "Selected configuration:", "bp_up": "Planned roadmap extensions (not yet shipped)", "clone_header": "# 1. Clone AIWA Core (MIT, pure Python 3.9+ stdlib, zero external deps)", "mod_finops_registry": "# Audit source-cited AI pricing & monthly/annual TCO", "mod_github_mcp_proxy": "# Test & deploy OAuth 2.1 + PKCE scoped GitHub MCP proxy (Cloudflare Workers Free)", "mod_llm_router": "# Validate declarative LLM pool ($0 local Ollama + subscriptions)", "mod_second_brain_wiki": "# Initialize Second Brain Wiki + generate fail-closed agent context slice", "mod_sync_and_factory": "# Bundle & verify the portable aiwa-build Software Factory skill", "mod_telegram_inbox_worker": "# Test & deploy Telegram text/voice capture Worker (Cloudflare Workers Free)", "tree_agents": "Shared rules for any LLM, CLI, IDE, or future provider", "tree_archive": "Snapshot & handoff history", "tree_inbox": "Incoming text & voice captures", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "ACTIVE_PROJECT pointer"}</script>
-  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI Software Factory", "status": "partial", "upcoming": ["Multi-Agent Orchestrator", "Autonomous Product Owner"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "llm-router"], "name": "AI Subscription Optimizer", "status": "partial", "upcoming": ["AI Subscription Manager"]}, "local-private-ai": {"modules": ["llm-router"], "name": "Local & Private AI", "status": "available", "upcoming": ["Vault & Secrets Guard"]}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "Personal Knowledge Workspace", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "Personal Productivity Assistant", "status": "partial", "upcoming": ["Personal AI Chief of Staff", "Voice to Action"]}, "portable-ai-memory": {"modules": [], "name": "Portable AI Memory", "status": "available", "upcoming": []}}</script>
-  <script src="/assets/app.js?v=50a060e1"></script>
+  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI Software Factory", "status": "partial", "upcoming": ["Multi-Agent Orchestrator", "Autonomous Product Owner"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI Subscription Optimizer", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router"], "name": "Local & Private AI", "status": "available", "upcoming": ["Vault & Secrets Guard"]}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "Personal Knowledge Workspace", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "Personal Productivity Assistant", "status": "partial", "upcoming": ["Personal AI Chief of Staff", "Voice to Action"]}, "portable-ai-memory": {"modules": [], "name": "Portable AI Memory", "status": "available", "upcoming": []}}</script>
+  <script src="/assets/app.js?v=daa79fe2"></script>
 </body>
 </html>

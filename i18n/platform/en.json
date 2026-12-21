@@ -92,16 +92,16 @@
         "id": "subscription-value",
         "num": "02",
         "title": "Get more value from my AI subscriptions",
-        "short": "Verified TCO & pricing today · Log-based ROI manager coming next",
-        "status": "partial",
+        "short": "Local CLI log scanning, 0600 SQLite telemetry, renewal alerts & honest ROI signals",
+        "status": "available",
         "difficulty": "Beginner",
         "setup_time": "5 min",
         "founder_running": true,
         "problem": "You pay for 3–5 AI subscriptions and tools every month, have no idea which ones are actually paying for themselves, and routinely burn frontier limits on trivial drafts.",
-        "outcome": "Available today: source-cited pricing/TCO validation (`finops-registry`) + quota-aware routing (`llm-router`). Coming next (Priority #1): `AI Subscription Manager` scanning local CLI logs (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) with measured-vs-estimated ROI and renew/downgrade/cancel signals.",
-        "example": "# Available today (finops-registry):\n$ python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml\nActive items: 4 | Monthly: $48.52 USD | Annual: $582.24 USD\n# Coming next (AI Subscription Manager): local log scan + renewal alerts + measured vs estimated API equivalent.",
+        "outcome": "Available today: source-cited pricing/TCO (`finops-registry`) + `AI Subscription Manager` (`sub_manager.py`, Beta) scanning Codex, Claude/ccusage, OpenCode, Kimi, and Ollama logs with strict Measured / Estimated / Unavailable ROI signals + quota-aware routing (`llm-router`).",
+        "example": "# Run the 100% offline demo on synthetic logs & subscriptions:\n$ python3 modules/finops-registry/sub_manager.py demo\n| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |\n| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |\n| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |",
         "prereqs": "Python 3.9+ stdlib. No billing credentials required.",
-        "prompt": "Install AIWA Core plus modules/finops-registry and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate the example TCO and pricing registries offline, then help me create my own tco-registry.yaml with source-cited URLs."
+        "prompt": "Install AIWA Core plus modules/finops-registry (including sub_manager.py) and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/finops-registry/sub_manager.py demo`, then help me set up my private ~/.config/aiwa/subscriptions.yaml and scan my local CLI logs."
       },
       {
         "id": "personal-kb",
@@ -221,8 +221,8 @@
       {
         "id": "ai-subscription-optimizer",
         "name": "AI Subscription Optimizer",
-        "badge": "Partial · #1 Next",
-        "summary": "Core + FinOps Registry + LLM Router today; expands with AI Subscription Manager (log scanning & ROI) next."
+        "badge": "Available · 5 min",
+        "summary": "Core + FinOps Registry + AI Subscription Manager (`sub_manager.py`, Beta) + LLM Router for local log ROI & `$0` offloading."
       },
       {
         "id": "personal-knowledge-workspace",
@@ -249,8 +249,8 @@
     "heading": "What ships today, what comes next, and what is on the horizon.",
     "lead": "Rendered directly from the machine-readable public module catalog synced with lozhechkin/aiw. No fabricated release dates — every module separately shows public availability, maturity, and whether a private counterpart is verified as running in the founder's workspace.",
     "filter_all": "All (15)",
-    "filter_available": "Available today (7)",
-    "filter_next": "Coming next (4)",
+    "filter_available": "Available today (8)",
+    "filter_next": "Coming next (3)",
     "filter_horizon": "On the horizon (4)",
     "filter_founder": "Running in founder's workspace",
     "status_badges": {
@@ -332,10 +332,10 @@
       },
       "ai-subscription-manager": {
         "name": "AI Subscription Manager",
-        "summary": "Priority #1 extension to FinOps Registry: local usage log scanning, SQLite time-series telemetry, renewal alerts, API-equivalent comparison, and tier recommendations.",
+        "summary": "Extends FinOps Registry with read-only local CLI log scanning, 0600 SQLite WAL telemetry, renewal alerts, pluggable quota snapshots, and honest Measured/Estimated/Unavailable ROI signals.",
         "user_problem": "Power users paying for 3-6 AI subscriptions have no clear view of actual utilization, renewal dates, or whether a plan is underused versus API or local models.",
-        "demonstrable_outcome": "Scan local CLI logs (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) into a local 0600 SQLite DB and generate a clear measured-vs-estimated ROI report with renew/downgrade/cancel signals.",
-        "founder_notes": "Audited as ready for extraction from the founder's private local telemetry and TCO collectors (running every 15 minutes). Public v1 separates measured logs, API-equivalent estimates, and unavailable live quotas."
+        "demonstrable_outcome": "Run `sub_manager.py demo` (or scan your real Codex, Claude/ccusage, OpenCode, Kimi, and Ollama logs) into a 0600 SQLite DB for a 30-day measured-vs-estimated ROI report with renew/downgrade/cancel signals.",
+        "founder_notes": "Public v1 ships in `modules/finops-registry/sub_manager.py` with stdlib SQLite WAL, 6 collectors, renewal alerts, and strict Measured/Estimated/Unavailable provenance separation. Founder's workspace runs a 15-minute scheduled telemetry collector."
       },
       "personal-chief-of-staff": {
         "name": "Personal AI Chief of Staff",

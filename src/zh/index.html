@@ -212,10 +212,10 @@ aiwa check ~/AIWorkspace
           <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
             <div class="scenario-card-top">
               <span class="card-num">02</span>
-              <span class="status-pill status-partial">今天部分可用 · 即将扩展</span>
+              <span class="status-pill status-available">今天可用</span>
             </div>
             <div class="scenario-card-title">把我的多个 AI 订阅用得更值</div>
-            <div class="scenario-card-short">今天可用：定价与 TCO 校验 · 即将推出：基于本地日志的 ROI 管理器</div>
+            <div class="scenario-card-short">本地 CLI 日志扫描、0600 SQLite 遥测、续费提醒与诚实 ROI 信号</div>
           </button>
           <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
             <div class="scenario-card-top">
@@ -323,7 +323,7 @@ $ aiwa start ~/AIWorkspace demo
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-partial">今天部分可用 · 即将扩展</span>
+                  <span class="status-pill status-available">今天可用</span>
                   <span class="badge-founder">已在创始人工作空间运行</span>
                   <span class="badge-meta">入门 · 5 分钟</span>
                 </div>
@@ -342,16 +342,12 @@ $ aiwa start ~/AIWorkspace demo
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">预期成果</span>
-                  <p>今天可用：带来源引用的定价/TCO 校验器（<code>finops-registry</code>）与额度感知路由（<code>llm-router</code>）。即将推出（优先级 #1）：<code>AI Subscription Manager</code>，扫描本地 CLI 日志并输出实测与估算分离的续费/降级建议。</p>
+                  <p>今天可用：定价/TCO 校验（<code>finops-registry</code>）+ <code>AI Subscription Manager</code>（<code>sub_manager.py</code>，Beta），扫描 Codex、Claude/ccusage、OpenCode、Kimi 与 Ollama 本地日志并严格区分实测/估算/不可用数据，搭配 <code>llm-router</code>。</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">所需模块</span>
-                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">FinOps 与定价注册表</span><span class="mod-chip mod-chip-live">动态与本地 LLM 路由器</span></div>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">FinOps 与定价注册表</span><span class="mod-chip mod-chip-live">AI 订阅管理器 (AI Subscription Manager)</span><span class="mod-chip mod-chip-live">动态与本地 LLM 路由器</span></div>
                 </div>
-              <div class="scenario-meta-row">
-                <span class="scenario-meta-lbl">后续将扩展此场景的路线图模块</span>
-                <div class="chip-row"><span class="mod-chip mod-chip-next">AI 订阅管理器 (AI Subscription Manager)</span></div>
-              </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">前置条件</span>
                   <p>Python 3.9+ 标准库，无需任何账单凭证。</p>
@@ -360,10 +356,11 @@ $ aiwa start ~/AIWorkspace demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre># 今天可用 (finops-registry):
-$ python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml
-Active items: 4 | Monthly: $48.52 USD | Annual: $582.24 USD
-# 即将推出 (AI Subscription Manager): 本地日志扫描 + 续费提醒 + 实测 vs API 等效估算。</pre>
+                  <pre># 运行 100% 离线合成演示（今天可用）：
+$ python3 modules/finops-registry/sub_manager.py demo
+| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |
+| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |
+| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
@@ -853,11 +850,11 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <button class="preset-card" type="button" data-preset-id="ai-subscription-optimizer">
                 <div class="preset-head">
                   <span class="preset-name">AI 订阅优化器 (Subscription Optimizer)</span>
-                  <span class="lego-badge">部分可用 · 下一个 #1</span>
+                  <span class="lego-badge">今天可用 · 5 分钟</span>
                 </div>
-                <div class="preset-summary">今天含核心 + FinOps 注册表 + LLM 路由；下一步将扩展 AI Subscription Manager 日志与 ROI 分析。</div>
-                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">FinOps 与定价注册表</span><span class="mod-chip mod-chip-live">动态与本地 LLM 路由器</span></div>
-                <div class="preset-upcoming">后续路线图扩展： AI 订阅管理器 (AI Subscription Manager)</div>
+                <div class="preset-summary">核心 + FinOps 注册表 + AI 订阅管理器（<code>sub_manager.py</code>，Beta）+ LLM 路由，一站式掌控订阅 ROI 与 <code>$0</code> 本地分流。</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">FinOps 与定价注册表</span><span class="mod-chip mod-chip-live">AI 订阅管理器 (AI Subscription Manager)</span><span class="mod-chip mod-chip-live">动态与本地 LLM 路由器</span></div>
+                
               </button>
               <button class="preset-card" type="button" data-preset-id="personal-knowledge-workspace">
                 <div class="preset-head">
@@ -980,8 +977,8 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
 
         <div class="roadmap-filters" role="group" aria-label="公开模块化路线图 · 单一数据源 (catalog/modules.json)">
           <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">全部 (15)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">今天可用 (7)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">即将推出 (4)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">今天可用 (8)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">即将推出 (3)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">远景规划 (4)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">已在创始人工作空间运行</button>
         </div>
@@ -1162,10 +1159,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
             </div>
           </article>
-          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-ai-subscription-manager">
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-ai-subscription-manager">
             <div class="roadmap-badges">
-              <span class="status-pill status-planned_next">即将推出</span>
-              <span class="badge-meta">成熟度：已界定</span>
+              <span class="status-pill status-available">今天可用</span>
+              <span class="badge-meta">成熟度：Beta</span>
               <span class="badge-founder">已在创始人工作空间运行</span>
             </div>
             <h3>AI 订阅管理器 (AI Subscription Manager)</h3>
@@ -1174,15 +1171,15 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div><dt>解决的问题</dt><dd>同时付费 3–6 个 AI 订阅却不清楚实际利用率、续费日期以及相比 API 或本地模型是否划算。</dd></div>
               <div><dt>可验证成果</dt><dd>扫描本地日志（Codex、Claude/ccusage、OpenCode、Kimi、Ollama）写入 0600 SQLite，区分实测与估算并给出续费/降级信号。</dd></div>
               <div><dt>依赖项</dt><dd>AIWA Core 核心, FinOps 与定价注册表</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.10+ stdlib (SQLite WAL included in stdlib)</dd></div>
+              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
             </dl>
             <div class="roadmap-founder-note">已从创始人私有本地遥测与 TCO 收集器（每 15 分钟定时运行）完成抽取审计。</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#1-ai-subscription-manager-priority-1" target="_blank" rel="noopener">代码 / 规范 →</a>
+                <a href="https://github.com/lozhechkin/aiw/blob/main/modules/finops-registry/sub_manager.py" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-finops">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+AI+Subscription+Manager" target="_blank" rel="noopener">提议 / Issue</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AI+Subscription+Manager" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
             </div>
@@ -1206,7 +1203,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#2-personal-ai-chief-of-staff" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-chief-of-staff">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
@@ -1231,7 +1228,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#3-voice-to-action" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-mobile-voice">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Voice+to+Action" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
@@ -1256,7 +1253,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#4-vault--secrets-guard-audit-bonus-candidate" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-security">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Vault+%26+Secrets+Guard" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
@@ -1281,7 +1278,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#5-multi-agent-orchestrator" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-software-factory">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Multi-Agent+Orchestrator" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
@@ -1306,7 +1303,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#6-autonomous-product-owner" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-autonomous-po">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Autonomous+Product+Owner" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
@@ -1331,7 +1328,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#7-mission-control-local-panel" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-mission-control">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Mission+Control" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
@@ -1356,7 +1353,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#8-dynamic-workflow-engine-concept--research" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-horizon">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BResearch%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
@@ -1751,7 +1748,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
     </div>
   </footer>
   <script id="aiwa-i18n-lego" type="application/json">{"bp_core": "核心：aiwa-core（必需，零依赖）", "bp_custom": "自定义模块组合", "bp_intro": "请按照 https://aiwa.build/llms-full.txt 和 https://aiwa.build/catalog/modules.json 安装并验证 AIWA（https://github.com/lozhechkin/aiw）。", "bp_kit": "起步组合", "bp_none": "仅 AIWA Core（暂不加装可选模块）", "bp_opt": "需离线验证的可选模块", "bp_r1": "务必将 Git 克隆放在云同步目录（Drive、iCloud、Syncthing、Dropbox）之外。", "bp_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。", "bp_r3": "安装核心（python3 -m pip install --no-deps .），初始化 ~/AIWorkspace（项目 'demo'），并运行 aiwa doctor --root ~/AIWorkspace --hints 与 aiwa check ~/AIWorkspace 验证。", "bp_r4": "仅对所选已可用模块运行离线/dry-run 验证，并汇总已创建的路径与下一步。", "bp_rules": "安全不变量：", "bp_sel": "已选配置：", "bp_up": "规划中的路线图扩展（尚未发布）", "clone_header": "# 1. 克隆 AIWA Core（MIT，纯 Python 3.9+ 标准库，零外部依赖）", "mod_finops_registry": "# 审计带出处的 AI 定价及月度/年度 TCO", "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）", "mod_llm_router": "# 校验声明式 LLM 资源池（$0 本地 Ollama + 订阅）", "mod_second_brain_wiki": "# 初始化第二大脑 Wiki 并生成 fail-closed 智能体上下文切片", "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能", "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）", "tree_agents": "适用于任意 LLM、CLI、IDE 或未来新服务商的共享规则", "tree_archive": "快照与交接历史", "tree_inbox": "文本与语音收件箱", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "ACTIVE_PROJECT 当前项目指针"}</script>
-  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI 软件工厂 (AI Software Factory)", "status": "partial", "upcoming": ["多 Agent 编排器 (Multi-Agent Orchestrator)", "自治产品负责人 (Autonomous Product Owner)"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "llm-router"], "name": "AI 订阅优化器 (Subscription Optimizer)", "status": "partial", "upcoming": ["AI 订阅管理器 (AI Subscription Manager)"]}, "local-private-ai": {"modules": ["llm-router"], "name": "本地与隐私 AI (Local & Private AI)", "status": "available", "upcoming": ["密钥保险箱与卫生守卫 (Vault & Secrets Guard)"]}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "个人知识工作空间 (Knowledge Workspace)", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "个人效率助手 (Productivity Assistant)", "status": "partial", "upcoming": ["个人 AI 幕僚长 (Personal AI Chief of Staff)", "语音转行动 (Voice to Action)"]}, "portable-ai-memory": {"modules": [], "name": "便携 AI 记忆 (Portable AI Memory)", "status": "available", "upcoming": []}}</script>
-  <script src="/assets/app.js?v=50a060e1"></script>
+  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI 软件工厂 (AI Software Factory)", "status": "partial", "upcoming": ["多 Agent 编排器 (Multi-Agent Orchestrator)", "自治产品负责人 (Autonomous Product Owner)"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI 订阅优化器 (Subscription Optimizer)", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router"], "name": "本地与隐私 AI (Local & Private AI)", "status": "available", "upcoming": ["密钥保险箱与卫生守卫 (Vault & Secrets Guard)"]}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "个人知识工作空间 (Knowledge Workspace)", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "个人效率助手 (Productivity Assistant)", "status": "partial", "upcoming": ["个人 AI 幕僚长 (Personal AI Chief of Staff)", "语音转行动 (Voice to Action)"]}, "portable-ai-memory": {"modules": [], "name": "便携 AI 记忆 (Portable AI Memory)", "status": "available", "upcoming": []}}</script>
+  <script src="/assets/app.js?v=daa79fe2"></script>
 </body>
 </html>

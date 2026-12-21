@@ -92,14 +92,14 @@
         "id": "subscription-value",
         "num": "02",
         "title": "Tirer davantage de valeur de mes abonnements IA",
-        "short": "TCO & tarifs vérifiés aujourd'hui · Gestionnaire ROI par logs prochainement",
-        "status": "partial",
+        "short": "Scan local de logs CLI, télémétrie SQLite 0600, alertes de renouvellement et signaux ROI",
+        "status": "available",
         "difficulty": "Débutant",
         "setup_time": "5 min",
         "founder_running": true,
         "problem": "Vous payez 3 à 5 abonnements IA par mois sans savoir lesquels sont réellement rentables, tout en brûlant vos quotas premium sur des brouillons simples.",
-        "outcome": "Disponible aujourd'hui : validation tarifs/TCO sourcée (`finops-registry`) + routage conscient des quotas (`llm-router`). Prochainement (Priorité n°1) : `AI Subscription Manager` analysant les logs CLI locaux avec signaux de renouvellement/réduction.",
-        "example": "# Disponible aujourd'hui (finops-registry) :\n$ python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml\nActive items: 4 | Monthly: $48.52 USD | Annual: $582.24 USD\n# Prochainement (AI Subscription Manager) : scan local des logs + alertes + équivalent API estimé.",
+        "outcome": "Disponible aujourd'hui : registre tarifs/TCO (`finops-registry`) + `AI Subscription Manager` (`sub_manager.py`, Bêta) scannant les logs (Codex, Claude/ccusage, OpenCode, Kimi, Ollama) avec séparation Mesuré/Estimé/Indisponible + `llm-router`.",
+        "example": "# Démo 100% hors ligne sur logs synthétiques (disponible aujourd'hui) :\n$ python3 modules/finops-registry/sub_manager.py demo\n| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |\n| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |\n| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |",
         "prereqs": "Python 3.9+ stdlib. Aucun identifiant de facturation requis.",
         "prompt": "Install AIWA Core plus modules/finops-registry and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate the example TCO and pricing registries offline, then help me create my own tco-registry.yaml with source-cited URLs."
       },
@@ -221,8 +221,8 @@
       {
         "id": "ai-subscription-optimizer",
         "name": "AI Subscription Optimizer",
-        "badge": "Partiel · #1 Suivant",
-        "summary": "Core + FinOps Registry + LLM Router aujourd'hui ; s'étend prochainement avec AI Subscription Manager."
+        "badge": "Disponible · 5 min",
+        "summary": "Core + FinOps Registry + AI Subscription Manager (`sub_manager.py`, Bêta) + LLM Router pour ROI sur logs et bascule locale `$0`."
       },
       {
         "id": "personal-knowledge-workspace",
@@ -249,8 +249,8 @@
     "heading": "Ce qui existe aujourd'hui, ce qui arrive ensuite et ce qui est à l'horizon.",
     "lead": "Générée directement depuis le catalogue lisible par machine synchronisé avec lozhechkin/aiw. Aucune date inventée — chaque module sépare disponibilité publique, maturité et usage vérifié dans le workspace du fondateur.",
     "filter_all": "Tous (15)",
-    "filter_available": "Disponible (7)",
-    "filter_next": "Prochainement (4)",
+    "filter_available": "Disponible (8)",
+    "filter_next": "Prochainement (3)",
     "filter_horizon": "À l'horizon (4)",
     "filter_founder": "Actif chez le fondateur",
     "status_badges": {

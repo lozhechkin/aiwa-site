@@ -420,9 +420,10 @@
     'finops-registry': {
       dir: 'modules/finops-registry/',
       cmd: [
-        t('mod_finops_registry', '# Audit source-cited AI pricing & monthly/annual TCO'),
+        t('mod_finops_registry', '# Audit source-cited AI pricing, monthly/annual TCO & AI Subscription Manager demo'),
         'python3 modules/finops-registry/registry_check.py check modules/finops-registry/limits-registry.example.yaml',
-        'python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml'
+        'python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml',
+        'python3 modules/finops-registry/sub_manager.py demo'
       ]
     },
     'second-brain-wiki': {
