@@ -31,8 +31,8 @@
 
 ## Public Modular Catalog (`https://aiwa.build/catalog/modules.json`)
 
-- **Available today (8):** `aiwa-core`, `llm-router`, `finops-registry`, `ai-subscription-manager` (Beta in `modules/finops-registry/sub_manager.py`), `second-brain-wiki`, `telegram-inbox-worker`, `github-mcp-proxy`, `sync-and-factory`.
-- **Coming next (3 — Running in founder's workspace · Vote in GitHub Discussions #105):** `personal-chief-of-staff`, `voice-to-action`, `vault-and-secrets-guard`.
+- **Available today (9):** `aiwa-core`, `llm-router`, `finops-registry`, `ai-subscription-manager` (Beta in `modules/finops-registry/sub_manager.py`), `second-brain-wiki`, `vault-and-secrets-guard` (Beta in `modules/vault-and-secrets-guard/vault_guard.py`), `telegram-inbox-worker`, `github-mcp-proxy`, `sync-and-factory`.
+- **Coming next (2 — Running in founder's workspace · Vote in GitHub Discussions #105):** `personal-chief-of-staff`, `voice-to-action`.
 - **On the horizon (4):** `multi-agent-orchestrator`, `autonomous-product-owner`, `mission-control`, `dynamic-workflow-engine` (Concept / Research).
 
 ## Localized Pages (Identical Structure in All 6 Languages — 30 Pages)

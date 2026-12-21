@@ -249,8 +249,8 @@
     "heading": "Что доступно сегодня, что выйдет следующим и что на горизонте.",
     "lead": "Рендерится напрямую из машиночитаемого каталога, синхронизированного с lozhechkin/aiw. Никаких выдуманных дат релизов — у каждого модуля отдельно показаны публичная доступность, зрелость и подтверждённая работа аналога в workspace основателя.",
     "filter_all": "Все (15)",
-    "filter_available": "Доступно сегодня (8)",
-    "filter_next": "Скоро (3)",
+    "filter_available": "Доступно сегодня (9)",
+    "filter_next": "Скоро (2)",
     "filter_horizon": "На горизонте (4)",
     "filter_founder": "Работает у основателя",
     "status_badges": {
@@ -353,10 +353,10 @@
       },
       "vault-and-secrets-guard": {
         "name": "Vault & Secrets Guard",
-        "summary": "Бонус-кандидат аудита: `age`-хранилище с метаиндексом без секретов, read-only аудит прав `.env` и дублей, а также санитайзер Markdown для локального поиска.",
+        "summary": "Шифрованный `age`-сейф с метаиндексом без секретов, read-only аудит прав `.env`/дублей/Git-утечек и fail-closed санитайзер Markdown для локального поиска.",
         "user_problem": "При работе нескольких CLI-агентов растёт риск утечки `.env`, слабых прав на ключи или попадания приватных заметок в локальный поиск/MCP.",
-        "demonstrable_outcome": "Read-only аудит прав и Git-утечек, рендер `.env` строго вне Git из `age`-сейфа и чистые Markdown-зеркала для локального поиска.",
-        "founder_notes": "Аудит подтвердил 100% универсальность (stdlib + `age`, ноль привязки к приватной инфраструктуре) (сейф, аудит секретов и безопасное зеркало поиска)."
+        "demonstrable_outcome": "Запустите `vault_guard.py demo` (или проверьте права `.env` и Git-утечки в read-only режиме, соберите чистое зеркало для поиска и рендерите `0600` `.env` вне Git через `age`).",
+        "founder_notes": "Публичная v1 (Beta) уже доступна в `modules/vault-and-secrets-guard/vault_guard.py` (Python 3.9+ stdlib + опциональный `age`), без привязки к приватной инфраструктуре."
       },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
@@ -528,10 +528,10 @@
         "id": "founder-security",
         "kicker": "10 · БЕЗОПАСНОСТЬ И ГИГИЕНА · СКОРО (БОНУС-КАНДИДАТ)",
         "title": "Шифрованный сейф, аудит секретов и безопасное зеркало поиска",
-        "status_badge": "Работает у основателя · Скоро",
+        "status_badge": "Доступно сегодня (vault-and-secrets-guard, Beta)",
         "body": "Работа многих агентов требует строгой гигиены секретов: `age`-сейф держит пароли вне Git и отдаёт агентам только метаиндекс без значений, read-only аудитор проверяет права `.env` и дубли, а санитайзер очищает Markdown перед локальным поиском.",
         "sample_bar": "Синтетический вывод secrets-audit (значения секретов не печатаются)",
-        "sample": "# Предпросмотр будущего CLI (Vault & Secrets Guard — Скоро, работает у основателя):\n$ aiwa secrets-audit --read-only\nПроверено 14 конфигов · 0 секретов в Git · 1 предупреждение прав файла (0644 -> 0600)"
+        "sample": "# Available today (Beta) — 100% offline demo with zero secret values printed:\n$ python3 modules/vault-and-secrets-guard/vault_guard.py demo\nChecked secret files: 2 | Permission warnings: 1 (0644 -> 0600) | Git-tracked secrets: 0\nSearch mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: blocks: 1"
       },
       {
         "id": "founder-horizon",
@@ -589,9 +589,9 @@
       ],
       [
         "Vault & Secrets Guard",
-        "Скоро (бонус-кандидат)",
+        "Доступно сегодня (Beta)",
         "Работает",
-        "100% универсальный stdlib + age; готов к чистому выделению"
+        "Публичная v1: read-only аудитор, search-stage и обёртка age-сейфа"
       ],
       [
         "Multi-Agent Orchestrator и PO",

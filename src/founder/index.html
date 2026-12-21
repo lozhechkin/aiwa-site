@@ -301,14 +301,15 @@ Enabled cards auto-discovered: [Core Projects] [Subscriptions &amp; TCO] [Local 
                 <div class="section-kicker">10 · SECURITY &amp; HYGIENE · COMING NEXT (BONUS EXTRACTION)</div>
                 <h3>Encrypted Vault, Secrets Hygiene Auditor &amp; Sanitized Search</h3>
               </div>
-              <span class="badge-founder">Running in founder&#x27;s workspace · Coming next</span>
+              <span class="badge-founder">Available today (vault-and-secrets-guard, Beta)</span>
             </div>
             <p>Running many AI agents demands strict secret hygiene: an <code>age</code>-encrypted vault separates credentials from Git while exposing a secret-free metadata index for rotation checks, a read-only host auditor flags loose <code>.env</code> permissions or Git-tracked keys, and a staging mirror strips sensitive blocks before local search indexing.</p>
             <div class="term">
               <div class="term-bar"><span>Synthetic secrets-audit output (zero secret values printed)</span></div>
-              <pre># Planned CLI preview (Vault &amp; Secrets Guard — Coming next, running in founder&#x27;s workspace):
-$ aiwa secrets-audit --read-only
-Checked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -&gt; 0600)</pre>
+              <pre># Available today (Beta) — 100% offline demo with zero secret values printed:
+$ python3 modules/vault-and-secrets-guard/vault_guard.py demo
+Checked secret files: 2 | Permission warnings: 1 (0644 -&gt; 0600) | Git-tracked secrets: 0
+Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: blocks: 1</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-horizon">
@@ -377,9 +378,9 @@ Checked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0
               </tr>
               <tr>
                 <td><strong>Vault &amp; Secrets Guard</strong></td>
-                <td>Coming next (bonus)</td>
+                <td>Available today (Beta)</td>
                 <td>Running</td>
-                <td>100% generic stdlib + age; ready for clean extraction</td>
+                <td>Public v1 ships stdlib auditor, search-stage &amp; age vault wrapper</td>
               </tr>
               <tr>
                 <td><strong>Multi-Agent Orchestrator &amp; PO</strong></td>

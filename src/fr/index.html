@@ -450,12 +450,8 @@ $ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensiti
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Modules requis</span>
-                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Dynamic &amp; Local LLM Router</span></div>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Dynamic &amp; Local LLM Router</span><span class="mod-chip mod-chip-live">Vault &amp; Secrets Guard</span></div>
                 </div>
-              <div class="scenario-meta-row">
-                <span class="scenario-meta-lbl">Modules prévus qui étendent ce scénario</span>
-                <div class="chip-row"><span class="mod-chip mod-chip-next">Vault &amp; Secrets Guard</span></div>
-              </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Prérequis</span>
                   <p>Python 3.9+ stdlib. Ollama, llama.cpp, LM Studio ou vLLM local en option.</p>
@@ -844,8 +840,8 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
                   <span class="lego-badge">Disponible · 5 min</span>
                 </div>
                 <div class="preset-summary">Core + LLM Router pour nœuds locaux Ollama / llama.cpp / vLLM à <code>$0</code> et blocage des secrets.</div>
-                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Dynamic &amp; Local LLM Router</span></div>
-                <div class="preset-upcoming">Extension feuille de route : Vault &amp; Secrets Guard</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core</span><span class="mod-chip mod-chip-live">Dynamic &amp; Local LLM Router</span><span class="mod-chip mod-chip-live">Vault &amp; Secrets Guard</span></div>
+                
               </button>
               <button class="preset-card" type="button" data-preset-id="ai-subscription-optimizer">
                 <div class="preset-head">
@@ -977,8 +973,8 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
 
         <div class="roadmap-filters" role="group" aria-label="Feuille de route modulaire publique · Source unique (catalog/modules.json)">
           <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">Tous (15)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Disponible (8)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Prochainement (3)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Disponible (9)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Prochainement (2)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">À l&#x27;horizon (4)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">Actif chez le fondateur</button>
         </div>
@@ -1234,10 +1230,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">Vérifié: 2026-12-21</span>
             </div>
           </article>
-          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-vault-and-secrets-guard">
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-vault-and-secrets-guard">
             <div class="roadmap-badges">
-              <span class="status-pill status-planned_next">Prochainement</span>
-              <span class="badge-meta">Maturité : Cadré</span>
+              <span class="status-pill status-available">Disponible aujourd&#x27;hui</span>
+              <span class="badge-meta">Maturité : Bêta</span>
               <span class="badge-founder">Actif dans le workspace du fondateur</span>
             </div>
             <h3>Vault &amp; Secrets Guard</h3>
@@ -1246,15 +1242,15 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <div><dt>Problème</dt><dd>Multiplier les agents CLI augmente les risques de fuite <code>.env</code>, permissions lâches ou notes privées indexées localement.</dd></div>
               <div><dt>Résultat</dt><dd>Audite permissions et fuites Git en lecture seule, génère <code>.env</code> hors Git et prépare des miroirs sans secrets.</dd></div>
               <div><dt>Dépendances</dt><dd>AIWA Core</dd></div>
-              <div><dt>Environnement</dt><dd>Python 3.10+ stdlib (optional age binary for encrypted vault)</dd></div>
+              <div><dt>Environnement</dt><dd>Python 3.9+ stdlib (optional age binary for encrypted vault)</dd></div>
             </dl>
             <div class="roadmap-founder-note">Audité 100% générique (stdlib + <code>age</code>), zéro dépendance à l&#x27;infrastructure privée.</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#4-vault--secrets-guard-audit-bonus-candidate" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/vault-and-secrets-guard" target="_blank" rel="noopener">Code / Spec →</a>
                 <a href="/fr/founder/#founder-security">Voir dans Founder OS →</a>
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Voter / Discuter</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Vault+%26+Secrets+Guard" target="_blank" rel="noopener">Proposer / Issue</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Vault+%26+Secrets+Guard" target="_blank" rel="noopener">Proposer / Issue</a>
               </div>
               <span class="roadmap-verified">Vérifié: 2026-12-21</span>
             </div>
@@ -1748,7 +1744,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
     </div>
   </footer>
   <script id="aiwa-i18n-lego" type="application/json">{"bp_core": "Noyau : aiwa-core (requis, zéro dépendance)", "bp_custom": "Stack modulaire personnalisé", "bp_intro": "Installe et vérifie AIWA (https://github.com/lozhechkin/aiw) selon https://aiwa.build/llms-full.txt et https://aiwa.build/catalog/modules.json.", "bp_kit": "Kit de démarrage", "bp_none": "AIWA Core uniquement (sans module optionnel)", "bp_opt": "Modules optionnels à valider hors ligne", "bp_r1": "Garde les clones Git strictement HORS des dossiers synchronisés dans le cloud (Drive, iCloud, Syncthing, Dropbox).", "bp_r2": "Lance d'abord les contrôles en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor). Ne supprime ni n'écrase aucun fichier.", "bp_r3": "Installe Core (python3 -m pip install --no-deps .), initialise ~/AIWorkspace avec le projet 'demo' et vérifie via aiwa doctor --root ~/AIWorkspace --hints et aiwa check ~/AIWorkspace.", "bp_r4": "Valide hors ligne/dry-run uniquement les modules disponibles sélectionnés et résume les chemins créés.", "bp_rules": "Règles de sécurité :", "bp_sel": "Configuration sélectionnée :", "bp_up": "Extensions prévues sur la feuille de route (non encore publiées)", "clone_header": "# 1. Cloner AIWA Core (MIT, Python 3.9+ stdlib pur, zéro dépendance externe)", "mod_finops_registry": "# Auditer les tarifs IA sourcés & le TCO mensuel/annuel", "mod_github_mcp_proxy": "# Tester & déployer le proxy MCP GitHub OAuth 2.1 + PKCE (Cloudflare Workers Free)", "mod_llm_router": "# Valider le pool LLM déclaratif (Ollama local $0 + abonnements)", "mod_second_brain_wiki": "# Initialiser Second Brain Wiki & générer un extrait de contexte fail-closed", "mod_sync_and_factory": "# Empaqueter & vérifier le skill portable Software Factory aiwa-build", "mod_telegram_inbox_worker": "# Tester & déployer le Worker Telegram texte/voix (Cloudflare Workers Free)", "tree_agents": "Règles partagées pour tout LLM, CLI, IDE ou fournisseur futur", "tree_archive": "Historique des snapshots & handoffs", "tree_inbox": "Captures texte & voix entrantes", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "Pointeur ACTIVE_PROJECT"}</script>
-  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI Software Factory", "status": "partial", "upcoming": ["Multi-Agent Orchestrator", "Autonomous Product Owner"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI Subscription Optimizer", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router"], "name": "Local & Private AI", "status": "available", "upcoming": ["Vault & Secrets Guard"]}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "Personal Knowledge Workspace", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "Personal Productivity Assistant", "status": "partial", "upcoming": ["Personal AI Chief of Staff", "Voice to Action"]}, "portable-ai-memory": {"modules": [], "name": "Portable AI Memory", "status": "available", "upcoming": []}}</script>
+  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI Software Factory", "status": "partial", "upcoming": ["Multi-Agent Orchestrator", "Autonomous Product Owner"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI Subscription Optimizer", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router", "vault-and-secrets-guard"], "name": "Local & Private AI", "status": "available", "upcoming": []}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "Personal Knowledge Workspace", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "Personal Productivity Assistant", "status": "partial", "upcoming": ["Personal AI Chief of Staff", "Voice to Action"]}, "portable-ai-memory": {"modules": [], "name": "Portable AI Memory", "status": "available", "upcoming": []}}</script>
   <script src="/assets/app.js?v=daa79fe2"></script>
 </body>
 </html>
