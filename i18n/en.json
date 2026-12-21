@@ -10,10 +10,10 @@
     "description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
     "og_title": "AIWA — Build Your Own AI Workspace. Start With One Problem Today.",
     "og_description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
-    "og_image_alt": "AIWA Open AI Workspace — geometric golden quince logo",
+    "og_image_alt": "AIWA Open-Source AI Workspace — geometric golden quince logo",
     "twitter_title": "AIWA — Build Your Own AI Workspace. Start With One Problem Today.",
     "twitter_description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
-    "brand_aria": "AIWA — Open AI Workspace",
+    "brand_aria": "AIWA — Open-Source AI Workspace",
     "brand_sr": "AIWA",
     "brand_tag": "MIT · DIY",
     "fonts_extra": ""
@@ -352,7 +352,7 @@
     }
   },
   "footer": {
-    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Quince</em>) — Artificial Intelligence Workspace Assistant · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.",
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Quince</em>) — AI Workspace AIWA · MIT License · Not affiliated with commercial <code>aiwa.codes</code> or Aiwa electronics.",
     "core_repo": "Core Repo",
     "site_source": "Site Source",
     "docs": "Docs",

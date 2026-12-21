@@ -1,4 +1,4 @@
-# AIWA — Artificial Intelligence Workspace Assistant (v1.0.0)
+# AIWA — AI Workspace AIWA (v1.0.0)
 
 > Build your own AI workspace. Start with one problem today.
 > Own your AI memory. Swap any model.

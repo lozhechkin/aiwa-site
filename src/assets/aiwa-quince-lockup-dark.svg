@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" fill="none" role="img" aria-label="AIWA — Open AI Workspace (Terminal Dark)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" fill="none" role="img" aria-label="AIWA — Open-Source AI Workspace (Terminal Dark)">
   <!-- ASCII-grid v6 golden quince -->
   <g transform="translate(10, 3) scale(0.95)">
     <rect x="56" y="19" width="7" height="5" fill="#5A5549"/>
@@ -42,5 +42,5 @@
     <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="#EFECE4"/>
     <polygon points="219,6 239,66 228,66 213.5,22.5" fill="#EFECE4"/>
   </g>
-  <text x="152" y="109" fill="#6E9B7D" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" letter-spacing="2.8">AIWA · OPEN AI WORKSPACE</text>
+  <text x="152" y="109" fill="#6E9B7D" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.2" font-weight="600" letter-spacing="1.75">AIWA · OPEN SOURCE WORKSPACE</text>
 </svg>

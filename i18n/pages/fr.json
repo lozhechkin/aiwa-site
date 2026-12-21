@@ -1,6 +1,6 @@
 {
   "docs": {
-    "title": "Documentation — AIWA Open AI Workspace",
+    "title": "Documentation — AIWA Open-Source AI Workspace",
     "description": "Guide d'architecture, installation en 60 secondes, compatibilité multi-LLM ouverte et les 6 modules DIY d'AIWA 1.0.",
     "brand_tag": "DOCS",
     "eyebrow": "Documentation Niveau 2 · Vérifiée sur lozhechkin/aiw 1.0.0",
@@ -67,7 +67,7 @@
     ]
   },
   "manifesto": {
-    "title": "Manifeste PR/FAQ — AIWA Open AI Workspace",
+    "title": "Manifeste PR/FAQ — AIWA Open-Source AI Workspace",
     "description": "PR/FAQ Amazon Working Backwards d'AIWA : pourquoi votre mémoire IA appartient au Markdown et à Git, et pourquoi chaque LLM doit rester interchangeable.",
     "brand_tag": "PR/FAQ",
     "eyebrow": "Working Backwards · Communiqué & FAQ",
@@ -106,7 +106,7 @@
       ],
       [
         "7. AIWA est-elle liée à aiwa.codes ou à l'électronique Aiwa ?",
-        "Non. AIWA signifie <em>Artificial Intelligence Workspace Assistant</em> (son emblème de coing vient du russe <em>айва / Cydonia</em>). C'est un projet open source MIT indépendant."
+        "Non. AIWA est un acronyme récursif pour <em>AI Workspace AIWA</em> (dans la tradition GNU), et son emblème de coing vient du russe <em>айва / Cydonia</em>. C'est un projet open source MIT indépendant."
       ]
     ]
   },

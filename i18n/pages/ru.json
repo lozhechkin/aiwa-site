@@ -1,6 +1,6 @@
 {
   "docs": {
-    "title": "Документация — AIWA (Айва) Open AI Workspace",
+    "title": "Документация — AIWA (Айва) Open-Source AI Workspace",
     "description": "Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.",
     "brand_tag": "ДОКИ",
     "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.0.0",
@@ -67,7 +67,7 @@
     ]
   },
   "manifesto": {
-    "title": "Манифест PR/FAQ — AIWA (Айва) Open AI Workspace",
+    "title": "Манифест PR/FAQ — AIWA (Айва) Open-Source AI Workspace",
     "description": "Amazon Working Backwards PR/FAQ для Айвы: почему память ИИ должна жить в Markdown и Git, а нейросети — быть сменными модулями.",
     "brand_tag": "PR/FAQ",
     "eyebrow": "Working Backwards · Пресс-релиз и FAQ",
@@ -106,7 +106,7 @@
       ],
       [
         "7. Связана ли Айва с aiwa.codes или электроникой Aiwa?",
-        "Нет. AIWA (Айва) расшифровывается как <em>Artificial Intelligence Workspace Assistant</em> (а символ плода айвы взят от русского слова <em>айва / Cydonia</em>). Это независимый некоммерческий open-source проект под лицензией MIT."
+        "Нет. AIWA (Айва) — это рекурсивный акроним <em>AI Workspace AIWA</em> (в традиции GNU), а символ плода взят от русского слова <em>айва / Cydonia</em>. Это независимый некоммерческий open-source проект под лицензией MIT."
       ]
     ]
   },

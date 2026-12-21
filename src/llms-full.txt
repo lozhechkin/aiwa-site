@@ -10,7 +10,7 @@ Version: 1.0.0 (GA)
 
 ## 1. Purpose & Core Architecture
 
-AIWA (Artificial Intelligence Workspace Assistant) reverses vendor lock-in by storing canonical project state in plain Markdown and Git under the user's control, while treating every LLM, coding IDE, or local model as a replaceable engine.
+AIWA (AI Workspace AIWA — a recursive acronym in the GNU tradition) reverses vendor lock-in by storing canonical project state in plain Markdown and Git under the user's control, while treating every LLM, coding IDE, or local model as a replaceable engine.
 
 ### Canonical Workspace Directory Tree
 

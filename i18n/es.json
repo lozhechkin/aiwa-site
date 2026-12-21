@@ -10,7 +10,7 @@
     "description": "Dueño de tu memoria de IA. Cambia de modelo cuando quieras. AIWA es un kit modular open source en Markdown + Git: resuelve tu primer problema en 2 minutos y crece módulo a módulo.",
     "og_title": "AIWA — Construye tu propio AI Workspace. Empieza hoy con un problema.",
     "og_description": "Dueño de tu memoria de IA. Cambia de modelo cuando quieras. AIWA es un kit modular open source en Markdown + Git: resuelve tu primer problema en 2 minutos y crece módulo a módulo.",
-    "og_image_alt": "AIWA Open AI Workspace — logotipo geométrico de membrillo dorado",
+    "og_image_alt": "AIWA Open-Source AI Workspace — logotipo geométrico de membrillo dorado",
     "twitter_title": "AIWA — Construye tu propio AI Workspace. Empieza hoy con un problema.",
     "twitter_description": "Dueño de tu memoria de IA. Cambia de modelo cuando quieras. AIWA es un kit modular open source en Markdown + Git: resuelve tu primer problema en 2 minutos y crece módulo a módulo.",
     "brand_aria": "AIWA — Espacio de trabajo IA abierto",
@@ -352,7 +352,7 @@
     }
   },
   "footer": {
-    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Membrillo</em>) — Artificial Intelligence Workspace Assistant · Licencia MIT · Sin afiliación con <code>aiwa.codes</code> ni Aiwa Electronics.",
+    "copy_html": "<strong>AIWA</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Membrillo</em>) — AI Workspace AIWA · Licencia MIT · Sin afiliación con <code>aiwa.codes</code> ni Aiwa Electronics.",
     "core_repo": "Repo principal",
     "site_source": "Código del sitio",
     "docs": "Docs",
