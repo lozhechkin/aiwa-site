@@ -105,6 +105,41 @@
 └── 99 System/             # ACTIVE_PROJECT 当前活动项目指针</pre>
         </div>
 
+        <h3>四个核心文件的职责分工</h3>
+        <div id="file-roles" class="table-wrap" style="margin:16px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>文件</th>
+                <th>负责内容</th>
+                <th>更新时机</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AGENTS.md</code></td>
+                <td>静态工作区规则、安全边界，以及所有助手都会读取的 2 行启动/收尾仪式。</td>
+                <td>很少改动——仅在调整规范或接入新工具时更新。</td>
+              </tr>
+              <tr>
+                <td><code>PROJECT.md</code></td>
+                <td>动态项目护照：目标、核心架构决策、当前状态与代码仓库链接。</td>
+                <td>里程碑、关键决策或范围变更时更新。</td>
+              </tr>
+              <tr>
+                <td><code>TASKS.md</code></td>
+                <td>开放任务清单：负责人、验收标准、阻塞项与证据链接。</td>
+                <td>持续更新——随任务创建、认领与关闭同步刷新。</td>
+              </tr>
+              <tr>
+                <td><code>HANDOFF.md</code></td>
+                <td>确定性的跨模型交接检查点：已验证结果、文件/提交证据及精确下一步。</td>
+                <td>每次会话结束时通过 <code>aiwa close</code> 写入。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2>2. 安装与核心命令</h2>
         <div class="term" style="margin-bottom:24px;">
           <div class="term-bar">

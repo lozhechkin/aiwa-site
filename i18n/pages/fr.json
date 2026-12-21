@@ -9,6 +9,34 @@
     "s1_title": "1. Structure de l'espace de travail",
     "s1_bar": "Arborescence portable (les clones Git restent strictement à l'extérieur)",
     "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Règles portables & commandes de session (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Notes entrantes, extraits et rapports\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Matériel de référence\n├── 30 Templates/          # Modèles de projets\n├── 90 Archive/            # Handoffs datés et instantanés\n└── 99 System/             # Pointeur ACTIVE_PROJECT",
+    "s1_roles_title": "Rôle de chaque fichier clé",
+    "s1_roles_headers": [
+      "Fichier",
+      "Responsabilité",
+      "Fréquence de mise à jour"
+    ],
+    "s1_roles_rows": [
+      [
+        "AGENTS.md",
+        "Règles statiques de l'espace de travail, garde-fous de sécurité et rituel en 2 lignes (start/close) lu par tout assistant.",
+        "Rarement — lors d'un changement de règles ou d'ajout d'outil."
+      ],
+      [
+        "PROJECT.md",
+        "Passeport vivant du projet : objectif, décisions d'architecture, état courant et lien vers le dépôt.",
+        "Aux jalons, nouvelles décisions ou évolutions de périmètre."
+      ],
+      [
+        "TASKS.md",
+        "Backlog des tâches ouvertes avec responsables, critères d'acceptation, blocages et preuves.",
+        "En continu — à chaque création, prise en charge ou clôture."
+      ],
+      [
+        "HANDOFF.md",
+        "Point de contrôle déterministe multi-modèles : résultat vérifié, preuves (fichiers/commits) et prochaine action précise.",
+        "À la fin de chaque session via `aiwa close`."
+      ]
+    ],
     "s2_title": "2. Installation & commandes principales",
     "s2_bar": "Installation sans dépendance (ou déploiement en 1 prompt via /fr/agent/)",
     "s2_links_html": "Inventaire des 49 commandes : <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Schémas v1 : <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Releases signées : <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Déploiement par agent : <a href=\"/fr/agent/\">Pour Agents &amp; llms.txt</a>.",

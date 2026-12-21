@@ -105,6 +105,41 @@
 └── 99 System/             # Pointeur ACTIVE_PROJECT</pre>
         </div>
 
+        <h3>Rôle de chaque fichier clé</h3>
+        <div id="file-roles" class="table-wrap" style="margin:16px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Fichier</th>
+                <th>Responsabilité</th>
+                <th>Fréquence de mise à jour</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AGENTS.md</code></td>
+                <td>Règles statiques de l&#x27;espace de travail, garde-fous de sécurité et rituel en 2 lignes (start/close) lu par tout assistant.</td>
+                <td>Rarement — lors d&#x27;un changement de règles ou d&#x27;ajout d&#x27;outil.</td>
+              </tr>
+              <tr>
+                <td><code>PROJECT.md</code></td>
+                <td>Passeport vivant du projet : objectif, décisions d&#x27;architecture, état courant et lien vers le dépôt.</td>
+                <td>Aux jalons, nouvelles décisions ou évolutions de périmètre.</td>
+              </tr>
+              <tr>
+                <td><code>TASKS.md</code></td>
+                <td>Backlog des tâches ouvertes avec responsables, critères d&#x27;acceptation, blocages et preuves.</td>
+                <td>En continu — à chaque création, prise en charge ou clôture.</td>
+              </tr>
+              <tr>
+                <td><code>HANDOFF.md</code></td>
+                <td>Point de contrôle déterministe multi-modèles : résultat vérifié, preuves (fichiers/commits) et prochaine action précise.</td>
+                <td>À la fin de chaque session via <code>aiwa close</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2>2. Installation &amp; commandes principales</h2>
         <div class="term" style="margin-bottom:24px;">
           <div class="term-bar">

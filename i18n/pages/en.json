@@ -9,6 +9,34 @@
     "s1_title": "1. Workspace Layout",
     "s1_bar": "Portable document tree (Git clones live strictly outside)",
     "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Portable rules & session commands (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Incoming notes, clips, and status reports\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Reference material\n├── 30 Templates/          # Project templates\n├── 90 Archive/            # Dated handoff and project snapshots\n└── 99 System/             # ACTIVE_PROJECT pointer",
+    "s1_roles_title": "What each core file owns",
+    "s1_roles_headers": [
+      "File",
+      "What it owns",
+      "When it updates"
+    ],
+    "s1_roles_rows": [
+      [
+        "AGENTS.md",
+        "Static workspace rules, safety boundaries, and the 2-line start/close ritual read by every assistant.",
+        "Rarely — when you change conventions or add a tool."
+      ],
+      [
+        "PROJECT.md",
+        "Living project passport: goal, key architecture decisions, current state, and repository link.",
+        "On milestones, new decisions, or scope changes."
+      ],
+      [
+        "TASKS.md",
+        "Open task backlog with owners, acceptance criteria, blockers, and evidence links.",
+        "Continuously — as tasks are added, claimed, or closed."
+      ],
+      [
+        "HANDOFF.md",
+        "Deterministic cross-model checkpoint: verified result, file/commit evidence, and exact next action.",
+        "At the end of every session via `aiwa close`."
+      ]
+    ],
     "s2_title": "2. Install & Core Commands",
     "s2_bar": "Zero-dependency install (or deploy in 1 prompt via /agent/)",
     "s2_links_html": "Full 49-command inventory: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Frozen v1 schemas: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Signed release verification: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Agent deploy runbook: <a href=\"/agent/\">For Agents &amp; llms.txt</a>.",

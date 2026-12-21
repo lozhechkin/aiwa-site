@@ -9,6 +9,34 @@
     "s1_title": "1. 工作区目录结构",
     "s1_bar": "可移植文档树（Git 克隆严格放在同步目录之外）",
     "s1_tree": "AIWorkspace/\n├── AGENTS.md              # 可移植规则与会话命令（aiwa-start / aiwa-close）\n├── 00 Inbox/              # 收件箱：笔记、剪藏与状态报告\n├── 10 Projects/<slug>/    # PROJECT.md、TASKS.md、HANDOFF.md、REPOSITORY、project.json\n├── 20 Library/            # 参考资料\n├── 30 Templates/          # 项目模板\n├── 90 Archive/            # 按日期归档的交接记录与项目快照\n└── 99 System/             # ACTIVE_PROJECT 当前活动项目指针",
+    "s1_roles_title": "四个核心文件的职责分工",
+    "s1_roles_headers": [
+      "文件",
+      "负责内容",
+      "更新时机"
+    ],
+    "s1_roles_rows": [
+      [
+        "AGENTS.md",
+        "静态工作区规则、安全边界，以及所有助手都会读取的 2 行启动/收尾仪式。",
+        "很少改动——仅在调整规范或接入新工具时更新。"
+      ],
+      [
+        "PROJECT.md",
+        "动态项目护照：目标、核心架构决策、当前状态与代码仓库链接。",
+        "里程碑、关键决策或范围变更时更新。"
+      ],
+      [
+        "TASKS.md",
+        "开放任务清单：负责人、验收标准、阻塞项与证据链接。",
+        "持续更新——随任务创建、认领与关闭同步刷新。"
+      ],
+      [
+        "HANDOFF.md",
+        "确定性的跨模型交接检查点：已验证结果、文件/提交证据及精确下一步。",
+        "每次会话结束时通过 `aiwa close` 写入。"
+      ]
+    ],
     "s2_title": "2. 安装与核心命令",
     "s2_bar": "零依赖安装（也可前往 /zh/agent/ 用一条提示词让任意 Agent 自动部署）",
     "s2_links_html": "全部 49 条命令清单：<a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · 冻结 v1 Schema：<a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · 签名发布校验：<a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Agent 自动部署：<a href=\"/zh/agent/\">面向 Agent 与 llms.txt</a>。",

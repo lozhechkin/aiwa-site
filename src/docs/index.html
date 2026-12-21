@@ -105,6 +105,41 @@
 └── 99 System/             # ACTIVE_PROJECT pointer</pre>
         </div>
 
+        <h3>What each core file owns</h3>
+        <div id="file-roles" class="table-wrap" style="margin:16px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>What it owns</th>
+                <th>When it updates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AGENTS.md</code></td>
+                <td>Static workspace rules, safety boundaries, and the 2-line start/close ritual read by every assistant.</td>
+                <td>Rarely — when you change conventions or add a tool.</td>
+              </tr>
+              <tr>
+                <td><code>PROJECT.md</code></td>
+                <td>Living project passport: goal, key architecture decisions, current state, and repository link.</td>
+                <td>On milestones, new decisions, or scope changes.</td>
+              </tr>
+              <tr>
+                <td><code>TASKS.md</code></td>
+                <td>Open task backlog with owners, acceptance criteria, blockers, and evidence links.</td>
+                <td>Continuously — as tasks are added, claimed, or closed.</td>
+              </tr>
+              <tr>
+                <td><code>HANDOFF.md</code></td>
+                <td>Deterministic cross-model checkpoint: verified result, file/commit evidence, and exact next action.</td>
+                <td>At the end of every session via <code>aiwa close</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2>2. Install &amp; Core Commands</h2>
         <div class="term" style="margin-bottom:24px;">
           <div class="term-bar">

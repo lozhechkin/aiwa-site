@@ -105,6 +105,41 @@
 └── 99 System/             # ACTIVE_PROJECT-Zeiger</pre>
         </div>
 
+        <h3>Wofür jede Kerndatei zuständig ist</h3>
+        <div id="file-roles" class="table-wrap" style="margin:16px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Datei</th>
+                <th>Zuständigkeit</th>
+                <th>Wann aktualisiert</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AGENTS.md</code></td>
+                <td>Statische Workspace-Regeln, Sicherheitsgrenzen und das 2-zeilige Start-/Close-Ritual für jeden Assistenten.</td>
+                <td>Selten — bei geänderten Konventionen oder neuen Tools.</td>
+              </tr>
+              <tr>
+                <td><code>PROJECT.md</code></td>
+                <td>Lebender Projektpass: Ziel, zentrale Architekturentscheidungen, aktueller Stand und Repository-Link.</td>
+                <td>Bei Meilensteinen, Entscheidungen oder Scope-Änderungen.</td>
+              </tr>
+              <tr>
+                <td><code>TASKS.md</code></td>
+                <td>Offener Aufgaben-Backlog mit Verantwortlichen, Abnahmekriterien, Blockern und Nachweisen.</td>
+                <td>Laufend — beim Anlegen, Übernehmen oder Schließen von Aufgaben.</td>
+              </tr>
+              <tr>
+                <td><code>HANDOFF.md</code></td>
+                <td>Deterministischer Cross-Model-Checkpoint: verifiziertes Ergebnis, Datei-/Commit-Nachweise und nächster Schritt.</td>
+                <td>Am Ende jeder Sitzung per <code>aiwa close</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2>2. Installation &amp; Kernbefehle</h2>
         <div class="term" style="margin-bottom:24px;">
           <div class="term-bar">

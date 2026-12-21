@@ -49,7 +49,7 @@ def _assert_schema_parity(
             tc.assertTrue(other.strip(), f"Empty string at {locale}:{path}")
         tc.assertNotIn("{{", other, f"Unresolved placeholder token at {locale}:{path}")
         tc.assertNotIn("}}", other, f"Unresolved placeholder token at {locale}:{path}")
-        if path.endswith("_html") or "items_html" in path:
+        if "_html" in path:
             lowered = other.lower()
             tc.assertNotIn("<script", lowered, f"Disallowed script tag at {locale}:{path}")
             tc.assertNotIn("javascript:", lowered, f"Disallowed javascript: URI at {locale}:{path}")
@@ -355,6 +355,23 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 parsed_presets = json.loads(presets_json_match.group(1))
                 self.assertEqual(len(parsed_presets), 6)
 
+                # Docs page 4-row file-roles table parity across all 6 locales
+                docs_rel = site_build.page_rel_file(code, "docs")
+                docs_html = (dist1 / docs_rel).read_text(encoding="utf-8")
+                roles_match = re.search(
+                    r'<div id="file-roles"[\s\S]*?<tbody>([\s\S]*?)</tbody>',
+                    docs_html,
+                )
+                self.assertIsNotNone(roles_match, f"Missing #file-roles tbody in {docs_rel}")
+                roles_tbody = roles_match.group(1)
+                self.assertEqual(
+                    len(re.findall(r"<tr>", roles_tbody)),
+                    4,
+                    f"Expected exactly 4 rows in #file-roles of {docs_rel}",
+                )
+                for fname in ("AGENTS.md", "PROJECT.md", "TASKS.md", "HANDOFF.md"):
+                    self.assertIn(f"<td><code>{fname}</code></td>", roles_tbody, f"Missing {fname} row in {docs_rel}")
+
                 # Founder's OS page invariants across all 6 locales
                 founder_rel = site_build.page_rel_file(code, "founder")
                 founder_html = (dist1 / founder_rel).read_text(encoding="utf-8")
@@ -492,6 +509,11 @@ class TestAiwaSiteBuild(unittest.TestCase):
             _assert_schema_parity(self, en_pages, pcat, "pages", code)
             if code != "en":
                 self.assertNotEqual(pcat["docs"]["h1"], en_pages["docs"]["h1"], f"Untranslated docs h1 in {code}")
+                self.assertNotEqual(
+                    pcat["docs"]["s1_roles_title"],
+                    en_pages["docs"]["s1_roles_title"],
+                    f"Untranslated docs s1_roles_title in {code}",
+                )
                 self.assertNotEqual(
                     pcat["manifesto"]["h1"],
                     en_pages["manifesto"]["h1"],

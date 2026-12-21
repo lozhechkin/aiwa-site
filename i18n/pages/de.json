@@ -9,6 +9,34 @@
     "s1_title": "1. Workspace-Struktur",
     "s1_bar": "Portabler Dokumentbaum (Git-Klone liegen strikt außerhalb)",
     "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Portable Regeln & Sitzungsbefehle (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Eingehende Notizen, Clips und Statusberichte\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Referenzmaterial\n├── 30 Templates/          # Projektvorlagen\n├── 90 Archive/            # Datierte Handoffs und Projekt-Snapshots\n└── 99 System/             # ACTIVE_PROJECT-Zeiger",
+    "s1_roles_title": "Wofür jede Kerndatei zuständig ist",
+    "s1_roles_headers": [
+      "Datei",
+      "Zuständigkeit",
+      "Wann aktualisiert"
+    ],
+    "s1_roles_rows": [
+      [
+        "AGENTS.md",
+        "Statische Workspace-Regeln, Sicherheitsgrenzen und das 2-zeilige Start-/Close-Ritual für jeden Assistenten.",
+        "Selten — bei geänderten Konventionen oder neuen Tools."
+      ],
+      [
+        "PROJECT.md",
+        "Lebender Projektpass: Ziel, zentrale Architekturentscheidungen, aktueller Stand und Repository-Link.",
+        "Bei Meilensteinen, Entscheidungen oder Scope-Änderungen."
+      ],
+      [
+        "TASKS.md",
+        "Offener Aufgaben-Backlog mit Verantwortlichen, Abnahmekriterien, Blockern und Nachweisen.",
+        "Laufend — beim Anlegen, Übernehmen oder Schließen von Aufgaben."
+      ],
+      [
+        "HANDOFF.md",
+        "Deterministischer Cross-Model-Checkpoint: verifiziertes Ergebnis, Datei-/Commit-Nachweise und nächster Schritt.",
+        "Am Ende jeder Sitzung per `aiwa close`."
+      ]
+    ],
     "s2_title": "2. Installation & Kernbefehle",
     "s2_bar": "Installation ohne Abhängigkeiten (oder 1-Prompt-Deploy unter /de/agent/)",
     "s2_links_html": "Alle 49 Befehle: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Feste v1-Schemas: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Signierte Releases: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Agent-Deploy: <a href=\"/de/agent/\">Für Agenten &amp; llms.txt</a>.",

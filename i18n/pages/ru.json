@@ -9,6 +9,34 @@
     "s1_title": "1. Структура рабочего пространства",
     "s1_bar": "Переносимое дерево документов (Git-клоны лежат строго снаружи)",
     "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Переносимые правила и команды сессии (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Входящие заметки, вырезки и отчёты\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Справочные материалы\n├── 30 Templates/          # Шаблоны проектов\n├── 90 Archive/            # Датированные handoff и снимки проектов\n└── 99 System/             # Указатель ACTIVE_PROJECT",
+    "s1_roles_title": "За что отвечает каждый файл",
+    "s1_roles_headers": [
+      "Файл",
+      "За что отвечает",
+      "Когда обновляется"
+    ],
+    "s1_roles_rows": [
+      [
+        "AGENTS.md",
+        "Статичные правила рабочего пространства, границы безопасности и 2-строчный ритуал старта/закрытия для любого агента.",
+        "Редко — когда меняются правила или добавляется инструмент."
+      ],
+      [
+        "PROJECT.md",
+        "Живой паспорт проекта: цель, ключевые архитектурные решения, текущее состояние и ссылка на репозиторий.",
+        "На вехах, при принятии решений или смене рамок проекта."
+      ],
+      [
+        "TASKS.md",
+        "Открытый бэклог задач с исполнителями, критериями готовности, блокерами и ссылками на артефакты.",
+        "Постоянно — по мере постановки, взятия и закрытия задач."
+      ],
+      [
+        "HANDOFF.md",
+        "Детерминированный кросс-модельный чекпоинт: подтверждённый итог, доказательства (файлы/коммиты) и точный следующий шаг.",
+        "В конце каждой сессии командой `aiwa close`."
+      ]
+    ],
     "s2_title": "2. Установка и базовые команды",
     "s2_bar": "Установка без зависимостей (или развёртывание в 1 промпт на /ru/agent/)",
     "s2_links_html": "Полный список 49 команд: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Проверка подписанных релизов: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href=\"/ru/agent/\">Для агентов и llms.txt</a>.",
