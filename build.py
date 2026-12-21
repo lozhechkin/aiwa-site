@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Zero-dependency static site builder & i18n renderer for lozhechkin/aiwa-site.
 
-Renders all 24 localized pages (6 locales x 4 page kinds: home, docs, manifesto, agent)
-from templates/{home,docs,manifesto,agent}.html + i18n/{code}.json + i18n/pages/{code}.json,
-generates sitemap.xml with per-page hreflang alternates, copies static assets (including
-llms.txt, llms-full.txt, install-prompt.txt) from src/ into dist/ (rejecting symlinks,
-.env, or private keys), and writes a deterministic SHA-256 build-manifest.json compatible
-with AIWA's preview-before-production static deploy gate.
+Renders all 30 localized pages (6 locales x 5 page kinds: home, docs, manifesto, agent, founder)
+from templates/{home,docs,manifesto,agent,founder}.html + i18n/{code}.json + i18n/pages/{code}.json
++ i18n/platform/{code}.json + catalog/modules.json, generates sitemap.xml with per-page hreflang
+alternates, copies catalog/modules.json into src/catalog/modules.json and static assets (including
+llms.txt, llms-full.txt, install-prompt.txt) from src/ into dist/ (rejecting symlinks, .env, or
+private keys), and writes a deterministic SHA-256 build-manifest.json compatible with AIWA's
+preview-before-production static deploy gate.
 """
 
 from __future__ import annotations
@@ -28,9 +29,10 @@ SRC_DIR = REPO_ROOT / "src"
 DIST_DIR = REPO_ROOT / "dist"
 I18N_DIR = REPO_ROOT / "i18n"
 TEMPLATES_DIR = REPO_ROOT / "templates"
+CATALOG_PATH = REPO_ROOT / "catalog" / "modules.json"
 SITE_ORIGIN = "https://aiwa.build"
 LOCALES = ("en", "ru", "de", "zh", "es", "fr")
-PAGE_KINDS = ("home", "docs", "manifesto", "agent")
+PAGE_KINDS = ("home", "docs", "manifesto", "agent", "founder")
 FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".kdbx")
 PLACEHOLDER_RE = re.compile(r"\{\{[a-z0-9_]+\}\}")
 BACKTICK_RE = re.compile(r"`([^`]+)`")
@@ -79,6 +81,23 @@ def load_page_catalogs(i18n_dir: Path = I18N_DIR) -> dict[str, dict[str, Any]]:
             raise FileNotFoundError(f"Missing subpage translation catalog: {path}")
         catalogs[code] = json.loads(path.read_text(encoding="utf-8"))
     return catalogs
+
+
+def load_platform_catalogs(i18n_dir: Path = I18N_DIR) -> dict[str, dict[str, Any]]:
+    platform_dir = i18n_dir / "platform"
+    catalogs: dict[str, dict[str, Any]] = {}
+    for code in LOCALES:
+        path = platform_dir / f"{code}.json"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing platform translation catalog: {path}")
+        catalogs[code] = json.loads(path.read_text(encoding="utf-8"))
+    return catalogs
+
+
+def load_modules_catalog(catalog_path: Path = CATALOG_PATH) -> dict[str, Any]:
+    if not catalog_path.is_file():
+        raise FileNotFoundError(f"Missing modules catalog: {catalog_path}")
+    return json.loads(catalog_path.read_text(encoding="utf-8"))
 
 
 def _apply_template(template: str, replacements: dict[str, str], label: str) -> str:
@@ -171,6 +190,7 @@ def _common_replacements(
         "docs_path": _esc(page_url_path(code, "docs")),
         "manifesto_path": _esc(page_url_path(code, "manifesto")),
         "agent_path": _esc(page_url_path(code, "agent")),
+        "founder_path": _esc(page_url_path(code, "founder")),
         "brand_aria": _esc(meta["brand_aria"]),
         "brand_sr": _esc(meta["brand_sr"]),
         "brand_tag": _esc(brand_tag),
@@ -178,9 +198,12 @@ def _common_replacements(
         "nav_lang_aria_label": _esc(nav["lang_aria_label"]),
         "nav_menu_open": _esc(nav["menu_open"]),
         "nav_menu_close": _esc(nav["menu_close"]),
+        "nav_scenarios": _esc(nav["scenarios"]),
         "nav_install": _esc(nav["install"]),
         "nav_demos": _esc(nav["demos"]),
         "nav_lego": _esc(nav["lego"]),
+        "nav_roadmap": _esc(nav["roadmap"]),
+        "nav_founder": _esc(nav["founder"]),
         "nav_community": _esc(nav["community"]),
         "nav_docs": _esc(nav["docs"]),
         "nav_manifesto": _esc(nav["manifesto"]),
@@ -200,13 +223,17 @@ def _common_replacements(
 def render_home_html(
     code: str,
     catalogs: dict[str, dict[str, Any]],
+    platform_catalogs: dict[str, dict[str, Any]],
+    modules_catalog: dict[str, Any],
     template: str,
     css_ver: str = "0",
     js_ver: str = "0",
 ) -> str:
     cat = catalogs[code]
+    plat = platform_catalogs[code]
     meta = cat["meta"]
-    hero = cat["hero"]
+    hero_old = cat["hero"]
+    hero = plat["hero"]
     install = cat["install"]
     demos = cat["demos"]
     arch = cat["arch"]
@@ -215,9 +242,165 @@ def render_home_html(
     compare = cat["compare"]
     community = cat["community"]
     form = community["form"]
+    scenarios_sec = plat["scenarios_section"]
+    builder_sec = plat["builder_section"]
+    roadmap_sec = plat["roadmap_section"]
+    founder_teaser = plat["founder_teaser"]
+    ui = cat["ui"]
+    founder_path = page_url_path(code, "founder")
 
+    # Index catalog metadata
+    modules_by_id = {m["id"]: m for m in modules_catalog["modules"]}
+    presets_by_id = {p["id"]: p for p in modules_catalog["presets"]}
+    scenarios_meta_by_id = {s["id"]: s for s in modules_catalog["scenarios"]}
+    mod_copy = roadmap_sec["module_copy"]
+
+    def _mod_name(mod_id: str) -> str:
+        if mod_id in mod_copy and mod_copy[mod_id].get("name"):
+            return mod_copy[mod_id]["name"]
+        return modules_by_id[mod_id]["name"]
+
+    # Hero meta strip & 4-step interactive walkthrough
     hero_meta_lines = [f"            <span>{_esc(item)}</span>" for item in hero["meta_strip"]]
 
+    wt_tabs: list[str] = []
+    wt_panes: list[str] = []
+    for idx, step in enumerate(hero["walkthrough_steps"]):
+        is_active = idx == 0
+        tab_cls = "wt-tab is-active" if is_active else "wt-tab"
+        pane_cls = "wt-pane is-active" if is_active else "wt-pane"
+        sel = "true" if is_active else "false"
+        hidden_attr = "" if is_active else " hidden"
+        pre_id = f"hero-wt-code-{idx}"
+        wt_tabs.append(
+            f'            <button class="{tab_cls}" type="button" role="tab" '
+            f'aria-selected="{sel}" data-wt-step="{idx}">\n'
+            f'              <span class="wt-tab-num">{_esc(step["num"])}</span>\n'
+            f'              <span class="wt-tab-label">{_esc(step["title"])}</span>\n'
+            f'            </button>'
+        )
+        copy_btn = (
+            f'<button class="copy-btn" type="button" data-copy-target="{pre_id}">{_esc(ui["copy"])}</button>'
+            if step["copyable"]
+            else ""
+        )
+        wt_panes.append(
+            f'            <div class="{pane_cls}" data-wt-pane="{idx}"{hidden_attr}>\n'
+            f'              <div class="wt-caption">{_esc(step["caption"])}</div>\n'
+            f'              <div class="term">\n'
+            f'                <div class="term-bar">\n'
+            f'                  <span>{_esc(step["num"])} · {_esc(step["title"])} — {_esc(step["badge"])}</span>\n'
+            f'                  {copy_btn}\n'
+            f'                </div>\n'
+            f'                <pre id="{pre_id}">{_esc(step["code"])}</pre>\n'
+            f'              </div>\n'
+            f'            </div>'
+        )
+
+    # 8 User Scenarios ("What do you want to do?")
+    scenario_cards: list[str] = []
+    scenario_panes: list[str] = []
+    for idx, sc in enumerate(scenarios_sec["items"]):
+        sc_id = sc["id"]
+        sc_meta = scenarios_meta_by_id[sc_id]
+        is_active = idx == 0
+        btn_cls = "scenario-card is-active" if is_active else "scenario-card"
+        pane_cls = "scenario-pane is-active" if is_active else "scenario-pane"
+        sel = "true" if is_active else "false"
+        hidden_attr = "" if is_active else " hidden"
+        st_key = sc["status"]
+        st_label = scenarios_sec["status_labels"][st_key]
+        st_cls = f"status-pill status-{st_key}"
+        founder_pill = (
+            f'<span class="badge-founder">{_esc(scenarios_sec["founder_badge"])}</span>'
+            if sc.get("founder_running")
+            else ""
+        )
+
+        scenario_cards.append(
+            f'          <button class="{btn_cls}" type="button" role="tab" '
+            f'aria-selected="{sel}" data-scenario-btn="{_esc(sc_id)}">\n'
+            f'            <div class="scenario-card-top">\n'
+            f'              <span class="card-num">{_esc(sc["num"])}</span>\n'
+            f'              <span class="{st_cls}">{_esc(st_label)}</span>\n'
+            f'            </div>\n'
+            f'            <div class="scenario-card-title">{_esc(sc["title"])}</div>\n'
+            f'            <div class="scenario-card-short">{_esc(sc["short"])}</div>\n'
+            f'          </button>'
+        )
+
+        cur_chips = "".join(
+            f'<span class="mod-chip mod-chip-live">{_esc(_mod_name(mid))}</span>'
+            for mid in sc_meta["modules"]
+        )
+        up_chips = "".join(
+            f'<span class="mod-chip mod-chip-next">{_esc(_mod_name(mid))}</span>'
+            for mid in sc_meta["upcoming_modules"]
+        )
+        up_block = (
+            f'              <div class="scenario-meta-row">\n'
+            f'                <span class="scenario-meta-lbl">{_esc(scenarios_sec["lbl_upcoming"])}</span>\n'
+            f'                <div class="chip-row">{up_chips}</div>\n'
+            f'              </div>\n'
+            if up_chips
+            else ""
+        )
+        prompt_id = f"scenario-prompt-{sc_id}"
+        preset_id = sc_meta["preset_id"]
+        scenario_panes.append(
+            f'          <article class="{pane_cls}" data-scenario-pane="{_esc(sc_id)}"{hidden_attr}>\n'
+            f'            <div class="scenario-pane-head">\n'
+            f'              <div>\n'
+            f'                <div class="scenario-badges">\n'
+            f'                  <span class="{st_cls}">{_esc(st_label)}</span>\n'
+            f'                  {founder_pill}\n'
+            f'                  <span class="badge-meta">{_esc(sc["difficulty"])} · {_esc(sc["setup_time"])}</span>\n'
+            f'                </div>\n'
+            f'                <h3>{_esc(sc["num"])}. {_esc(sc["title"])}</h3>\n'
+            f'              </div>\n'
+            f'              <div class="scenario-head-actions">\n'
+            f'                <button class="btn btn-primary" type="button" data-load-preset="{_esc(preset_id)}">{_esc(scenarios_sec["lbl_open_builder"])}</button>\n'
+            f'                <a class="btn btn-secondary" href="#roadmap">{_esc(scenarios_sec["lbl_view_roadmap"])}</a>\n'
+            f'              </div>\n'
+            f'            </div>\n'
+            f'            <div class="scenario-pane-grid">\n'
+            f'              <div class="scenario-copy">\n'
+            f'                <div class="scenario-meta-row">\n'
+            f'                  <span class="scenario-meta-lbl">{_esc(scenarios_sec["lbl_problem"])}</span>\n'
+            f'                  <p>{_format_backticks(sc["problem"])}</p>\n'
+            f'                </div>\n'
+            f'                <div class="scenario-meta-row">\n'
+            f'                  <span class="scenario-meta-lbl">{_esc(scenarios_sec["lbl_outcome"])}</span>\n'
+            f'                  <p>{_format_backticks(sc["outcome"])}</p>\n'
+            f'                </div>\n'
+            f'                <div class="scenario-meta-row">\n'
+            f'                  <span class="scenario-meta-lbl">{_esc(scenarios_sec["lbl_modules"])}</span>\n'
+            f'                  <div class="chip-row">{cur_chips}</div>\n'
+            f'                </div>\n'
+            f'{up_block}'
+            f'                <div class="scenario-meta-row">\n'
+            f'                  <span class="scenario-meta-lbl">{_esc(scenarios_sec["lbl_prereqs"])}</span>\n'
+            f'                  <p>{_format_backticks(sc["prereqs"])}</p>\n'
+            f'                </div>\n'
+            f'              </div>\n'
+            f'              <div class="scenario-code-col">\n'
+            f'                <div class="term">\n'
+            f'                  <div class="term-bar"><span>{_esc(scenarios_sec["lbl_example"])}</span></div>\n'
+            f'                  <pre>{_esc(sc["example"])}</pre>\n'
+            f'                </div>\n'
+            f'                <div class="term">\n'
+            f'                  <div class="term-bar">\n'
+            f'                    <span>{_esc(scenarios_sec["lbl_prompt"])}</span>\n'
+            f'                    <button class="copy-btn" type="button" data-copy-target="{_esc(prompt_id)}">{_esc(ui["copy"])}</button>\n'
+            f'                  </div>\n'
+            f'                  <pre id="{_esc(prompt_id)}" class="install-prompt-pre">{_esc(sc["prompt"])}</pre>\n'
+            f'                </div>\n'
+            f'              </div>\n'
+            f'            </div>\n'
+            f'          </article>'
+        )
+
+    # Install tabs & steps
     install_tab_blocks: list[str] = []
     for idx, tab in enumerate(install["tabs"]):
         cls = "install-tab is-active" if idx == 0 else "install-tab"
@@ -237,6 +420,114 @@ def render_home_html(
             f'          </article>'
         )
 
+    # Two-mode Builder: 6 Starter Kits + 6 optional component checkboxes
+    preset_cards: list[str] = []
+    preset_js_map: dict[str, dict[str, Any]] = {}
+    for idx, pr in enumerate(builder_sec["presets"]):
+        pr_id = pr["id"]
+        pr_meta = presets_by_id[pr_id]
+        is_active = idx == 0
+        cls = "preset-card is-active" if is_active else "preset-card"
+        opt_mods = [m for m in pr_meta["modules"] if m != "aiwa-core"]
+        upcoming_names = [_mod_name(m) for m in pr_meta["upcoming_modules"]]
+        preset_js_map[pr_id] = {
+            "name": pr["name"],
+            "modules": opt_mods,
+            "upcoming": upcoming_names,
+            "status": pr_meta["status"],
+        }
+        chips_html = "".join(
+            f'<span class="mod-chip mod-chip-live">{_esc(_mod_name(m))}</span>'
+            for m in pr_meta["modules"]
+        )
+        upcoming_html = (
+            f'<div class="preset-upcoming">{_esc(builder_sec["upcoming_prefix"])} '
+            + ", ".join(_esc(n) for n in upcoming_names)
+            + "</div>"
+            if upcoming_names
+            else ""
+        )
+        preset_cards.append(
+            f'              <button class="{cls}" type="button" data-preset-id="{_esc(pr_id)}">\n'
+            f'                <div class="preset-head">\n'
+            f'                  <span class="preset-name">{_esc(pr["name"])}</span>\n'
+            f'                  <span class="lego-badge">{_esc(pr["badge"])}</span>\n'
+            f'                </div>\n'
+            f'                <div class="preset-summary">{_format_backticks(pr["summary"])}</div>\n'
+            f'                <div class="chip-row">{chips_html}</div>\n'
+            f'                {upcoming_html}\n'
+            f'              </button>'
+        )
+
+    lego_blocks: list[str] = []
+    for mod in lego["modules"]:
+        checked_attr = " checked" if mod["checked"] else ""
+        lego_blocks.append(
+            f'              <label class="lego-item">\n'
+            f'                <input class="lego-toggle" type="checkbox" value="{_esc(mod["id"])}"{checked_attr}>\n'
+            f'                <div class="lego-meta">\n'
+            f'                  <div class="lego-title"><span>{_esc(mod["title"])}</span>'
+            f'<span class="lego-badge">{_esc(mod["badge"])}</span></div>\n'
+            f'                  <div class="lego-desc">{mod["desc_html"]}</div>\n'
+            f'                </div>\n'
+            f'              </label>'
+        )
+
+    # Interactive 3-Horizon Roadmap Cards rendered from catalog/modules.json
+    roadmap_cards: list[str] = []
+    for m in modules_catalog["modules"]:
+        mid = m["id"]
+        mc = mod_copy[mid]
+        horizon = m["horizon"]
+        status = m["status"]
+        maturity = m["maturity"]
+        founder_running = bool(m["running_in_founder_workspace"])
+        status_label = roadmap_sec["status_badges"][status]
+        maturity_label = roadmap_sec["maturity_badges"][maturity]
+        deps_text = (
+            ", ".join(_mod_name(d) for d in m["dependencies"])
+            if m["dependencies"]
+            else roadmap_sec["none_deps"]
+        )
+        founder_badge_html = (
+            f'<span class="badge-founder">{_esc(roadmap_sec["founder_badge"])}</span>'
+            if founder_running
+            else ""
+        )
+        founder_link_html = (
+            f'<a href="{_esc(founder_path)}#{_esc(m["founder_section_anchor"])}">{_esc(roadmap_sec["lbl_founder_link"])}</a>'
+            if m.get("founder_section_anchor")
+            else ""
+        )
+        roadmap_cards.append(
+            f'          <article class="roadmap-card" data-horizon="{_esc(horizon)}" data-founder="{"true" if founder_running else "false"}" id="mod-{_esc(mid)}">\n'
+            f'            <div class="roadmap-badges">\n'
+            f'              <span class="status-pill status-{_esc(status)}">{_esc(status_label)}</span>\n'
+            f'              <span class="badge-meta">{_esc(maturity_label)}</span>\n'
+            f'              {founder_badge_html}\n'
+            f'            </div>\n'
+            f'            <h3>{_esc(mc["name"])}</h3>\n'
+            f'            <p class="roadmap-summary">{_format_backticks(mc["summary"])}</p>\n'
+            f'            <dl class="roadmap-dl">\n'
+            f'              <div><dt>{_esc(roadmap_sec["lbl_problem"])}</dt><dd>{_format_backticks(mc["user_problem"])}</dd></div>\n'
+            f'              <div><dt>{_esc(roadmap_sec["lbl_outcome"])}</dt><dd>{_format_backticks(mc["demonstrable_outcome"])}</dd></div>\n'
+            f'              <div><dt>{_esc(roadmap_sec["lbl_deps"])}</dt><dd>{_esc(deps_text)}</dd></div>\n'
+            f'              <div><dt>{_esc(roadmap_sec["lbl_runtime"])}</dt><dd>{_format_backticks(m["runtime_requirements"])}</dd></div>\n'
+            f'            </dl>\n'
+            f'            <div class="roadmap-founder-note">{_format_backticks(mc["founder_notes"])}</div>\n'
+            f'            <div class="roadmap-foot">\n'
+            f'              <div class="roadmap-links">\n'
+            f'                <a href="{_esc(m["code_url"])}" target="_blank" rel="noopener">{_esc(roadmap_sec["lbl_code"])}</a>\n'
+            f'                {founder_link_html}\n'
+            f'                <a href="{_esc(m["discussions_url"])}" target="_blank" rel="noopener">{_esc(roadmap_sec["lbl_vote"])}</a>\n'
+            f'                <a href="{_esc(m["issues_url"])}" target="_blank" rel="noopener">{_esc(roadmap_sec["lbl_issue"])}</a>\n'
+            f'              </div>\n'
+            f'              <span class="roadmap-verified">{_esc(roadmap_sec["lbl_verified"])}: {_esc(m["last_verified"])}</span>\n'
+            f'            </div>\n'
+            f'          </article>'
+        )
+
+    # Demo tabs
     demo_tab_blocks: list[str] = []
     for tab in demos["tabs"]:
         is_default = tab["id"] == "trailer"
@@ -251,6 +542,7 @@ def render_home_html(
             f'          </button>'
         )
 
+    # Architecture diagram
     arch_blocks: list[str] = []
     for idx, lane in enumerate(arch["lanes"]):
         if idx > 0:
@@ -266,6 +558,7 @@ def render_home_html(
             f'            </div>'
         )
 
+    # Why cards
     why_cards: list[str] = []
     for card in why["cards"]:
         why_cards.append(
@@ -276,20 +569,7 @@ def render_home_html(
             f'          </article>'
         )
 
-    lego_blocks: list[str] = []
-    for mod in lego["modules"]:
-        checked_attr = " checked" if mod["checked"] else ""
-        lego_blocks.append(
-            f'            <label class="lego-item">\n'
-            f'              <input class="lego-toggle" type="checkbox" value="{_esc(mod["id"])}"{checked_attr}>\n'
-            f'              <div class="lego-meta">\n'
-            f'                <div class="lego-title"><span>{_esc(mod["title"])}</span>'
-            f'<span class="lego-badge">{_esc(mod["badge"])}</span></div>\n'
-            f'                <div class="lego-desc">{mod["desc_html"]}</div>\n'
-            f'              </div>\n'
-            f'            </label>'
-        )
-
+    # Comparison table
     compare_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in compare["headers"])
     compare_rows: list[str] = []
     for row in compare["rows"]:
@@ -318,6 +598,7 @@ def render_home_html(
             f'              </tr>'
         )
 
+    # Community cards
     community_cards: list[str] = []
     for card in community["cards"]:
         community_cards.append(
@@ -332,6 +613,7 @@ def render_home_html(
         )
 
     lego_js_json = json.dumps(lego["js_comments"], ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
+    builder_presets_json = json.dumps(preset_js_map, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
 
     replacements = _common_replacements(
         code,
@@ -347,17 +629,23 @@ def render_home_html(
         "hero_eyebrow": _esc(hero["eyebrow"]),
         "hero_h1_line1": _esc(hero["h1_line1"]),
         "hero_h1_line2": _esc(hero["h1_line2"]),
+        "hero_subhook": _esc(hero["subhook"]),
         "hero_lead_html": hero["lead_html"],
-        "hero_cta_install": _esc(hero["cta_install"]),
-        "hero_cta_agent": _esc(hero["cta_agent"]),
-        "hero_cta_demos": _esc(hero["cta_demos"]),
-        "hero_cta_lego": _esc(hero["cta_lego"]),
-        "hero_cta_docs": _esc(hero["cta_docs"]),
+        "hero_cta_try": _esc(hero["cta_try"]),
+        "hero_cta_explore": _esc(hero["cta_explore"]),
+        "hero_cta_docs": _esc(hero_old["cta_docs"]),
         "hero_meta_strip": "\n".join(hero_meta_lines),
-        "hero_term_aria": _esc(hero["term_aria"]),
-        "hero_term_bar": _esc(hero["term_bar"]),
-        "hero_term_comment_1": _esc(hero["term_comment_1"]),
-        "hero_term_comment_2": _esc(hero["term_comment_2"]),
+        "hero_walkthrough_title": _esc(hero["walkthrough_title"]),
+        "hero_walkthrough_play": _esc(hero["walkthrough_play"]),
+        "hero_walkthrough_pause": _esc(hero["walkthrough_pause"]),
+        "hero_walkthrough_note": _esc(hero["walkthrough_note"]),
+        "hero_wt_tabs_html": "\n".join(wt_tabs),
+        "hero_wt_panes_html": "\n".join(wt_panes),
+        "scenarios_kicker": _esc(scenarios_sec["kicker"]),
+        "scenarios_heading": _esc(scenarios_sec["heading"]),
+        "scenarios_lead": _esc(scenarios_sec["lead"]),
+        "scenario_cards_html": "\n".join(scenario_cards),
+        "scenario_panes_html": "\n".join(scenario_panes),
         "install_kicker": _esc(install["kicker"]),
         "install_heading": _esc(install["heading"]),
         "install_lead": _esc(install["lead"]),
@@ -372,6 +660,38 @@ def render_home_html(
         "install_steps_html": "\n".join(install_step_cards),
         "install_prompt_bar": _esc(install["prompt_bar"]),
         "install_prompt_text": _esc(install["prompt_text"]),
+        "builder_kicker": _esc(builder_sec["kicker"]),
+        "builder_heading": _esc(builder_sec["heading"]),
+        "builder_callout_html": builder_sec["callout_html"],
+        "builder_mode_scenario": _esc(builder_sec["mode_scenario"]),
+        "builder_mode_component": _esc(builder_sec["mode_component"]),
+        "builder_presets_html": "\n".join(preset_cards),
+        "builder_agent_prompt_bar": _esc(builder_sec["agent_prompt_bar"]),
+        "lego_group_aria": _esc(lego["group_aria"]),
+        "lego_core_title": _esc(lego["core"]["title"]),
+        "lego_core_badge": _esc(lego["core"]["badge"]),
+        "lego_core_desc_html": lego["core"]["desc_html"],
+        "lego_modules_html": "\n".join(lego_blocks),
+        "lego_commands_bar": _esc(lego["commands_bar"]),
+        "lego_tree_bar": _esc(lego["tree_bar"]),
+        "roadmap_kicker": _esc(roadmap_sec["kicker"]),
+        "roadmap_heading": _esc(roadmap_sec["heading"]),
+        "roadmap_lead": _esc(roadmap_sec["lead"]),
+        "roadmap_filter_all": _esc(roadmap_sec["filter_all"]),
+        "roadmap_filter_available": _esc(roadmap_sec["filter_available"]),
+        "roadmap_filter_next": _esc(roadmap_sec["filter_next"]),
+        "roadmap_filter_horizon": _esc(roadmap_sec["filter_horizon"]),
+        "roadmap_filter_founder": _esc(roadmap_sec["filter_founder"]),
+        "roadmap_cards_html": "\n".join(roadmap_cards),
+        "roadmap_community_title": _esc(roadmap_sec["community_box_title"]),
+        "roadmap_community_body": _esc(roadmap_sec["community_box_body"]),
+        "roadmap_cta_catalog": _esc(roadmap_sec["community_cta_catalog"]),
+        "roadmap_cta_backlog": _esc(roadmap_sec["community_cta_backlog"]),
+        "roadmap_cta_contributing": _esc(roadmap_sec["community_cta_contributing"]),
+        "founder_teaser_kicker": _esc(founder_teaser["kicker"]),
+        "founder_teaser_heading": _esc(founder_teaser["heading"]),
+        "founder_teaser_body": _esc(founder_teaser["body"]),
+        "founder_teaser_cta": _esc(founder_teaser["cta"]),
         "demos_kicker": _esc(demos["kicker"]),
         "demos_heading": _esc(demos["heading"]),
         "demos_download_short": _esc(demos["download_short"]),
@@ -393,16 +713,6 @@ def render_home_html(
         "why_heading": _esc(why["heading"]),
         "why_cta_manifesto": _esc(why["cta_manifesto"]),
         "why_cards_html": "\n".join(why_cards),
-        "lego_kicker": _esc(lego["kicker"]),
-        "lego_heading": _esc(lego["heading"]),
-        "lego_callout_html": lego["callout_html"],
-        "lego_group_aria": _esc(lego["group_aria"]),
-        "lego_core_title": _esc(lego["core"]["title"]),
-        "lego_core_badge": _esc(lego["core"]["badge"]),
-        "lego_core_desc_html": lego["core"]["desc_html"],
-        "lego_modules_html": "\n".join(lego_blocks),
-        "lego_commands_bar": _esc(lego["commands_bar"]),
-        "lego_tree_bar": _esc(lego["tree_bar"]),
         "compare_kicker": _esc(compare["kicker"]),
         "compare_heading": _esc(compare["heading"]),
         "compare_headers_html": compare_headers,
@@ -425,9 +735,88 @@ def render_home_html(
         "form_note": _esc(form["note"]),
         "form_submit": _esc(form["submit"]),
         "lego_js_json": lego_js_json,
+        "builder_presets_json": builder_presets_json,
     })
 
     return _apply_template(template, replacements, f"home:{code}")
+
+
+def render_founder_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    platform_catalogs: dict[str, dict[str, Any]],
+    template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
+) -> str:
+    fp = platform_catalogs[code]["founder_page"]
+    replacements = _common_replacements(
+        code,
+        "founder",
+        catalogs,
+        title=fp["title"],
+        description=fp["description"],
+        brand_tag=fp["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
+    )
+
+    arch_cards: list[str] = []
+    for layer in fp["arch_layers"]:
+        items_html = "\n".join(f"              <li>{_format_backticks(item)}</li>" for item in layer["items"])
+        arch_cards.append(
+            f'          <article class="card">\n'
+            f'            <div class="card-num">{_esc(layer["num"])}</div>\n'
+            f'            <h3>{_esc(layer["title"])}</h3>\n'
+            f'            <ul class="arch-list">\n'
+            f'{items_html}\n'
+            f'            </ul>\n'
+            f'          </article>'
+        )
+
+    section_blocks: list[str] = []
+    for sec in fp["sections"]:
+        section_blocks.append(
+            f'          <article class="founder-block" id="{_esc(sec["id"])}">\n'
+            f'            <div class="founder-block-head">\n'
+            f'              <div>\n'
+            f'                <div class="section-kicker">{_esc(sec["kicker"])}</div>\n'
+            f'                <h3>{_esc(sec["title"])}</h3>\n'
+            f'              </div>\n'
+            f'              <span class="badge-founder">{_esc(sec["status_badge"])}</span>\n'
+            f'            </div>\n'
+            f'            <p>{_format_backticks(sec["body"])}</p>\n'
+            f'            <div class="term">\n'
+            f'              <div class="term-bar"><span>{_esc(sec["sample_bar"])}</span></div>\n'
+            f'              <pre>{_esc(sec["sample"])}</pre>\n'
+            f'            </div>\n'
+            f'          </article>'
+        )
+
+    matrix_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in fp["matrix_headers"])
+    matrix_rows: list[str] = []
+    for row in fp["matrix_rows"]:
+        cells = "\n".join(
+            f"                <td><strong>{_esc(cell)}</strong></td>"
+            if idx == 0
+            else f"                <td>{_format_backticks(cell)}</td>"
+            for idx, cell in enumerate(row)
+        )
+        matrix_rows.append(f"              <tr>\n{cells}\n              </tr>")
+
+    replacements.update({
+        "founder_eyebrow": _esc(fp["eyebrow"]),
+        "founder_h1": _esc(fp["h1"]),
+        "founder_lead": _esc(fp["lead"]),
+        "founder_disclaimer_html": fp["disclaimer_html"],
+        "founder_arch_h": _esc(fp["arch_h"]),
+        "founder_arch_layers_html": "\n".join(arch_cards),
+        "founder_sections_html": "\n".join(section_blocks),
+        "founder_matrix_h": _esc(fp["matrix_h"]),
+        "founder_matrix_headers_html": matrix_headers,
+        "founder_matrix_rows_html": "\n".join(matrix_rows),
+    })
+    return _apply_template(template, replacements, f"founder:{code}")
 
 
 def render_docs_html(
@@ -606,6 +995,7 @@ def render_sitemap_xml(catalogs: dict[str, dict[str, Any]]) -> str:
         "docs": ("weekly", "0.9", "0.8"),
         "manifesto": ("monthly", "0.8", "0.7"),
         "agent": ("weekly", "0.9", "0.8"),
+        "founder": ("weekly", "0.9", "0.8"),
     }
     for kind in PAGE_KINDS:
         freq, prio_en, prio_other = kind_meta[kind]
@@ -643,6 +1033,7 @@ def render_generated_files(
     i18n_dir: Path = I18N_DIR,
     templates_dir: Path = TEMPLATES_DIR,
     src_dir: Path = SRC_DIR,
+    catalog_path: Path = CATALOG_PATH,
 ) -> dict[str, bytes]:
     templates: dict[str, str] = {}
     for kind in PAGE_KINDS:
@@ -653,13 +1044,21 @@ def render_generated_files(
 
     catalogs = load_catalogs(i18n_dir)
     page_catalogs = load_page_catalogs(i18n_dir)
+    platform_catalogs = load_platform_catalogs(i18n_dir)
+    modules_catalog = load_modules_catalog(catalog_path)
     css_ver = _asset_version(src_dir, "assets/styles.css")
     js_ver = _asset_version(src_dir, "assets/app.js")
 
     generated: dict[str, bytes] = {}
     for code in LOCALES:
         generated[page_rel_file(code, "home")] = render_home_html(
-            code, catalogs, templates["home"], css_ver=css_ver, js_ver=js_ver
+            code,
+            catalogs,
+            platform_catalogs,
+            modules_catalog,
+            templates["home"],
+            css_ver=css_ver,
+            js_ver=js_ver,
         ).encode("utf-8")
         generated[page_rel_file(code, "docs")] = render_docs_html(
             code, catalogs, page_catalogs, templates["docs"], css_ver=css_ver, js_ver=js_ver
@@ -670,8 +1069,12 @@ def render_generated_files(
         generated[page_rel_file(code, "agent")] = render_agent_html(
             code, catalogs, page_catalogs, templates["agent"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
+        generated[page_rel_file(code, "founder")] = render_founder_html(
+            code, catalogs, platform_catalogs, templates["founder"], css_ver=css_ver, js_ver=js_ver
+        ).encode("utf-8")
 
     generated["sitemap.xml"] = render_sitemap_xml(catalogs).encode("utf-8")
+    generated["catalog/modules.json"] = catalog_path.read_bytes()
     return generated
 
 
@@ -679,8 +1082,14 @@ def sync_src(
     src: Path = SRC_DIR,
     i18n_dir: Path = I18N_DIR,
     templates_dir: Path = TEMPLATES_DIR,
+    catalog_path: Path = CATALOG_PATH,
 ) -> list[str]:
-    generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir, src_dir=src)
+    generated = render_generated_files(
+        i18n_dir=i18n_dir,
+        templates_dir=templates_dir,
+        src_dir=src,
+        catalog_path=catalog_path,
+    )
     written: list[str] = []
     for rel, data in sorted(generated.items()):
         target = src / rel
@@ -694,8 +1103,14 @@ def check_src_sync(
     src: Path = SRC_DIR,
     i18n_dir: Path = I18N_DIR,
     templates_dir: Path = TEMPLATES_DIR,
+    catalog_path: Path = CATALOG_PATH,
 ) -> list[str]:
-    generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir, src_dir=src)
+    generated = render_generated_files(
+        i18n_dir=i18n_dir,
+        templates_dir=templates_dir,
+        src_dir=src,
+        catalog_path=catalog_path,
+    )
     drifted: list[str] = []
     for rel, expected in sorted(generated.items()):
         target = src / rel
@@ -709,6 +1124,7 @@ def build_site(
     dist: Path = DIST_DIR,
     i18n_dir: Path = I18N_DIR,
     templates_dir: Path = TEMPLATES_DIR,
+    catalog_path: Path = CATALOG_PATH,
 ) -> dict[str, object]:
     if not src.is_dir():
         raise FileNotFoundError(f"Source directory missing: {src}")
@@ -730,7 +1146,12 @@ def build_site(
         file_bytes[rel] = path.read_bytes()
 
     if i18n_dir.is_dir() and templates_dir.is_dir():
-        generated = render_generated_files(i18n_dir=i18n_dir, templates_dir=templates_dir, src_dir=src)
+        generated = render_generated_files(
+            i18n_dir=i18n_dir,
+            templates_dir=templates_dir,
+            src_dir=src,
+            catalog_path=catalog_path,
+        )
         file_bytes.update(generated)
 
     manifest_files: dict[str, dict[str, object]] = {}
@@ -764,12 +1185,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--sync-src",
         action="store_true",
-        help="Render all 24 localized pages and sitemap.xml into src/ before building dist/.",
+        help="Render all 30 localized pages, catalog/modules.json, and sitemap.xml into src/ before building dist/.",
     )
     parser.add_argument(
         "--check-sync",
         action="store_true",
-        help="Exit non-zero if generated files in src/ drift from templates/ + i18n/.",
+        help="Exit non-zero if generated files in src/ drift from templates/, catalog/, or i18n/.",
     )
     args = parser.parse_args(argv)
 
@@ -779,7 +1200,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.check_sync:
         drifted = check_src_sync()
         if drifted:
-            print(f"ERROR: src/ is out of sync with i18n/ + templates/: {', '.join(drifted)}")
+            print(f"ERROR: src/ is out of sync with i18n/ + templates/ + catalog/: {', '.join(drifted)}")
             return 1
     manifest = build_site()
     print(f"Built dist/: {manifest['fileCount']} files, digest={manifest['buildDigest']}")

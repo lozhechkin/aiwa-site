@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -56,7 +57,7 @@ def _assert_schema_parity(
 
 
 class TestAiwaSiteBuild(unittest.TestCase):
-    def test_deterministic_build_all_24_pages_assets_and_internal_links(self) -> None:
+    def test_deterministic_build_all_30_pages_assets_and_internal_links(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             dist1 = Path(td) / "dist1"
             dist2 = Path(td) / "dist2"
@@ -64,16 +65,17 @@ class TestAiwaSiteBuild(unittest.TestCase):
             m2 = site_build.build_site(REPO_ROOT / "src", dist2)
             self.assertEqual(m1["buildDigest"], m2["buildDigest"])
 
-            # All 24 localized HTML pages (6 locales x 4 page kinds)
+            # All 30 localized HTML pages (6 locales x 5 page kinds)
             expected_html_files = [
                 site_build.page_rel_file(code, kind)
                 for code in site_build.LOCALES
                 for kind in site_build.PAGE_KINDS
             ]
-            self.assertEqual(len(expected_html_files), 24)
+            self.assertEqual(len(expected_html_files), 30)
 
             for rel in (
                 *expected_html_files,
+                "catalog/modules.json",
                 "llms.txt",
                 "llms-full.txt",
                 "install-prompt.txt",
@@ -106,24 +108,48 @@ class TestAiwaSiteBuild(unittest.TestCase):
             manifest = json.loads((dist1 / "build-manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["schema"], "aiwa-site-build-v1")
 
+            # Verify catalog/modules.json integrity & parity
+            catalog = json.loads((dist1 / "catalog/modules.json").read_text(encoding="utf-8"))
+            self.assertEqual(catalog["schema"], "aiwa-modules-catalog-v1")
+            self.assertEqual(len(catalog["modules"]), 15)
+            self.assertEqual(len(catalog["presets"]), 6)
+            self.assertEqual(len(catalog["scenarios"]), 8)
+            founder_anchors = {
+                m["founder_section_anchor"]
+                for m in catalog["modules"]
+                if m.get("founder_section_anchor")
+            }
+            for mod in catalog["modules"]:
+                if mod["status"] == "research":
+                    self.assertFalse(
+                        mod["running_in_founder_workspace"],
+                        f"Research module {mod['id']} must not claim running_in_founder_workspace",
+                    )
+
             # Verify agent-friendly machine-readable endpoints
             llms_txt = (dist1 / "llms.txt").read_text(encoding="utf-8")
             llms_full = (dist1 / "llms-full.txt").read_text(encoding="utf-8")
             install_prompt = (dist1 / "install-prompt.txt").read_text(encoding="utf-8")
             self.assertIn("https://aiwa.build/llms-full.txt", llms_txt)
             self.assertIn("https://aiwa.build/install-prompt.txt", llms_txt)
+            self.assertIn("https://aiwa.build/catalog/modules.json", llms_txt)
+            self.assertIn("https://aiwa.build/founder/", llms_txt)
             self.assertIn("python3 -m pip install --no-deps .", llms_full)
+            self.assertIn("--result", llms_full)
+            self.assertIn("--evidence", llms_full)
+            self.assertIn("--next-action", llms_full)
             self.assertIn("aiwa doctor", install_prompt)
 
-            # Verify every built HTML page (exact 24 files)
+            # Verify every built HTML page (exact 30 files)
             built_htmls = sorted(dist1.rglob("*.html"))
-            self.assertEqual(len(built_htmls), 24)
+            self.assertEqual(len(built_htmls), 30)
 
             for code in site_build.LOCALES:
                 html_lang, hreflang, og_locale = EXPECTED_LOCALES[code]
                 docs_path = site_build.page_url_path(code, "docs")
                 manifesto_path = site_build.page_url_path(code, "manifesto")
                 agent_path = site_build.page_url_path(code, "agent")
+                founder_path = site_build.page_url_path(code, "founder")
 
                 for kind in site_build.PAGE_KINDS:
                     rel_name = site_build.page_rel_file(code, kind)
@@ -180,17 +206,18 @@ class TestAiwaSiteBuild(unittest.TestCase):
                         f"Active locale missing aria-current in {rel_name}",
                     )
 
-                    # Every page links to localized Docs, Manifesto, and Agent pages
+                    # Every page links to localized Docs, Manifesto, Agent, and Founder pages
                     self.assertIn(f'href="{docs_path}"', text, f"Missing localized docs link in {rel_name}")
                     self.assertIn(f'href="{manifesto_path}"', text, f"Missing localized manifesto link in {rel_name}")
                     self.assertIn(f'href="{agent_path}"', text, f"Missing localized agent link in {rel_name}")
+                    self.assertIn(f'href="{founder_path}"', text, f"Missing localized founder link in {rel_name}")
 
-                    # Non-EN pages must NEVER link to English /docs/, /manifesto/, or /agent/ outside language switcher
+                    # Non-EN pages must NEVER link to English subpages outside language switcher
                     if code != "en":
                         nav_without_lang = re.sub(
                             r'<span class="lang-switch"[\s\S]*?</span>', "", text
                         )
-                        for en_only in ('href="/docs/"', 'href="/manifesto/"', 'href="/agent/"'):
+                        for en_only in ('href="/docs/"', 'href="/manifesto/"', 'href="/agent/"', 'href="/founder/"'):
                             self.assertNotIn(
                                 en_only,
                                 nav_without_lang,
@@ -216,6 +243,10 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 home_rel = site_build.page_rel_file(code, "home")
                 home_html = (dist1 / home_rel).read_text(encoding="utf-8")
                 for required_id in (
+                    'id="hero-walkthrough"',
+                    'data-wt-play',
+                    'id="scenarios"',
+                    'id="scenario-detail"',
                     'id="install"',
                     'id="install-prompt"',
                     'data-install-tab="agent"',
@@ -228,6 +259,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     'id="why"',
                     'id="compare"',
                     'id="lego"',
+                    'data-builder-mode="scenario"',
+                    'data-builder-mode="component"',
+                    'id="lego-agent-prompt"',
+                    'id="roadmap"',
+                    'data-roadmap-filter="all"',
+                    'data-roadmap-filter="founder"',
                     'class="section section-layer2"',
                     'class="layer-callout"',
                     'id="community"',
@@ -247,6 +284,22 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     'Mem0',
                 ):
                     self.assertIn(required_id, home_html, f"Missing {required_id!r} in {home_rel}")
+
+                self.assertEqual(
+                    len(re.findall(r'data-scenario-btn="[^"]+"', home_html)),
+                    8,
+                    f"Expected 8 scenario cards in {home_rel}",
+                )
+                self.assertEqual(
+                    len(re.findall(r'data-preset-id="[^"]+"', home_html)),
+                    6,
+                    f"Expected 6 starter-kit presets in {home_rel}",
+                )
+                self.assertEqual(
+                    len(re.findall(r'class="roadmap-card"', home_html)),
+                    15,
+                    f"Expected 15 roadmap cards in {home_rel}",
+                )
 
                 # Clean Hero invariant: no Cydonia/Quince, 49 CLI commands, OAuth 2.1, or FinOps noise in Hero
                 hero_match = re.search(r'<section class="hero">[\s\S]*?</section>', home_html)
@@ -289,6 +342,25 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 self.assertIn("clone_header", parsed_lego)
                 self.assertIn("mod_llm_router", parsed_lego)
 
+                presets_json_match = re.search(
+                    r'<script id="aiwa-builder-presets" type="application/json">(.*?)</script>',
+                    home_html,
+                )
+                self.assertIsNotNone(presets_json_match, f"Missing aiwa-builder-presets JSON in {home_rel}")
+                parsed_presets = json.loads(presets_json_match.group(1))
+                self.assertEqual(len(parsed_presets), 6)
+
+                # Founder's OS page invariants across all 6 locales
+                founder_rel = site_build.page_rel_file(code, "founder")
+                founder_html = (dist1 / founder_rel).read_text(encoding="utf-8")
+                self.assertIn('id="founder-matrix"', founder_html, f"Missing matrix in {founder_rel}")
+                for anchor in sorted(founder_anchors):
+                    self.assertIn(
+                        f'id="{anchor}"',
+                        founder_html,
+                        f"Missing founder section anchor #{anchor} in {founder_rel}",
+                    )
+
                 # Agent-page interactive prompt builder parity across all 6 locales
                 agent_rel = site_build.page_rel_file(code, "agent")
                 agent_html = (dist1 / agent_rel).read_text(encoding="utf-8")
@@ -328,12 +400,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
                         f"Invalid VTT header: {vtt_rel}",
                     )
 
-            # Verify CJK font support across all 4 zh pages
+            # Verify CJK font support across all 5 zh pages
             for kind in site_build.PAGE_KINDS:
                 zh_page = (dist1 / site_build.page_rel_file("zh", kind)).read_text(encoding="utf-8")
                 self.assertIn("Noto+Sans+SC", zh_page)
 
-            # Verify valid sitemap.xml containing all 24 localized URLs + hreflang x-default
+            # Verify valid sitemap.xml containing all 30 localized URLs + hreflang x-default
             sitemap_text = (dist1 / "sitemap.xml").read_text(encoding="utf-8")
             ET.fromstring(sitemap_text)
             for code in site_build.LOCALES:
@@ -342,6 +414,53 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     self.assertIn(f"<loc>{url}</loc>", sitemap_text)
             self.assertIn('hreflang="zh-Hans"', sitemap_text)
             self.assertIn('hreflang="x-default"', sitemap_text)
+
+    def test_copyable_aiwa_close_cli_commands_match_real_cli(self) -> None:
+        """Every copyable `aiwa close` command on the site must include required flags and run cleanly."""
+        with tempfile.TemporaryDirectory() as td:
+            dist = Path(td) / "dist"
+            site_build.build_site(REPO_ROOT / "src", dist)
+
+            checked_blocks = 0
+            for html_file in sorted(dist.rglob("*.html")):
+                text = html_file.read_text(encoding="utf-8")
+                for pre_body in re.findall(r"<pre[^>]*>([\s\S]*?)</pre>", text):
+                    if re.search(r"\baiwa close\s+(?:~/|\"|')", pre_body):
+                        checked_blocks += 1
+                        self.assertIn("--result", pre_body, f"Missing --result in aiwa close block of {html_file.name}")
+                        self.assertIn("--evidence", pre_body, f"Missing --evidence in aiwa close block of {html_file.name}")
+                        self.assertIn("--next-action", pre_body, f"Missing --next-action in aiwa close block of {html_file.name}")
+            self.assertGreaterEqual(checked_blocks, 12, "Expected at least 12 aiwa close blocks across 6 locales")
+
+            # Execute real CLI walkthrough end-to-end when sibling lozhechkin/aiw checkout exists
+            aiw_cli = REPO_ROOT.parent / "aiw" / "aiworkspace.py"
+            if aiw_cli.is_file():
+                ws = Path(td) / "AIWorkspace"
+                cmds = [
+                    [sys.executable, str(aiw_cli), "setup", str(ws), "demo"],
+                    [
+                        sys.executable,
+                        str(aiw_cli),
+                        "close",
+                        str(ws),
+                        "demo",
+                        "--result",
+                        "API spec drafted and reviewed",
+                        "--evidence",
+                        "10 Projects/demo/TASKS.md",
+                        "--next-action",
+                        "Implement unit tests in Codex or local Ollama",
+                    ],
+                    [sys.executable, str(aiw_cli), "start", str(ws), "demo"],
+                    [sys.executable, str(aiw_cli), "check", str(ws)],
+                ]
+                for cmd in cmds:
+                    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+                    self.assertEqual(
+                        res.returncode,
+                        0,
+                        f"Real CLI command failed ({cmd}): stdout={res.stdout} stderr={res.stderr}",
+                    )
 
     def test_i18n_catalogs_key_parity_and_translations(self) -> None:
         catalogs = site_build.load_catalogs(REPO_ROOT / "i18n")
@@ -379,11 +498,36 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     f"Untranslated agent h1 in {code}",
                 )
 
+        platform_catalogs = site_build.load_platform_catalogs(REPO_ROOT / "i18n")
+        self.assertEqual(tuple(platform_catalogs.keys()), site_build.LOCALES)
+        en_plat = platform_catalogs["en"]
+        for code in site_build.LOCALES:
+            pl = platform_catalogs[code]
+            _assert_schema_parity(self, en_plat, pl, "platform", code)
+            if code != "en":
+                self.assertNotEqual(pl["hero"]["h1_line1"], en_plat["hero"]["h1_line1"], f"Untranslated platform hero in {code}")
+                self.assertNotEqual(
+                    pl["scenarios_section"]["heading"],
+                    en_plat["scenarios_section"]["heading"],
+                    f"Untranslated scenarios heading in {code}",
+                )
+                self.assertNotEqual(
+                    pl["roadmap_section"]["heading"],
+                    en_plat["roadmap_section"]["heading"],
+                    f"Untranslated roadmap heading in {code}",
+                )
+                self.assertNotEqual(
+                    pl["founder_page"]["h1"],
+                    en_plat["founder_page"]["h1"],
+                    f"Untranslated founder h1 in {code}",
+                )
+
     def test_src_generated_files_in_sync_with_builder(self) -> None:
         drifted = site_build.check_src_sync(
             src=REPO_ROOT / "src",
             i18n_dir=REPO_ROOT / "i18n",
             templates_dir=REPO_ROOT / "templates",
+            catalog_path=REPO_ROOT / "catalog" / "modules.json",
         )
         self.assertEqual(
             drifted,
@@ -406,8 +550,11 @@ class TestAiwaSiteBuild(unittest.TestCase):
         self.assertIn(".menu-btn", css)
         self.assertIn(".site-header .nav.is-open", css)
         self.assertIn(".agent-builder-grid", css)
+        self.assertNotIn("var(--font-sans)", css)
+        self.assertIn(".scenario-grid", css)
+        self.assertIn(".roadmap-grid", css)
 
-        scan_roots = (REPO_ROOT / "src", REPO_ROOT / "i18n", REPO_ROOT / "templates")
+        scan_roots = (REPO_ROOT / "src", REPO_ROOT / "i18n", REPO_ROOT / "templates", REPO_ROOT / "catalog")
         for root in scan_roots:
             for path in sorted(root.rglob("*")):
                 if path.is_dir():
@@ -417,6 +564,14 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 self.assertNotIn("/home/", text, f"Local Linux home path leaked in {path}")
                 self.assertNotIn("/Users/", text, f"Local macOS home path leaked in {path}")
                 self.assertNotIn("1.0.0rc1", text, f"Stale 1.0.0rc1 version string in {path}")
+                # Guard against private founder hostnames/domains and internal script names
+                self.assertNotIn("lozhechkin.me", text.lower(), f"Private domain leaked in {path}")
+                self.assertNotIn("agy-us", text.lower(), f"Private hostname leaked in {path}")
+                self.assertNotIn("nl-vm", text.lower(), f"Private hostname leaked in {path}")
+                self.assertNotIn("wp64", text.lower(), f"Internal WP64 ID leaked in {path}")
+                self.assertNotIn("aiwa-panel", text.lower(), f"Internal daemon name leaked in {path}")
+                self.assertNotIn("aiwa-llm-gateway", text.lower(), f"Internal daemon name leaked in {path}")
+                self.assertNotIn("aiwa doctor --hints", text, f"Incomplete aiwa doctor --hints (missing --root) in {path}")
 
 
 if __name__ == "__main__":

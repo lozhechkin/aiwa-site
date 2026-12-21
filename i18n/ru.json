@@ -6,13 +6,13 @@
     "hreflang": "ru",
     "og_locale": "ru_RU",
     "path": "/ru/",
-    "title": "AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.",
-    "description": "AGENTS.md объясняет агенту, как устроен репозиторий. Айва управляет тем, что происходит между сессиями и моделями — чистый Markdown + Git, без векторных БД и vendor lock-in.",
-    "og_title": "AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.",
-    "og_description": "AGENTS.md объясняет агенту, как устроен репозиторий. Айва управляет тем, что происходит между сессиями и моделями — чистый Markdown + Git, без векторных БД и vendor lock-in.",
+    "title": "Айва (AIWA) — Соберите свой AI Workspace. Начните с одной задачи сегодня.",
+    "description": "Память — ваша, нейросети — сменные двигатели. Айва — открытый модульный конструктор на чистом Markdown и Git: решите задачу переноса контекста за 2 минуты и расширяйте систему по мере роста.",
+    "og_title": "Айва (AIWA) — Соберите свой AI Workspace. Начните с одной задачи сегодня.",
+    "og_description": "Память — ваша, нейросети — сменные двигатели. Айва — открытый модульный конструктор на чистом Markdown и Git: решите задачу переноса контекста за 2 минуты и расширяйте систему по мере роста.",
     "og_image_alt": "AIWA Open AI Workspace — геометрический логотип золотой айвы",
-    "twitter_title": "AIWA (Айва) — Память ваша. Нейросети — сменные двигатели.",
-    "twitter_description": "AGENTS.md объясняет агенту, как устроен репозиторий. Айва управляет тем, что происходит между сессиями и моделями — чистый Markdown + Git, без векторных БД и vendor lock-in.",
+    "twitter_title": "Айва (AIWA) — Соберите свой AI Workspace. Начните с одной задачи сегодня.",
+    "twitter_description": "Память — ваша, нейросети — сменные двигатели. Айва — открытый модульный конструктор на чистом Markdown и Git: решите задачу переноса контекста за 2 минуты и расширяйте систему по мере роста.",
     "brand_aria": "AIWA (Айва) — Открытое AI-пространство",
     "brand_sr": "AIWA · АЙВА",
     "brand_tag": "АЙВА · MIT",
@@ -22,17 +22,20 @@
     "aria_label": "Основная навигация",
     "lang_aria_label": "Язык",
     "demos": "Демо",
-    "lego": "Модули",
+    "lego": "Конструктор",
     "community": "Сообщество",
     "docs": "Документация",
     "manifesto": "Зачем Айва",
     "github": "GitHub",
-    "theme_dark": "Terminal [Dark]",
-    "theme_light": "Paper [Light]",
-    "install": "Быстрый старт",
-    "agent": "Агентам (llms.txt)",
+    "theme_dark": "☾ Тёмная",
+    "theme_light": "☀ Светлая",
+    "install": "Попробовать",
+    "agent": "Агентам",
     "menu_open": "Меню ☰",
-    "menu_close": "Закрыть ✕"
+    "menu_close": "Закрыть ✕",
+    "scenarios": "Сценарии",
+    "roadmap": "Roadmap",
+    "founder": "ОС автора"
   },
   "ui": {
     "copy": "Копировать",
@@ -43,10 +46,10 @@
     "cc_title": "Переключить субтитры"
   },
   "hero": {
-    "eyebrow": "Слой 1 · Протокол кросс-модельной памяти",
-    "h1_line1": "Память — ваша.",
-    "h1_line2": "Нейросети — сменные двигатели.",
-    "lead_html": "<strong><code>AGENTS.md</code> объясняет агенту, как устроен репозиторий. Айва управляет тем, что происходит между сессиями и моделями</strong> — чистый Markdown + Git, без векторных БД и привязки к вендору. Передавайте живую задачу из Claude в Codex, Gemini, Cursor или локальный Ollama четырьмя командами.",
+    "eyebrow": "Открытый конструктор персонального AI Workspace · Модель Arduino",
+    "h1_line1": "Соберите свой AI Workspace.",
+    "h1_line2": "Начните с одной задачи сегодня.",
+    "lead_html": "<strong>Айва (AIWA)</strong> — открытый конструктор на чистом <strong>Markdown и Git</strong> без внешних зависимостей и привязки к вендору. Решите одну реальную задачу за две минуты — передайте работу между Claude, Codex, Gemini, Cursor и локальным Ollama — и пристёгивайте роутинг, учёт подписок, вики и автоматизацию по мере роста.",
     "cta_demos": "Смотреть трейлер и демо",
     "cta_lego": "Собрать свой стек Айвы",
     "cta_docs": "Быстрый старт",
@@ -244,7 +247,20 @@
       "mod_second_brain_wiki": "# Инициализируйте Second Brain Wiki и соберите fail-closed срез контекста",
       "mod_telegram_inbox_worker": "# Протестируйте и разверните Telegram Inbox Worker (Cloudflare Workers Free)",
       "mod_github_mcp_proxy": "# Протестируйте и разверните OAuth 2.1 + PKCE GitHub MCP-прокси (Cloudflare Workers Free)",
-      "mod_sync_and_factory": "# Соберите и проверьте переносимый навык Software Factory aiwa-build"
+      "mod_sync_and_factory": "# Соберите и проверьте переносимый навык Software Factory aiwa-build",
+      "bp_intro": "Установи и проверь Айву (https://github.com/lozhechkin/aiw) по инструкции https://aiwa.build/llms-full.txt и каталогу https://aiwa.build/catalog/modules.json.",
+      "bp_sel": "Выбранная конфигурация:",
+      "bp_kit": "Стартовый набор",
+      "bp_custom": "Собранный вручную стек",
+      "bp_core": "Ядро: aiwa-core (обязательно, ноль зависимостей)",
+      "bp_opt": "Дополнительные модули для офлайн-проверки",
+      "bp_none": "только ядро AIWA Core (без доп. модулей)",
+      "bp_up": "Запланированные расширения в roadmap (ещё не выпущены)",
+      "bp_rules": "Обязательные правила безопасности:",
+      "bp_r1": "Держи Git-клоны строго ВНЕ папок облачной синхронизации (Drive, iCloud, Syncthing, Dropbox).",
+      "bp_r2": "Сначала запусти read-only проверки (python3 >= 3.9, git, aiworkspace.py doctor). Ничего не удаляй и не перезаписывай.",
+      "bp_r3": "Установи ядро (python3 -m pip install --no-deps .), инициализируй ~/AIWorkspace с проектом 'demo' и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.",
+      "bp_r4": "Проверь только выбранные доступные модули в офлайн/dry-run режиме и выдай сводку путей и следующих шагов."
     },
     "callout_html": "<strong>90% пользователей достаточно ядра Айвы (Core)</strong> — чистый Markdown + Git + 4 команды (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>). Всё ниже — строго <em>опциональные</em> модули для продвинутых сетапов (локальный LLM-роутер, FinOps TCO, Вики «Второй мозг», воркеры Cloudflare)."
   },
@@ -339,13 +355,13 @@
     "copy_html": "<strong>AIWA (Айва)</strong> <code>/\\\\\\/\\//\\</code> (<em>Cydonia / Айва</em>) — Artificial Intelligence Workspace Assistant · Лицензия MIT · Не связана с коммерческим <code>aiwa.codes</code> и электроникой Aiwa.",
     "core_repo": "Репозиторий ядра",
     "site_source": "Исходники сайта",
-    "docs": "Docs",
+    "docs": "Документация",
     "manifesto": "Зачем Айва"
   },
   "install": {
-    "kicker": "Установка и онбординг за 5 минут",
-    "heading": "Установите один раз. Запустите за 5 минут.",
-    "lead": "Нужны только Python 3.9+ и Git — ноль внешних пакетов, ноль облачных ключей, ноль телеметрии. Выберите свою ОС, создайте первое рабочее пространство и вставьте стартовый промпт в любой ИИ-чат.",
+    "kicker": "Запуск Айвы за 2 минуты",
+    "heading": "Запустите ядро за 2 минуты. Расширяйте только по мере нужды.",
+    "lead": "Нужны только Python 3.9+ и Git — ноль сторонних пакетов, ноль облачных ключей, ноль телеметрии. Вставьте один промпт в любого ИИ-агента или выполните четыре команды локально.",
     "tablist_aria": "Способы установки",
     "tabs": [
       {
@@ -375,17 +391,17 @@
         "body_html": "Выполните <code>aiwa setup ~/AIWorkspace first-project</code> (добавьте <code>--claude-md</code> для Claude Code). Клоны Git-репозиториев держите строго вне папок Drive / iCloud / Syncthing."
       },
       {
-        "num": "ШАГ 02 · 1 МИН",
+        "num": "ШАГ 02 · 30 СЕК",
         "title": "Подключите любую нейросеть",
         "body_html": "Откройте папку рабочего пространства в Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf или локальном Ollama — и вставьте стартовый промпт ниже."
       },
       {
-        "num": "ШАГ 03 · 2 МИН",
+        "num": "ШАГ 03 · 45 СЕК",
         "title": "Проверьте передачу между моделями",
         "body_html": "Закройте рабочий блок командой <code>aiwa-close</code> (или голосом «Айва, закрыть»), затем откройте другую модель и скажите <code>aiwa-start</code> — она продолжит ровно с того же места."
       },
       {
-        "num": "ШАГ 04 · 1 МИН",
+        "num": "ШАГ 04 · 15 СЕК",
         "title": "Проверьте здоровье и добавьте модули",
         "body_html": "Запустите <code>aiwa doctor --root ~/AIWorkspace --hints</code> и <code>aiwa check ~/AIWorkspace</code>, а нужные опциональные модули выберите в <a href=\"#lego\">Lego-конструкторе</a>."
       }
@@ -393,7 +409,7 @@
     "prompt_bar": "Стартовый промпт для первого чата · вставьте в любую LLM или IDE",
     "prompt_text": "Прочитай AGENTS.md и 10 Projects/first-project/PROJECT.md в моей папке AIWorkspace. Следуй правилам сессии (aiwa-start / aiwa-close), затем кратко перечисли текущую цель, открытые задачи и точный следующий шаг, прежде чем что-то менять.",
     "cmd_bar_agent": "Вставьте в ЛЮБОГО ИИ-агента (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Установи и настрой Айву (AIWA 1.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --hints и aiwa check.",
+    "agent_prompt_short": "Установи и настрой Айву (AIWA 1.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.",
     "agent_builder_link": "Конструктор промпта и llms.txt →"
   }
 }

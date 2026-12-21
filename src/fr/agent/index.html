@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=db1ae451">
+  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
 </head>
 <body data-locale="fr" data-copied-label="Copié" data-copy-fallback-label="Sélectionner le texte" data-cc-on="CC : ON" data-cc-off="CC : OFF">
   <header class="site-header">
@@ -63,12 +63,12 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menu ☰" data-label-close="Fermer ✕">Menu ☰</button>
       <nav class="nav" aria-label="Navigation principale">
-        <a href="/fr/#install">Démarrage rapide</a>
-        <a class="nav-agent" href="/fr/agent/" aria-current="page">Pour agents (llms.txt)</a>
-        <a href="/fr/#demos">Démos</a>
-        <a href="/fr/#lego">Modules</a>
+        <a href="/fr/#scenarios">Scénarios</a>
+        <a href="/fr/#lego">Configurateur</a>
+        <a href="/fr/#roadmap">Roadmap</a>
+        <a href="/fr/founder/">OS auteur</a>
         <a href="/fr/docs/">Docs</a>
-        <a href="/fr/manifesto/">Pourquoi AIWA</a>
+        <a class="nav-agent" href="/fr/agent/" aria-current="page">Agents</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Langue">
           <a href="/agent/" lang="en" hreflang="en">EN</a>
@@ -78,7 +78,7 @@
           <a href="/es/agent/" lang="es" hreflang="es">ES</a>
           <a href="/fr/agent/" aria-current="page" lang="fr" hreflang="fr">FR</a>
         </span>
-        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="☾ Sombre" data-label-light="☀ Clair">☾ Sombre</button>
       </nav>
     </div>
   </header>
@@ -132,7 +132,7 @@ Règles :
 1. Pose-moi d&#x27;abord 3 courtes questions (dossier AIWorkspace, slug du premier projet, modules Lego optionnels).
 2. Garde tous les clones Git strictement HORS des dossiers cloud synchronisés (Drive, iCloud, Syncthing, Dropbox).
 3. Exécute d&#x27;abord des vérifications en lecture seule (python3 &gt;= 3.9, git, aiworkspace.py doctor) et ne supprime aucun fichier existant.
-4. Installe la CLI sans dépendance (python3 -m pip install --no-deps .), initialise avec aiwa setup et vérifie avec aiwa doctor --hints et aiwa check.
+4. Installe la CLI sans dépendance (python3 -m pip install --no-deps .), initialise avec aiwa setup et vérifie avec aiwa doctor --root &lt;workspace&gt; --hints et aiwa check.
 5. Valide les modules sélectionnés via dry-run/tests hors ligne puis résume les chemins créés et l&#x27;usage d&#x27;aiwa-start / aiwa-close.</pre>
         </div>
 
@@ -225,14 +225,16 @@ Règles :
       <div class="nav">
         <a href="/fr/">AIWA</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Dépôt principal</a>
+        <a href="/fr/founder/">OS auteur</a>
         <a href="/fr/docs/">Docs</a>
         <a href="/fr/manifesto/">Pourquoi AIWA</a>
-        <a href="/fr/agent/">Pour agents (llms.txt)</a>
+        <a href="/fr/agent/">Agents</a>
+        <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "CLI de base uniquement (aucun module optionnel pour l'instant)", "p_intro": "Installe et configure AIWA 1.0 (https://github.com/lozhechkin/aiw) selon https://aiwa.build/llms-full.txt.", "p_mods": "Modules Lego optionnels", "p_params": "Configuration cible :", "p_proj": "Slug du premier projet", "p_r1": "Garde tous les clones Git strictement HORS des dossiers synchronisés (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Exécute d'abord les contrôles en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor). Ne supprime ni n'écrase jamais de fichiers.", "p_r3": "Installe la CLI sans dépendance (python3 -m pip install --no-deps .), initialise avec aiwa setup et vérifie avec aiwa doctor --hints et aiwa check.", "p_r4": "Valide les modules sélectionnés via dry-run/tests hors ligne puis récapitule les chemins créés et les prochaines étapes.", "p_rules": "Règles de sécurité obligatoires :", "p_sync": "Synchronisation", "p_ws": "Dossier du workspace"}</script>
-  <script src="/assets/app.js?v=0e7e543b"></script>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "CLI de base uniquement (aucun module optionnel pour l'instant)", "p_intro": "Installe et configure AIWA 1.0 (https://github.com/lozhechkin/aiw) selon https://aiwa.build/llms-full.txt.", "p_mods": "Modules Lego optionnels", "p_params": "Configuration cible :", "p_proj": "Slug du premier projet", "p_r1": "Garde tous les clones Git strictement HORS des dossiers synchronisés (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Exécute d'abord les contrôles en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor). Ne supprime ni n'écrase jamais de fichiers.", "p_r3": "Installe la CLI sans dépendance (python3 -m pip install --no-deps .), initialise avec aiwa setup et vérifie avec aiwa doctor --root <workspace> --hints et aiwa check.", "p_r4": "Valide les modules sélectionnés via dry-run/tests hors ligne puis récapitule les chemins créés et les prochaines étapes.", "p_rules": "Règles de sécurité obligatoires :", "p_sync": "Synchronisation", "p_ws": "Dossier du workspace"}</script>
+  <script src="/assets/app.js?v=50a060e1"></script>
 </body>
 </html>

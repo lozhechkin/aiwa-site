@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie ich mein persönliches KI-Betriebssystem mit AIWA gebaut habe</title>
+  <meta name="description" content="Bereinigter Architektur-Rundgang des persönlichen KI-Betriebssystems des Gründers auf AIWA-Basis: Multi-Provider, lokale Modelle, Abo-Telemetrie, Second Brain Wiki, Chief of Staff, Voice-to-Action, Mission Control und Software Factory.">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/de/founder/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/founder/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/founder/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/founder/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/founder/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/founder/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/founder/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/founder/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Wie ich mein persönliches KI-Betriebssystem mit AIWA gebaut habe">
+  <meta property="og:description" content="Bereinigter Architektur-Rundgang des persönlichen KI-Betriebssystems des Gründers auf AIWA-Basis: Multi-Provider, lokale Modelle, Abo-Telemetrie, Second Brain Wiki, Chief of Staff, Voice-to-Action, Mission Control und Software Factory.">
+  <meta property="og:url" content="https://aiwa.build/de/founder/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open AI Workspace — geometrisches goldenes Quitten-Logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wie ich mein persönliches KI-Betriebssystem mit AIWA gebaut habe">
+  <meta name="twitter:description" content="Bereinigter Architektur-Rundgang des persönlichen KI-Betriebssystems des Gründers auf AIWA-Basis: Multi-Provider, lokale Modelle, Abo-Telemetrie, Second Brain Wiki, Chief of Staff, Voice-to-Action, Mission Control und Software Factory.">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+</head>
+<body data-locale="de" data-copied-label="Kopiert" data-copy-fallback-label="Text markieren" data-cc-on="CC: AN" data-cc-off="CC: AUS">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/de/" aria-label="AIWA — Offener KI-Arbeitsbereich">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">FOUNDER OS</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menü ☰" data-label-close="Schließen ✕">Menü ☰</button>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="/de/#scenarios">Szenarien</a>
+        <a href="/de/#lego">Baukasten</a>
+        <a href="/de/#roadmap">Roadmap</a>
+        <a href="/de/founder/" aria-current="page">Founder OS</a>
+        <a href="/de/docs/">Doku</a>
+        <a class="nav-agent" href="/de/agent/">Agenten</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="Sprache">
+          <a href="/founder/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/founder/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/founder/" aria-current="page" lang="de" hreflang="de">DE</a>
+          <a href="/zh/founder/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/founder/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/founder/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="☾ Dunkel" data-label-light="☀ Hell">☾ Dunkel</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="prose" style="max-width:860px;">
+          <div class="eyebrow">Praxisreferenz · Bereinigte Architektur &amp; synthetische Beispiele</div>
+          <h1>Wie ich mein persönliches KI-Betriebssystem mit AIWA gebaut habe</h1>
+          <p class="lead">Starte mit einem 2-Minuten-Problem — portablem KI-Speicher — und wachse in deinem Tempo. Diese Seite zeigt, wie weit derselbe Markdown+Git-Kern im täglichen Workspace des Gründers ausgebaut wurde, mit voller Ehrlichkeit darüber, was heute Open Source ist und was als Nächstes folgt.</p>
+        </div>
+
+        <div class="layer-callout" style="max-width:920px; margin-top:20px;">
+          <strong>Transparenz- &amp; Datenschutzgrenze:</strong> Alle Diagramme und Ausgaben unten nutzen <strong>synthetische Demodaten</strong>. Keine privaten Hostnamen, persönlichen Domains, Geheimnisse oder geschlossenen Projekte werden veröffentlicht. Jeder Abschnitt trennt klar zwischen <strong>Heute verfügbar in lozhechkin/aiw</strong> und privaten Pendants im Workspace des Gründers.
+        </div>
+
+        <h2 style="margin-top:38px; margin-bottom:18px;">Wie die Schichten zusammenspielen (ohne alles auf einmal installieren zu müssen)</h2>
+        <div class="grid-2 founder-arch-grid">
+          <article class="card">
+            <div class="card-num">SCHICHT 01 · CORE (HEUTE VERFÜGBAR)</div>
+            <h3>Kanonischer Speicher in Markdown + Git</h3>
+            <ul class="arch-list">
+              <li>AGENTS.md + PROJECT.md + TASKS.md + HANDOFF.md</li>
+              <li>Strikte Trennung: Git-Klone liegen außerhalb von Cloud-Sync-Ordnern</li>
+              <li>Portable SKILL.md-Pakete mit SHA-256-Prüfung</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-num">SCHICHT 02 · MODELLE &amp; KOSTEN (VERFÜGBAR + #1 NEXT)</div>
+            <h3>Multi-Provider-Routing, lokale Modelle &amp; Abo-Telemetrie</h3>
+            <ul class="arch-list">
+              <li>Cloud-CLIs/APIs + lokale $0-Ollama-Knoten im LAN</li>
+              <li>15-Minuten-SQLite-WAL-Telemetrie &amp; TCO/ROI-Auswertung</li>
+              <li>Fail-Closed-Datenschutz (<code>secret</code> verlässt nie das lokale Gerät)</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-num">SCHICHT 03 · WISSEN &amp; TAGESBETRIEB (VERFÜGBAR + NEXT)</div>
+            <h3>Second Brain Wiki, Chief of Staff &amp; Voice-to-Action</h3>
+            <ul class="arch-list">
+              <li>Dreischichtiges Markdown-Wiki (<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>) mit sicheren Slices</li>
+              <li>Tägliche GTD-Briefings, Commitments Radar &amp; 1-Seiten-Meetingbriefs</li>
+              <li>Mobil-/Sprach-Capture -&gt; Faktencheck -&gt; Aufgaben (Draft-First)</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-num">SCHICHT 04 · AUTONOMIE &amp; KONTROLLE (TEILWEISE + HORIZONT)</div>
+            <h3>Software Factory, autonome POs &amp; Mission Control</h3>
+            <ul class="arch-list">
+              <li>Feature-Branch-PRs, unabhängige Kritik, Preview-vor-Produktion-Gates</li>
+              <li>Product-Owner-Charters pro Projekt &amp; isolierte Worktree-Worker</li>
+              <li>Leichtgewichtiges Web-Mission-Control über lokale APIs</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="founder-sections">
+          <article class="founder-block" id="founder-core">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">01 · FUNDAMENT · HEUTE IN PUBLIC AIWA VERFÜGBAR</div>
+                <h3>Projektportfolio auf reinem Markdown + Git</h3>
+              </div>
+              <span class="badge-founder">Heute verfügbar (AIWA Core)</span>
+            </div>
+            <p>Jedes Projekt — Code, Buch, Recherche, Website — folgt demselben 4-Dateien-Vertrag (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, <code>AGENTS.md</code>). Der Wechsel von Claude zu Codex, Gemini, Cursor oder lokalem Ollama dauert einen Befehl (<code>aiwa start</code>), weil das Modell nicht die Datenbank ist.</p>
+            <div class="term">
+              <div class="term-bar"><span>Synthetischer HANDOFF.md-Checkpoint (identisch in Public AIWA Core)</span></div>
+              <pre># HANDOFF — example-project
+- Date: 2026-12-21
+- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)
+- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py
+- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures
+- Next action: Open second model and implement Subscription Manager pricing.py</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-local-llm">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">02 · LOKALE RECHENLEISTUNG · PLANER HEUTE + GATEWAY IM FOUNDER OS</div>
+                <h3>Lokale Modelle für $0 bei Routine- und Privataufgaben</h3>
+              </div>
+              <span class="badge-founder">Heute verfügbar (llm-router) · Erweitert im Founder-Workspace</span>
+            </div>
+            <p>Zwei lokale Apple-Silicon-Rechner stellen Qwen3 und Embeddings für $0 über verschlüsselte Tunnel bereit. Pausiert ein Laptop, überspringt der Router ihn automatisch; <code>secret</code>-Aufgaben blockieren fail-closed. Öffentlich verfügbar ist der deklarative YAML-Planer <code>modules/llm-router</code>.</p>
+            <div class="term">
+              <div class="term-bar"><span>Synthetischer Routingplan (Originalformat aus modules/llm-router)</span></div>
+              <pre>$ python3 modules/llm-router/llm_router.py plan \
+  --pool modules/llm-router/llm-pool.example.yaml \
+  --quotas-json modules/llm-router/quotas.example.json \
+  --profile aiwa-fast
+Profile=aiwa-fast ok=True candidates=2
+  1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local
+  2. sub-api-primary (prepaid_coding/frontier-coding-api) score=0.8521 lane=http_prepaid_api
+Rejected: local-large=node_paused, sub-cli-frontier=no_oauth_proxy, payg-vision-overflow=disabled_in_pool</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-finops">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">03 · FINOPS · REGISTRY HEUTE + PRIORITÄT #1 (AI SUBSCRIPTION MANAGER)</div>
+                <h3>KI-Abos, Quoten und reale Auslastung im Blick</h3>
+              </div>
+              <span class="badge-founder">Läuft im Founder-Workspace · Priorität #1 zur Extraktion</span>
+            </div>
+            <p>Mehrere KI-Abos ohne Telemetrie führen zu stillen Fehlkosten. Ein 15-Minuten-SQLite-WAL-Sammler liest lokale CLI-Logs (nur Token-Zähler, null Chat-Texte) und vergleicht Abos mit belegten API-Preisen — streng getrennt nach Messung, Schätzung und nicht verfügbaren Daten.</p>
+            <div class="term">
+              <div class="term-bar"><span>Synthetischer AI Subscription Manager Bericht (Priorität #1)</span></div>
+              <pre>AI Subscription Summary (30-day window · synthetic data)
+------------------------------------------------------------------
+Provider       Plan/mo   Measured Tokens   Est. API Equiv*  Signal
+------------------------------------------------------------------
+Plan A (CLI)   $20 USD   14.2M (measured)  ~$46 USD (est.)  RENEW
+Plan B (IDE)   $20 USD    1.1M (measured)   ~$5 USD (est.)  DOWNGRADE
+Local Ollama    $0 USD   28.6M (measured)  ~$31 avoided*    KEEP
+Live Quota X   n/a       unavailable       —                VERIFY
+* API equivalent is a benchmark estimate, not guaranteed cash savings.</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-wiki">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">04 · WISSEN · HEUTE IN PUBLIC AIWA VERFÜGBAR</div>
+                <h3>Second Brain Wiki für alle Assistenten</h3>
+              </div>
+              <span class="badge-founder">Heute verfügbar (second-brain-wiki)</span>
+            </div>
+            <p>Notizen, Erkenntnisse und Referenzen liegen in einem 3-Schichten-Git-Wiki (<code>raw/</code> → <code>atoms/</code> → <code>wiki/</code>). Deterministische Skripte bauen Backlinks und <code>index.md</code>, prüfen auf Secrets und liefern datenschutzbegrenzte Slices.</p>
+            <div class="term">
+              <div class="term-bar"><span>Synthetischer Wiki-Slice-Befehl (heute verfügbar)</span></div>
+              <pre>$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal
+-&gt; Exported 42 public/personal pages; skipped confidential &amp; secret entries (fail-closed).</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-chief-of-staff">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">05 · TAGESBETRIEB · ALS NÄCHSTES (PERSONAL AI CHIEF OF STAFF)</div>
+                <h3>Morgenbriefings, Commitments Radar &amp; Meeting-Vorbereitung</h3>
+              </div>
+              <span class="badge-founder">Läuft im Founder-Workspace · Als Nächstes</span>
+            </div>
+            <p>Jeden Morgen bündeln lokale Jobs Aufgaben, Kalender und Postfach-Snapshots zu einem 1-Seiten-Briefing: Fokusaufgaben, offene Antworten (&gt;48h), eigene Zusagen und 1-Seiten-Meetingbriefs. Externe Antworten bleiben strikt Draft-First.</p>
+            <div class="term">
+              <div class="term-bar"><span>Synthetisches Morgenbriefing (Draft-First, offline reproduzierbar)</span></div>
+              <pre>08:30 Morning Brief (Synthetic Demo)
+- Today&#x27;s Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync
+- Commitments Radar: 1 thread awaiting your reply (&gt;48h), 2 waiting on others
+- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-mobile-voice">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">06 · MOBIL &amp; SPRACHE · TEILWEISE HEUTE + VOICE TO ACTION ALS NÄCHSTES</div>
+                <h3>Ideen vom Smartphone erfassen &amp; Sprachnotizen in Aufgaben wandeln</h3>
+              </div>
+              <span class="badge-founder">Teilweise heute (status-card, voice-handoff, TG Worker) · Pipeline als Nächstes</span>
+            </div>
+            <p>Ideen vom Smartphone landen über Text/Sprache in <code>00 Inbox</code>. Im Founder-Workspace werden Transkripte append-only gespeichert, in A/B/C sortiert, read-only faktengeprüft und als kurzer Digest zurückgemeldet.</p>
+            <div class="term">
+              <div class="term-bar"><span>Synthetischer Voice-to-Action-Ablauf</span></div>
+              <pre>[Voice Capture] -&gt; append-only transcript ledger (0600, secret-scrubbed)
+  -&gt; Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner
+  -&gt; Write to TASKS.md + HANDOFF.md -&gt; Follow-up digest with PR link &amp; open fork</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-autonomous-po">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">07 · PRODUKTKONTINUITÄT · AM HORIZONT</div>
+                <h3>Autonome Product Owner mit dauerhaftem Projektspeicher</h3>
+              </div>
+              <span class="badge-founder">Läuft im Founder-Workspace · Am Horizont</span>
+            </div>
+            <p>Jedes langfristige Projekt besitzt eine Product-Owner-Charter mit Zielen, Metriken und A/B/C-Grenzen. Regelmäßiges Scouting recherchiert den Markt, pflegt Hypothesen und legt kurze 2–3-Optionen-Entscheidungen vor — unabhängig vom LLM-Anbieter.</p>
+            <div class="term">
+              <div class="term-bar"><span>Synthetischer PO-Charter-Auszug</span></div>
+              <pre>project: example-product
+autonomy:
+  level_a: [code, tests, docs, feature_branch_pr, self_merge_on_green_ci]
+  level_b: [pricing_changes, external_integrations, security_rules]
+  level_c: [domain_purchases, billing, oauth_consent, prod_secrets]</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-software-factory">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">08 · SOFTWARE FACTORY · TEILWEISE HEUTE + ORCHESTRATOR AM HORIZONT</div>
+                <h3>Personal AI Software Factory: Branch -&gt; Test -&gt; Review -&gt; Preview -&gt; Live</h3>
+              </div>
+              <span class="badge-founder">Teilweise heute (sync-and-factory, github-mcp-proxy) · Orchestrator am Horizont</span>
+            </div>
+            <p>Diese Website und das öffentliche CLI entstehen in derselben Factory-Schleife: Projekt-Konstitution (<code>aiwa-build</code>), isolierte Worktrees, Unit-Tests + Secret-Scan, Branch-only-GitHub-Zugriff und SHA-256 Preview-Gates.</p>
+            <div class="term">
+              <div class="term-bar"><span>Factory-Invariante</span></div>
+              <pre>Constitution -&gt; Feature Branch Worktree -&gt; Local Tests + Secret Scan
+  -&gt; Independent Critic Review -&gt; PR + Green CI -&gt; Preview SHA-256 Gate -&gt; Production</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-mission-control">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">09 · BEOBACHTBARKEIT · AM HORIZONT</div>
+                <h3>Mission Control: Ein-Blick-Status über Module, Quoten &amp; Läufe</h3>
+              </div>
+              <span class="badge-founder">Läuft im Founder-Workspace · Leichtes Localhost-Panel am Horizont</span>
+            </div>
+            <p>Bei wachsender Projektzahl macht ein Web-Dashboard Status, Quoten, Aufgaben und offene Entscheidungen sofort erfassbar. Die öffentliche Edition startet leichtgewichtig auf <code>127.0.0.1</code> ohne Cloud-VM.</p>
+            <div class="term">
+              <div class="term-bar"><span>Modulares Localhost-Dashboard (geplante öffentliche Edition)</span></div>
+              <pre>http://127.0.0.1:7682 (localhost-only, Python stdlib HTTP + vanilla JS)
+Enabled cards auto-discovered: [Core Projects] [Subscriptions &amp; TCO] [Local LLM Pool]</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-security">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">10 · SICHERHEIT &amp; HYGIENE · ALS NÄCHSTES (BONUS-EXTRAKTION)</div>
+                <h3>Verschlüsselter Tresor, Secret-Hygiene-Prüfer &amp; bereinigte Suche</h3>
+              </div>
+              <span class="badge-founder">Läuft im Founder-Workspace · Als Nächstes</span>
+            </div>
+            <p>Ein <code>age</code>-Tresor trennt Zugangsdaten von Git und bietet einen secret-freien Metadaten-Index, ein Read-only-Prüfer erkennt lockere <code>.env</code>-Rechte, und ein Staging-Spiegel entfernt sensible Blöcke vor der lokalen Suche.</p>
+            <div class="term">
+              <div class="term-bar"><span>Synthetische secrets-audit-Ausgabe (keine Secret-Werte ausgegeben)</span></div>
+              <pre># Geplante CLI-Vorschau (Vault &amp; Secrets Guard — Als Nächstes, läuft beim Gründer):
+$ aiwa secrets-audit --read-only
+Checked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -&gt; 0600)</pre>
+            </div>
+          </article>
+          <article class="founder-block" id="founder-horizon">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">11 · FORSCHUNGSRICHTUNG · NOCH NICHT GEBAUT</div>
+                <h3>Dynamic Workflow Engine &amp; Portfolio-Orchestrierung</h3>
+              </div>
+              <span class="badge-founder">Konzept / Forschung (noch nicht aktiv)</span>
+            </div>
+            <p>Blick nach vorn: dynamische Aufgabenzerlegung und Umplanung anhand von Komplexität, Modellspezialisierung, lokaler Hardware, Datenschutz, Restquoten, Reset-Fenstern und Projektprioritäten. Bewusst als Forschung markiert, bis eine geprüfte Umsetzung existiert.</p>
+            <div class="term">
+              <div class="term-bar"><span>Forschungsrichtung — noch nicht veröffentlicht</span></div>
+              <pre>Status: Concept / RFC phase · Track &amp; shape this direction in GitHub Discussions.</pre>
+            </div>
+          </article>
+        </div>
+
+        <h2 id="founder-matrix" style="margin-top:48px; margin-bottom:16px;">Verfügbarkeitsmatrix: Public AIWA vs. Founder&#x27;s Workspace</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fähigkeit</th>
+                <th>Public AIWA Status</th>
+                <th>Founder&#x27;s Workspace</th>
+                <th>Wesentlicher Unterschied</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Core Markdown + Git Handoffs</strong></td>
+                <td>Heute verfügbar (GA)</td>
+                <td>Läuft täglich</td>
+                <td>Dasselbe Kernprotokoll und dieselben CLI-Befehle</td>
+              </tr>
+              <tr>
+                <td><strong>Dynamic &amp; Local LLM Router</strong></td>
+                <td>Heute verfügbar (GA)</td>
+                <td>Läuft täglich</td>
+                <td>Öffentlich deklarativer Planer; beim Gründer zusätzlich Live-Gateway</td>
+              </tr>
+              <tr>
+                <td><strong>FinOps &amp; AI Subscription Manager</strong></td>
+                <td>Registry heute · Manager #1 next</td>
+                <td>Läuft täglich (15m Timer)</td>
+                <td>Log-Scanner, SQLite-Telemetrie &amp; ROI-Engine folgen als Nächstes</td>
+              </tr>
+              <tr>
+                <td><strong>Second Brain Wiki</strong></td>
+                <td>Heute verfügbar (GA)</td>
+                <td>Läuft täglich</td>
+                <td>Dasselbe 3-Schichten-Modell raw/atoms/wiki mit Datenschutz-Slices</td>
+              </tr>
+              <tr>
+                <td><strong>Personal AI Chief of Staff</strong></td>
+                <td>Als Nächstes</td>
+                <td>Läuft täglich/wöchentlich</td>
+                <td>Öffentliche Edition nutzt Standard-TASKS.md + JSON-Adapter</td>
+              </tr>
+              <tr>
+                <td><strong>Voice to Action</strong></td>
+                <td>Teilweise (<code>voice-handoff</code>) · Voll als Nächstes</td>
+                <td>Läuft</td>
+                <td>Volle STT + Faktencheck + A/B/C Pipeline wird paketiert</td>
+              </tr>
+              <tr>
+                <td><strong>Vault &amp; Secrets Guard</strong></td>
+                <td>Als Nächstes (Bonus)</td>
+                <td>Läuft</td>
+                <td>100% generisch (stdlib + age); bereit zur sauberen Extraktion</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Agent Orchestrator &amp; PO</strong></td>
+                <td>Am Horizont</td>
+                <td>Läuft</td>
+                <td>Öffentliche Version startet lokal-first mit offenen Harness-Configs</td>
+              </tr>
+              <tr>
+                <td><strong>Mission Control</strong></td>
+                <td>Am Horizont</td>
+                <td>Läuft</td>
+                <td>Öffentliche Edition leicht &amp; strikt localhost-only</td>
+              </tr>
+              <tr>
+                <td><strong>Dynamic Workflow Engine</strong></td>
+                <td>Konzept / Forschung</td>
+                <td>Noch nicht gebaut</td>
+                <td>Zukünftige Forschungsrichtung — klar nicht als verfügbar markiert</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="actions" style="margin-top:32px;">
+          <a class="btn btn-primary" href="/de/#install">AIWA testen</a>
+          <a class="btn btn-secondary" href="/de/#roadmap">Roadmap →</a>
+          <a class="btn btn-secondary" href="/de/docs/">Doku</a>
+          <a class="btn btn-secondary" href="/de/manifesto/">Warum AIWA</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code> (<em>Cydonia / Quitte</em>) — Artificial Intelligence Workspace Assistant · MIT-Lizenz · Nicht verbunden mit <code>aiwa.codes</code> oder Aiwa Electronics.
+      </div>
+      <div class="nav">
+        <a href="/de/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core-Repo</a>
+        <a href="/de/founder/">Founder OS</a>
+        <a href="/de/docs/">Docs</a>
+        <a href="/de/manifesto/">Warum AIWA</a>
+        <a href="/de/agent/">Agenten</a>
+        <a href="/catalog/modules.json">modules.json</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js?v=50a060e1"></script>
+</body>
+</html>

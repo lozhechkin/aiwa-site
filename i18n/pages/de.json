@@ -140,7 +140,7 @@
     ],
     "quick_h": "2. Universeller 1-Prompt-Install (in jeden Agenten kopieren)",
     "quick_bar": "Universeller Deploy-Prompt · funktioniert in jeder CLI, IDE oder jedem Agenten mit Shell-Zugriff",
-    "quick_prompt": "Installiere und richte AIWA 1.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein.\n\nRegeln:\n1. Stelle mir zuerst 3 kurze Fragen (Workspace-Ordner, erster Projekt-Slug, optionale Lego-Module).\n2. Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).\n3. Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor) und lösche niemals bestehende Dateien.\n4. Installiere die CLI ohne Abhängigkeiten (python3 -m pip install --no-deps .), initialisiere mit aiwa setup und verifiziere mit aiwa doctor --hints und aiwa check.\n5. Prüfe gewählte Zusatzmodule im Dry-Run/Offline-Test und fasse erstellte Pfade sowie aiwa-start / aiwa-close kurz zusammen.",
+    "quick_prompt": "Installiere und richte AIWA 1.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein.\n\nRegeln:\n1. Stelle mir zuerst 3 kurze Fragen (Workspace-Ordner, erster Projekt-Slug, optionale Lego-Module).\n2. Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).\n3. Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor) und lösche niemals bestehende Dateien.\n4. Installiere die CLI ohne Abhängigkeiten (python3 -m pip install --no-deps .), initialisiere mit aiwa setup und verifiziere mit aiwa doctor --root <workspace> --hints und aiwa check.\n5. Prüfe gewählte Zusatzmodule im Dry-Run/Offline-Test und fasse erstellte Pfade sowie aiwa-start / aiwa-close kurz zusammen.",
     "builder_h": "3. Individueller Agent-Deploy-Prompt-Builder",
     "builder_lead": "Lege Zielordner, Sync-Backend und gewünschte Lego-Module fest, damit dein Agent ohne Rückfragen loslegen kann.",
     "lbl_ws": "Workspace-Ordner",
@@ -208,7 +208,7 @@
       "p_rules": "Verbindliche Sicherheitsregeln:",
       "p_r1": "Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).",
       "p_r2": "Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor). Lösche oder überschreibe niemals bestehende Dateien.",
-      "p_r3": "Installiere die CLI ohne Abhängigkeiten (python3 -m pip install --no-deps .), initialisiere mit aiwa setup und prüfe mit aiwa doctor --hints sowie aiwa check.",
+      "p_r3": "Installiere die CLI ohne Abhängigkeiten (python3 -m pip install --no-deps .), initialisiere mit aiwa setup und prüfe mit aiwa doctor --root <workspace> --hints sowie aiwa check.",
       "p_r4": "Validiere gewählte Zusatzmodule zuerst per Dry-Run/Offline-Test und berichte erstellte Pfade und nächste Schritte."
     }
   }

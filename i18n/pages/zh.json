@@ -140,7 +140,7 @@
     ],
     "quick_h": "2. 通用一键部署提示词（复制粘贴给任意 Agent）",
     "quick_bar": "通用部署提示词 · 适用于任何具备终端能力的 CLI、IDE 或对话 Agent",
-    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选乐高模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 初始化，并用 aiwa doctor --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
+    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA 1.0（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选乐高模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 初始化，并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
     "builder_h": "3. 定制你的 Agent 部署提示词",
     "builder_lead": "预填目标目录、同步方式与需要的乐高模块，让你的 Agent 一次执行到位、减少反复确认。",
     "lbl_ws": "工作区目录",
@@ -208,7 +208,7 @@
       "p_rules": "强制安全规则：",
       "p_r1": "严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。",
       "p_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor）。绝不删除或覆盖已有文件。",
-      "p_r3": "安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 并用 aiwa doctor --hints 和 aiwa check 校验。",
+      "p_r3": "安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验。",
       "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。"
     }
   }

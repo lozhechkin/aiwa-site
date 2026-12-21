@@ -6,13 +6,13 @@
     "hreflang": "es",
     "og_locale": "es_ES",
     "path": "/es/",
-    "title": "AIWA — Tu memoria de IA es tuya. Cambia de modelo cuando quieras.",
-    "description": "AGENTS.md dice a los agentes cómo funciona tu repo. AIWA gestiona lo que pasa entre sesiones y modelos — Markdown + Git puro, sin bases vectoriales ni lock-in.",
-    "og_title": "AIWA — Tu memoria de IA es tuya. Cambia de modelo cuando quieras.",
-    "og_description": "AGENTS.md dice a los agentes cómo funciona tu repo. AIWA gestiona lo que pasa entre sesiones y modelos — Markdown + Git puro, sin bases vectoriales ni lock-in.",
+    "title": "AIWA — Construye tu propio AI Workspace. Empieza hoy con un problema.",
+    "description": "Dueño de tu memoria de IA. Cambia de modelo cuando quieras. AIWA es un kit modular open source en Markdown + Git: resuelve tu primer problema en 2 minutos y crece módulo a módulo.",
+    "og_title": "AIWA — Construye tu propio AI Workspace. Empieza hoy con un problema.",
+    "og_description": "Dueño de tu memoria de IA. Cambia de modelo cuando quieras. AIWA es un kit modular open source en Markdown + Git: resuelve tu primer problema en 2 minutos y crece módulo a módulo.",
     "og_image_alt": "AIWA Open AI Workspace — logotipo geométrico de membrillo dorado",
-    "twitter_title": "AIWA — Tu memoria de IA es tuya. Cambia de modelo cuando quieras.",
-    "twitter_description": "AGENTS.md dice a los agentes cómo funciona tu repo. AIWA gestiona lo que pasa entre sesiones y modelos — Markdown + Git puro, sin bases vectoriales ni lock-in.",
+    "twitter_title": "AIWA — Construye tu propio AI Workspace. Empieza hoy con un problema.",
+    "twitter_description": "Dueño de tu memoria de IA. Cambia de modelo cuando quieras. AIWA es un kit modular open source en Markdown + Git: resuelve tu primer problema en 2 minutos y crece módulo a módulo.",
     "brand_aria": "AIWA — Espacio de trabajo IA abierto",
     "brand_sr": "AIWA",
     "brand_tag": "MIT · DIY",
@@ -22,17 +22,20 @@
     "aria_label": "Navegación principal",
     "lang_aria_label": "Idioma",
     "demos": "Demos",
-    "lego": "Módulos",
+    "lego": "Constructor",
     "community": "Comunidad",
     "docs": "Docs",
     "manifesto": "Por qué AIWA",
     "github": "GitHub",
-    "theme_dark": "Terminal [Dark]",
-    "theme_light": "Paper [Light]",
-    "install": "Inicio rápido",
-    "agent": "Para agentes (llms.txt)",
+    "theme_dark": "☾ Oscuro",
+    "theme_light": "☀ Claro",
+    "install": "Probar AIWA",
+    "agent": "Agentes",
     "menu_open": "Menú ☰",
-    "menu_close": "Cerrar ✕"
+    "menu_close": "Cerrar ✕",
+    "scenarios": "Escenarios",
+    "roadmap": "Roadmap",
+    "founder": "OS autor"
   },
   "ui": {
     "copy": "Copiar",
@@ -43,16 +46,16 @@
     "cc_title": "Activar o desactivar subtítulos en inglés"
   },
   "hero": {
-    "eyebrow": "Capa 1 · Protocolo de memoria entre modelos",
-    "h1_line1": "Tu memoria de IA.",
-    "h1_line2": "Cambia cualquier modelo.",
-    "lead_html": "<strong><code>AGENTS.md</code> dice a los agentes cómo funciona tu repo. AIWA gestiona lo que pasa entre sesiones y modelos</strong> — Markdown + Git puro, sin bases vectoriales ni bloqueo de proveedor. Pasa una tarea activa de Claude a Codex, Gemini, Cursor u Ollama local con cuatro comandos.",
+    "eyebrow": "AI Workspace Personal Open Source · Modularidad estilo Arduino",
+    "h1_line1": "Construye tu propio AI Workspace.",
+    "h1_line2": "Empieza con un problema hoy.",
+    "lead_html": "<strong>AIWA</strong> es una herramienta open source sin dependencias basada en <strong>Markdown + Git</strong>. Resuelve un problema real en dos minutos — transfiere tareas vivas entre Claude, Codex, Gemini, Cursor y Ollama local — y añade enrutamiento local, control de suscripciones, Second Brain Wiki y automatización cuando los necesites.",
     "cta_demos": "Ver tráiler de 60s y demos",
     "cta_lego": "Arma tu stack AIWA",
     "cta_docs": "Inicio rápido",
     "meta_strip": [
-      "Python 3.9+ stdlib · Cero deps",
-      "Markdown + Git puro",
+      "Python 3.9+ stdlib · Cero dependencias",
+      "Markdown plano + Git",
       "MIT · Cero telemetría"
     ],
     "term_aria": "Terminal de inicio rápido en 60 segundos",
@@ -244,7 +247,20 @@
       "mod_second_brain_wiki": "# Inicializa Second Brain Wiki y genera un corte de contexto fail-closed",
       "mod_telegram_inbox_worker": "# Prueba y despliega el Worker de captura Telegram (Cloudflare Workers Free)",
       "mod_github_mcp_proxy": "# Prueba y despliega el proxy MCP GitHub OAuth 2.1 + PKCE (Cloudflare Workers Free)",
-      "mod_sync_and_factory": "# Empaqueta y verifica el skill portable Software Factory aiwa-build"
+      "mod_sync_and_factory": "# Empaqueta y verifica el skill portable Software Factory aiwa-build",
+      "bp_intro": "Instala y verifica AIWA (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt y https://aiwa.build/catalog/modules.json.",
+      "bp_sel": "Configuración seleccionada:",
+      "bp_kit": "Kit inicial",
+      "bp_custom": "Stack modular personalizado",
+      "bp_core": "Núcleo: aiwa-core (requerido, cero dependencias)",
+      "bp_opt": "Módulos opcionales a validar offline",
+      "bp_none": "solo AIWA Core (sin módulos opcionales)",
+      "bp_up": "Extensiones futuras del roadmap (aún no publicadas)",
+      "bp_rules": "Reglas de seguridad:",
+      "bp_r1": "Mantén los clones Git estrictamente FUERA de carpetas sincronizadas en la nube (Drive, iCloud, Syncthing, Dropbox).",
+      "bp_r2": "Ejecuta primero comprobaciones de solo lectura (python3 >= 3.9, git, aiworkspace.py doctor). No borres ni sobrescribas archivos.",
+      "bp_r3": "Instala Core (python3 -m pip install --no-deps .), inicializa ~/AIWorkspace con el proyecto 'demo' y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.",
+      "bp_r4": "Valida en offline/dry-run solo los módulos disponibles elegidos y resume las rutas creadas."
     },
     "callout_html": "<strong>Al 90 % de los usuarios les basta con AIWA Core</strong> — Markdown + Git + 4 comandos (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>). Todo lo siguiente es estrictamente <em>opt-in</em> para configuraciones avanzadas (enrutador LLM local, FinOps TCO, Wiki Second Brain, Cloudflare Workers)."
   },
@@ -343,9 +359,9 @@
     "manifesto": "Por qué AIWA"
   },
   "install": {
-    "kicker": "Instalación y onboarding en 5 minutos",
-    "heading": "Instala una vez. Empieza en 5 minutos.",
-    "lead": "Solo necesitas Python 3.9+ y Git: cero paquetes externos, cero claves en la nube, cero telemetría. Elige tu sistema, crea tu primer espacio y pega el prompt inicial en cualquier asistente de IA.",
+    "kicker": "Prueba AIWA en 2 minutos",
+    "heading": "Empieza con Core en 2 minutos. Expande solo cuando haga falta.",
+    "lead": "Solo necesitas Python 3.9+ y Git — cero paquetes externos, cero claves en la nube, cero telemetría. Pega un prompt en tu agente de IA o ejecuta cuatro comandos locales.",
     "tablist_aria": "Métodos de instalación",
     "tabs": [
       {
@@ -375,17 +391,17 @@
         "body_html": "Ejecuta <code>aiwa setup ~/AIWorkspace first-project</code> (añade <code>--claude-md</code> para Claude Code). Mantén los clones Git fuera de carpetas Drive / iCloud / Syncthing."
       },
       {
-        "num": "PASO 02 · 1 MIN",
+        "num": "PASO 02 · 30 SEG",
         "title": "Conecta cualquier asistente IA",
         "body_html": "Abre tu carpeta en Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf u Ollama local y pega el prompt de inicio de abajo."
       },
       {
-        "num": "PASO 03 · 2 MIN",
+        "num": "PASO 03 · 45 SEG",
         "title": "Prueba un handoff entre modelos",
         "body_html": "Cierra un bloque con <code>aiwa-close</code> (o <code>aiwa close</code>), abre otro modelo distinto y ejecuta <code>aiwa-start</code> para retomar exactamente donde lo dejaste."
       },
       {
-        "num": "PASO 04 · 1 MIN",
+        "num": "PASO 04 · 15 SEG",
         "title": "Verifica y añade módulos Lego",
         "body_html": "Ejecuta <code>aiwa doctor --root ~/AIWorkspace --hints</code> y <code>aiwa check ~/AIWorkspace</code>, luego elige módulos opcionales en el <a href=\"#lego\">Configurador Lego</a>."
       }
@@ -393,7 +409,7 @@
     "prompt_bar": "Prompt inicial para tu primer chat · pégalo en cualquier LLM o IDE",
     "prompt_text": "Lee AGENTS.md y 10 Projects/first-project/PROJECT.md dentro de mi carpeta AIWorkspace. Sigue las reglas de sesión (aiwa-start / aiwa-close) y resume el objetivo actual, tareas abiertas y el siguiente paso exacto antes de cambiar nada.",
     "cmd_bar_agent": "Pégalo en CUALQUIER agente IA (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Instala y configura AIWA 1.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos Lego opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --hints y aiwa check.",
+    "agent_prompt_short": "Instala y configura AIWA 1.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos Lego opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.",
     "agent_builder_link": "Personalizar prompt y llms.txt →"
   }
 }

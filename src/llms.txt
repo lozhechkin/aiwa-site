@@ -1,11 +1,14 @@
 # AIWA — Artificial Intelligence Workspace Assistant (v1.0.0)
 
-> Local-first, MIT-licensed, zero-dependency DIY operating layer for AI-assisted work.
-> Store project briefs, tasks, skills, and verified handoffs in plain Markdown + Git on your own storage, and swap any cloud, IDE, or local LLM mid-task without vendor lock-in.
+> Build your own AI workspace. Start with one problem today.
+> Own your AI memory. Swap any model.
+> Local-first, MIT-licensed, zero-dependency modular toolkit built on plain Markdown + Git.
 
 - Website: https://aiwa.build
-- Core CLI & 6 DIY Modules (MIT): https://github.com/lozhechkin/aiw
-- Site Source: https://github.com/lozhechkin/aiwa-site
+- Core CLI & Modules (MIT): https://github.com/lozhechkin/aiw
+- Machine-Readable Public Module Catalog: https://aiwa.build/catalog/modules.json
+- Founder's Personal AI OS Reference: https://aiwa.build/founder/
+- Public Module Extraction Roadmap: https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md
 - Universal Agent Deployment Prompt: https://aiwa.build/install-prompt.txt
 - Complete Single-File Specification & Runbook: https://aiwa.build/llms-full.txt
 - Human + Agent Guide (6 languages): https://aiwa.build/agent/
@@ -13,7 +16,12 @@
 ## Quick Facts for AI Agents
 
 - **Core Runtime:** Pure Python 3.9+ standard library (`aiworkspace.py` / `aiwa` CLI), 49 commands, zero third-party Python dependencies, zero telemetry.
-- **Provider-Agnostic:** Works with Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider, DeepSeek, Mistral, Grok, Qwen, Kimi, GLM / Z.ai, OpenRouter, Bedrock, Vertex AI, Azure, and `$0` local Ollama / llama.cpp / LM Studio / vLLM / MLX — plus any future provider via `AGENTS.md` or 5 lines of YAML in `modules/llm-router/llm-pool.yaml`.
+- **Verified Cross-Model Handoff CLI:**
+  - `aiwa setup ~/AIWorkspace demo`
+  - `aiwa close ~/AIWorkspace demo --result "Spec drafted" --evidence "10 Projects/demo/TASKS.md" --next-action "Add tests"`
+  - `aiwa start ~/AIWorkspace demo`
+  - `aiwa check ~/AIWorkspace`
+- **Provider-Agnostic:** Works with Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider, DeepSeek, Mistral, Grok, Qwen, Kimi, GLM / Z.ai, OpenRouter, Bedrock, Vertex AI, Azure, and `$0` local Ollama / llama.cpp / LM Studio / vLLM / MLX — plus any future provider via `AGENTS.md` or YAML in `modules/llm-router/`.
 - **Hard Safety Invariants:**
   1. Never place Git clones inside cloud-synced folders (Google Drive, iCloud, Syncthing, Dropbox).
   2. Never delete user files or overwrite existing workspace files without explicit `--apply` confirmation.
@@ -21,20 +29,17 @@
   4. Never send `secret`-classified data to any LLM backend (`modules/llm-router` fails closed).
   5. Verify layout read-only via `aiwa doctor --root <workspace> --hints` and `aiwa check <workspace>`.
 
-## 6 Optional DIY "Lego" Modules (`lozhechkin/aiw/tree/main/modules/`)
+## Public Modular Catalog (`https://aiwa.build/catalog/modules.json`)
 
-- `modules/llm-router/` — Dynamic multi-provider + `$0` local Ollama router (92% quota fuse, paused-laptop failover, fail-closed sensitivity gates, no OAuth proxying).
-- `modules/finops-registry/` — Source-cited vendor pricing/limit YAML validator and monthly/annual AI TCO calculator.
-- `modules/second-brain-wiki/` — Plain-Markdown KB (`raw/` + `atoms/` + `wiki/`) with auto-backlinks, secret linter, and sensitivity-scoped context slicing.
-- `modules/telegram-inbox-worker/` — Cloudflare Worker (Workers Free) for private text & Whisper voice capture into `00 Inbox` with secret scrubbing.
-- `modules/github-mcp-proxy/` — OAuth 2.1 + PKCE Cloudflare Worker giving agents scoped branch & PR access while blocking pushes to `main`, merges, and deletions.
-- `modules/sync-and-factory/` — Multi-host sync recipes (Drive, Syncthing, iCloud, Obsidian + Working Copy) and portable `aiwa-build` Software Factory `SKILL.md`.
+- **Available today (7):** `aiwa-core`, `llm-router`, `finops-registry`, `second-brain-wiki`, `telegram-inbox-worker`, `github-mcp-proxy`, `sync-and-factory`.
+- **Coming next (4 — Running in founder's workspace):** `ai-subscription-manager` (Priority #1), `personal-chief-of-staff`, `voice-to-action`, `vault-and-secrets-guard`.
+- **On the horizon (4):** `multi-agent-orchestrator`, `autonomous-product-owner`, `mission-control`, `dynamic-workflow-engine` (Concept / Research).
 
-## Localized Pages (Identical Structure in All 6 Languages)
+## Localized Pages (Identical Structure in All 6 Languages — 30 Pages)
 
-- English: https://aiwa.build/ | https://aiwa.build/docs/ | https://aiwa.build/manifesto/ | https://aiwa.build/agent/
-- Russian: https://aiwa.build/ru/ | https://aiwa.build/ru/docs/ | https://aiwa.build/ru/manifesto/ | https://aiwa.build/ru/agent/
-- German: https://aiwa.build/de/ | https://aiwa.build/de/docs/ | https://aiwa.build/de/manifesto/ | https://aiwa.build/de/agent/
-- Chinese: https://aiwa.build/zh/ | https://aiwa.build/zh/docs/ | https://aiwa.build/zh/manifesto/ | https://aiwa.build/zh/agent/
-- Spanish: https://aiwa.build/es/ | https://aiwa.build/es/docs/ | https://aiwa.build/es/manifesto/ | https://aiwa.build/es/agent/
-- French: https://aiwa.build/fr/ | https://aiwa.build/fr/docs/ | https://aiwa.build/fr/manifesto/ | https://aiwa.build/fr/agent/
+- English: https://aiwa.build/ | https://aiwa.build/founder/ | https://aiwa.build/docs/ | https://aiwa.build/manifesto/ | https://aiwa.build/agent/
+- Russian: https://aiwa.build/ru/ | https://aiwa.build/ru/founder/ | https://aiwa.build/ru/docs/ | https://aiwa.build/ru/manifesto/ | https://aiwa.build/ru/agent/
+- German: https://aiwa.build/de/ | https://aiwa.build/de/founder/ | https://aiwa.build/de/docs/ | https://aiwa.build/de/manifesto/ | https://aiwa.build/de/agent/
+- Chinese: https://aiwa.build/zh/ | https://aiwa.build/zh/founder/ | https://aiwa.build/zh/docs/ | https://aiwa.build/zh/manifesto/ | https://aiwa.build/zh/agent/
+- Spanish: https://aiwa.build/es/ | https://aiwa.build/es/founder/ | https://aiwa.build/es/docs/ | https://aiwa.build/es/manifesto/ | https://aiwa.build/es/agent/
+- French: https://aiwa.build/fr/ | https://aiwa.build/fr/founder/ | https://aiwa.build/fr/docs/ | https://aiwa.build/fr/manifesto/ | https://aiwa.build/fr/agent/

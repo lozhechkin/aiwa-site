@@ -2,6 +2,8 @@
 
 Source: https://aiwa.build/llms-full.txt
 Repository: https://github.com/lozhechkin/aiw (MIT License)
+Module Catalog: https://aiwa.build/catalog/modules.json
+Founder Reference: https://aiwa.build/founder/
 Version: 1.0.0 (GA)
 
 ---
@@ -67,8 +69,9 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
 
 ## 3. Session Commands (Cross-Model Continuity)
 
-- `aiwa-start` (RU: `айва-старт`) — Read `AGENTS.md`, `PROJECT.md`, `TASKS.md`, and `HANDOFF.md`; summarize verified state, blockers, and next action before editing.
-- `aiwa-close` (RU: `айва-закрыть` / «Айва, закрыть») — Verify evidence, update tasks, write structured `HANDOFF.md` with exact next action, and archive previous handoffs.
+- `aiwa setup ~/AIWorkspace demo` — Initialize portable workspace and first project folder.
+- `aiwa close ~/AIWorkspace demo --result "<verified outcome>" --evidence "<file or PR>" --next-action "<exact next step>"` — Required flags: `--result`, `--evidence`, `--next-action`. Archives previous handoff and writes fresh `HANDOFF.md`.
+- `aiwa start ~/AIWorkspace demo` (chat: `aiwa-start` / RU: `айва-старт`) — Read `AGENTS.md`, `PROJECT.md`, `TASKS.md`, and `HANDOFF.md`; summarize verified state, blockers, and next action before editing.
 - `aiwa doctor --root <workspace> --hints` — Read-only health check and repair hints.
 - `aiwa check <workspace>` — Strict workspace layout and invariant validator.
 
@@ -76,7 +79,10 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
 
 ## 4. Security, Sensitivity & Autonomy Rules
 
-- **Privacy tiers (opt-in modules):** `public`, `private`, and `secret`. AIWA Core stays simple plain Markdown; anything tagged `secret` (or unknown) fails closed in `llm-router` and `second-brain-wiki`.
+- **Privacy tiers (opt-in modules):**
+  - AIWA Core stays simple plain Markdown (no mandatory privacy tier tags).
+  - `modules/second-brain-wiki`: `public`, `personal`, `confidential`, `secret` (`wiki_tool.py slice --max-sensitivity` accepts `public` or `personal` only).
+  - `modules/llm-router`: `public`, `synthetic`, `personal`, `workspace-private`, `confidential`, `secret` (anything tagged `secret` or unknown fails closed across all backends).
 - **Autonomy levels:**
   - Level A: Autonomous on feature branches (code, tests, docs, PRs).
   - Level B: Ask user first (external integrations, billing changes, security/CI guardrails).

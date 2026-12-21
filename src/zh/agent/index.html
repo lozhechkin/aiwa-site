@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=db1ae451">
+  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -63,12 +63,12 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
       <nav class="nav" aria-label="主导航">
-        <a href="/zh/#install">快速开始</a>
-        <a class="nav-agent" href="/zh/agent/" aria-current="page">智能体入口 (llms.txt)</a>
-        <a href="/zh/#demos">演示</a>
-        <a href="/zh/#lego">可选模块</a>
+        <a href="/zh/#scenarios">使用场景</a>
+        <a href="/zh/#lego">模块拼装</a>
+        <a href="/zh/#roadmap">路线图</a>
+        <a href="/zh/founder/">创始人系统</a>
         <a href="/zh/docs/">文档</a>
-        <a href="/zh/manifesto/">设计理念</a>
+        <a class="nav-agent" href="/zh/agent/" aria-current="page">Agent</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="语言">
           <a href="/agent/" lang="en" hreflang="en">EN</a>
@@ -78,7 +78,7 @@
           <a href="/es/agent/" lang="es" hreflang="es">ES</a>
           <a href="/fr/agent/" lang="fr" hreflang="fr">FR</a>
         </span>
-        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Terminal [Dark]" data-label-light="Paper [Light]">Terminal [Dark]</button>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="☾ 深色" data-label-light="☀ 浅色">☾ 深色</button>
       </nav>
     </div>
   </header>
@@ -132,7 +132,7 @@
 1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选乐高模块）。
 2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。
 3. 先执行只读预检（python3 &gt;= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。
-4. 安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 初始化，并用 aiwa doctor --hints 和 aiwa check 校验通过。
+4. 安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 初始化，并用 aiwa doctor --root &lt;workspace&gt; --hints 和 aiwa check 校验通过。
 5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。</pre>
         </div>
 
@@ -225,14 +225,16 @@
       <div class="nav">
         <a href="/zh/">AIWA</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
+        <a href="/zh/founder/">创始人系统</a>
         <a href="/zh/docs/">文档</a>
         <a href="/zh/manifesto/">设计理念</a>
-        <a href="/zh/agent/">智能体入口 (llms.txt)</a>
+        <a href="/zh/agent/">Agent</a>
+        <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "仅核心 CLI（暂不启用可选模块）", "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA 1.0（https://github.com/lozhechkin/aiw）。", "p_mods": "可选乐高模块", "p_params": "目标配置：", "p_proj": "首个项目标识", "p_r1": "严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。", "p_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor）。绝不删除或覆盖已有文件。", "p_r3": "安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 并用 aiwa doctor --hints 和 aiwa check 校验。", "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。", "p_rules": "强制安全规则：", "p_sync": "同步方式", "p_ws": "工作区目录"}</script>
-  <script src="/assets/app.js?v=0e7e543b"></script>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "仅核心 CLI（暂不启用可选模块）", "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA 1.0（https://github.com/lozhechkin/aiw）。", "p_mods": "可选乐高模块", "p_params": "目标配置：", "p_proj": "首个项目标识", "p_r1": "严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。", "p_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor）。绝不删除或覆盖已有文件。", "p_r3": "安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验。", "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。", "p_rules": "强制安全规则：", "p_sync": "同步方式", "p_ws": "工作区目录"}</script>
+  <script src="/assets/app.js?v=50a060e1"></script>
 </body>
 </html>
