@@ -167,31 +167,31 @@
         "id": "voice-to-tasks",
         "num": "07",
         "title": "Sprachnotizen in konkrete Aufgaben verwandeln",
-        "short": "Idempotente Voice-Handoffs & Whisper-Inbox heute · Voice to Action als Nächstes",
-        "status": "partial",
+        "short": "0600-Transkript-Ledger ohne Secrets, A/B/C-Triage, Read-only-Faktencheck & TASKS.md (Beta)",
+        "status": "available",
         "difficulty": "Fortgeschritten",
         "setup_time": "5 Min.",
         "founder_running": true,
         "problem": "Lange Sprachnotizen werden zu unstrukturierten Transkripten, aus denen selten geprüfte Aufgaben und Entscheidungen entstehen.",
-        "outcome": "Heute verfügbar: idempotentes `aiwa voice-handoff` / `aiwa voice-lookup` + optionaler Whisper-Bot. Als Nächstes: vollständige `Voice to Action`-Pipeline mit lokalem STT, A/B/C-Triage und Read-only-Faktencheck.",
-        "example": "$ aiwa voice-handoff ~/AIWorkspace demo --id VH-20261221-a1b2c3d4 --decision \"Ship v1 catalog\" --next-action \"Verify CI\" --json\n$ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json",
-        "prereqs": "Python 3.9+ stdlib (optional Whisper API oder lokales STT).",
-        "prompt": "Install AIWA Core from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace, and rehearse an idempotent aiwa voice-handoff and aiwa voice-lookup workflow with a synthetic voice ID."
+        "outcome": "Heute verfügbar (Beta): `modules/voice-to-action/voice_to_action.py` entfernt Secrets vor dem Schreiben ins `0600`-Ledger, trennt A/B/C-Entscheidungen, prüft Workspace-Dateien read-only (`verified | mismatch | conflict | unverified`) und aktualisiert `TASKS.md` / `HANDOFF.md` idempotent.",
+        "example": "$ python3 modules/voice-to-action/voice_to_action.py demo\n# Verdicts: verified=2, unverified=3, mismatch=1, conflict=1\n# Level-A -> TASKS.md & HANDOFF.md | Mismatches & Level-B/C Forks zurückgehalten",
+        "prereqs": "Python 3.9+ stdlib (keine externen Pakete; optional lokales Whisper CLI via `--stt-cmd`).",
+        "prompt": "Install AIWA Core and modules/voice-to-action from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/voice-to-action/voice_to_action.py demo` offline and show me the dry-run pipeline."
       },
       {
         "id": "meetings-commitments",
         "num": "08",
         "title": "Meetings, Zusagen und Follow-ups im Griff behalten",
-        "short": "Personal AI Chief of Staff (GTD, Commitments Radar, Meeting Briefs) — Als Nächstes",
-        "status": "coming_next",
+        "short": "Personal AI Chief of Staff: GTD über TASKS.md, Commitments Radar & Meeting Briefs (Beta)",
+        "status": "available",
         "difficulty": "Fortgeschritten",
-        "setup_time": "Als Nächstes",
+        "setup_time": "5 Min.",
         "founder_running": true,
         "problem": "Zusagen in E-Mails, offene Antworten und Meeting-Vorbereitungen gehen zwischen Kalender, Postfach und Projektdokumenten unter.",
-        "outcome": "Geplantes Modul (`Personal AI Chief of Staff`): tägliche Morgenbriefings, Zusagen-Radar, 1-Seiten-Meetingbriefs und Draft-First-Antwortvorschläge mit Offline-Demo-Modus. Läuft bereits täglich beim Gründer.",
-        "example": "# Vorschau eines synthetischen Morgenbriefs (geplantes Modul, läuft beim Gründer):\n[08:30 Morning Brief] Fokus: 3 Aufgaben | Warten auf Antwort: 2 Threads (>48h)\n[Pre-Meeting Brief] 10:00 Design Sync -> 2 offene Entscheidungen + 1 Entwurf (nur Draft)",
-        "prereqs": "Noch nicht öffentlich erschienen. Starte heute mit AIWA Core (`TASKS.md` + `report`) und stimme in GitHub Discussions ab.",
-        "prompt": "Today: install AIWA Core (https://github.com/lozhechkin/aiw) to track project tasks in TASKS.md and generate cross-project summaries with `aiwa report`. Follow Personal AI Chief of Staff extraction in docs/ROADMAP-MODULES.md."
+        "outcome": "Heute verfügbar (Beta): `modules/personal-chief-of-staff/chief_of_staff.py` synchronisiert `TASKS.md` in eine `0600`-SQLite-WAL-DB, erkennt offene Zusagen & unbeantwortete Threads (`Commitments Radar`), erstellt 1-Seiten-Meetingbriefs mit Fail-Closed-Wiki-Kontext und erzeugt strikt Draft-only-Antwortentwürfe.",
+        "example": "$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# Morning Brief: GTD-Fokus + Commitments Radar (nur Draft) + Pre-Meeting 1-Pagers",
+        "prereqs": "Python 3.9+ stdlib (SQLite WAL inklusive; optional JSON-Adapter für Mail/Kalender).",
+        "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync my TASKS.md."
       }
     ]
   },
@@ -233,8 +233,8 @@
       {
         "id": "personal-productivity-assistant",
         "name": "Personal Productivity Assistant",
-        "badge": "Teilweise · Next",
-        "summary": "Core + Telegram Inbox Worker + Voice Handoffs heute; wächst um Chief of Staff & Voice to Action."
+        "badge": "Verfügbar · 10 Min.",
+        "summary": "Core + Personal AI Chief of Staff (Beta) + Voice to Action (Beta) + Telegram Inbox Worker + Sync & Factory — heute komplett verfügbar."
       },
       {
         "id": "ai-software-factory",
@@ -249,8 +249,8 @@
     "heading": "Was heute läuft, was als Nächstes kommt und was am Horizont liegt.",
     "lead": "Direkt aus dem maschinenlesbaren Modulkatalog von lozhechkin/aiw gerendert. Keine erfundenen Release-Daten — jedes Modul trennt klar zwischen öffentlicher Verfügbarkeit, Reifegrad und geprüftem Einsatz beim Gründer.",
     "filter_all": "Alle (15)",
-    "filter_available": "Heute verfügbar (9)",
-    "filter_next": "Als Nächstes (2)",
+    "filter_available": "Heute verfügbar (11)",
+    "filter_next": "Als Nächstes (0)",
     "filter_horizon": "Am Horizont (4)",
     "filter_founder": "Läuft im Workspace des Gründers",
     "status_badges": {
@@ -341,15 +341,15 @@
         "name": "Personal AI Chief of Staff",
         "summary": "Portables Personal GTD, Commitments Radar (offene Antworten & Zusagen) und Meeting Briefs mit Draft-First-Adaptern.",
         "user_problem": "Zusagen, ausstehende Antworten und Meeting-Vorbereitung gehen zwischen Mail, Kalender und Dokumenten verloren.",
-        "demonstrable_outcome": "1-Seiten-Morgenbrief und Meetingbrief aus lokalem JSON (oder Adaptern) mit reinen Antwort-Entwürfen.",
-        "founder_notes": "Private Pendants (GTD-Briefing, Commitments Radar, Meeting Briefs) laufen täglich/wöchentlich beim Gründer."
+        "demonstrable_outcome": "Heute verfügbar (Beta): `modules/personal-chief-of-staff/chief_of_staff.py` synchronisiert `TASKS.md` in eine `0600`-SQLite-WAL-DB, erkennt offene Zusagen & unbeantwortete Threads (`Commitments Radar`), erstellt 1-Seiten-Meetingbriefs mit Fail-Closed-Wiki-Kontext und erzeugt strikt Draft-only-Antwortentwürfe.",
+        "founder_notes": "v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — Öffentliche v1 nutzt Standard-TASKS.md, 0600 SQLite WAL & JSON-Adapter"
       },
       "voice-to-action": {
         "name": "Voice to Action",
         "summary": "Ausbau von `voice-handoff`: unveränderliches Transkript-Log, lokales STT, A/B/C-Triage, Read-only-Faktencheck und Digest.",
         "user_problem": "Lange Sprachnotizen werden zu unstrukturierten Texten mit Halluzinationen statt geprüften Aufgaben.",
-        "demonstrable_outcome": "Audio lokal transkribieren, Aufgaben/Entscheidungen extrahieren, Dateipfade prüfen und in `TASKS.md` sichern.",
-        "founder_notes": "Baut auf `aiwa voice-handoff` auf und extrahiert die portable Pipeline aus der privaten Voice-to-PO-Pipeline."
+        "demonstrable_outcome": "Heute verfügbar (Beta): `modules/voice-to-action/voice_to_action.py` entfernt Secrets vor dem Schreiben ins `0600`-Ledger, trennt A/B/C-Entscheidungen, prüft Workspace-Dateien read-only (`verified | mismatch | conflict | unverified`) und aktualisiert `TASKS.md` / `HANDOFF.md` idempotent.",
+        "founder_notes": "v1 (Beta): modules/voice-to-action/voice_to_action.py — Öffentliche v1: 0600-Ledger ohne Secrets, A/B/C-Triage, Read-only-Faktencheck & STT-Hooks"
       },
       "vault-and-secrets-guard": {
         "name": "Vault & Secrets Guard",
@@ -483,19 +483,19 @@
         "id": "founder-chief-of-staff",
         "kicker": "05 · TAGESBETRIEB · ALS NÄCHSTES (PERSONAL AI CHIEF OF STAFF)",
         "title": "Morgenbriefings, Commitments Radar & Meeting-Vorbereitung",
-        "status_badge": "Läuft im Founder-Workspace · Als Nächstes",
+        "status_badge": "Heute verfügbar (personal-chief-of-staff, Beta)",
         "body": "Jeden Morgen bündeln lokale Jobs Aufgaben, Kalender und Postfach-Snapshots zu einem 1-Seiten-Briefing: Fokusaufgaben, offene Antworten (>48h), eigene Zusagen und 1-Seiten-Meetingbriefs. Externe Antworten bleiben strikt Draft-First.",
         "sample_bar": "Synthetisches Morgenbriefing (Draft-First, offline reproduzierbar)",
-        "sample": "08:30 Morning Brief (Synthetic Demo)\n- Today's Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync\n- Commitments Radar: 1 thread awaiting your reply (>48h), 2 waiting on others\n- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)"
+        "sample": "# Available today (Beta) — 100% offline synthetic demo (draft-first, never auto-sends):\n$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\nGTD Focus (3) | Commitments Radar: needs_reply=2, waiting_on_other=1 (draft_only=true)\nPre-Meeting 1-Pager: 10:00 Design Sync -> linked TASKS.md + safe wiki notes (secret skipped)"
       },
       {
         "id": "founder-mobile-voice",
         "kicker": "06 · MOBIL & SPRACHE · TEILWEISE HEUTE + VOICE TO ACTION ALS NÄCHSTES",
         "title": "Ideen vom Smartphone erfassen & Sprachnotizen in Aufgaben wandeln",
-        "status_badge": "Teilweise heute (status-card, voice-handoff, TG Worker) · Pipeline als Nächstes",
+        "status_badge": "Heute verfügbar (voice-to-action, Beta)",
         "body": "Ideen vom Smartphone landen über Text/Sprache in `00 Inbox`. Im Founder-Workspace werden Transkripte append-only gespeichert, in A/B/C sortiert, read-only faktengeprüft und als kurzer Digest zurückgemeldet.",
         "sample_bar": "Synthetischer Voice-to-Action-Ablauf",
-        "sample": "[Voice Capture] -> append-only transcript ledger (0600, secret-scrubbed)\n  -> Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner\n  -> Write to TASKS.md + HANDOFF.md -> Follow-up digest with PR link & open fork"
+        "sample": "# Available today (Beta) — 100% offline demo with read-only fact-check & A/B/C triage:\n$ python3 modules/voice-to-action/voice_to_action.py demo\nLedger: 0600 SHA-256 secret-scrubbed | Fact-check: verified=2, mismatch=1, conflict=1\nApplied Level-A -> TASKS.md & HANDOFF.md | Held: 2 fact-check flags, 1 Level-B fork, 1 Level-C action"
       },
       {
         "id": "founder-autonomous-po",
@@ -565,9 +565,9 @@
       ],
       [
         "FinOps & AI Subscription Manager",
-        "Registry heute · Manager #1 next",
-        "Läuft täglich (15m Timer)",
-        "Log-Scanner, SQLite-Telemetrie & ROI-Engine folgen als Nächstes"
+        "Heute verfügbar (GA + Beta)",
+        "Läuft täglich (15m-Timer)",
+        "Öffentliche v1: 6 Log-Collector, SQLite WAL, Fristen & ROI-Signale"
       ],
       [
         "Second Brain Wiki",
@@ -577,15 +577,15 @@
       ],
       [
         "Personal AI Chief of Staff",
-        "Als Nächstes",
+        "Heute verfügbar (Beta)",
         "Läuft täglich/wöchentlich",
-        "Öffentliche Edition nutzt Standard-TASKS.md + JSON-Adapter"
+        "Öffentliche v1 nutzt Standard-TASKS.md, 0600 SQLite WAL & JSON-Adapter"
       ],
       [
         "Voice to Action",
-        "Teilweise (`voice-handoff`) · Voll als Nächstes",
+        "Heute verfügbar (Beta)",
         "Läuft",
-        "Volle STT + Faktencheck + A/B/C Pipeline wird paketiert"
+        "Öffentliche v1: 0600-Ledger ohne Secrets, A/B/C-Triage, Read-only-Faktencheck & STT-Hooks"
       ],
       [
         "Vault & Secrets Guard",

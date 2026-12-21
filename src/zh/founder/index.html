@@ -220,15 +220,15 @@ Live Quota X   n/a       unavailable       —                VERIFY
                 <div class="section-kicker">05 · 日常运营 · 即将推出 (PERSONAL AI CHIEF OF STAFF)</div>
                 <h3>晨间简报、承诺雷达与会前准备</h3>
               </div>
-              <span class="badge-founder">已在创始人工作空间运行 · 即将推出</span>
+              <span class="badge-founder">今天可用 (personal-chief-of-staff, Beta)</span>
             </div>
             <p>每天开工前，本地定时任务将项目任务、日程与收件箱快照合成一屏简报：今日 3 项聚焦、超 48 小时未回复对话、个人承诺与一页纸会前简报。所有对外回复严格草稿优先，绝不自动发出。</p>
             <div class="term">
               <div class="term-bar"><span>合成晨间简报（草稿优先，离线可复现）</span></div>
-              <pre>08:30 Morning Brief (Synthetic Demo)
-- Today&#x27;s Focus (3): Finalize catalog schema · Review PR #103 · Prep 14:00 sync
-- Commitments Radar: 1 thread awaiting your reply (&gt;48h), 2 waiting on others
-- 14:00 Meeting Brief: Linked 2 open tasks + 1 wiki page + draft agenda (draft only)</pre>
+              <pre># Available today (Beta) — 100% offline synthetic demo (draft-first, never auto-sends):
+$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo
+GTD Focus (3) | Commitments Radar: needs_reply=2, waiting_on_other=1 (draft_only=true)
+Pre-Meeting 1-Pager: 10:00 Design Sync -&gt; linked TASKS.md + safe wiki notes (secret skipped)</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-mobile-voice">
@@ -237,14 +237,15 @@ Live Quota X   n/a       unavailable       —                VERIFY
                 <div class="section-kicker">06 · 移动与语音 · 今天部分可用 + 即将推出 (VOICE TO ACTION)</div>
                 <h3>手机随手收集，语音散步沉淀为可追踪任务</h3>
               </div>
-              <span class="badge-founder">部分可用 (status-card, voice-handoff, TG Worker) · 完整流水线即将推出</span>
+              <span class="badge-founder">今天可用 (voice-to-action, Beta)</span>
             </div>
             <p>移动端想法经文字或语音进入 <code>00 Inbox</code>。在创始人系统中，语音转写采用只增不改账本保存，按 A/B/C 分级并针对本地仓库只读核验事实，最终输出简洁执行摘要。</p>
             <div class="term">
               <div class="term-bar"><span>合成 Voice-to-Action 流程</span></div>
-              <pre>[Voice Capture] -&gt; append-only transcript ledger (0600, secret-scrubbed)
-  -&gt; Extract: 1 Level-A task (fact-checked OK) · 1 Level-B decision fork for owner
-  -&gt; Write to TASKS.md + HANDOFF.md -&gt; Follow-up digest with PR link &amp; open fork</pre>
+              <pre># Available today (Beta) — 100% offline demo with read-only fact-check &amp; A/B/C triage:
+$ python3 modules/voice-to-action/voice_to_action.py demo
+Ledger: 0600 SHA-256 secret-scrubbed | Fact-check: verified=2, mismatch=1, conflict=1
+Applied Level-A -&gt; TASKS.md &amp; HANDOFF.md | Held: 2 fact-check flags, 1 Level-B fork, 1 Level-C action</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-autonomous-po">
@@ -354,9 +355,9 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>FinOps 与 AI 订阅管理器</strong></td>
-                <td>注册表今天可用 · Manager #1 下一批</td>
-                <td>每日运行（15 分钟定时）</td>
-                <td>日志扫描、SQLite 遥测与 ROI 引擎将率先抽取</td>
+                <td>今天可用 (GA + Beta)</td>
+                <td>每日运行 (15 分钟定时)</td>
+                <td>公开 v1 提供 6 个日志采集器、SQLite WAL 遥测与诚实 ROI 信号</td>
               </tr>
               <tr>
                 <td><strong>第二大脑维基</strong></td>
@@ -366,15 +367,15 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>Personal AI Chief of Staff</strong></td>
-                <td>即将推出</td>
+                <td>今天可用 (Beta)</td>
                 <td>每日/每周运行</td>
-                <td>公开版以标准 TASKS.md 与 JSON 适配器替代私有表</td>
+                <td>公开 v1 基于标准 TASKS.md、0600 SQLite WAL 与可插拔邮件/日历 JSON 适配器</td>
               </tr>
               <tr>
                 <td><strong>Voice to Action</strong></td>
-                <td>部分可用 (<code>voice-handoff</code>) · 完整版即将推出</td>
+                <td>今天可用 (Beta)</td>
                 <td>运行中</td>
-                <td>完整 STT + 事实核查 + A/B/C 流水线正在打包</td>
+                <td>公开 v1 提供 0600 脱敏账本、A/B/C 分级、只读核验与本地 STT/LLM 钩子</td>
               </tr>
               <tr>
                 <td><strong>Vault &amp; Secrets Guard</strong></td>
@@ -431,6 +432,6 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=daa79fe2"></script>
+  <script src="/assets/app.js?v=83a48553"></script>
 </body>
 </html>

@@ -252,18 +252,18 @@ aiwa check ~/AIWorkspace
           <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
             <div class="scenario-card-top">
               <span class="card-num">07</span>
-              <span class="status-pill status-partial">今天部分可用 · 即将扩展</span>
+              <span class="status-pill status-available">今天可用</span>
             </div>
             <div class="scenario-card-title">把语音对话变成可执行任务</div>
-            <div class="scenario-card-short">今天可用：幂等语音交接与 Whisper 收集 · 即将推出：完整 Voice to Action</div>
+            <div class="scenario-card-short">0600 脱敏转录账本、A/B/C 自治分级、只读事实核查与 TASKS.md 摘要 (Beta)</div>
           </button>
           <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
             <div class="scenario-card-top">
               <span class="card-num">08</span>
-              <span class="status-pill status-coming_next">即将推出</span>
+              <span class="status-pill status-available">今天可用</span>
             </div>
             <div class="scenario-card-title">掌控会议、承诺与后续跟进</div>
-            <div class="scenario-card-short">Personal AI Chief of Staff（GTD、承诺雷达、会前简报）— 即将推出</div>
+            <div class="scenario-card-short">Personal AI Chief of Staff：基于 TASKS.md 的 GTD、承诺雷达与会前简报 (Beta)</div>
           </button>
         </div>
 
@@ -589,7 +589,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-partial">今天部分可用 · 即将扩展</span>
+                  <span class="status-pill status-available">今天可用</span>
                   <span class="badge-founder">已在创始人工作空间运行</span>
                   <span class="badge-meta">中级 · 5 分钟</span>
                 </div>
@@ -608,33 +608,30 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">预期成果</span>
-                  <p>今天可用：幂等 <code>aiwa voice-handoff</code> / <code>aiwa voice-lookup</code> + 可选 Whisper 收集。即将推出：完整 <code>Voice to Action</code> 流水线（本地语音转文字、A/B/C 分级、只读事实核查与结果摘要）。</p>
+                  <p>今天可用 (Beta)：<code>modules/voice-to-action/voice_to_action.py</code> 在写入 <code>0600</code> 不可变账本前自动脱敏密钥，将任务与决策按 A/B/C 分级，只读核验本地文件（<code>verified | mismatch | conflict | unverified</code>），仅幂等写入 Level-A 到 <code>TASKS.md</code> 与 <code>HANDOFF.md</code>（支持本地 Whisper <code>--stt-cmd</code>）。</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">所需模块</span>
-                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">Telegram 收件箱 Worker</span></div>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">语音转行动 (Voice to Action)</span><span class="mod-chip mod-chip-live">Telegram 收件箱 Worker</span></div>
                 </div>
-              <div class="scenario-meta-row">
-                <span class="scenario-meta-lbl">后续将扩展此场景的路线图模块</span>
-                <div class="chip-row"><span class="mod-chip mod-chip-next">语音转行动 (Voice to Action)</span></div>
-              </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">前置条件</span>
-                  <p>Python 3.9+ 标准库（可选 Whisper API 或本地 STT）。</p>
+                  <p>Python 3.9+ 标准库（零第三方依赖；可选本地 Whisper CLI <code>--stt-cmd</code>）。</p>
                 </div>
               </div>
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ aiwa voice-handoff ~/AIWorkspace demo --id VH-20261221-a1b2c3d4 --decision &quot;Ship v1 catalog&quot; --next-action &quot;Verify CI&quot; --json
-$ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json</pre>
+                  <pre>$ python3 modules/voice-to-action/voice_to_action.py demo
+# 核查结果: verified=2, unverified=3, mismatch=1, conflict=1
+# 写入 Level-A -&gt; TASKS.md &amp; HANDOFF.md | 拦截 mismatch 与 Level-B/C 决策分叉</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
                     <span>现成提示词 / 命令</span>
                     <button class="copy-btn" type="button" data-copy-target="scenario-prompt-voice-to-tasks">复制</button>
                   </div>
-                  <pre id="scenario-prompt-voice-to-tasks" class="install-prompt-pre">Install AIWA Core from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace, and rehearse an idempotent aiwa voice-handoff and aiwa voice-lookup workflow with a synthetic voice ID.</pre>
+                  <pre id="scenario-prompt-voice-to-tasks" class="install-prompt-pre">Install AIWA Core and modules/voice-to-action from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/voice-to-action/voice_to_action.py demo` offline and verify dry-run pipeline.</pre>
                 </div>
               </div>
             </div>
@@ -643,14 +640,14 @@ $ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json</pre>
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-coming_next">即将推出</span>
+                  <span class="status-pill status-available">今天可用</span>
                   <span class="badge-founder">已在创始人工作空间运行</span>
-                  <span class="badge-meta">中级 · 即将推出</span>
+                  <span class="badge-meta">中级 · 5 分钟</span>
                 </div>
                 <h3>08. 掌控会议、承诺与后续跟进</h3>
               </div>
               <div class="scenario-head-actions">
-                <button class="btn btn-primary" type="button" data-load-preset="portable-ai-memory">载入模块拼装器 ↓</button>
+                <button class="btn btn-primary" type="button" data-load-preset="personal-productivity-assistant">载入模块拼装器 ↓</button>
                 <a class="btn btn-secondary" href="#roadmap">在路线图中查看 ↓</a>
               </div>
             </div>
@@ -662,34 +659,29 @@ $ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json</pre>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">预期成果</span>
-                  <p>规划中的公开模块（<code>Personal AI Chief of Staff</code>）：晨间简报、承诺与待回复雷达、一页纸会前简报及草稿优先（draft-first）回复建议，并自带离线合成演示数据。已在创始人工作空间每日运行。</p>
+                  <p>今天可用 (Beta)：<code>modules/personal-chief-of-staff/chief_of_staff.py</code> 将 <code>TASKS.md</code> 同步到 <code>0600</code> SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（<code>Commitments Radar</code>），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（<code>draft_only: true</code>）。</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">所需模块</span>
-                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span></div>
+                  <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">个人 AI 幕僚长 (Personal AI Chief of Staff)</span></div>
                 </div>
-              <div class="scenario-meta-row">
-                <span class="scenario-meta-lbl">后续将扩展此场景的路线图模块</span>
-                <div class="chip-row"><span class="mod-chip mod-chip-next">个人 AI 幕僚长 (Personal AI Chief of Staff)</span></div>
-              </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">前置条件</span>
-                  <p>尚未公开发布。今天可先用 AIWA Core（<code>TASKS.md</code> + <code>report</code>）并在 GitHub Discussions 投票关注。</p>
+                  <p>Python 3.9+ 标准库（内置 SQLite WAL；可选邮件/日历 JSON 适配器）。</p>
                 </div>
               </div>
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre># 合成晨间简报预览（规划中模块，已在创始人工作空间运行）：
-[08:30 Morning Brief] 今日聚焦：3 项任务 | 等待他人回复：2 封 (&gt;48h)
-[Pre-Meeting Brief] 10:00 设计同步 -&gt; 2 项待决事项 + 1 份跟进草稿（仅草稿，绝不自动发送）</pre>
+                  <pre>$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo
+# 一屏晨报：GTD 聚焦 + 承诺雷达（仅草稿）+ 会前 1 页简报</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
                     <span>现成提示词 / 命令</span>
                     <button class="copy-btn" type="button" data-copy-target="scenario-prompt-meetings-commitments">复制</button>
                   </div>
-                  <pre id="scenario-prompt-meetings-commitments" class="install-prompt-pre">Today: install AIWA Core (https://github.com/lozhechkin/aiw) to track project tasks in TASKS.md and generate cross-project summaries with `aiwa report`. Follow Personal AI Chief of Staff extraction in docs/ROADMAP-MODULES.md.</pre>
+                  <pre id="scenario-prompt-meetings-commitments" class="install-prompt-pre">Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md.</pre>
                 </div>
               </div>
             </div>
@@ -864,11 +856,11 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <button class="preset-card" type="button" data-preset-id="personal-productivity-assistant">
                 <div class="preset-head">
                   <span class="preset-name">个人效率助手 (Productivity Assistant)</span>
-                  <span class="lego-badge">部分可用 · 即将扩展</span>
+                  <span class="lego-badge">可用 · 10 分钟</span>
                 </div>
-                <div class="preset-summary">今天含核心 + Telegram 收件箱 + 语音交接；下一步将扩展 Chief of Staff 与 Voice to Action。</div>
-                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">Telegram 收件箱 Worker</span><span class="mod-chip mod-chip-live">多端同步方案与软件工厂</span></div>
-                <div class="preset-upcoming">后续路线图扩展： 个人 AI 幕僚长 (Personal AI Chief of Staff), 语音转行动 (Voice to Action)</div>
+                <div class="preset-summary">核心 + Personal AI Chief of Staff (Beta) + Voice to Action (Beta) + Telegram Inbox Worker + Sync &amp; Factory — 今天全部可用。</div>
+                <div class="chip-row"><span class="mod-chip mod-chip-live">AIWA Core 核心</span><span class="mod-chip mod-chip-live">个人 AI 幕僚长 (Personal AI Chief of Staff)</span><span class="mod-chip mod-chip-live">语音转行动 (Voice to Action)</span><span class="mod-chip mod-chip-live">Telegram 收件箱 Worker</span><span class="mod-chip mod-chip-live">多端同步方案与软件工厂</span></div>
+                
               </button>
               <button class="preset-card" type="button" data-preset-id="ai-software-factory">
                 <div class="preset-head">
@@ -973,8 +965,8 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
 
         <div class="roadmap-filters" role="group" aria-label="公开模块化路线图 · 单一数据源 (catalog/modules.json)">
           <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">全部 (15)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">今天可用 (9)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">即将推出 (2)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">今天可用 (11)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">即将推出 (0)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">远景规划 (4)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">已在创始人工作空间运行</button>
         </div>
@@ -1180,52 +1172,52 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
             </div>
           </article>
-          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-personal-chief-of-staff">
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-personal-chief-of-staff">
             <div class="roadmap-badges">
-              <span class="status-pill status-planned_next">即将推出</span>
-              <span class="badge-meta">成熟度：已界定</span>
+              <span class="status-pill status-available">今天可用</span>
+              <span class="badge-meta">成熟度：Beta</span>
               <span class="badge-founder">已在创始人工作空间运行</span>
             </div>
             <h3>个人 AI 幕僚长 (Personal AI Chief of Staff)</h3>
             <p class="roadmap-summary">便携个人 GTD、承诺雷达（未回复消息与承诺追踪）与会前简报，支持草稿优先适配器与离线合成演示。</p>
             <dl class="roadmap-dl">
               <div><dt>解决的问题</dt><dd>邮件承诺、待跟进回复与会前准备散落在邮件、日历与文档中。</dd></div>
-              <div><dt>可验证成果</dt><dd>从本地 JSON 或可插拔适配器生成一屏晨间简报与会前简报，外部回复严格草稿优先。</dd></div>
+              <div><dt>可验证成果</dt><dd>今天可用 (Beta)：<code>modules/personal-chief-of-staff/chief_of_staff.py</code> 将 <code>TASKS.md</code> 同步到 <code>0600</code> SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（<code>Commitments Radar</code>），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（<code>draft_only: true</code>）。</dd></div>
               <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.10+ stdlib (SQLite WAL)</dd></div>
+              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
             </dl>
-            <div class="roadmap-founder-note">私有对应组件（每日 GTD 简报、承诺雷达与会前简报）每日/每周运行于创始人系统。</div>
+            <div class="roadmap-founder-note">v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — 公开 v1 基于标准 TASKS.md、0600 SQLite WAL 与可插拔邮件/日历 JSON 适配器</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#2-personal-ai-chief-of-staff" target="_blank" rel="noopener">代码 / 规范 →</a>
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/personal-chief-of-staff" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-chief-of-staff">查看创始人系统 →</a>
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">提议 / Issue</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
             </div>
           </article>
-          <article class="roadmap-card" data-horizon="coming_next" data-founder="true" id="mod-voice-to-action">
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-voice-to-action">
             <div class="roadmap-badges">
-              <span class="status-pill status-planned_next">即将推出</span>
-              <span class="badge-meta">成熟度：已界定</span>
+              <span class="status-pill status-available">今天可用</span>
+              <span class="badge-meta">成熟度：Beta</span>
               <span class="badge-founder">已在创始人工作空间运行</span>
             </div>
             <h3>语音转行动 (Voice to Action)</h3>
             <p class="roadmap-summary">升级 <code>voice-handoff</code>：不可变转写账本、可插拔本地 STT、A/B/C 决策分级、只读事实核查与闭环摘要。</p>
             <dl class="roadmap-dl">
               <div><dt>解决的问题</dt><dd>长段语音想法往往沦为含幻觉的杂乱纪要，无法变成可追踪任务。</dd></div>
-              <div><dt>可验证成果</dt><dd>本地转写录音、提取任务与决策、只读核验引用文件，并干净写入 <code>TASKS.md</code> 与 <code>HANDOFF.md</code>。</dd></div>
+              <div><dt>可验证成果</dt><dd>今天可用 (Beta)：<code>modules/voice-to-action/voice_to_action.py</code> 在写入 <code>0600</code> 不可变账本前自动脱敏密钥，将任务与决策按 A/B/C 分级，只读核验本地文件（<code>verified | mismatch | conflict | unverified</code>），仅幂等写入 Level-A 到 <code>TASKS.md</code> 与 <code>HANDOFF.md</code>（支持本地 Whisper <code>--stt-cmd</code>）。</dd></div>
               <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.10+ stdlib (optional local Whisper STT CLI)</dd></div>
+              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional local Whisper STT / LLM hook)</dd></div>
             </dl>
-            <div class="roadmap-founder-note">基于公开 <code>aiwa voice-handoff</code>，抽取创始人私有 Voice-to-PO 流水线 的可移植流水线。</div>
+            <div class="roadmap-founder-note">v1 (Beta): modules/voice-to-action/voice_to_action.py — 公开 v1 提供 0600 脱敏账本、A/B/C 分级、只读核验与本地 STT/LLM 钩子</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#3-voice-to-action" target="_blank" rel="noopener">代码 / 规范 →</a>
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/voice-to-action" target="_blank" rel="noopener">代码 / 规范 →</a>
                 <a href="/zh/founder/#founder-mobile-voice">查看创始人系统 →</a>
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Voice+to+Action" target="_blank" rel="noopener">提议 / Issue</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Voice+to+Action" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
             </div>
@@ -1744,7 +1736,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
     </div>
   </footer>
   <script id="aiwa-i18n-lego" type="application/json">{"bp_core": "核心：aiwa-core（必需，零依赖）", "bp_custom": "自定义模块组合", "bp_intro": "请按照 https://aiwa.build/llms-full.txt 和 https://aiwa.build/catalog/modules.json 安装并验证 AIWA（https://github.com/lozhechkin/aiw）。", "bp_kit": "起步组合", "bp_none": "仅 AIWA Core（暂不加装可选模块）", "bp_opt": "需离线验证的可选模块", "bp_r1": "务必将 Git 克隆放在云同步目录（Drive、iCloud、Syncthing、Dropbox）之外。", "bp_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。", "bp_r3": "安装核心（python3 -m pip install --no-deps .），初始化 ~/AIWorkspace（项目 'demo'），并运行 aiwa doctor --root ~/AIWorkspace --hints 与 aiwa check ~/AIWorkspace 验证。", "bp_r4": "仅对所选已可用模块运行离线/dry-run 验证，并汇总已创建的路径与下一步。", "bp_rules": "安全不变量：", "bp_sel": "已选配置：", "bp_up": "规划中的路线图扩展（尚未发布）", "clone_header": "# 1. 克隆 AIWA Core（MIT，纯 Python 3.9+ 标准库，零外部依赖）", "mod_finops_registry": "# 审计带出处的 AI 定价及月度/年度 TCO", "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）", "mod_llm_router": "# 校验声明式 LLM 资源池（$0 本地 Ollama + 订阅）", "mod_second_brain_wiki": "# 初始化第二大脑 Wiki 并生成 fail-closed 智能体上下文切片", "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能", "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）", "tree_agents": "适用于任意 LLM、CLI、IDE 或未来新服务商的共享规则", "tree_archive": "快照与交接历史", "tree_inbox": "文本与语音收件箱", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "ACTIVE_PROJECT 当前项目指针"}</script>
-  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI 软件工厂 (AI Software Factory)", "status": "partial", "upcoming": ["多 Agent 编排器 (Multi-Agent Orchestrator)", "自治产品负责人 (Autonomous Product Owner)"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI 订阅优化器 (Subscription Optimizer)", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router", "vault-and-secrets-guard"], "name": "本地与隐私 AI (Local & Private AI)", "status": "available", "upcoming": []}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "个人知识工作空间 (Knowledge Workspace)", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["telegram-inbox-worker", "sync-and-factory"], "name": "个人效率助手 (Productivity Assistant)", "status": "partial", "upcoming": ["个人 AI 幕僚长 (Personal AI Chief of Staff)", "语音转行动 (Voice to Action)"]}, "portable-ai-memory": {"modules": [], "name": "便携 AI 记忆 (Portable AI Memory)", "status": "available", "upcoming": []}}</script>
-  <script src="/assets/app.js?v=daa79fe2"></script>
+  <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI 软件工厂 (AI Software Factory)", "status": "partial", "upcoming": ["多 Agent 编排器 (Multi-Agent Orchestrator)", "自治产品负责人 (Autonomous Product Owner)"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI 订阅优化器 (Subscription Optimizer)", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router", "vault-and-secrets-guard"], "name": "本地与隐私 AI (Local & Private AI)", "status": "available", "upcoming": []}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "个人知识工作空间 (Knowledge Workspace)", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["personal-chief-of-staff", "voice-to-action", "telegram-inbox-worker", "sync-and-factory"], "name": "个人效率助手 (Productivity Assistant)", "status": "available", "upcoming": []}, "portable-ai-memory": {"modules": [], "name": "便携 AI 记忆 (Portable AI Memory)", "status": "available", "upcoming": []}}</script>
+  <script src="/assets/app.js?v=83a48553"></script>
 </body>
 </html>

@@ -220,15 +220,15 @@ Rejected: local-large=node_paused, sub-cli-frontier=no_oauth_proxy, payg-vision-
                 <div class="section-kicker">05 · ОПЕРАЦИОНКА · СКОРО (PERSONAL AI CHIEF OF STAFF)</div>
                 <h3>Утренние сводки, радар обязательств и подготовка к встречам</h3>
               </div>
-              <span class="badge-founder">Работает у основателя · Скоро в open source</span>
+              <span class="badge-founder">Доступно сегодня (personal-chief-of-staff, Beta)</span>
             </div>
             <p>Каждое утро локальные задачи собирают проекты, календарь и снимки почты в один экран: 3 главные задачи, ветки с ожидаемыми ответами (&gt;48ч), обещания владельца и 1-страничные брифы к встречам. Все внешние ответы создаются строго в режиме draft-first — ничего не уходит автоматически.</p>
             <div class="term">
               <div class="term-bar"><span>Синтетический утренний бриф (draft-first, воспроизводим офлайн)</span></div>
-              <pre>08:30 Утренний бриф (синтетическое демо)
-- Фокус дня (3): Зафиксировать схему каталога · Проверить PR #103 · Подготовить синк 14:00
-- Радар обязательств: 1 ветка ждёт вашего ответа (&gt;48ч), 2 ждут ответа от коллег
-- Бриф к встрече 14:00: 2 открытые задачи + 1 страница вики + черновик повестки (только draft)</pre>
+              <pre># Available today (Beta) — 100% offline synthetic demo (draft-first, never auto-sends):
+$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo
+GTD Focus (3) | Commitments Radar: needs_reply=2, waiting_on_other=1 (draft_only=true)
+Pre-Meeting 1-Pager: 10:00 Design Sync -&gt; linked TASKS.md + safe wiki notes (secret skipped)</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-mobile-voice">
@@ -237,14 +237,15 @@ Rejected: local-large=node_paused, sub-cli-frontier=no_oauth_proxy, payg-vision-
                 <div class="section-kicker">06 · МОБИЛЬНЫЙ И ГОЛОС · ЧАСТИЧНО СЕГОДНЯ + VOICE TO ACTION СКОРО</div>
                 <h3>Захват идей с телефона и превращение голоса в задачи</h3>
               </div>
-              <span class="badge-founder">Частично сегодня (status-card, voice-handoff, TG Worker) · Полный конвейер скоро</span>
+              <span class="badge-founder">Доступно сегодня (voice-to-action, Beta)</span>
             </div>
             <p>С телефона идеи попадают в <code>00 Inbox</code> через текстовый/голосовой захват. В системе основателя сырые расшифровки хранятся в append-only журнале, раскладываются на уровни A/B/C, проходят read-only фактчек по локальным файлам и возвращаются короткой сводкой.</p>
             <div class="term">
               <div class="term-bar"><span>Синтетический цикл Voice-to-Action</span></div>
-              <pre>[Голосовая заметка] -&gt; append-only журнал (0600, очищен от секретов)
-  -&gt; Разбор: 1 задача уровня A (фактчек OK) · 1 развилка уровня B для владельца
-  -&gt; Запись в TASKS.md + HANDOFF.md -&gt; Итоговая сводка со ссылкой на PR</pre>
+              <pre># Available today (Beta) — 100% offline demo with read-only fact-check &amp; A/B/C triage:
+$ python3 modules/voice-to-action/voice_to_action.py demo
+Ledger: 0600 SHA-256 secret-scrubbed | Fact-check: verified=2, mismatch=1, conflict=1
+Applied Level-A -&gt; TASKS.md &amp; HANDOFF.md | Held: 2 fact-check flags, 1 Level-B fork, 1 Level-C action</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-autonomous-po">
@@ -354,9 +355,9 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>FinOps и AI Subscription Manager</strong></td>
-                <td>Реестр сегодня · Manager №1 далее</td>
-                <td>Работает (таймер 15 мин)</td>
-                <td>Сканеры логов, SQLite и ROI-движок готовятся к выделению первыми</td>
+                <td>Доступно сегодня (GA + Beta)</td>
+                <td>Работает (каждые 15 мин)</td>
+                <td>Публичная v1: 6 коллекторов логов, SQLite WAL и честный ROI</td>
               </tr>
               <tr>
                 <td><strong>Вики «Второй мозг»</strong></td>
@@ -366,15 +367,15 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>Personal AI Chief of Staff</strong></td>
-                <td>Скоро (Coming next)</td>
+                <td>Доступно сегодня (Beta)</td>
                 <td>Работает ежедневно/еженедельно</td>
-                <td>Публичная версия переводится на стандартный TASKS.md и JSON-адаптеры</td>
+                <td>Публичная v1: TASKS.md, 0600 SQLite WAL, Commitments Radar (draft-only) и брифы встреч</td>
               </tr>
               <tr>
                 <td><strong>Voice to Action</strong></td>
-                <td>Частично (<code>voice-handoff</code>) · Полностью скоро</td>
+                <td>Доступно сегодня (Beta)</td>
                 <td>Работает</td>
-                <td>Полный STT + фактчек + разбор A/B/C упаковывается в публичный модуль</td>
+                <td>Публичная v1: журнал 0600 без секретов, A/B/C, read-only фактчек и локальные STT/LLM-хуки</td>
               </tr>
               <tr>
                 <td><strong>Vault &amp; Secrets Guard</strong></td>
@@ -431,6 +432,6 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=daa79fe2"></script>
+  <script src="/assets/app.js?v=83a48553"></script>
 </body>
 </html>

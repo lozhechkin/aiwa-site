@@ -167,31 +167,31 @@
         "id": "voice-to-tasks",
         "num": "07",
         "title": "Превращать голосовые разговоры в конкретные задачи",
-        "short": "Надёжный voice-handoff и Whisper-инбокс сегодня · Полный Voice-to-Action скоро",
-        "status": "partial",
+        "short": "Журнал 0600 без секретов, разбор A/B/C, read-only фактчек и дайджест в TASKS.md (Beta)",
+        "status": "available",
         "difficulty": "Средний",
         "setup_time": "5 мин",
         "founder_running": true,
         "problem": "Надиктованные на прогулке мысли превращаются в неструктурированные простыни текста, которые так и не доходят до списка задач.",
-        "outcome": "Доступно сегодня: идемпотентный `aiwa voice-handoff` / `aiwa voice-lookup` (фиксация решений по ID без коммита сырого аудио) + захват голосовых через `telegram-inbox-worker`. Скоро: полный конвейер `Voice to Action` с локальным STT, разбором A/B/C, фактчеком и итоговой сводкой.",
-        "example": "$ aiwa voice-handoff ~/AIWorkspace demo --id VH-20261221-a1b2c3d4 --decision \"Выпустить каталог v1\" --next-action \"Проверить CI\" --json\n$ aiwa voice-lookup ~/AIWorkspace --id VH-20261221-a1b2c3d4 --json",
-        "prereqs": "Python 3.9+ stdlib (опционально локальный Whisper / STT для расшифровки аудио).",
-        "prompt": "Установи ядро Айвы из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt, инициализируй ~/AIWorkspace и проведи тренировку идемпотентного цикла aiwa voice-handoff и aiwa voice-lookup на синтетическом ID."
+        "outcome": "Доступно сегодня (Beta): `modules/voice-to-action/voice_to_action.py` очищает секреты в неизменяемый журнал `0600`, раскладывает решения и задачи по уровням A/B/C, проверяет файлы read-only (`verified | mismatch | conflict | unverified`) и идемпотентно пишет только Level-A в `TASKS.md` и `HANDOFF.md` (плюс опциональный локальный Whisper `--stt-cmd` и Telegram-бот).",
+        "example": "$ python3 modules/voice-to-action/voice_to_action.py demo\n# Фактчек: verified=2, unverified=3, mismatch=1, conflict=1\n# Записано Level-A -> TASKS.md и HANDOFF.md | Удержаны mismatch и развилки B/C",
+        "prereqs": "Python 3.9+ stdlib (ноль зависимостей; опционально локальный Whisper CLI / `--stt-cmd` или `--llm-cmd`).",
+        "prompt": "Установи ядро Айвы и modules/voice-to-action из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Запусти офлайн `python3 modules/voice-to-action/voice_to_action.py demo`, затем проверь dry-run `pipeline` на тестовой расшифровке в ~/AIWorkspace."
       },
       {
         "id": "meetings-commitments",
         "num": "08",
         "title": "Держать под контролем встречи, обязательства и фоллоу-апы",
-        "short": "Personal AI Chief of Staff (GTD, радар обязательств, брифы к встречам) — Скоро",
-        "status": "coming_next",
+        "short": "Personal AI Chief of Staff: GTD поверх TASKS.md, радар обязательств и брифы встреч (Beta)",
+        "status": "available",
         "difficulty": "Средний",
-        "setup_time": "Скоро",
+        "setup_time": "5 мин",
         "founder_running": true,
         "problem": "Обещания в письмах, зависшие ответы и подготовка к встречам тонут между почтой, календарём и проектными документами.",
-        "outcome": "Запланированный публичный модуль (`Personal AI Chief of Staff`): утренние и недельные сводки, радар обязательств и ожидаемых ответов, подготовка к встречам и черновики ответов (всегда draft-first) через сменные адаптеры + демо на синтетических данных. Уже ежедневно работает у основателя.",
-        "example": "# Превью синтетической утренней сводки (запланированный модуль, работает у основателя):\n[08:30 Утренний бриф] Фокус: 3 задачи | Жду ответа: 2 ветки (>48ч)\n[Бриф к встрече] 10:00 Синхронизация -> 2 открытых решения + 1 черновик письма (только draft)",
-        "prereqs": "Публичный модуль в подготовке. Сегодня можно начать с ядра Айвы (`TASKS.md` + `report`) и проголосовать за приоритет в GitHub Discussions.",
-        "prompt": "Сегодня: установи ядро Айвы (https://github.com/lozhechkin/aiw) для ведения задач в TASKS.md и сводок через aiwa report. Следи за выделением Personal AI Chief of Staff в docs/ROADMAP-MODULES.md."
+        "outcome": "Доступно сегодня (Beta): `modules/personal-chief-of-staff/chief_of_staff.py` синхронизирует `TASKS.md` в `0600` SQLite WAL, выявляет зависшие ответы и обещания (`Commitments Radar`), собирает 1-страничные брифы к встречам с fail-closed контекстом вики и готовит только черновики ответов (`draft_only: true`, без автоотправки) — плюс офлайн-демо на синтетических данных.",
+        "example": "$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# Утренний бриф на 1 экран: GTD-фокус + Commitments Radar (draft-only) + Брифы к встречам\n# Fail-closed вики: автоматически пропускает secret/confidential заметки",
+        "prereqs": "Python 3.9+ stdlib (встроенный SQLite WAL; опционально JSON-адаптеры почты и календаря).",
+        "prompt": "Установи ядро Айвы и modules/personal-chief-of-staff из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Запусти офлайн `python3 modules/personal-chief-of-staff/chief_of_staff.py demo`, затем синхронизируй мои TASKS.md через `gtd-sync`."
       }
     ]
   },
@@ -233,8 +233,8 @@
       {
         "id": "personal-productivity-assistant",
         "name": "Ассистент продуктивности",
-        "badge": "Частично · Скоро",
-        "summary": "Ядро + Telegram Inbox Worker и voice-handoff сегодня; далее Chief of Staff и Voice to Action."
+        "badge": "Доступно · 10 мин",
+        "summary": "Ядро + Personal AI Chief of Staff (Beta) + Voice to Action (Beta) + Telegram Inbox Worker + Sync & Factory — всё доступно сегодня."
       },
       {
         "id": "ai-software-factory",
@@ -249,8 +249,8 @@
     "heading": "Что доступно сегодня, что выйдет следующим и что на горизонте.",
     "lead": "Рендерится напрямую из машиночитаемого каталога, синхронизированного с lozhechkin/aiw. Никаких выдуманных дат релизов — у каждого модуля отдельно показаны публичная доступность, зрелость и подтверждённая работа аналога в workspace основателя.",
     "filter_all": "Все (15)",
-    "filter_available": "Доступно сегодня (9)",
-    "filter_next": "Скоро (2)",
+    "filter_available": "Доступно сегодня (11)",
+    "filter_next": "Скоро (0)",
     "filter_horizon": "На горизонте (4)",
     "filter_founder": "Работает у основателя",
     "status_badges": {
@@ -339,17 +339,17 @@
       },
       "personal-chief-of-staff": {
         "name": "Personal AI Chief of Staff",
-        "summary": "Переносимый Personal GTD, радар обязательств (неотвеченные письма и обещания) и брифы к встречам с draft-first адаптерами и синтетическим демо.",
+        "summary": "Переносимый Personal GTD поверх `TASKS.md` (`0600` SQLite WAL), двуязычный Commitments Radar (только черновики) и брифы к встречам с fail-closed контекстом вики и офлайн-демо.",
         "user_problem": "Обязательства, ожидаемые ответы и подготовка к встречам теряются между почтой, календарём и проектными документами.",
-        "demonstrable_outcome": "Одноэкранная утренняя сводка и бриф к встрече на локальном JSON (или через сменные адаптеры) с черновиками ответов без автоотправки.",
-        "founder_notes": "Приватные аналоги (утренние GTD-сводки, радар обязательств, недельный дайджест и брифы к встречам) работают ежедневно и еженедельно у основателя."
+        "demonstrable_outcome": "Запустите `chief_of_staff.py demo` (или подайте JSON почты/календаря + ваш AIWA workspace), чтобы получить утреннюю сводку на 1 экран и бриф к встрече с черновиками ответов.",
+        "founder_notes": "Публичная v1 (Beta) уже доступна в `modules/personal-chief-of-staff/chief_of_staff.py` поверх стандартных `TASKS.md` и сменных JSON-адаптеров. В workspace основателя сводки запускаются по расписанию."
       },
       "voice-to-action": {
         "name": "Voice to Action",
-        "summary": "Развитие `voice-handoff`: неизменяемый журнал расшифровок, подключаемый локальный STT, разбор A/B/C, read-only фактчек и сводка выполнения.",
+        "summary": "Развитие `voice-handoff`: неизменяемый журнал `0600` с очисткой секретов, сменные локальные STT/LLM-хуки, разбор по уровням A/B/C, read-only фактчек workspace и идемпотентный дайджест в `TASKS.md`/`HANDOFF.md`.",
         "user_problem": "Длинные голосовые заметки и обсуждения превращаются в неструктурированные конспекты с галлюцинациями вместо проверенных задач.",
-        "demonstrable_outcome": "Локальная расшифровка голоса, выделение решений и задач, проверка ссылок по файлам проекта и запись в `TASKS.md` и `HANDOFF.md`.",
-        "founder_notes": "Опирается на уже доступный `aiwa voice-handoff` и выделяет универсальный конвейер из приватного конвейера Voice-to-PO основателя."
+        "demonstrable_outcome": "Запустите `voice_to_action.py demo` (или подключите локальный Whisper), чтобы записать чистый журнал `0600`, проверить упомянутые файлы read-only, удержать несоответствия/развилки и обновить `TASKS.md` и `HANDOFF.md`.",
+        "founder_notes": "Публичная v1 (Beta) уже доступна в `modules/voice-to-action/voice_to_action.py` (Python 3.9+ stdlib + опциональные локальные STT/LLM-хуки). В workspace основателя работает расширенный конвейер Voice-to-PO."
       },
       "vault-and-secrets-guard": {
         "name": "Vault & Secrets Guard",
@@ -483,19 +483,19 @@
         "id": "founder-chief-of-staff",
         "kicker": "05 · ОПЕРАЦИОНКА · СКОРО (PERSONAL AI CHIEF OF STAFF)",
         "title": "Утренние сводки, радар обязательств и подготовка к встречам",
-        "status_badge": "Работает у основателя · Скоро в open source",
+        "status_badge": "Доступно сегодня (personal-chief-of-staff, Beta)",
         "body": "Каждое утро локальные задачи собирают проекты, календарь и снимки почты в один экран: 3 главные задачи, ветки с ожидаемыми ответами (>48ч), обещания владельца и 1-страничные брифы к встречам. Все внешние ответы создаются строго в режиме draft-first — ничего не уходит автоматически.",
         "sample_bar": "Синтетический утренний бриф (draft-first, воспроизводим офлайн)",
-        "sample": "08:30 Утренний бриф (синтетическое демо)\n- Фокус дня (3): Зафиксировать схему каталога · Проверить PR #103 · Подготовить синк 14:00\n- Радар обязательств: 1 ветка ждёт вашего ответа (>48ч), 2 ждут ответа от коллег\n- Бриф к встрече 14:00: 2 открытые задачи + 1 страница вики + черновик повестки (только draft)"
+        "sample": "# Available today (Beta) — 100% offline synthetic demo (draft-first, never auto-sends):\n$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\nGTD Focus (3) | Commitments Radar: needs_reply=2, waiting_on_other=1 (draft_only=true)\nPre-Meeting 1-Pager: 10:00 Design Sync -> linked TASKS.md + safe wiki notes (secret skipped)"
       },
       {
         "id": "founder-mobile-voice",
         "kicker": "06 · МОБИЛЬНЫЙ И ГОЛОС · ЧАСТИЧНО СЕГОДНЯ + VOICE TO ACTION СКОРО",
         "title": "Захват идей с телефона и превращение голоса в задачи",
-        "status_badge": "Частично сегодня (status-card, voice-handoff, TG Worker) · Полный конвейер скоро",
+        "status_badge": "Доступно сегодня (voice-to-action, Beta)",
         "body": "С телефона идеи попадают в `00 Inbox` через текстовый/голосовой захват. В системе основателя сырые расшифровки хранятся в append-only журнале, раскладываются на уровни A/B/C, проходят read-only фактчек по локальным файлам и возвращаются короткой сводкой.",
         "sample_bar": "Синтетический цикл Voice-to-Action",
-        "sample": "[Голосовая заметка] -> append-only журнал (0600, очищен от секретов)\n  -> Разбор: 1 задача уровня A (фактчек OK) · 1 развилка уровня B для владельца\n  -> Запись в TASKS.md + HANDOFF.md -> Итоговая сводка со ссылкой на PR"
+        "sample": "# Available today (Beta) — 100% offline demo with read-only fact-check & A/B/C triage:\n$ python3 modules/voice-to-action/voice_to_action.py demo\nLedger: 0600 SHA-256 secret-scrubbed | Fact-check: verified=2, mismatch=1, conflict=1\nApplied Level-A -> TASKS.md & HANDOFF.md | Held: 2 fact-check flags, 1 Level-B fork, 1 Level-C action"
       },
       {
         "id": "founder-autonomous-po",
@@ -565,9 +565,9 @@
       ],
       [
         "FinOps и AI Subscription Manager",
-        "Реестр сегодня · Manager №1 далее",
-        "Работает (таймер 15 мин)",
-        "Сканеры логов, SQLite и ROI-движок готовятся к выделению первыми"
+        "Доступно сегодня (GA + Beta)",
+        "Работает (каждые 15 мин)",
+        "Публичная v1: 6 коллекторов логов, SQLite WAL и честный ROI"
       ],
       [
         "Вики «Второй мозг»",
@@ -577,15 +577,15 @@
       ],
       [
         "Personal AI Chief of Staff",
-        "Скоро (Coming next)",
+        "Доступно сегодня (Beta)",
         "Работает ежедневно/еженедельно",
-        "Публичная версия переводится на стандартный TASKS.md и JSON-адаптеры"
+        "Публичная v1: TASKS.md, 0600 SQLite WAL, Commitments Radar (draft-only) и брифы встреч"
       ],
       [
         "Voice to Action",
-        "Частично (`voice-handoff`) · Полностью скоро",
+        "Доступно сегодня (Beta)",
         "Работает",
-        "Полный STT + фактчек + разбор A/B/C упаковывается в публичный модуль"
+        "Публичная v1: журнал 0600 без секретов, A/B/C, read-only фактчек и локальные STT/LLM-хуки"
       ],
       [
         "Vault & Secrets Guard",
