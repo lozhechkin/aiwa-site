@@ -105,6 +105,41 @@
 └── 99 System/             # Puntero ACTIVE_PROJECT</pre>
         </div>
 
+        <h3>Qué controla cada archivo principal</h3>
+        <div id="file-roles" class="table-wrap" style="margin:16px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Archivo</th>
+                <th>Responsabilidad</th>
+                <th>Cuándo se actualiza</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AGENTS.md</code></td>
+                <td>Reglas estáticas del espacio de trabajo, límites de seguridad y el ritual de 2 líneas de inicio/cierre para cualquier asistente.</td>
+                <td>Rara vez — al cambiar convenciones o añadir una herramienta.</td>
+              </tr>
+              <tr>
+                <td><code>PROJECT.md</code></td>
+                <td>Pasaporte vivo del proyecto: objetivo, decisiones de arquitectura, estado actual y enlace al repositorio.</td>
+                <td>En hitos, nuevas decisiones o cambios de alcance.</td>
+              </tr>
+              <tr>
+                <td><code>TASKS.md</code></td>
+                <td>Backlog de tareas abiertas con responsables, criterios de aceptación, bloqueos y enlaces de evidencia.</td>
+                <td>Continuamente — al crear, tomar o cerrar tareas.</td>
+              </tr>
+              <tr>
+                <td><code>HANDOFF.md</code></td>
+                <td>Checkpoint determinista entre modelos: resultado verificado, evidencia en archivos/commits y siguiente paso exacto.</td>
+                <td>Al cierre de cada sesión con <code>aiwa close</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2>2. Instalación y comandos principales</h2>
         <div class="term" style="margin-bottom:24px;">
           <div class="term-bar">

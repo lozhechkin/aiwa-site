@@ -850,6 +850,16 @@ def render_docs_html(
         js_ver=js_ver,
     )
 
+    s1_roles_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d["s1_roles_headers"])
+    s1_roles_rows: list[str] = []
+    for file_name, role_text, when_text in d["s1_roles_rows"]:
+        s1_roles_rows.append(
+            f"              <tr>\n"
+            f"                <td><code>{_esc(file_name)}</code></td>\n"
+            f"                <td>{_esc(role_text)}</td>\n"
+            f"                <td>{_format_backticks(when_text)}</td>\n"
+            f"              </tr>"
+        )
     s3_items = "\n".join(f"          <li>{item}</li>" for item in d["s3_items_html"])
     s4_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d["s4_headers"])
     s4_rows: list[str] = []
@@ -871,6 +881,9 @@ def render_docs_html(
         "docs_s1_title": _esc(d["s1_title"]),
         "docs_s1_bar": _esc(d["s1_bar"]),
         "docs_s1_tree": _esc(d["s1_tree"]),
+        "docs_s1_roles_title": _esc(d["s1_roles_title"]),
+        "docs_s1_roles_headers_html": s1_roles_headers,
+        "docs_s1_roles_rows_html": "\n".join(s1_roles_rows),
         "docs_s2_title": _esc(d["s2_title"]),
         "docs_s2_bar": _esc(d["s2_bar"]),
         "docs_s2_links_html": d["s2_links_html"],
