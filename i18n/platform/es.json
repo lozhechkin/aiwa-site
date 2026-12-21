@@ -193,7 +193,11 @@
         "prereqs": "Python 3.9+ stdlib (SQLite WAL integrado; adaptadores JSON opcionales para correo/calendario).",
         "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md."
       }
-    ]
+    ],
+    "group_core_title": "Core · Empieza aquí (01–04)",
+    "group_core_sub": "Foco principal de AIWA: handoffs entre modelos, ROI de suscripciones, base de conocimiento Markdown e IA local a $0.",
+    "group_ext_title": "Extensiones opcionales · Beta (05–08)",
+    "group_ext_sub": "Módulos opt-in cuando ya dominas la base: captura móvil/Telegram, fábrica de agentes, voz a tareas y Chief of Staff."
   },
   "builder_section": {
     "kicker": "Constructor Modular de Stack (Modelo Arduino)",

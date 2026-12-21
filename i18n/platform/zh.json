@@ -193,7 +193,11 @@
         "prereqs": "Python 3.9+ 标准库（内置 SQLite WAL；可选邮件/日历 JSON 适配器）。",
         "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md."
       }
-    ]
+    ],
+    "group_core_title": "核心 · 从这里开始 (01–04)",
+    "group_core_sub": "AIWA 的核心聚焦：跨模型记忆交接、AI 订阅 ROI、共享 Markdown 知识库与 $0 本地模型。",
+    "group_ext_title": "可选扩展 · Beta (05–08)",
+    "group_ext_sub": "熟悉核心后按需插装：手机与 Telegram 速记、多智能体软件工厂、语音转任务与个人 Chief of Staff。"
   },
   "builder_section": {
     "kicker": "模块化栈拼装器（Arduino 模式）",

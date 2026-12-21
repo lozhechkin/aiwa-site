@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -200,71 +200,88 @@ aiwa check ~/AIWorkspace
           </div>
         </div>
 
-        <div class="scenario-grid" role="tablist" aria-label="Что вы хотите сделать?">
-          <button class="scenario-card is-active" type="button" role="tab" aria-selected="true" data-scenario-btn="switch-models">
-            <div class="scenario-card-top">
-              <span class="card-num">01</span>
-              <span class="status-pill status-available">Доступно сегодня</span>
+        <div class="scenario-groups" role="tablist" aria-label="Что вы хотите сделать?">
+          <div class="scenario-group scenario-group-core">
+            <div class="scenario-group-head">
+              <span class="scenario-group-badge">База · Начните отсюда (01–04)</span>
+              <span class="scenario-group-sub">Основной фокус Айвы: кросс-модельная память, ROI подписок, общая Markdown-база знаний и локальный ИИ за $0.</span>
             </div>
-            <div class="scenario-card-title">Переключать ИИ-модели без потери контекста</div>
-            <div class="scenario-card-short">Переносимые Markdown-handoff между Claude, Codex, Gemini и Ollama</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
-            <div class="scenario-card-top">
-              <span class="card-num">02</span>
-              <span class="status-pill status-available">Доступно сегодня</span>
+            <div class="scenario-grid">
+              <button class="scenario-card is-active" type="button" role="tab" aria-selected="true" data-scenario-btn="switch-models">
+                <div class="scenario-card-top">
+                  <span class="card-num">01</span>
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                </div>
+                <div class="scenario-card-title">Переключать ИИ-модели без потери контекста</div>
+                <div class="scenario-card-short">Переносимые Markdown-handoff между Claude, Codex, Gemini и Ollama</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
+                <div class="scenario-card-top">
+                  <span class="card-num">02</span>
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                </div>
+                <div class="scenario-card-title">Получать больше пользы от моих ИИ-подписок</div>
+                <div class="scenario-card-short">Сканирование локальных логов CLI, SQLite 0600, алерты продления и честный ROI</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
+                <div class="scenario-card-top">
+                  <span class="card-num">03</span>
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                </div>
+                <div class="scenario-card-title">Собрать персональную базу знаний для всех ИИ-ассистентов</div>
+                <div class="scenario-card-short">Markdown-вики в Git с обратными ссылками и безопасными срезами</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
+                <div class="scenario-card-top">
+                  <span class="card-num">04</span>
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                </div>
+                <div class="scenario-card-title">Использовать локальный ИИ для приватной и рутинной работы</div>
+                <div class="scenario-card-short">Маршрутизация на Ollama / llama.cpp / vLLM за $0 с блокировкой секретов</div>
+              </button>
             </div>
-            <div class="scenario-card-title">Получать больше пользы от моих ИИ-подписок</div>
-            <div class="scenario-card-short">Сканирование локальных логов CLI, SQLite 0600, алерты продления и честный ROI</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
-            <div class="scenario-card-top">
-              <span class="card-num">03</span>
-              <span class="status-pill status-available">Доступно сегодня</span>
+          </div>
+
+          <div class="scenario-group scenario-group-ext">
+            <div class="scenario-group-head">
+              <span class="scenario-group-badge is-ext">Опциональные расширения · Beta (05–08)</span>
+              <span class="scenario-group-sub">Подключаются позже, когда база уже работает: телефон и Telegram, фабрика агентов, голос в задачи и Chief of Staff.</span>
             </div>
-            <div class="scenario-card-title">Собрать персональную базу знаний для всех ИИ-ассистентов</div>
-            <div class="scenario-card-short">Markdown-вики в Git с обратными ссылками и безопасными срезами</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
-            <div class="scenario-card-top">
-              <span class="card-num">04</span>
-              <span class="status-pill status-available">Доступно сегодня</span>
+            <div class="scenario-grid">
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
+                <div class="scenario-card-top">
+                  <span class="card-num">05</span>
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                </div>
+                <div class="scenario-card-title">Управлять проектами с телефона</div>
+                <div class="scenario-card-short">Мобильные карточки статуса, захват из Telegram и безопасная синхронизация</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
+                <div class="scenario-card-top">
+                  <span class="card-num">06</span>
+                  <span class="status-pill status-partial_horizon">Доступно частично · Расширяется на горизонте</span>
+                </div>
+                <div class="scenario-card-title">Создавать софт с командой ИИ-агентов</div>
+                <div class="scenario-card-short">Конституция, ограниченный MCP-прокси и preview-шлюз сегодня · Оркестратор в плане</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
+                <div class="scenario-card-top">
+                  <span class="card-num">07</span>
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                </div>
+                <div class="scenario-card-title">Превращать голосовые разговоры в конкретные задачи</div>
+                <div class="scenario-card-short">Журнал 0600 без секретов, разбор A/B/C, read-only фактчек и дайджест в TASKS.md (Beta)</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
+                <div class="scenario-card-top">
+                  <span class="card-num">08</span>
+                  <span class="status-pill status-available">Доступно сегодня</span>
+                </div>
+                <div class="scenario-card-title">Держать под контролем встречи, обязательства и фоллоу-апы</div>
+                <div class="scenario-card-short">Personal AI Chief of Staff: GTD поверх TASKS.md, радар обязательств и брифы встреч (Beta)</div>
+              </button>
             </div>
-            <div class="scenario-card-title">Использовать локальный ИИ для приватной и рутинной работы</div>
-            <div class="scenario-card-short">Маршрутизация на Ollama / llama.cpp / vLLM за $0 с блокировкой секретов</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
-            <div class="scenario-card-top">
-              <span class="card-num">05</span>
-              <span class="status-pill status-available">Доступно сегодня</span>
-            </div>
-            <div class="scenario-card-title">Управлять проектами с телефона</div>
-            <div class="scenario-card-short">Мобильные карточки статуса, захват из Telegram и безопасная синхронизация</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
-            <div class="scenario-card-top">
-              <span class="card-num">06</span>
-              <span class="status-pill status-partial_horizon">Доступно частично · Расширяется на горизонте</span>
-            </div>
-            <div class="scenario-card-title">Создавать софт с командой ИИ-агентов</div>
-            <div class="scenario-card-short">Конституция, ограниченный MCP-прокси и preview-шлюз сегодня · Оркестратор в плане</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
-            <div class="scenario-card-top">
-              <span class="card-num">07</span>
-              <span class="status-pill status-available">Доступно сегодня</span>
-            </div>
-            <div class="scenario-card-title">Превращать голосовые разговоры в конкретные задачи</div>
-            <div class="scenario-card-short">Журнал 0600 без секретов, разбор A/B/C, read-only фактчек и дайджест в TASKS.md (Beta)</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
-            <div class="scenario-card-top">
-              <span class="card-num">08</span>
-              <span class="status-pill status-available">Доступно сегодня</span>
-            </div>
-            <div class="scenario-card-title">Держать под контролем встречи, обязательства и фоллоу-апы</div>
-            <div class="scenario-card-short">Personal AI Chief of Staff: GTD поверх TASKS.md, радар обязательств и брифы встреч (Beta)</div>
-          </button>
+          </div>
         </div>
 
         <div id="scenario-detail" class="scenario-detail">
@@ -1576,7 +1593,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         <div class="section-head">
           <div>
             <div class="section-kicker">Честное сравнение</div>
-            <h2>Чем Айва отличается от статичных правил и чёрных ящиков памяти.</h2>
+            <h2>Честное сравнение Айвы со статичными правилами, IDE Memory Bank, MCP-базами и агентскими рантаймами.</h2>
           </div>
         </div>
         <div class="table-wrap">
@@ -1592,36 +1609,51 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Статичные инструкции репо</span></td>
+                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Статичные правила репозитория (стандарт AAIF)</span></td>
                 <td>Статичные правила в Git</td>
-                <td>Нет состояния сессии (Айва работает <em>поверх</em>)</td>
-                <td>Git diff только по правилам</td>
-                <td>Объяснить агенту конвенции репозитория</td>
+                <td>Нет состояния сессии (Айва работает <em>поверх</em> <code>AGENTS.md</code>)</td>
+                <td>Git diff только на правила</td>
+                <td>Инструкции по стилю и сборке репо</td>
               </tr>
               <tr>
-                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">Markdown внутри одной IDE</span></td>
-                <td>Markdown внутри одной IDE</td>
-                <td>Вручную за пределами IDE</td>
-                <td>Текст без CLI-проверки схемы</td>
-                <td>Одиночная работа внутри одной IDE</td>
+                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">Конвенция memory-bank/ в Markdown</span></td>
+                <td>5–6 .md файлов внутри одной IDE</td>
+                <td>Ручной ритуал <code>update memory bank</code>; привязка к IDE</td>
+                <td>Обычный текст, без CLI-проверки схемы и фактов</td>
+                <td>Соло-разработка внутри одной IDE</td>
               </tr>
               <tr>
-                <td><strong>MCP / Vector Memory</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti</span></td>
-                <td>Чёрный ящик векторной / графовой БД</td>
-                <td>Авто-recall через MCP-сервер</td>
-                <td>Сложно делать git diff · риск memory rot</td>
-                <td>Нечёткий семантический поиск на больших объёмах</td>
+                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">Локальный Markdown + WikiLinks поверх MCP</span></td>
+                <td>Markdown + локальный SQLite-граф через MCP</td>
+                <td>Только MCP-клиенты; нет протокола передачи сессии</td>
+                <td>Читаемые файлы, но нет проверки handoff и задач</td>
+                <td>Поиск по личным заметкам в MCP-клиентах</td>
               </tr>
               <tr>
-                <td><strong>Айва / AIWA Core (MIT)</strong></td>
+                <td><strong>MCP / Векторные и графовые БД</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
+                <td>Векторная или темпоральная графовая БД</td>
+                <td>Автоматический recall через MCP-сервер / API</td>
+                <td>«Чёрный ящик»; сложно делать git diff; риск memory rot</td>
+                <td>Нечёткий семантический поиск и multi-user сервисы</td>
+              </tr>
+              <tr>
+                <td><strong>Агентские рантаймы</strong><br><span style="color:var(--ink-muted)">Letta (бывш. MemGPT)</span></td>
+                <td>Собственный рантайм + постраничная БД памяти</td>
+                <td>Внутри рантайма Letta, а не в привычных CLI/IDE</td>
+                <td>API рантайма / MemFS; высокий порог внедрения</td>
+                <td>Создание кастомных долгоживущих AI-сервисов</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA Core (MIT DIY)</strong></td>
                 <td><strong>HANDOFF.md + TASKS.md + Git</strong></td>
-                <td><strong>Детерминированно (<code>aiwa start / close</code>)</strong></td>
-                <td><strong>Полный git diff + aiwa check</strong></td>
-                <td><strong>Кросс-модельная непрерывность, которой владеете вы</strong></td>
+                <td><strong>Детерминированно (<code>aiwa close</code> → <code>aiwa start</code>)</strong></td>
+                <td><strong>Полный git diff + факты + aiwa check</strong></td>
+                <td><strong>Свободная смена Claude, Codex, Gemini, Cursor и Ollama</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <div class="layer-callout compare-ritual-box"><strong>Как агент не забывает обновлять память (без «магии»):</strong> Айва работает <em>поверх</em> вашего <code>AGENTS.md</code>. Добавьте две строки — <em>«В начале сессии читай <code>aiwa start</code>; перед сменой модели фиксируй итог через <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — и любой CLI или IDE будет писать одинаковый прозрачный чекпоинт в Git.</div>
       </div>
     </section>
 

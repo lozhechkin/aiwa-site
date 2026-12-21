@@ -266,7 +266,7 @@
   },
   "compare": {
     "kicker": "坦诚对比",
-    "heading": "AIWA 与静态规则及黑盒记忆方案的对比。",
+    "heading": "AIWA 与静态规则、IDE Memory Bank、MCP 数据库及 Agent 运行时的诚实对比。",
     "headers": [
       "方案",
       "状态存放在哪",
@@ -277,41 +277,60 @@
     "rows": [
       {
         "name": "AGENTS.md / .cursorrules",
-        "sub": "静态仓库指令",
+        "sub": "静态仓库指令（AAIF 开放标准）",
         "memory": "Git 中的静态规则",
-        "switch_html": "无会话状态（AIWA 运行在<em>其上层</em>）",
-        "audit": "仅规则可 git diff",
-        "fit": "向智能体说明代码库约定",
+        "switch_html": "无会话状态（AIWA 运行在 <code>AGENTS.md</code> <em>之上</em>）",
+        "audit": "仅能对规则做 Git diff",
+        "fit": "定义代码规范与构建命令",
         "highlight": false
       },
       {
         "name": "Cline Memory Bank",
-        "sub": "单一 IDE 内的 Markdown",
-        "memory": "单一 IDE 中的 Markdown",
-        "switch_html": "跨工具需手动交接",
-        "audit": "纯文本，缺少 CLI 协议校验",
-        "fit": "固定在单一 IDE 内的个人开发",
+        "sub": "memory-bank/ Markdown 约定",
+        "memory": "单一 IDE 内的 5–6 个 .md 文件",
+        "switch_html": "手动触发 <code>update memory bank</code>，绑定单一 IDE",
+        "audit": "纯文本，无 CLI 结构校验与证据检查",
+        "fit": "单 IDE 个人开发循环",
         "highlight": false
       },
       {
-        "name": "MCP / 向量记忆",
-        "sub": "Mem0 / OpenMemory / Graphiti",
-        "memory": "向量 / 图数据库黑盒",
-        "switch_html": "通过 MCP 自动召回",
-        "audit": "难以 git diff · 存在记忆腐化风险",
-        "fit": "大规模模糊语义召回",
+        "name": "Basic Memory",
+        "sub": "基于 MCP 的本地 Markdown + WikiLinks",
+        "memory": "Markdown + 本地 SQLite 知识图谱（MCP）",
+        "switch_html": "仅限 MCP 客户端；缺少跨模型交接协议",
+        "audit": "人类可读文件，无任务/交接校验器",
+        "fit": "MCP 原生个人笔记检索",
         "highlight": false
       },
       {
-        "name": "AIWA Core (MIT)",
-        "sub": "",
+        "name": "MCP / 向量与图数据库",
+        "sub": "Mem0 / OpenMemory / Graphiti (Zep)",
+        "memory": "向量库或时序知识图谱数据库",
+        "switch_html": "通过 MCP / API 自动语义召回",
+        "audit": "黑盒状态，难以 git diff，存在记忆腐化风险",
+        "fit": "大规模模糊检索与多用户应用",
+        "highlight": false
+      },
+      {
+        "name": "有状态 Agent 运行时",
+        "sub": "Letta (原 MemGPT)",
+        "memory": "独立运行时 + 分页核心/归档数据库",
+        "switch_html": "运行在 Letta 框架内，而非日常 CLI/IDE",
+        "audit": "运行时 API / MemFS；基础设施更重",
+        "fit": "构建定制长驻自主 Agent 服务",
+        "highlight": false
+      },
+      {
+        "name": "AIWA Core (MIT DIY)",
+        "sub": "构建于 AGENTS.md 之上 · 零依赖",
         "memory": "HANDOFF.md + TASKS.md + Git",
-        "switch_html": "确定性交接 (<code>aiwa start / close</code>)",
-        "audit": "完整 git diff + aiwa check",
-        "fit": "真正由你掌控的跨模型连续开发",
+        "switch_html": "确定性交接（<code>aiwa close</code> → <code>aiwa start</code>）",
+        "audit": "完整 git diff + 证据 + aiwa check",
+        "fit": "在 Claude、Codex、Gemini、Cursor 与 Ollama 间自由切换",
         "highlight": true
       }
-    ]
+    ],
+    "ritual_html": "<strong>Agent 如何记得更新记忆（拒绝黑盒魔法）：</strong>AIWA 直接运行在现有 <code>AGENTS.md</code> <em>之上</em>。只需添加两行规则——<em>「开场运行 <code>aiwa start</code>；切换模型或结束前运行 <code>aiwa close --result ... --evidence ... --next-action ...</code>」</em>——任何 CLI 或 IDE 都会生成一致、可 <code>git diff</code> 的检查点。"
   },
   "community": {
     "kicker": "社区 · 功能建议 · 开放路线图",

@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
 </head>
 <body data-locale="es" data-copied-label="Copiado" data-copy-fallback-label="Seleccionar texto" data-cc-on="CC: SÍ" data-cc-off="CC: NO">
   <header class="site-header">
@@ -200,71 +200,88 @@ aiwa check ~/AIWorkspace
           </div>
         </div>
 
-        <div class="scenario-grid" role="tablist" aria-label="¿Qué quieres lograr hoy?">
-          <button class="scenario-card is-active" type="button" role="tab" aria-selected="true" data-scenario-btn="switch-models">
-            <div class="scenario-card-top">
-              <span class="card-num">01</span>
-              <span class="status-pill status-available">Disponible hoy</span>
+        <div class="scenario-groups" role="tablist" aria-label="¿Qué quieres lograr hoy?">
+          <div class="scenario-group scenario-group-core">
+            <div class="scenario-group-head">
+              <span class="scenario-group-badge">Core · Empieza aquí (01–04)</span>
+              <span class="scenario-group-sub">Foco principal de AIWA: handoffs entre modelos, ROI de suscripciones, base de conocimiento Markdown e IA local a $0.</span>
             </div>
-            <div class="scenario-card-title">Cambiar de modelo de IA sin perder contexto</div>
-            <div class="scenario-card-short">Handoffs portables en Markdown entre Claude, Codex, Gemini y Ollama</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
-            <div class="scenario-card-top">
-              <span class="card-num">02</span>
-              <span class="status-pill status-available">Disponible hoy</span>
+            <div class="scenario-grid">
+              <button class="scenario-card is-active" type="button" role="tab" aria-selected="true" data-scenario-btn="switch-models">
+                <div class="scenario-card-top">
+                  <span class="card-num">01</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
+                </div>
+                <div class="scenario-card-title">Cambiar de modelo de IA sin perder contexto</div>
+                <div class="scenario-card-short">Handoffs portables en Markdown entre Claude, Codex, Gemini y Ollama</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
+                <div class="scenario-card-top">
+                  <span class="card-num">02</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
+                </div>
+                <div class="scenario-card-title">Sacar más partido a mis suscripciones de IA</div>
+                <div class="scenario-card-short">Escaneo local de logs CLI, telemetría SQLite 0600, alertas de renovación y señales ROI</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
+                <div class="scenario-card-top">
+                  <span class="card-num">03</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
+                </div>
+                <div class="scenario-card-title">Crear una base de conocimiento personal para todos mis asistentes</div>
+                <div class="scenario-card-short">Wiki Markdown en Git con backlinks y cortes seguros por privacidad</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
+                <div class="scenario-card-top">
+                  <span class="card-num">04</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
+                </div>
+                <div class="scenario-card-title">Usar IA local para trabajo privado y rutinario</div>
+                <div class="scenario-card-short">Enrutamiento $0 con Ollama / llama.cpp / vLLM y bloqueo fail-closed</div>
+              </button>
             </div>
-            <div class="scenario-card-title">Sacar más partido a mis suscripciones de IA</div>
-            <div class="scenario-card-short">Escaneo local de logs CLI, telemetría SQLite 0600, alertas de renovación y señales ROI</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
-            <div class="scenario-card-top">
-              <span class="card-num">03</span>
-              <span class="status-pill status-available">Disponible hoy</span>
+          </div>
+
+          <div class="scenario-group scenario-group-ext">
+            <div class="scenario-group-head">
+              <span class="scenario-group-badge is-ext">Extensiones opcionales · Beta (05–08)</span>
+              <span class="scenario-group-sub">Módulos opt-in cuando ya dominas la base: captura móvil/Telegram, fábrica de agentes, voz a tareas y Chief of Staff.</span>
             </div>
-            <div class="scenario-card-title">Crear una base de conocimiento personal para todos mis asistentes</div>
-            <div class="scenario-card-short">Wiki Markdown en Git con backlinks y cortes seguros por privacidad</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
-            <div class="scenario-card-top">
-              <span class="card-num">04</span>
-              <span class="status-pill status-available">Disponible hoy</span>
+            <div class="scenario-grid">
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
+                <div class="scenario-card-top">
+                  <span class="card-num">05</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
+                </div>
+                <div class="scenario-card-title">Gestionar mis proyectos desde el móvil</div>
+                <div class="scenario-card-short">Tarjetas móviles, captura por Telegram y sincronización segura iOS/Android</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
+                <div class="scenario-card-top">
+                  <span class="card-num">06</span>
+                  <span class="status-pill status-partial_horizon">Disponible hoy (parcial) · Expansión en el horizonte</span>
+                </div>
+                <div class="scenario-card-title">Desarrollar software con un equipo de agentes de IA</div>
+                <div class="scenario-card-short">Constituciones, MCP Proxy acotado y preview gates hoy · Orquestador en horizonte</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
+                <div class="scenario-card-top">
+                  <span class="card-num">07</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
+                </div>
+                <div class="scenario-card-title">Convertir notas de voz en tareas accionables</div>
+                <div class="scenario-card-short">Registro 0600 sin secretos, triaje A/B/C, verificación read-only y TASKS.md (Beta)</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
+                <div class="scenario-card-top">
+                  <span class="card-num">08</span>
+                  <span class="status-pill status-available">Disponible hoy</span>
+                </div>
+                <div class="scenario-card-title">Controlar reuniones, compromisos y seguimientos</div>
+                <div class="scenario-card-short">Personal AI Chief of Staff: GTD sobre TASKS.md, Commitments Radar y briefs de reuniones (Beta)</div>
+              </button>
             </div>
-            <div class="scenario-card-title">Usar IA local para trabajo privado y rutinario</div>
-            <div class="scenario-card-short">Enrutamiento $0 con Ollama / llama.cpp / vLLM y bloqueo fail-closed</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
-            <div class="scenario-card-top">
-              <span class="card-num">05</span>
-              <span class="status-pill status-available">Disponible hoy</span>
-            </div>
-            <div class="scenario-card-title">Gestionar mis proyectos desde el móvil</div>
-            <div class="scenario-card-short">Tarjetas móviles, captura por Telegram y sincronización segura iOS/Android</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
-            <div class="scenario-card-top">
-              <span class="card-num">06</span>
-              <span class="status-pill status-partial_horizon">Disponible hoy (parcial) · Expansión en el horizonte</span>
-            </div>
-            <div class="scenario-card-title">Desarrollar software con un equipo de agentes de IA</div>
-            <div class="scenario-card-short">Constituciones, MCP Proxy acotado y preview gates hoy · Orquestador en horizonte</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
-            <div class="scenario-card-top">
-              <span class="card-num">07</span>
-              <span class="status-pill status-available">Disponible hoy</span>
-            </div>
-            <div class="scenario-card-title">Convertir notas de voz en tareas accionables</div>
-            <div class="scenario-card-short">Registro 0600 sin secretos, triaje A/B/C, verificación read-only y TASKS.md (Beta)</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
-            <div class="scenario-card-top">
-              <span class="card-num">08</span>
-              <span class="status-pill status-available">Disponible hoy</span>
-            </div>
-            <div class="scenario-card-title">Controlar reuniones, compromisos y seguimientos</div>
-            <div class="scenario-card-short">Personal AI Chief of Staff: GTD sobre TASKS.md, Commitments Radar y briefs de reuniones (Beta)</div>
-          </button>
+          </div>
         </div>
 
         <div id="scenario-detail" class="scenario-detail">
@@ -1575,7 +1592,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         <div class="section-head">
           <div>
             <div class="section-kicker">Posicionamiento honesto</div>
-            <h2>AIWA frente a reglas estáticas y memoria de caja negra.</h2>
+            <h2>Comparativa honesta: reglas estáticas, Memory Banks de IDE, bases MCP y runtimes de agentes.</h2>
           </div>
         </div>
         <div class="table-wrap">
@@ -1591,36 +1608,51 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Instrucciones estáticas del repo</span></td>
+                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Instrucciones estáticas del repo (estándar AAIF)</span></td>
                 <td>Reglas estáticas en Git</td>
-                <td>Sin estado de sesión (AIWA opera <em>encima</em>)</td>
+                <td>Sin estado de sesión (AIWA corre <em>encima</em> de <code>AGENTS.md</code>)</td>
                 <td>Git diff solo sobre reglas</td>
-                <td>Enseñar convenciones del repo a agentes</td>
+                <td>Enseñar convenciones del repositorio</td>
               </tr>
               <tr>
-                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">Markdown dentro de un IDE</span></td>
-                <td>Markdown en un solo IDE</td>
-                <td>Manual fuera de ese IDE</td>
-                <td>Texto plano sin validación CLI</td>
+                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">Convención Markdown memory-bank/</span></td>
+                <td>5–6 archivos Markdown en un solo IDE</td>
+                <td>Ritual manual <code>update memory bank</code>; ligado al IDE</td>
+                <td>Texto plano, sin validación CLI de esquema ni evidencia</td>
                 <td>Flujos individuales en un único IDE</td>
               </tr>
               <tr>
-                <td><strong>MCP / Memoria vectorial</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti</span></td>
-                <td>Caja negra vectorial / de grafos</td>
-                <td>Recall automático vía servidor MCP</td>
-                <td>Difícil hacer git diff · riesgo de memory rot</td>
-                <td>Búsqueda semántica difusa a gran escala</td>
+                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">Markdown local + WikiLinks sobre MCP</span></td>
+                <td>Markdown + grafo SQLite local vía MCP</td>
+                <td>Solo clientes MCP; sin protocolo de handoff de sesión</td>
+                <td>Archivos legibles, sin verificador de tareas/handoff</td>
+                <td>Búsqueda de notas personales nativa en MCP</td>
               </tr>
               <tr>
-                <td><strong>AIWA Core (MIT)</strong></td>
+                <td><strong>MCP / Bases vectoriales y de grafos</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
+                <td>Base vectorial o grafo temporal</td>
+                <td>Recuperación automática vía servidor MCP / API</td>
+                <td>Caja negra; difícil de auditar con git diff; riesgo de memory rot</td>
+                <td>Recuperación semántica difusa a escala</td>
+              </tr>
+              <tr>
+                <td><strong>Runtimes de agentes con estado</strong><br><span style="color:var(--ink-muted)">Letta (ex-MemGPT)</span></td>
+                <td>Runtime dedicado + BD de memoria paginada</td>
+                <td>Vive dentro de Letta, no en tus CLI/IDE habituales</td>
+                <td>API de runtime / MemFS; mayor infraestructura</td>
+                <td>Construir apps autónomas de larga duración</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA Core (MIT DIY)</strong></td>
                 <td><strong>HANDOFF.md + TASKS.md + Git</strong></td>
-                <td><strong>Determinista (<code>aiwa start / close</code>)</strong></td>
-                <td><strong>git diff completo + aiwa check</strong></td>
-                <td><strong>Continuidad entre modelos bajo tu control</strong></td>
+                <td><strong>Determinista (<code>aiwa close</code> → <code>aiwa start</code>)</strong></td>
+                <td><strong>git diff completo + evidencia + aiwa check</strong></td>
+                <td><strong>Cambiar libremente entre Claude, Codex, Gemini, Cursor y Ollama</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <div class="layer-callout compare-ritual-box"><strong>Cómo recuerda el agente actualizar la memoria (sin magia):</strong> AIWA funciona <em>encima</em> de tu <code>AGENTS.md</code>. Añade dos líneas — <em>«Ejecuta <code>aiwa start</code> al abrir sesión; antes de cambiar de modelo guarda estado con <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — y cualquier CLI o IDE escribirá el mismo checkpoint auditable en Git.</div>
       </div>
     </section>
 

@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=ae518f05">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -200,71 +200,88 @@ aiwa check ~/AIWorkspace
           </div>
         </div>
 
-        <div class="scenario-grid" role="tablist" aria-label="你今天想解决什么问题？">
-          <button class="scenario-card is-active" type="button" role="tab" aria-selected="true" data-scenario-btn="switch-models">
-            <div class="scenario-card-top">
-              <span class="card-num">01</span>
-              <span class="status-pill status-available">今天可用</span>
+        <div class="scenario-groups" role="tablist" aria-label="你今天想解决什么问题？">
+          <div class="scenario-group scenario-group-core">
+            <div class="scenario-group-head">
+              <span class="scenario-group-badge">核心 · 从这里开始 (01–04)</span>
+              <span class="scenario-group-sub">AIWA 的核心聚焦：跨模型记忆交接、AI 订阅 ROI、共享 Markdown 知识库与 $0 本地模型。</span>
             </div>
-            <div class="scenario-card-title">切换 AI 模型而不丢失上下文</div>
-            <div class="scenario-card-short">在 Claude、Codex、Gemini 和 Ollama 之间进行便携 Markdown 交接</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
-            <div class="scenario-card-top">
-              <span class="card-num">02</span>
-              <span class="status-pill status-available">今天可用</span>
+            <div class="scenario-grid">
+              <button class="scenario-card is-active" type="button" role="tab" aria-selected="true" data-scenario-btn="switch-models">
+                <div class="scenario-card-top">
+                  <span class="card-num">01</span>
+                  <span class="status-pill status-available">今天可用</span>
+                </div>
+                <div class="scenario-card-title">切换 AI 模型而不丢失上下文</div>
+                <div class="scenario-card-short">在 Claude、Codex、Gemini 和 Ollama 之间进行便携 Markdown 交接</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
+                <div class="scenario-card-top">
+                  <span class="card-num">02</span>
+                  <span class="status-pill status-available">今天可用</span>
+                </div>
+                <div class="scenario-card-title">把我的多个 AI 订阅用得更值</div>
+                <div class="scenario-card-short">本地 CLI 日志扫描、0600 SQLite 遥测、续费提醒与诚实 ROI 信号</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
+                <div class="scenario-card-top">
+                  <span class="card-num">03</span>
+                  <span class="status-pill status-available">今天可用</span>
+                </div>
+                <div class="scenario-card-title">为所有 AI 助手建立个人知识库</div>
+                <div class="scenario-card-short">基于 Git 的 Markdown 维基，支持反向链接与隐私安全切片</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
+                <div class="scenario-card-top">
+                  <span class="card-num">04</span>
+                  <span class="status-pill status-available">今天可用</span>
+                </div>
+                <div class="scenario-card-title">用本地 AI 处理隐私与日常重复工作</div>
+                <div class="scenario-card-short">$0 Ollama / llama.cpp / vLLM 智能路由 + 密级任务默认阻断</div>
+              </button>
             </div>
-            <div class="scenario-card-title">把我的多个 AI 订阅用得更值</div>
-            <div class="scenario-card-short">本地 CLI 日志扫描、0600 SQLite 遥测、续费提醒与诚实 ROI 信号</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
-            <div class="scenario-card-top">
-              <span class="card-num">03</span>
-              <span class="status-pill status-available">今天可用</span>
+          </div>
+
+          <div class="scenario-group scenario-group-ext">
+            <div class="scenario-group-head">
+              <span class="scenario-group-badge is-ext">可选扩展 · Beta (05–08)</span>
+              <span class="scenario-group-sub">熟悉核心后按需插装：手机与 Telegram 速记、多智能体软件工厂、语音转任务与个人 Chief of Staff。</span>
             </div>
-            <div class="scenario-card-title">为所有 AI 助手建立个人知识库</div>
-            <div class="scenario-card-short">基于 Git 的 Markdown 维基，支持反向链接与隐私安全切片</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
-            <div class="scenario-card-top">
-              <span class="card-num">04</span>
-              <span class="status-pill status-available">今天可用</span>
+            <div class="scenario-grid">
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
+                <div class="scenario-card-top">
+                  <span class="card-num">05</span>
+                  <span class="status-pill status-available">今天可用</span>
+                </div>
+                <div class="scenario-card-title">在手机上管理我的项目</div>
+                <div class="scenario-card-short">移动端状态卡、Telegram 收件箱收集与安全跨端同步</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
+                <div class="scenario-card-top">
+                  <span class="card-num">06</span>
+                  <span class="status-pill status-partial_horizon">今天部分可用 · 远景规划扩展</span>
+                </div>
+                <div class="scenario-card-title">用一支 AI Agent 团队开发软件</div>
+                <div class="scenario-card-short">今天可用：项目宪法、受限 MCP 代理与预览门禁 · 远景：多 Agent 编排器</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
+                <div class="scenario-card-top">
+                  <span class="card-num">07</span>
+                  <span class="status-pill status-available">今天可用</span>
+                </div>
+                <div class="scenario-card-title">把语音对话变成可执行任务</div>
+                <div class="scenario-card-short">0600 脱敏转录账本、A/B/C 自治分级、只读事实核查与 TASKS.md 摘要 (Beta)</div>
+              </button>
+              <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
+                <div class="scenario-card-top">
+                  <span class="card-num">08</span>
+                  <span class="status-pill status-available">今天可用</span>
+                </div>
+                <div class="scenario-card-title">掌控会议、承诺与后续跟进</div>
+                <div class="scenario-card-short">Personal AI Chief of Staff：基于 TASKS.md 的 GTD、承诺雷达与会前简报 (Beta)</div>
+              </button>
             </div>
-            <div class="scenario-card-title">用本地 AI 处理隐私与日常重复工作</div>
-            <div class="scenario-card-short">$0 Ollama / llama.cpp / vLLM 智能路由 + 密级任务默认阻断</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
-            <div class="scenario-card-top">
-              <span class="card-num">05</span>
-              <span class="status-pill status-available">今天可用</span>
-            </div>
-            <div class="scenario-card-title">在手机上管理我的项目</div>
-            <div class="scenario-card-short">移动端状态卡、Telegram 收件箱收集与安全跨端同步</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
-            <div class="scenario-card-top">
-              <span class="card-num">06</span>
-              <span class="status-pill status-partial_horizon">今天部分可用 · 远景规划扩展</span>
-            </div>
-            <div class="scenario-card-title">用一支 AI Agent 团队开发软件</div>
-            <div class="scenario-card-short">今天可用：项目宪法、受限 MCP 代理与预览门禁 · 远景：多 Agent 编排器</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
-            <div class="scenario-card-top">
-              <span class="card-num">07</span>
-              <span class="status-pill status-available">今天可用</span>
-            </div>
-            <div class="scenario-card-title">把语音对话变成可执行任务</div>
-            <div class="scenario-card-short">0600 脱敏转录账本、A/B/C 自治分级、只读事实核查与 TASKS.md 摘要 (Beta)</div>
-          </button>
-          <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
-            <div class="scenario-card-top">
-              <span class="card-num">08</span>
-              <span class="status-pill status-available">今天可用</span>
-            </div>
-            <div class="scenario-card-title">掌控会议、承诺与后续跟进</div>
-            <div class="scenario-card-short">Personal AI Chief of Staff：基于 TASKS.md 的 GTD、承诺雷达与会前简报 (Beta)</div>
-          </button>
+          </div>
         </div>
 
         <div id="scenario-detail" class="scenario-detail">
@@ -1575,7 +1592,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         <div class="section-head">
           <div>
             <div class="section-kicker">坦诚对比</div>
-            <h2>AIWA 与静态规则及黑盒记忆方案的对比。</h2>
+            <h2>AIWA 与静态规则、IDE Memory Bank、MCP 数据库及 Agent 运行时的诚实对比。</h2>
           </div>
         </div>
         <div class="table-wrap">
@@ -1591,36 +1608,51 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">静态仓库指令</span></td>
+                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">静态仓库指令（AAIF 开放标准）</span></td>
                 <td>Git 中的静态规则</td>
-                <td>无会话状态（AIWA 运行在<em>其上层</em>）</td>
-                <td>仅规则可 git diff</td>
-                <td>向智能体说明代码库约定</td>
+                <td>无会话状态（AIWA 运行在 <code>AGENTS.md</code> <em>之上</em>）</td>
+                <td>仅能对规则做 Git diff</td>
+                <td>定义代码规范与构建命令</td>
               </tr>
               <tr>
-                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">单一 IDE 内的 Markdown</span></td>
-                <td>单一 IDE 中的 Markdown</td>
-                <td>跨工具需手动交接</td>
-                <td>纯文本，缺少 CLI 协议校验</td>
-                <td>固定在单一 IDE 内的个人开发</td>
+                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">memory-bank/ Markdown 约定</span></td>
+                <td>单一 IDE 内的 5–6 个 .md 文件</td>
+                <td>手动触发 <code>update memory bank</code>，绑定单一 IDE</td>
+                <td>纯文本，无 CLI 结构校验与证据检查</td>
+                <td>单 IDE 个人开发循环</td>
               </tr>
               <tr>
-                <td><strong>MCP / 向量记忆</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti</span></td>
-                <td>向量 / 图数据库黑盒</td>
-                <td>通过 MCP 自动召回</td>
-                <td>难以 git diff · 存在记忆腐化风险</td>
-                <td>大规模模糊语义召回</td>
+                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">基于 MCP 的本地 Markdown + WikiLinks</span></td>
+                <td>Markdown + 本地 SQLite 知识图谱（MCP）</td>
+                <td>仅限 MCP 客户端；缺少跨模型交接协议</td>
+                <td>人类可读文件，无任务/交接校验器</td>
+                <td>MCP 原生个人笔记检索</td>
               </tr>
               <tr>
-                <td><strong>AIWA Core (MIT)</strong></td>
+                <td><strong>MCP / 向量与图数据库</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
+                <td>向量库或时序知识图谱数据库</td>
+                <td>通过 MCP / API 自动语义召回</td>
+                <td>黑盒状态，难以 git diff，存在记忆腐化风险</td>
+                <td>大规模模糊检索与多用户应用</td>
+              </tr>
+              <tr>
+                <td><strong>有状态 Agent 运行时</strong><br><span style="color:var(--ink-muted)">Letta (原 MemGPT)</span></td>
+                <td>独立运行时 + 分页核心/归档数据库</td>
+                <td>运行在 Letta 框架内，而非日常 CLI/IDE</td>
+                <td>运行时 API / MemFS；基础设施更重</td>
+                <td>构建定制长驻自主 Agent 服务</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA Core (MIT DIY)</strong></td>
                 <td><strong>HANDOFF.md + TASKS.md + Git</strong></td>
-                <td><strong>确定性交接 (<code>aiwa start / close</code>)</strong></td>
-                <td><strong>完整 git diff + aiwa check</strong></td>
-                <td><strong>真正由你掌控的跨模型连续开发</strong></td>
+                <td><strong>确定性交接（<code>aiwa close</code> → <code>aiwa start</code>）</strong></td>
+                <td><strong>完整 git diff + 证据 + aiwa check</strong></td>
+                <td><strong>在 Claude、Codex、Gemini、Cursor 与 Ollama 间自由切换</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <div class="layer-callout compare-ritual-box"><strong>Agent 如何记得更新记忆（拒绝黑盒魔法）：</strong>AIWA 直接运行在现有 <code>AGENTS.md</code> <em>之上</em>。只需添加两行规则——<em>「开场运行 <code>aiwa start</code>；切换模型或结束前运行 <code>aiwa close --result ... --evidence ... --next-action ...</code>」</em>——任何 CLI 或 IDE 都会生成一致、可 <code>git diff</code> 的检查点。</div>
       </div>
     </section>
 

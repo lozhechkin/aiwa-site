@@ -281,7 +281,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     'aiwa 1.0.0',
                     'AGENTS.md',
                     'Cline Memory Bank',
+                    'Basic Memory',
                     'Mem0',
+                    'Letta',
+                    'scenario-group-core',
+                    'scenario-group-ext',
+                    'compare-ritual-box',
                 ):
                     self.assertIn(required_id, home_html, f"Missing {required_id!r} in {home_rel}")
 

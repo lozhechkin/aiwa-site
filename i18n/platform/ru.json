@@ -193,7 +193,11 @@
         "prereqs": "Python 3.9+ stdlib (встроенный SQLite WAL; опционально JSON-адаптеры почты и календаря).",
         "prompt": "Установи ядро Айвы и modules/personal-chief-of-staff из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Запусти офлайн `python3 modules/personal-chief-of-staff/chief_of_staff.py demo`, затем синхронизируй мои TASKS.md через `gtd-sync`."
       }
-    ]
+    ],
+    "group_core_title": "База · Начните отсюда (01–04)",
+    "group_core_sub": "Основной фокус Айвы: кросс-модельная память, ROI подписок, общая Markdown-база знаний и локальный ИИ за $0.",
+    "group_ext_title": "Опциональные расширения · Beta (05–08)",
+    "group_ext_sub": "Подключаются позже, когда база уже работает: телефон и Telegram, фабрика агентов, голос в задачи и Chief of Staff."
   },
   "builder_section": {
     "kicker": "Модульный конструктор (модель Arduino)",
