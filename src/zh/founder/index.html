@@ -301,14 +301,15 @@ Enabled cards auto-discovered: [Core Projects] [Subscriptions &amp; TCO] [Local 
                 <div class="section-kicker">10 · 安全与卫生 · 即将推出（额外抽取候选）</div>
                 <h3>加密保险箱、密钥卫生审计器与脱敏搜索镜像</h3>
               </div>
-              <span class="badge-founder">已在创始人工作空间运行 · 即将推出</span>
+              <span class="badge-founder">今天可用 (vault-and-secrets-guard, Beta)</span>
             </div>
             <p>多 Agent 协作需要严格的密钥纪律：<code>age</code> 加密保险箱把凭据与 Git 隔离并提供无密钥元索引，只读审计器检查宽松 <code>.env</code> 权限与 Git 泄漏，搜索镜像在建索引前剔除敏感片段。</p>
             <div class="term">
               <div class="term-bar"><span>合成 secrets-audit 输出（绝不打印任何密钥值）</span></div>
-              <pre># 规划中 CLI 预览（Vault &amp; Secrets Guard — 即将推出，已在创始人工作空间运行）：
-$ aiwa secrets-audit --read-only
-Checked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -&gt; 0600)</pre>
+              <pre># Available today (Beta) — 100% offline demo with zero secret values printed:
+$ python3 modules/vault-and-secrets-guard/vault_guard.py demo
+Checked secret files: 2 | Permission warnings: 1 (0644 -&gt; 0600) | Git-tracked secrets: 0
+Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: blocks: 1</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-horizon">
@@ -377,9 +378,9 @@ Checked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0
               </tr>
               <tr>
                 <td><strong>Vault &amp; Secrets Guard</strong></td>
-                <td>即将推出（额外候选）</td>
+                <td>今天可用 (Beta)</td>
                 <td>运行中</td>
-                <td>100% 通用标准库 + age，适合干净抽取</td>
+                <td>公开 v1 提供只读审计器、脱敏搜索镜像与 age 保险箱封装</td>
               </tr>
               <tr>
                 <td><strong>多 Agent 编排器与自治 PO</strong></td>

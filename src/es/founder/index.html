@@ -301,14 +301,15 @@ Enabled cards auto-discovered: [Core Projects] [Subscriptions &amp; TCO] [Local 
                 <div class="section-kicker">10 · SEGURIDAD E HIGIENE · PRÓXIMAMENTE (EXTRACCIÓN BONUS)</div>
                 <h3>Bóveda cifrada, auditor de secretos y búsqueda sanitizada</h3>
               </div>
-              <span class="badge-founder">En uso en el workspace del fundador · Próximamente</span>
+              <span class="badge-founder">Disponible hoy (vault-and-secrets-guard, Beta)</span>
             </div>
             <p>Una bóveda cifrada con <code>age</code> separa credenciales de Git y expone un índice sin valores, un auditor read-only detecta permisos laxos en <code>.env</code> y un espejo limpio prepara Markdown para búsqueda local.</p>
             <div class="term">
               <div class="term-bar"><span>Salida sintética de secrets-audit (cero secretos impresos)</span></div>
-              <pre># Vista previa CLI planificada (Vault &amp; Secrets Guard — Próximamente, activo en el workspace del fundador):
-$ aiwa secrets-audit --read-only
-Checked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -&gt; 0600)</pre>
+              <pre># Available today (Beta) — 100% offline demo with zero secret values printed:
+$ python3 modules/vault-and-secrets-guard/vault_guard.py demo
+Checked secret files: 2 | Permission warnings: 1 (0644 -&gt; 0600) | Git-tracked secrets: 0
+Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: blocks: 1</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-horizon">
@@ -377,9 +378,9 @@ Checked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0
               </tr>
               <tr>
                 <td><strong>Vault &amp; Secrets Guard</strong></td>
-                <td>Próximamente (bonus)</td>
+                <td>Disponible hoy (Beta)</td>
                 <td>En uso</td>
-                <td>100% genérico stdlib + age; listo para extracción limpia</td>
+                <td>v1 pública: auditor read-only, search-stage y bóveda age</td>
               </tr>
               <tr>
                 <td><strong>Multi-Agent Orchestrator &amp; PO</strong></td>

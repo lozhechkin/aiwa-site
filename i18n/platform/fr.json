@@ -249,8 +249,8 @@
     "heading": "Ce qui existe aujourd'hui, ce qui arrive ensuite et ce qui est à l'horizon.",
     "lead": "Générée directement depuis le catalogue lisible par machine synchronisé avec lozhechkin/aiw. Aucune date inventée — chaque module sépare disponibilité publique, maturité et usage vérifié dans le workspace du fondateur.",
     "filter_all": "Tous (15)",
-    "filter_available": "Disponible (8)",
-    "filter_next": "Prochainement (3)",
+    "filter_available": "Disponible (9)",
+    "filter_next": "Prochainement (2)",
     "filter_horizon": "À l'horizon (4)",
     "filter_founder": "Actif chez le fondateur",
     "status_badges": {
@@ -528,10 +528,10 @@
         "id": "founder-security",
         "kicker": "10 · SÉCURITÉ & HYGIÈNE · PROCHAINEMENT (EXTRACTION BONUS)",
         "title": "Coffre chiffré, auditeur de secrets et recherche assainie",
-        "status_badge": "Actif chez le fondateur · Prochainement",
+        "status_badge": "Disponible aujourd'hui (vault-and-secrets-guard, Bêta)",
         "body": "Un coffre chiffré `age` isole les identifiants hors de Git tout en exposant un index sans valeurs, un auditeur read-only signale les permissions `.env` laxistes, et un miroir nettoie le Markdown avant l'indexation locale.",
         "sample_bar": "Sortie synthétique de secrets-audit (zéro valeur secrète affichée)",
-        "sample": "# Aperçu CLI prévu (Vault & Secrets Guard — Prochainement, actif chez le fondateur) :\n$ aiwa secrets-audit --read-only\nChecked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -> 0600)"
+        "sample": "# Available today (Beta) — 100% offline demo with zero secret values printed:\n$ python3 modules/vault-and-secrets-guard/vault_guard.py demo\nChecked secret files: 2 | Permission warnings: 1 (0644 -> 0600) | Git-tracked secrets: 0\nSearch mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: blocks: 1"
       },
       {
         "id": "founder-horizon",
@@ -589,9 +589,9 @@
       ],
       [
         "Vault & Secrets Guard",
-        "Prochainement (bonus)",
+        "Disponible aujourd'hui (Bêta)",
         "Actif",
-        "100% générique stdlib + age ; prêt pour extraction propre"
+        "v1 publique : auditeur read-only, search-stage et coffre age"
       ],
       [
         "Multi-Agent Orchestrator & PO",

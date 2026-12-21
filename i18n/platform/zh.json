@@ -249,8 +249,8 @@
     "heading": "今天可用、即将推出与远景规划一目了然。",
     "lead": "直接由与 lozhechkin/aiw 同步的机器可读模块目录渲染。绝不编造发布日期——每个模块独立标明公开可用性、成熟度，以及是否已核验运行于创始人工作空间。",
     "filter_all": "全部 (15)",
-    "filter_available": "今天可用 (8)",
-    "filter_next": "即将推出 (3)",
+    "filter_available": "今天可用 (9)",
+    "filter_next": "即将推出 (2)",
     "filter_horizon": "远景规划 (4)",
     "filter_founder": "已在创始人工作空间运行",
     "status_badges": {
@@ -528,10 +528,10 @@
         "id": "founder-security",
         "kicker": "10 · 安全与卫生 · 即将推出（额外抽取候选）",
         "title": "加密保险箱、密钥卫生审计器与脱敏搜索镜像",
-        "status_badge": "已在创始人工作空间运行 · 即将推出",
+        "status_badge": "今天可用 (vault-and-secrets-guard, Beta)",
         "body": "多 Agent 协作需要严格的密钥纪律：`age` 加密保险箱把凭据与 Git 隔离并提供无密钥元索引，只读审计器检查宽松 `.env` 权限与 Git 泄漏，搜索镜像在建索引前剔除敏感片段。",
         "sample_bar": "合成 secrets-audit 输出（绝不打印任何密钥值）",
-        "sample": "# 规划中 CLI 预览（Vault & Secrets Guard — 即将推出，已在创始人工作空间运行）：\n$ aiwa secrets-audit --read-only\nChecked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -> 0600)"
+        "sample": "# Available today (Beta) — 100% offline demo with zero secret values printed:\n$ python3 modules/vault-and-secrets-guard/vault_guard.py demo\nChecked secret files: 2 | Permission warnings: 1 (0644 -> 0600) | Git-tracked secrets: 0\nSearch mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: blocks: 1"
       },
       {
         "id": "founder-horizon",
@@ -589,9 +589,9 @@
       ],
       [
         "Vault & Secrets Guard",
-        "即将推出（额外候选）",
+        "今天可用 (Beta)",
         "运行中",
-        "100% 通用标准库 + age，适合干净抽取"
+        "公开 v1 提供只读审计器、脱敏搜索镜像与 age 保险箱封装"
       ],
       [
         "多 Agent 编排器与自治 PO",

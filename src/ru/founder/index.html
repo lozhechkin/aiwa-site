@@ -301,14 +301,15 @@ autonomy:
                 <div class="section-kicker">10 · БЕЗОПАСНОСТЬ И ГИГИЕНА · СКОРО (БОНУС-КАНДИДАТ)</div>
                 <h3>Шифрованный сейф, аудит секретов и безопасное зеркало поиска</h3>
               </div>
-              <span class="badge-founder">Работает у основателя · Скоро</span>
+              <span class="badge-founder">Доступно сегодня (vault-and-secrets-guard, Beta)</span>
             </div>
             <p>Работа многих агентов требует строгой гигиены секретов: <code>age</code>-сейф держит пароли вне Git и отдаёт агентам только метаиндекс без значений, read-only аудитор проверяет права <code>.env</code> и дубли, а санитайзер очищает Markdown перед локальным поиском.</p>
             <div class="term">
               <div class="term-bar"><span>Синтетический вывод secrets-audit (значения секретов не печатаются)</span></div>
-              <pre># Предпросмотр будущего CLI (Vault &amp; Secrets Guard — Скоро, работает у основателя):
-$ aiwa secrets-audit --read-only
-Проверено 14 конфигов · 0 секретов в Git · 1 предупреждение прав файла (0644 -&gt; 0600)</pre>
+              <pre># Available today (Beta) — 100% offline demo with zero secret values printed:
+$ python3 modules/vault-and-secrets-guard/vault_guard.py demo
+Checked secret files: 2 | Permission warnings: 1 (0644 -&gt; 0600) | Git-tracked secrets: 0
+Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: blocks: 1</pre>
             </div>
           </article>
           <article class="founder-block" id="founder-horizon">
@@ -377,9 +378,9 @@ $ aiwa secrets-audit --read-only
               </tr>
               <tr>
                 <td><strong>Vault &amp; Secrets Guard</strong></td>
-                <td>Скоро (бонус-кандидат)</td>
+                <td>Доступно сегодня (Beta)</td>
                 <td>Работает</td>
-                <td>100% универсальный stdlib + age; готов к чистому выделению</td>
+                <td>Публичная v1: read-only аудитор, search-stage и обёртка age-сейфа</td>
               </tr>
               <tr>
                 <td><strong>Multi-Agent Orchestrator и PO</strong></td>

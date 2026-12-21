@@ -249,8 +249,8 @@
     "heading": "What ships today, what comes next, and what is on the horizon.",
     "lead": "Rendered directly from the machine-readable public module catalog synced with lozhechkin/aiw. No fabricated release dates — every module separately shows public availability, maturity, and whether a private counterpart is verified as running in the founder's workspace.",
     "filter_all": "All (15)",
-    "filter_available": "Available today (8)",
-    "filter_next": "Coming next (3)",
+    "filter_available": "Available today (9)",
+    "filter_next": "Coming next (2)",
     "filter_horizon": "On the horizon (4)",
     "filter_founder": "Running in founder's workspace",
     "status_badges": {
@@ -353,10 +353,10 @@
       },
       "vault-and-secrets-guard": {
         "name": "Vault & Secrets Guard",
-        "summary": "Bonus extraction candidate: `age`-encrypted vault with a secret-free metadata index, host `.env` permission/duplicate hygiene auditor, and sanitized Markdown search staging.",
+        "summary": "Zero-custom-crypto `age` encrypted vault with a secret-free metadata index, read-only host `.env` permission/duplicate/Git-leak auditor, and fail-closed sanitized Markdown search staging.",
         "user_problem": "Using multiple AI CLI agents increases the risk of accidentally leaking `.env` tokens, loose key permissions, or private notes into local search/MCP indexes.",
-        "demonstrable_outcome": "Audit host secret file permissions and Git leaks read-only, render `.env` outside Git from an `age` vault, and stage secret-free Markdown mirrors for local search.",
-        "founder_notes": "Audited as 100% generic stdlib + age encryption (encrypted vault, read-only host secrets auditor, and sanitized search staging) with zero dependency on personal infrastructure."
+        "demonstrable_outcome": "Run `vault_guard.py demo` (or audit real host `.env` permissions & Git leaks read-only, stage secret-free Markdown search mirrors, and render 0600 `.env` files outside Git via `age`).",
+        "founder_notes": "Public v1 (Beta) ships in `modules/vault-and-secrets-guard/vault_guard.py` (pure Python 3.9+ stdlib + optional `age` binary) with zero dependency on personal infrastructure."
       },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
@@ -528,10 +528,10 @@
         "id": "founder-security",
         "kicker": "10 · SECURITY & HYGIENE · COMING NEXT (BONUS EXTRACTION)",
         "title": "Encrypted Vault, Secrets Hygiene Auditor & Sanitized Search",
-        "status_badge": "Running in founder's workspace · Coming next",
+        "status_badge": "Available today (vault-and-secrets-guard, Beta)",
         "body": "Running many AI agents demands strict secret hygiene: an `age`-encrypted vault separates credentials from Git while exposing a secret-free metadata index for rotation checks, a read-only host auditor flags loose `.env` permissions or Git-tracked keys, and a staging mirror strips sensitive blocks before local search indexing.",
         "sample_bar": "Synthetic secrets-audit output (zero secret values printed)",
-        "sample": "# Planned CLI preview (Vault & Secrets Guard — Coming next, running in founder's workspace):\n$ aiwa secrets-audit --read-only\nChecked 14 config files · 0 Git-tracked secrets · 1 file permission warning (0644 -> 0600)"
+        "sample": "# Available today (Beta) — 100% offline demo with zero secret values printed:\n$ python3 modules/vault-and-secrets-guard/vault_guard.py demo\nChecked secret files: 2 | Permission warnings: 1 (0644 -> 0600) | Git-tracked secrets: 0\nSearch mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: blocks: 1"
       },
       {
         "id": "founder-horizon",
@@ -589,9 +589,9 @@
       ],
       [
         "Vault & Secrets Guard",
-        "Coming next (bonus)",
+        "Available today (Beta)",
         "Running",
-        "100% generic stdlib + age; ready for clean extraction"
+        "Public v1 ships stdlib auditor, search-stage & age vault wrapper"
       ],
       [
         "Multi-Agent Orchestrator & PO",
