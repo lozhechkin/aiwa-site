@@ -178,7 +178,7 @@ aiwa check ~/AIWorkspace</pre>
 
         <h2>5. Seguridad, clases de datos y niveles de autonomía</h2>
         <ul>
-          <li><strong>Modelo simple de privacidad (módulos opcionales):</strong> <code>public</code>, <code>private</code> y <code>secret</code>. AIWA Core sigue siendo Markdown simple; los módulos opcionales <code>llm-router</code> y <code>second-brain-wiki</code> aplican límites de privacidad y siempre bloquean (fail-closed) <code>secret</code> o entradas desconocidas.</li>
+          <li><strong>Niveles de privacidad (solo módulos opcionales):</strong> AIWA Core es Markdown simple sin etiquetas obligatorias. El módulo opcional <code>second-brain-wiki</code> usa <code>public</code>, <code>personal</code>, <code>confidential</code> y <code>secret</code> (los cortes para agentes aceptan <code>--max-sensitivity public|personal</code>), y <code>llm-router</code> añade <code>synthetic</code> y <code>workspace-private</code>, bloqueando siempre (fail-closed) <code>secret</code> o valores desconocidos.</li>
           <li><strong>Autonomía A / B / C:</strong> Nivel <strong>A</strong> (autónomo en ramas), Nivel <strong>B</strong> (consultar antes: costes, integraciones externas, reglas de seguridad/CI), Nivel <strong>C</strong> (solo propietario: dominios, facturación, OAuth, secretos de producción).</li>
           <li><strong>Preview antes de producción:</strong> Los sitios estáticos verifican el hash SHA-256 mediante <code>aiwa deploy-preview</code> antes de <code>aiwa deploy-promote</code>.</li>
         </ul>

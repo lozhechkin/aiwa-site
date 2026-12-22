@@ -61,7 +61,7 @@
     ],
     "s5_title": "5. Безопасность, классы данных и уровни автономности",
     "s5_items_html": [
-      "<strong>Простая модель приватности (в опциональных модулях):</strong> <code>public</code>, <code>private</code> и <code>secret</code>. Ядро Айвы остаётся простым Markdown; опциональные <code>llm-router</code> и <code>second-brain-wiki</code> разделяют доступ и всегда жёстко блокируют (fail-closed) <code>secret</code> и неизвестные классы.",
+      "<strong>Классы приватности (только в опциональных модулях):</strong> ядро Айвы остаётся обычным Markdown без обязательных тегов приватности. Опциональный <code>second-brain-wiki</code> использует <code>public</code>, <code>personal</code>, <code>confidential</code> и <code>secret</code> (срезы для агентов принимают <code>--max-sensitivity public|personal</code>), а <code>llm-router</code> добавляет <code>synthetic</code> и <code>workspace-private</code> — с жёсткой блокировкой (fail-closed) для <code>secret</code> и неизвестных значений.",
       "<strong>Уровни автономности A / B / C:</strong> Уровень <strong>A</strong> (автономно в ветках: код, тесты, документация, PR), Уровень <strong>B</strong> (спросить владельца: деньги, внешние интеграции, правила безопасности/CI), Уровень <strong>C</strong> (только владелец: покупка доменов, биллинг, OAuth-согласия, прод-секреты).",
       "<strong>Preview перед продом:</strong> Статические сайты сверяют SHA-256 дайджест сборки через <code>aiwa deploy-preview</code>, прежде чем <code>aiwa deploy-promote</code> откроет продакшен."
     ]
