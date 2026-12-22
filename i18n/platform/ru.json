@@ -362,6 +362,13 @@
         "demonstrable_outcome": "Запустите `vault_guard.py demo` (или проверьте права `.env` и Git-утечки в read-only режиме, соберите чистое зеркало для поиска и рендерите `0600` `.env` вне Git через `age`).",
         "founder_notes": "Публичная v1 (Beta) уже доступна в `modules/vault-and-secrets-guard/vault_guard.py` (Python 3.9+ stdlib + опциональный `age`), без привязки к приватной инфраструктуре."
       },
+      "aiwa-eval": {
+        "name": "AIWA Meta-Eval",
+        "summary": "Автономный local-first фреймворк оценки без внешних зависимостей (`aiwa eval`): пассивный Prod-Eval, встроенный Golden Suite на 15 кейсов, No-PAYG FinOps-шлюз, локальная изоляция `confidential`, слепой попарный judge и детектор дрифта (`>= 10%`).",
+        "user_problem": "При работе с несколькими подписками и локальными моделями непонятно, какой провайдер реально лучше на конкретных задачах, когда модель тихо деградирует и какие тарифы стоит продлевать.",
+        "demonstrable_outcome": "Запустите `aiwa eval run --budget local-only --dry-run` (или `$0`-оценку на Ollama), проверьте просадки `aiwa eval drift --drop-threshold 0.10` и получите немутирующие рекомендации `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`.",
+        "founder_notes": "Публичная v1 (Beta) доступна в пакете `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) с read-only режимом, защищённой SQLite WAL (`0600`), очисткой PEM-секретов и строгой локальной изоляцией."
+      },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
         "summary": "Управление параллельными локальными и удалёнными ИИ-агентами в изолированных Git worktree с очередями задач, сменными CLI и предохранителем квот.",

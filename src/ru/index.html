@@ -1335,6 +1335,31 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">Проверено: 2026-12-21</span>
             </div>
           </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-aiwa-eval">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Доступно сегодня</span>
+              <span class="badge-meta">Зрелость: Beta</span>
+              <span class="badge-founder">Работает в workspace основателя</span>
+            </div>
+            <h3>AIWA Meta-Eval</h3>
+            <p class="roadmap-summary">Автономный local-first фреймворк оценки без внешних зависимостей (<code>aiwa eval</code>): пассивный Prod-Eval, встроенный Golden Suite на 15 кейсов, No-PAYG FinOps-шлюз, локальная изоляция <code>confidential</code>, слепой попарный judge и детектор дрифта (<code>&gt;= 10%</code>).</p>
+            <dl class="roadmap-dl">
+              <div><dt>Проблема</dt><dd>При работе с несколькими подписками и локальными моделями непонятно, какой провайдер реально лучше на конкретных задачах, когда модель тихо деградирует и какие тарифы стоит продлевать.</dd></div>
+              <div><dt>Результат</dt><dd>Запустите <code>aiwa eval run --budget local-only --dry-run</code> (или <code>$0</code>-оценку на Ollama), проверьте просадки <code>aiwa eval drift --drop-threshold 0.10</code> и получите немутирующие рекомендации <code>KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL</code>.</dd></div>
+              <div><dt>Зависимости</dt><dd>Ядро Айвы (AIWA Core)</dd></div>
+              <div><dt>Стек</dt><dd>Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Публичная v1 (Beta) доступна в пакете <code>aiwa_eval</code> (<code>aiwa eval {prod,run,drift,recommend-router,report}</code>) с read-only режимом, защищённой SQLite WAL (<code>0600</code>), очисткой PEM-секретов и строгой локальной изоляцией.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/aiwa_eval" target="_blank" rel="noopener">Код / Спека →</a>
+                <a href="/ru/founder/#founder-finops">Как у основателя →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Голосовать</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Meta-Eval" target="_blank" rel="noopener">Предложить / Issue</a>
+              </div>
+              <span class="roadmap-verified">Проверено: 2026-12-22</span>
+            </div>
+          </article>
           <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
             <div class="roadmap-badges">
               <span class="status-pill status-planned_horizon">На горизонте</span>

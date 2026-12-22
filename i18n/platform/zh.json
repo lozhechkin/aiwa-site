@@ -362,6 +362,13 @@
         "demonstrable_outcome": "只读审计权限与 Git 泄漏、在 Git 外从 `age` 渲染 `.env`，并生成无密钥 Markdown 搜索镜像。",
         "founder_notes": "经审计 100% 通用（标准库 + `age`），零私有基础设施依赖。"
       },
+      "aiwa-eval": {
+        "name": "AIWA Meta-Eval",
+        "summary": "独立零依赖本地优先评测框架（`aiwa eval`）：被动 Prod-Eval、内置 15 例 Golden Suite、No-PAYG FinOps 闸门、`confidential` 纯本地隔离、防偏盲评成对 Judge 与漂移检测（`>= 10%`）。",
+        "user_problem": "同时使用多个 AI 订阅与本地模型时，难以判断哪个模型在具体任务上更强、是否出现静默退化，以及哪些付费套餐值得续订。",
+        "demonstrable_outcome": "运行 `aiwa eval run --budget local-only --dry-run`（或 `$0` Ollama 实测），通过 `aiwa eval drift --drop-threshold 0.10` 检查退化，并生成只读建议 `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`。",
+        "founder_notes": "公开 v1（Beta）随 `aiwa_eval`（`aiwa eval {prod,run,drift,recommend-router,report}`）发布，支持只读被动模式、`0600` SQLite WAL 与 PEM 密钥脱敏。"
+      },
       "multi-agent-orchestrator": {
         "name": "多 Agent 编排器 (Multi-Agent Orchestrator)",
         "summary": "在隔离的 Git worktree 中并行管理本地与远程编程 Agent，支持可切换 CLI、任务队列与额度熔断。",

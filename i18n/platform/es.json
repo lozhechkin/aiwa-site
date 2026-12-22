@@ -362,6 +362,13 @@
         "demonstrable_outcome": "Audita permisos y fugas Git en solo lectura, genera `.env` fuera de Git y limpia Markdown para búsqueda local.",
         "founder_notes": "Auditado como 100% genérico (stdlib + `age`), sin dependencias de infraestructura privada."
       },
+      "aiwa-eval": {
+        "name": "AIWA Meta-Eval",
+        "summary": "Harness local-first de evaluación sin dependencias (`aiwa eval`): Prod-Eval pasivo, Golden Suite de 15 casos, barrera FinOps No-PAYG, aislamiento local `confidential`, juez por pares ciego y detector de deriva (`>= 10%`).",
+        "user_problem": "Con varias suscripciones de IA y modelos locales es difícil saber qué proveedor rinde mejor por tarea, si un modelo se degrada en silencio o qué plan vale la pena renovar.",
+        "demonstrable_outcome": "Ejecuta `aiwa eval run --budget local-only --dry-run` (o evals `$0` en Ollama), detecta caídas con `aiwa eval drift --drop-threshold 0.10` y genera recomendaciones no mutantes `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`.",
+        "founder_notes": "La v1 pública (Beta) se publica en `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) con modo solo lectura, SQLite WAL `0600` y redacción de claves PEM."
+      },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
         "summary": "Gestión de agentes paralelos locales y remotos en worktrees Git aislados con colas, CLIs intercambiables y control de cuotas.",

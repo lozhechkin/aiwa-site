@@ -111,7 +111,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
             # Verify catalog/modules.json integrity & parity
             catalog = json.loads((dist1 / "catalog/modules.json").read_text(encoding="utf-8"))
             self.assertEqual(catalog["schema"], "aiwa-modules-catalog-v1")
-            self.assertEqual(len(catalog["modules"]), 15)
+            self.assertEqual(len(catalog["modules"]), 16)
             self.assertEqual(len(catalog["presets"]), 6)
             self.assertEqual(len(catalog["scenarios"]), 8)
             founder_anchors = {
@@ -302,8 +302,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 )
                 self.assertEqual(
                     len(re.findall(r'class="roadmap-card"', home_html)),
-                    15,
-                    f"Expected 15 roadmap cards in {home_rel}",
+                    16,
+                    f"Expected 16 roadmap cards in {home_rel}",
                 )
                 # Comparison table must stay high on the home page (right below #scenarios, before #lego & #roadmap)
                 pos_scenarios = home_html.index('id="scenarios"')

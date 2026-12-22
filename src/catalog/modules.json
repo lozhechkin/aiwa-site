@@ -1,7 +1,7 @@
 {
   "schema": "aiwa-modules-catalog-v1",
-  "catalog_version": "1.1.0",
-  "last_verified": "2026-12-21",
+  "catalog_version": "1.2.0",
+  "last_verified": "2026-12-22",
   "repository": "https://github.com/lozhechkin/aiw",
   "site_origin": "https://aiwa.build",
   "horizons": [
@@ -316,6 +316,33 @@
         "python3 modules/vault-and-secrets-guard/vault_guard.py demo"
       ],
       "last_verified": "2026-12-21"
+    },
+    {
+      "id": "aiwa-eval",
+      "name": "AIWA Meta-Eval",
+      "summary": "Standalone zero-dependency local-first eval harness (`aiwa eval`): passive Prod-Eval from `workflows.db`, bundled 15-case Golden Suite, No-PAYG surplus-only FinOps gate, confidential local-only isolation, anti-bias pairwise judge, and rolling drift detector (`>= 10%` drop).",
+      "user_problem": "Teams running multiple AI subscriptions and local models cannot tell which provider actually performs best per task, when a model silently drifts, or which paid plan deserves renewal without burning extra API credits.",
+      "demonstrable_outcome": "Run `aiwa eval run --budget local-only --dry-run` (or live `$0` Ollama evals), check silent drops with `aiwa eval drift --drop-threshold 0.10`, and emit non-mutating `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL` recommendations in `aiwa eval report`.",
+      "horizon": "available_today",
+      "status": "available",
+      "maturity": "beta",
+      "running_in_founder_workspace": true,
+      "founder_notes": "Public v1 (Beta) ships as the standalone `aiwa_eval` package (`aiwa eval {prod,run,drift,recommend-router,report}`) with read-only passive mode, `0600` SQLite WAL store, PEM secret redaction, and fail-closed confidential local-only isolation.",
+      "founder_section_anchor": "founder-finops",
+      "dependencies": ["aiwa-core"],
+      "runtime_requirements": "Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)",
+      "infrastructure_requirements": "Local machine only (0600 SQLite WAL store)",
+      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "code_path": "aiwa_eval",
+      "code_url": "https://github.com/lozhechkin/aiw/tree/main/aiwa_eval",
+      "docs_url": "https://github.com/lozhechkin/aiw/blob/main/docs/EVAL.md",
+      "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
+      "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+AIWA+Meta-Eval",
+      "install_commands": [
+        "aiwa eval run --budget local-only --dry-run",
+        "aiwa eval drift --drop-threshold 0.10"
+      ],
+      "last_verified": "2026-12-22"
     },
     {
       "id": "multi-agent-orchestrator",

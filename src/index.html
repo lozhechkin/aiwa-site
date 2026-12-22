@@ -1335,6 +1335,31 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
             </div>
           </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-aiwa-eval">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Available today</span>
+              <span class="badge-meta">Maturity: Beta</span>
+              <span class="badge-founder">Running in the founder&#x27;s workspace</span>
+            </div>
+            <h3>AIWA Meta-Eval</h3>
+            <p class="roadmap-summary">Standalone zero-dependency local-first eval harness (<code>aiwa eval</code>): passive Prod-Eval, bundled 15-case Golden Suite, No-PAYG surplus-only FinOps gate, confidential local-only isolation, anti-bias pairwise judge, and rolling drift detector (<code>&gt;= 10%</code> drop).</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problem</dt><dd>Teams running multiple AI subscriptions and local models cannot tell which provider actually performs best per task, when a model silently drifts, or which paid plan deserves renewal without burning extra API credits.</dd></div>
+              <div><dt>Outcome</dt><dd>Run <code>aiwa eval run --budget local-only --dry-run</code> (or live <code>$0</code> Ollama evals), check silent drops with <code>aiwa eval drift --drop-threshold 0.10</code>, and emit non-mutating <code>KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL</code> recommendations in <code>aiwa eval report</code>.</dd></div>
+              <div><dt>Dependencies</dt><dd>AIWA Core</dd></div>
+              <div><dt>Runtime</dt><dd>Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Public v1 (Beta) ships as <code>aiwa_eval</code> (<code>aiwa eval {prod,run,drift,recommend-router,report}</code>) with read-only passive mode, <code>0600</code> SQLite WAL store, PEM secret redaction, and fail-closed confidential isolation.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/aiwa_eval" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="/founder/#founder-finops">See in Founder&#x27;s OS →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Meta-Eval" target="_blank" rel="noopener">Request / Issue</a>
+              </div>
+              <span class="roadmap-verified">Verified: 2026-12-22</span>
+            </div>
+          </article>
           <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
             <div class="roadmap-badges">
               <span class="status-pill status-planned_horizon">On the horizon</span>
