@@ -350,6 +350,13 @@
         "body_html": "Используйте готовые YAML-шаблоны, чтобы сообщить о баге, предложить улучшение CLI или поделиться рецептом синхронизации.",
         "link_text": "Создать Issue →",
         "link_url": "https://github.com/lozhechkin/aiw/issues/new/choose"
+      },
+      {
+        "num": "03 / ЖИВОЙ ЧАТ И ТОПИКИ",
+        "title": "Сообщество в Telegram",
+        "body_html": "Общайтесь с другими участниками, спрашивайте про настройку, показывайте свои сборки и следите за релизами в отдельных топиках.",
+        "link_text": "Войти в @aiwacommunity →",
+        "link_url": "https://t.me/aiwacommunity"
       }
     ],
     "form": {
