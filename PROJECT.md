@@ -7,7 +7,7 @@ updated: 2026-12-22
 repo: lozhechkin/aiwa-site
 tags:
   - aiwa-site
-next: Execute public launch & community feedback collection in Discussions #105 (refresh Options A-C status), and decide whether to feature aiwa eval (aiw#111) across all 6 locales.
+next: Monitor public launch feedback in Discussions #105 and @aiwacommunity, iterate on #compare/FAQ/docs, and keep On-the-horizon modules paused until community voting signal.
 ---
 
 # AIWAlanding
@@ -19,4 +19,5 @@ Official open-source landing page, interactive DIY Lego stack configurator, PR/F
 - Production domain: `https://aiwa.build` (Pages subdomain: `https://aiwa-site-elg.pages.dev`)
 - Core CLI repository: `https://github.com/lozhechkin/aiw` (latest release: `v1.0.0`)
 - Community roadmap voting: `https://github.com/lozhechkin/aiw/discussions/105`
+- Community Telegram: `https://t.me/aiwacommunity`
 - Deployment runbook: `docs/DEPLOY-AND-LAUNCH.md`
