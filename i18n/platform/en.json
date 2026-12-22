@@ -362,6 +362,13 @@
         "demonstrable_outcome": "Run `vault_guard.py demo` (or audit real host `.env` permissions & Git leaks read-only, stage secret-free Markdown search mirrors, and render 0600 `.env` files outside Git via `age`).",
         "founder_notes": "Public v1 (Beta) ships in `modules/vault-and-secrets-guard/vault_guard.py` (pure Python 3.9+ stdlib + optional `age` binary) with zero dependency on personal infrastructure."
       },
+      "aiwa-eval": {
+        "name": "AIWA Meta-Eval",
+        "summary": "Standalone zero-dependency local-first eval harness (`aiwa eval`): passive Prod-Eval, bundled 15-case Golden Suite, No-PAYG surplus-only FinOps gate, confidential local-only isolation, anti-bias pairwise judge, and rolling drift detector (`>= 10%` drop).",
+        "user_problem": "Teams running multiple AI subscriptions and local models cannot tell which provider actually performs best per task, when a model silently drifts, or which paid plan deserves renewal without burning extra API credits.",
+        "demonstrable_outcome": "Run `aiwa eval run --budget local-only --dry-run` (or live `$0` Ollama evals), check silent drops with `aiwa eval drift --drop-threshold 0.10`, and emit non-mutating `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL` recommendations in `aiwa eval report`.",
+        "founder_notes": "Public v1 (Beta) ships as `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) with read-only passive mode, `0600` SQLite WAL store, PEM secret redaction, and fail-closed confidential isolation."
+      },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
         "summary": "Manage parallel local and remote AI coding agents across isolated Git worktrees, swappable CLI harnesses, task queues, and quota fuses.",

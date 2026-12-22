@@ -31,7 +31,7 @@
 
 ## Public Modular Catalog (`https://aiwa.build/catalog/modules.json`)
 
-- **Available today (11):** `aiwa-core`, `llm-router`, `finops-registry`, `ai-subscription-manager` (Beta in `modules/finops-registry/sub_manager.py`), `second-brain-wiki`, `vault-and-secrets-guard` (Beta in `modules/vault-and-secrets-guard/vault_guard.py`), `personal-chief-of-staff` (Beta in `modules/personal-chief-of-staff/chief_of_staff.py`), `voice-to-action` (Beta in `modules/voice-to-action/voice_to_action.py`), `telegram-inbox-worker`, `github-mcp-proxy`, `sync-and-factory`.
+- **Available today (12):** `aiwa-core`, `llm-router`, `finops-registry`, `ai-subscription-manager` (Beta in `modules/finops-registry/sub_manager.py`), `second-brain-wiki`, `vault-and-secrets-guard` (Beta in `modules/vault-and-secrets-guard/vault_guard.py`), `personal-chief-of-staff` (Beta in `modules/personal-chief-of-staff/chief_of_staff.py`), `voice-to-action` (Beta in `modules/voice-to-action/voice_to_action.py`), `aiwa-eval` (Beta in `aiwa_eval/` via `aiwa eval`), `telegram-inbox-worker`, `github-mcp-proxy`, `sync-and-factory`.
 - **Coming next (0 — First extraction wave complete · Vote on the next wave in GitHub Discussions #105).**
 - **On the horizon (4):** `multi-agent-orchestrator`, `autonomous-product-owner`, `mission-control`, `dynamic-workflow-engine` (Concept / Research).
 

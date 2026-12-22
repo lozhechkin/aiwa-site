@@ -1334,6 +1334,31 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">Vérifié: 2026-12-21</span>
             </div>
           </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-aiwa-eval">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Disponible aujourd&#x27;hui</span>
+              <span class="badge-meta">Maturité : Bêta</span>
+              <span class="badge-founder">Actif dans le workspace du fondateur</span>
+            </div>
+            <h3>AIWA Meta-Eval</h3>
+            <p class="roadmap-summary">Harnais d&#x27;évaluation local-first sans dépendance (<code>aiwa eval</code>) : Prod-Eval passif, Golden Suite de 15 cas, garde FinOps No-PAYG, isolation locale <code>confidential</code>, juge par paires à l&#x27;aveugle et détection de dérive (<code>&gt;= 10%</code>).</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problème</dt><dd>Avec plusieurs abonnements IA et modèles locaux, difficile de savoir quel fournisseur performe le mieux par tâche, quand un modèle dérive ou quel plan mérite d&#x27;être renouvelé.</dd></div>
+              <div><dt>Résultat</dt><dd>Lancez <code>aiwa eval run --budget local-only --dry-run</code> (ou des evals <code>$0</code> sur Ollama), vérifiez les dérives avec <code>aiwa eval drift --drop-threshold 0.10</code> et obtenez des recommandations non mutantes <code>KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL</code>.</dd></div>
+              <div><dt>Dépendances</dt><dd>AIWA Core</dd></div>
+              <div><dt>Environnement</dt><dd>Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">La v1 publique (Bêta) est livrée dans <code>aiwa_eval</code> (<code>aiwa eval {prod,run,drift,recommend-router,report}</code>) avec mode lecture seule, SQLite WAL <code>0600</code> et masquage des clés PEM.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/aiwa_eval" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="/fr/founder/#founder-finops">Voir dans Founder OS →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Voter / Discuter</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Meta-Eval" target="_blank" rel="noopener">Proposer / Issue</a>
+              </div>
+              <span class="roadmap-verified">Vérifié: 2026-12-22</span>
+            </div>
+          </article>
           <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
             <div class="roadmap-badges">
               <span class="status-pill status-planned_horizon">À l&#x27;horizon</span>

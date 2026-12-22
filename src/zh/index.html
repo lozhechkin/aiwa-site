@@ -1334,6 +1334,31 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
             </div>
           </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-aiwa-eval">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">今天可用</span>
+              <span class="badge-meta">成熟度：Beta</span>
+              <span class="badge-founder">已在创始人工作空间运行</span>
+            </div>
+            <h3>AIWA Meta-Eval</h3>
+            <p class="roadmap-summary">独立零依赖本地优先评测框架（<code>aiwa eval</code>）：被动 Prod-Eval、内置 15 例 Golden Suite、No-PAYG FinOps 闸门、<code>confidential</code> 纯本地隔离、防偏盲评成对 Judge 与漂移检测（<code>&gt;= 10%</code>）。</p>
+            <dl class="roadmap-dl">
+              <div><dt>解决的问题</dt><dd>同时使用多个 AI 订阅与本地模型时，难以判断哪个模型在具体任务上更强、是否出现静默退化，以及哪些付费套餐值得续订。</dd></div>
+              <div><dt>可验证成果</dt><dd>运行 <code>aiwa eval run --budget local-only --dry-run</code>（或 <code>$0</code> Ollama 实测），通过 <code>aiwa eval drift --drop-threshold 0.10</code> 检查退化，并生成只读建议 <code>KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL</code>。</dd></div>
+              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">公开 v1（Beta）随 <code>aiwa_eval</code>（<code>aiwa eval {prod,run,drift,recommend-router,report}</code>）发布，支持只读被动模式、<code>0600</code> SQLite WAL 与 PEM 密钥脱敏。</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/aiwa_eval" target="_blank" rel="noopener">代码 / 规范 →</a>
+                <a href="/zh/founder/#founder-finops">查看创始人系统 →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Meta-Eval" target="_blank" rel="noopener">提议 / Issue</a>
+              </div>
+              <span class="roadmap-verified">最近核验: 2026-12-22</span>
+            </div>
+          </article>
           <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
             <div class="roadmap-badges">
               <span class="status-pill status-planned_horizon">远景规划</span>

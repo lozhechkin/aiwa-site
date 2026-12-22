@@ -362,6 +362,13 @@
         "demonstrable_outcome": "Rechte & Git-Lecks read-only prüfen, `.env` außerhalb von Git aus `age` rendern und saubere Markdown-Suchspiegel erstellen.",
         "founder_notes": "Als 100% generisch (stdlib + `age`) ohne private Infrastruktur-Abhängigkeit auditiert."
       },
+      "aiwa-eval": {
+        "name": "AIWA Meta-Eval",
+        "summary": "Eigenständiges Local-first-Evaluierungs-Harness ohne externe Abhängigkeiten (`aiwa eval`): passives Prod-Eval, 15-Fälle-Golden-Suite, No-PAYG-FinOps-Gate, lokale `confidential`-Isolation, blinder Pairwise-Judge und Drift-Detektor (`>= 10%`).",
+        "user_problem": "Mit mehreren KI-Abos und lokalen Modellen bleibt unklar, welcher Anbieter pro Aufgabe am besten abschneidet, wann Modelle still abdriften und welche Tarife sich wirklich lohnen.",
+        "demonstrable_outcome": "Mit `aiwa eval run --budget local-only --dry-run` (oder `$0`-Ollama-Läufen) prüfen, Drift über `aiwa eval drift --drop-threshold 0.10` erkennen und nicht-mutierende `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`-Empfehlungen erhalten.",
+        "founder_notes": "Öffentliche v1 (Beta) als `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) mit Read-only-Modus, `0600`-SQLite-WAL und PEM-Secret-Redaktion."
+      },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
         "summary": "Steuerung paralleler lokaler und entfernter KI-Agenten in isolierten Git-Worktrees mit austauschbaren CLIs und Quoten-Schutz.",

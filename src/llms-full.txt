@@ -42,7 +42,7 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
 1. **Gather 3 preferences before writing anything** (use defaults if the user already specified them):
    - Workspace root path (default: `~/AIWorkspace`, or inside their chosen sync folder)
    - First project slug (default: `first-project`)
-   - Optional DIY Lego modules to enable (default: core CLI only; options: `llm-router`, `finops-registry`, `second-brain-wiki`, `telegram-inbox-worker`, `github-mcp-proxy`, `sync-and-factory`)
+   - Optional DIY Lego modules to enable (default: core CLI only; options: `llm-router`, `finops-registry`, `second-brain-wiki`, `aiwa-eval`, `telegram-inbox-worker`, `github-mcp-proxy`, `sync-and-factory`)
 2. **Pre-flight diagnostics (read-only):**
    - Verify `python3 --version` (>= 3.9) and `git --version`.
    - Clone `https://github.com/lozhechkin/aiw.git` outside any cloud-synced folder (e.g., `~/Projects/aiw`).
@@ -59,6 +59,7 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
    - `llm-router`: `python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml`
    - `finops-registry`: `python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml`
    - `second-brain-wiki`: `python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki`
+   - `aiwa-eval`: `aiwa eval run --budget local-only --dry-run` (bundled 15-case Golden Suite, No-PAYG surplus-only FinOps gate, confidential local-only isolation, `aiwa eval drift --drop-threshold 0.10`, `aiwa eval report`)
    - `telegram-inbox-worker`: `cd modules/telegram-inbox-worker && npm ci --ignore-scripts && npm test`
    - `github-mcp-proxy`: `cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm run typecheck && npm test`
    - `sync-and-factory`: read `modules/sync-and-factory/README.md` for Drive/Syncthing/iCloud/Obsidian setup and `aiwa-build` skill bundling.
