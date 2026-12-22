@@ -708,6 +708,76 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
       </div>
     </section>
 
+    <!-- Honest Comparison (Direct Memory Alternatives) -->
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Honest Positioning</div>
+            <h2>How AIWA compares to static rules, IDE memory banks, MCP databases, and agent runtimes.</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Approach</th>
+                <th>Where state lives</th>
+                <th>Cross-model handoff</th>
+                <th>Diff &amp; audit</th>
+                <th>Best fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Static repo instructions (AAIF standard)</span></td>
+                <td>Static rules in Git</td>
+                <td>No session state (AIWA runs <em>on top</em> of <code>AGENTS.md</code>)</td>
+                <td>Git diff on rules only</td>
+                <td>Teaching agents repo conventions</td>
+              </tr>
+              <tr>
+                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">memory-bank/ Markdown convention</span></td>
+                <td>5–6 Markdown files inside one IDE</td>
+                <td>Manual <code>update memory bank</code> ritual; IDE-bound</td>
+                <td>Plain text, no CLI schema or evidence check</td>
+                <td>Single-IDE solo coding loops</td>
+              </tr>
+              <tr>
+                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">Local Markdown + WikiLinks over MCP</span></td>
+                <td>Markdown + local SQLite graph via MCP</td>
+                <td>MCP clients only; no session handoff protocol</td>
+                <td>Human-readable files, no task/handoff verifier</td>
+                <td>MCP-native personal note recall</td>
+              </tr>
+              <tr>
+                <td><strong>MCP / Vector &amp; Graph DBs</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
+                <td>Vector store or temporal graph DB</td>
+                <td>Automatic semantic/temporal recall via MCP/API</td>
+                <td>Black-box state; hard to git diff; risk of memory rot</td>
+                <td>Fuzzy recall &amp; multi-user apps at scale</td>
+              </tr>
+              <tr>
+                <td><strong>Stateful Agent Runtimes</strong><br><span style="color:var(--ink-muted)">Letta (ex-MemGPT)</span></td>
+                <td>Dedicated runtime + paged core/archival DB</td>
+                <td>Lives inside Letta harness, not your daily CLIs/IDEs</td>
+                <td>Runtime API / MemFS; heavier infra commitment</td>
+                <td>Building custom long-running autonomous apps</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA Core (MIT DIY)</strong></td>
+                <td><strong>PROJECT.md + TASKS.md + HANDOFF.md + Git</strong></td>
+                <td><strong>Deterministic (<code>aiwa close</code> → <code>aiwa start</code>)</strong></td>
+                <td><strong>Full git diff + evidence + aiwa check</strong></td>
+                <td><strong>Swapping Claude, Codex, Gemini, Cursor &amp; Ollama freely</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="layer-callout compare-ritual-box"><strong>How agents remember to update memory (zero magic):</strong> AIWA runs <em>on top</em> of your existing <code>AGENTS.md</code>. Add two lines — <em>“Run <code>aiwa start</code> at session open; before switching models or ending, save verified state with <code>aiwa close --result ... --evidence ... --next-action ...</code>”</em> — and every CLI or IDE writes the exact same Git-diffable checkpoint.</div>
+      </div>
+    </section>
+
     <!-- Try AIWA in 2 Minutes (Human & AI Agent Quickstart) -->
     <section id="install" class="section">
       <div class="wrap">
@@ -1584,76 +1654,6 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Honest Comparison (Direct Memory Alternatives) -->
-    <section class="section" id="compare">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Honest Positioning</div>
-            <h2>How AIWA compares to static rules, IDE memory banks, MCP databases, and agent runtimes.</h2>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Approach</th>
-                <th>Where state lives</th>
-                <th>Cross-model handoff</th>
-                <th>Diff &amp; audit</th>
-                <th>Best fit</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Static repo instructions (AAIF standard)</span></td>
-                <td>Static rules in Git</td>
-                <td>No session state (AIWA runs <em>on top</em> of <code>AGENTS.md</code>)</td>
-                <td>Git diff on rules only</td>
-                <td>Teaching agents repo conventions</td>
-              </tr>
-              <tr>
-                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">memory-bank/ Markdown convention</span></td>
-                <td>5–6 Markdown files inside one IDE</td>
-                <td>Manual <code>update memory bank</code> ritual; IDE-bound</td>
-                <td>Plain text, no CLI schema or evidence check</td>
-                <td>Single-IDE solo coding loops</td>
-              </tr>
-              <tr>
-                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">Local Markdown + WikiLinks over MCP</span></td>
-                <td>Markdown + local SQLite graph via MCP</td>
-                <td>MCP clients only; no session handoff protocol</td>
-                <td>Human-readable files, no task/handoff verifier</td>
-                <td>MCP-native personal note recall</td>
-              </tr>
-              <tr>
-                <td><strong>MCP / Vector &amp; Graph DBs</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
-                <td>Vector store or temporal graph DB</td>
-                <td>Automatic semantic/temporal recall via MCP/API</td>
-                <td>Black-box state; hard to git diff; risk of memory rot</td>
-                <td>Fuzzy recall &amp; multi-user apps at scale</td>
-              </tr>
-              <tr>
-                <td><strong>Stateful Agent Runtimes</strong><br><span style="color:var(--ink-muted)">Letta (ex-MemGPT)</span></td>
-                <td>Dedicated runtime + paged core/archival DB</td>
-                <td>Lives inside Letta harness, not your daily CLIs/IDEs</td>
-                <td>Runtime API / MemFS; heavier infra commitment</td>
-                <td>Building custom long-running autonomous apps</td>
-              </tr>
-              <tr>
-                <td><strong>AIWA Core (MIT DIY)</strong></td>
-                <td><strong>HANDOFF.md + TASKS.md + Git</strong></td>
-                <td><strong>Deterministic (<code>aiwa close</code> → <code>aiwa start</code>)</strong></td>
-                <td><strong>Full git diff + evidence + aiwa check</strong></td>
-                <td><strong>Swapping Claude, Codex, Gemini, Cursor &amp; Ollama freely</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="layer-callout compare-ritual-box"><strong>How agents remember to update memory (zero magic):</strong> AIWA runs <em>on top</em> of your existing <code>AGENTS.md</code>. Add two lines — <em>“Run <code>aiwa start</code> at session open; before switching models or ending, save verified state with <code>aiwa close --result ... --evidence ... --next-action ...</code>”</em> — and every CLI or IDE writes the exact same Git-diffable checkpoint.</div>
       </div>
     </section>
 

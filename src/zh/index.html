@@ -707,6 +707,76 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
       </div>
     </section>
 
+    <!-- Honest Comparison (Direct Memory Alternatives) -->
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">坦诚对比</div>
+            <h2>AIWA 与静态规则、IDE Memory Bank、MCP 数据库及 Agent 运行时的诚实对比。</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方案</th>
+                <th>状态存放在哪</th>
+                <th>跨模型交接</th>
+                <th>Diff 与审计</th>
+                <th>最适用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">静态仓库指令（AAIF 开放标准）</span></td>
+                <td>Git 中的静态规则</td>
+                <td>无会话状态（AIWA 运行在 <code>AGENTS.md</code> <em>之上</em>）</td>
+                <td>仅能对规则做 Git diff</td>
+                <td>定义代码规范与构建命令</td>
+              </tr>
+              <tr>
+                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">memory-bank/ Markdown 约定</span></td>
+                <td>单一 IDE 内的 5–6 个 .md 文件</td>
+                <td>手动触发 <code>update memory bank</code>，绑定单一 IDE</td>
+                <td>纯文本，无 CLI 结构校验与证据检查</td>
+                <td>单 IDE 个人开发循环</td>
+              </tr>
+              <tr>
+                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">基于 MCP 的本地 Markdown + WikiLinks</span></td>
+                <td>Markdown + 本地 SQLite 知识图谱（MCP）</td>
+                <td>仅限 MCP 客户端；缺少跨模型交接协议</td>
+                <td>人类可读文件，无任务/交接校验器</td>
+                <td>MCP 原生个人笔记检索</td>
+              </tr>
+              <tr>
+                <td><strong>MCP / 向量与图数据库</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
+                <td>向量库或时序知识图谱数据库</td>
+                <td>通过 MCP / API 自动语义召回</td>
+                <td>黑盒状态，难以 git diff，存在记忆腐化风险</td>
+                <td>大规模模糊检索与多用户应用</td>
+              </tr>
+              <tr>
+                <td><strong>有状态 Agent 运行时</strong><br><span style="color:var(--ink-muted)">Letta (原 MemGPT)</span></td>
+                <td>独立运行时 + 分页核心/归档数据库</td>
+                <td>运行在 Letta 框架内，而非日常 CLI/IDE</td>
+                <td>运行时 API / MemFS；基础设施更重</td>
+                <td>构建定制长驻自主 Agent 服务</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA Core (MIT DIY)</strong></td>
+                <td><strong>PROJECT.md + TASKS.md + HANDOFF.md + Git</strong></td>
+                <td><strong>确定性交接（<code>aiwa close</code> → <code>aiwa start</code>）</strong></td>
+                <td><strong>完整 git diff + 证据 + aiwa check</strong></td>
+                <td><strong>在 Claude、Codex、Gemini、Cursor 与 Ollama 间自由切换</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="layer-callout compare-ritual-box"><strong>Agent 如何记得更新记忆（拒绝黑盒魔法）：</strong>AIWA 直接运行在现有 <code>AGENTS.md</code> <em>之上</em>。只需添加两行规则——<em>「开场运行 <code>aiwa start</code>；切换模型或结束前运行 <code>aiwa close --result ... --evidence ... --next-action ...</code>」</em>——任何 CLI 或 IDE 都会生成一致、可 <code>git diff</code> 的检查点。</div>
+      </div>
+    </section>
+
     <!-- Try AIWA in 2 Minutes (Human & AI Agent Quickstart) -->
     <section id="install" class="section">
       <div class="wrap">
@@ -1583,76 +1653,6 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Honest Comparison (Direct Memory Alternatives) -->
-    <section class="section" id="compare">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">坦诚对比</div>
-            <h2>AIWA 与静态规则、IDE Memory Bank、MCP 数据库及 Agent 运行时的诚实对比。</h2>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>方案</th>
-                <th>状态存放在哪</th>
-                <th>跨模型交接</th>
-                <th>Diff 与审计</th>
-                <th>最适用场景</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">静态仓库指令（AAIF 开放标准）</span></td>
-                <td>Git 中的静态规则</td>
-                <td>无会话状态（AIWA 运行在 <code>AGENTS.md</code> <em>之上</em>）</td>
-                <td>仅能对规则做 Git diff</td>
-                <td>定义代码规范与构建命令</td>
-              </tr>
-              <tr>
-                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">memory-bank/ Markdown 约定</span></td>
-                <td>单一 IDE 内的 5–6 个 .md 文件</td>
-                <td>手动触发 <code>update memory bank</code>，绑定单一 IDE</td>
-                <td>纯文本，无 CLI 结构校验与证据检查</td>
-                <td>单 IDE 个人开发循环</td>
-              </tr>
-              <tr>
-                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">基于 MCP 的本地 Markdown + WikiLinks</span></td>
-                <td>Markdown + 本地 SQLite 知识图谱（MCP）</td>
-                <td>仅限 MCP 客户端；缺少跨模型交接协议</td>
-                <td>人类可读文件，无任务/交接校验器</td>
-                <td>MCP 原生个人笔记检索</td>
-              </tr>
-              <tr>
-                <td><strong>MCP / 向量与图数据库</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
-                <td>向量库或时序知识图谱数据库</td>
-                <td>通过 MCP / API 自动语义召回</td>
-                <td>黑盒状态，难以 git diff，存在记忆腐化风险</td>
-                <td>大规模模糊检索与多用户应用</td>
-              </tr>
-              <tr>
-                <td><strong>有状态 Agent 运行时</strong><br><span style="color:var(--ink-muted)">Letta (原 MemGPT)</span></td>
-                <td>独立运行时 + 分页核心/归档数据库</td>
-                <td>运行在 Letta 框架内，而非日常 CLI/IDE</td>
-                <td>运行时 API / MemFS；基础设施更重</td>
-                <td>构建定制长驻自主 Agent 服务</td>
-              </tr>
-              <tr>
-                <td><strong>AIWA Core (MIT DIY)</strong></td>
-                <td><strong>HANDOFF.md + TASKS.md + Git</strong></td>
-                <td><strong>确定性交接（<code>aiwa close</code> → <code>aiwa start</code>）</strong></td>
-                <td><strong>完整 git diff + 证据 + aiwa check</strong></td>
-                <td><strong>在 Claude、Codex、Gemini、Cursor 与 Ollama 间自由切换</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="layer-callout compare-ritual-box"><strong>Agent 如何记得更新记忆（拒绝黑盒魔法）：</strong>AIWA 直接运行在现有 <code>AGENTS.md</code> <em>之上</em>。只需添加两行规则——<em>「开场运行 <code>aiwa start</code>；切换模型或结束前运行 <code>aiwa close --result ... --evidence ... --next-action ...</code>」</em>——任何 CLI 或 IDE 都会生成一致、可 <code>git diff</code> 的检查点。</div>
       </div>
     </section>
 

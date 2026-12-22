@@ -323,7 +323,7 @@
       {
         "name": "AIWA Core (MIT DIY)",
         "sub": "Au-dessus de AGENTS.md · Zéro dépendance",
-        "memory": "HANDOFF.md + TASKS.md + Git",
+        "memory": "PROJECT.md + TASKS.md + HANDOFF.md + Git",
         "switch_html": "Déterministe (<code>aiwa close</code> → <code>aiwa start</code>)",
         "audit": "git diff complet + preuves + aiwa check",
         "fit": "Basculer librement entre Claude, Codex, Gemini, Cursor et Ollama",
