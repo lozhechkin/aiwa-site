@@ -350,6 +350,13 @@
         "body_html": "Melde Bugs mit fertigen YAML-Vorlagen, wünsche CLI-Verbesserungen oder reiche ein Sync-Rezept ein.",
         "link_text": "Issue erstellen →",
         "link_url": "https://github.com/lozhechkin/aiw/issues/new/choose"
+      },
+      {
+        "num": "03 / LIVE-CHAT & THEMEN",
+        "title": "Telegram-Community",
+        "body_html": "Tausche dich mit anderen Buildern aus, erhalte Hilfe beim Setup, zeige deinen Stack und verfolge AIWA-Releases in eigenen Topics.",
+        "link_text": "@aiwacommunity beitreten →",
+        "link_url": "https://t.me/aiwacommunity"
       }
     ],
     "form": {

@@ -350,6 +350,13 @@
         "body_html": "使用预设 YAML 模板提交 Bug、建议 CLI 改进或贡献同步方案。",
         "link_text": "提交 Issue →",
         "link_url": "https://github.com/lozhechkin/aiw/issues/new/choose"
+      },
+      {
+        "num": "03 / 实时交流与话题",
+        "title": "Telegram 社区",
+        "body_html": "与其他构建者交流、获取配置帮助、分享你的工作流组合，并在分话题频道中关注 AIWA 发布动态。",
+        "link_text": "加入 @aiwacommunity →",
+        "link_url": "https://t.me/aiwacommunity"
       }
     ],
     "form": {

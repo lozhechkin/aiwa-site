@@ -350,6 +350,13 @@
         "body_html": "Usa plantillas YAML listas para reportar un error, pedir una mejora del CLI o aportar una receta de sincronización.",
         "link_text": "Abrir un Issue →",
         "link_url": "https://github.com/lozhechkin/aiw/issues/new/choose"
+      },
+      {
+        "num": "03 / CHAT EN VIVO Y TEMAS",
+        "title": "Comunidad en Telegram",
+        "body_html": "Habla con otros creadores, pide ayuda con la configuración, comparte tu stack y sigue los lanzamientos de AIWA por temas.",
+        "link_text": "Unirse a @aiwacommunity →",
+        "link_url": "https://t.me/aiwacommunity"
       }
     ],
     "form": {
