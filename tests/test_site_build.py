@@ -305,6 +305,14 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     15,
                     f"Expected 15 roadmap cards in {home_rel}",
                 )
+                # Comparison table must stay high on the home page (right below #scenarios, before #lego & #roadmap)
+                pos_scenarios = home_html.index('id="scenarios"')
+                pos_compare = home_html.index('id="compare"')
+                pos_lego = home_html.index('id="lego"')
+                self.assertTrue(
+                    pos_scenarios < pos_compare < pos_lego,
+                    f"Expected #compare between #scenarios and #lego in {home_rel}",
+                )
 
                 # Clean Hero invariant: no Cydonia/Quince, 49 CLI commands, OAuth 2.1, or FinOps noise in Hero
                 hero_match = re.search(r'<section class="hero">[\s\S]*?</section>', home_html)

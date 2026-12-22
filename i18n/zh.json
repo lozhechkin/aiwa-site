@@ -323,7 +323,7 @@
       {
         "name": "AIWA Core (MIT DIY)",
         "sub": "构建于 AGENTS.md 之上 · 零依赖",
-        "memory": "HANDOFF.md + TASKS.md + Git",
+        "memory": "PROJECT.md + TASKS.md + HANDOFF.md + Git",
         "switch_html": "确定性交接（<code>aiwa close</code> → <code>aiwa start</code>）",
         "audit": "完整 git diff + 证据 + aiwa check",
         "fit": "在 Claude、Codex、Gemini、Cursor 与 Ollama 间自由切换",

@@ -707,6 +707,76 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
       </div>
     </section>
 
+    <!-- Honest Comparison (Direct Memory Alternatives) -->
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Posicionamiento honesto</div>
+            <h2>Comparativa honesta: reglas estáticas, Memory Banks de IDE, bases MCP y runtimes de agentes.</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Enfoque</th>
+                <th>Dónde vive el estado</th>
+                <th>Entrega entre modelos</th>
+                <th>Diff y auditoría</th>
+                <th>Mejor para</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Instrucciones estáticas del repo (estándar AAIF)</span></td>
+                <td>Reglas estáticas en Git</td>
+                <td>Sin estado de sesión (AIWA corre <em>encima</em> de <code>AGENTS.md</code>)</td>
+                <td>Git diff solo sobre reglas</td>
+                <td>Enseñar convenciones del repositorio</td>
+              </tr>
+              <tr>
+                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">Convención Markdown memory-bank/</span></td>
+                <td>5–6 archivos Markdown en un solo IDE</td>
+                <td>Ritual manual <code>update memory bank</code>; ligado al IDE</td>
+                <td>Texto plano, sin validación CLI de esquema ni evidencia</td>
+                <td>Flujos individuales en un único IDE</td>
+              </tr>
+              <tr>
+                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">Markdown local + WikiLinks sobre MCP</span></td>
+                <td>Markdown + grafo SQLite local vía MCP</td>
+                <td>Solo clientes MCP; sin protocolo de handoff de sesión</td>
+                <td>Archivos legibles, sin verificador de tareas/handoff</td>
+                <td>Búsqueda de notas personales nativa en MCP</td>
+              </tr>
+              <tr>
+                <td><strong>MCP / Bases vectoriales y de grafos</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
+                <td>Base vectorial o grafo temporal</td>
+                <td>Recuperación automática vía servidor MCP / API</td>
+                <td>Caja negra; difícil de auditar con git diff; riesgo de memory rot</td>
+                <td>Recuperación semántica difusa a escala</td>
+              </tr>
+              <tr>
+                <td><strong>Runtimes de agentes con estado</strong><br><span style="color:var(--ink-muted)">Letta (ex-MemGPT)</span></td>
+                <td>Runtime dedicado + BD de memoria paginada</td>
+                <td>Vive dentro de Letta, no en tus CLI/IDE habituales</td>
+                <td>API de runtime / MemFS; mayor infraestructura</td>
+                <td>Construir apps autónomas de larga duración</td>
+              </tr>
+              <tr>
+                <td><strong>AIWA Core (MIT DIY)</strong></td>
+                <td><strong>PROJECT.md + TASKS.md + HANDOFF.md + Git</strong></td>
+                <td><strong>Determinista (<code>aiwa close</code> → <code>aiwa start</code>)</strong></td>
+                <td><strong>git diff completo + evidencia + aiwa check</strong></td>
+                <td><strong>Cambiar libremente entre Claude, Codex, Gemini, Cursor y Ollama</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="layer-callout compare-ritual-box"><strong>Cómo recuerda el agente actualizar la memoria (sin magia):</strong> AIWA funciona <em>encima</em> de tu <code>AGENTS.md</code>. Añade dos líneas — <em>«Ejecuta <code>aiwa start</code> al abrir sesión; antes de cambiar de modelo guarda estado con <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — y cualquier CLI o IDE escribirá el mismo checkpoint auditable en Git.</div>
+      </div>
+    </section>
+
     <!-- Try AIWA in 2 Minutes (Human & AI Agent Quickstart) -->
     <section id="install" class="section">
       <div class="wrap">
@@ -1583,76 +1653,6 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Honest Comparison (Direct Memory Alternatives) -->
-    <section class="section" id="compare">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Posicionamiento honesto</div>
-            <h2>Comparativa honesta: reglas estáticas, Memory Banks de IDE, bases MCP y runtimes de agentes.</h2>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Enfoque</th>
-                <th>Dónde vive el estado</th>
-                <th>Entrega entre modelos</th>
-                <th>Diff y auditoría</th>
-                <th>Mejor para</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>AGENTS.md / .cursorrules</strong><br><span style="color:var(--ink-muted)">Instrucciones estáticas del repo (estándar AAIF)</span></td>
-                <td>Reglas estáticas en Git</td>
-                <td>Sin estado de sesión (AIWA corre <em>encima</em> de <code>AGENTS.md</code>)</td>
-                <td>Git diff solo sobre reglas</td>
-                <td>Enseñar convenciones del repositorio</td>
-              </tr>
-              <tr>
-                <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">Convención Markdown memory-bank/</span></td>
-                <td>5–6 archivos Markdown en un solo IDE</td>
-                <td>Ritual manual <code>update memory bank</code>; ligado al IDE</td>
-                <td>Texto plano, sin validación CLI de esquema ni evidencia</td>
-                <td>Flujos individuales en un único IDE</td>
-              </tr>
-              <tr>
-                <td><strong>Basic Memory</strong><br><span style="color:var(--ink-muted)">Markdown local + WikiLinks sobre MCP</span></td>
-                <td>Markdown + grafo SQLite local vía MCP</td>
-                <td>Solo clientes MCP; sin protocolo de handoff de sesión</td>
-                <td>Archivos legibles, sin verificador de tareas/handoff</td>
-                <td>Búsqueda de notas personales nativa en MCP</td>
-              </tr>
-              <tr>
-                <td><strong>MCP / Bases vectoriales y de grafos</strong><br><span style="color:var(--ink-muted)">Mem0 / OpenMemory / Graphiti (Zep)</span></td>
-                <td>Base vectorial o grafo temporal</td>
-                <td>Recuperación automática vía servidor MCP / API</td>
-                <td>Caja negra; difícil de auditar con git diff; riesgo de memory rot</td>
-                <td>Recuperación semántica difusa a escala</td>
-              </tr>
-              <tr>
-                <td><strong>Runtimes de agentes con estado</strong><br><span style="color:var(--ink-muted)">Letta (ex-MemGPT)</span></td>
-                <td>Runtime dedicado + BD de memoria paginada</td>
-                <td>Vive dentro de Letta, no en tus CLI/IDE habituales</td>
-                <td>API de runtime / MemFS; mayor infraestructura</td>
-                <td>Construir apps autónomas de larga duración</td>
-              </tr>
-              <tr>
-                <td><strong>AIWA Core (MIT DIY)</strong></td>
-                <td><strong>HANDOFF.md + TASKS.md + Git</strong></td>
-                <td><strong>Determinista (<code>aiwa close</code> → <code>aiwa start</code>)</strong></td>
-                <td><strong>git diff completo + evidencia + aiwa check</strong></td>
-                <td><strong>Cambiar libremente entre Claude, Codex, Gemini, Cursor y Ollama</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="layer-callout compare-ritual-box"><strong>Cómo recuerda el agente actualizar la memoria (sin magia):</strong> AIWA funciona <em>encima</em> de tu <code>AGENTS.md</code>. Añade dos líneas — <em>«Ejecuta <code>aiwa start</code> al abrir sesión; antes de cambiar de modelo guarda estado con <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — y cualquier CLI o IDE escribirá el mismo checkpoint auditable en Git.</div>
       </div>
     </section>
 
