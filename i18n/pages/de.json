@@ -89,7 +89,7 @@
     ],
     "s5_title": "5. Sicherheit, Datenklassen & Autonomiestufen",
     "s5_items_html": [
-      "<strong>Einfaches Datenschutzmodell (optionale Module):</strong> <code>public</code>, <code>private</code> und <code>secret</code>. AIWA Core bleibt schlichtes Markdown; optionale <code>llm-router</code> und <code>second-brain-wiki</code> erzwingen Grenzen und blockieren <code>secret</code> oder unbekannte Klassen immer fail-closed.",
+      "<strong>Datenschutzstufen (nur optionale Module):</strong> AIWA Core bleibt schlichtes Markdown ohne Pflicht-Tags. Optionales <code>second-brain-wiki</code> nutzt <code>public</code>, <code>personal</code>, <code>confidential</code> und <code>secret</code> (Agent-Slices akzeptieren <code>--max-sensitivity public|personal</code>), und <code>llm-router</code> ergänzt <code>synthetic</code> sowie <code>workspace-private</code> — bei <code>secret</code> oder unbekannten Werten stets fail-closed.",
       "<strong>Autonomie A / B / C:</strong> Stufe <strong>A</strong> (autonom auf Feature-Branches), Stufe <strong>B</strong> (vorab fragen: Kosten, externe Integrationen, Sicherheits-/CI-Regeln), Stufe <strong>C</strong> (nur Eigentümer: Domains, Billing, OAuth, Produktions-Secrets).",
       "<strong>Preview vor Produktion:</strong> Statische Websites prüfen exakte SHA-256-Build-Digests per <code>aiwa deploy-preview</code> vor <code>aiwa deploy-promote</code>."
     ]
