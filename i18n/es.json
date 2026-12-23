@@ -330,7 +330,9 @@
         "highlight": true
       }
     ],
-    "ritual_html": "<strong>Cómo recuerda el agente actualizar la memoria (sin magia):</strong> AIWA funciona <em>encima</em> de tu <code>AGENTS.md</code>. Añade dos líneas — <em>«Ejecuta <code>aiwa start</code> al abrir sesión; antes de cambiar de modelo guarda estado con <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — y cualquier CLI o IDE escribirá el mismo checkpoint auditable en Git."
+    "ritual_html": "<strong>Cómo recuerda el agente actualizar la memoria (sin magia):</strong> AIWA funciona <em>encima</em> de tu <code>AGENTS.md</code>. Añade dos líneas — <em>«Ejecuta <code>aiwa start</code> al abrir sesión; antes de cambiar de modelo guarda estado con <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — y cualquier CLI o IDE escribirá el mismo checkpoint auditable en Git.",
+    "ecosystem_html": "<strong>«¿No es esto OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw o JetBrains Air?»</strong> No — esos son agentes de código, multiplexores de terminal, runtimes de bots o IDEs. AIWA es la capa portátil de memoria Markdown + Git, privacidad y FinOps <em>debajo</em> de ellos (y trabaja junto a ellos).",
+    "ecosystem_link_label": "Ver comparativa completa del ecosistema y FAQ"
   },
   "community": {
     "kicker": "Comunidad · Solicitudes · Hoja de ruta abierta",

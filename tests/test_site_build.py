@@ -313,6 +313,28 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     pos_scenarios < pos_compare < pos_lego,
                     f"Expected #compare between #scenarios and #lego in {home_rel}",
                 )
+                self.assertIn(
+                    f'href="{manifesto_path}#vs-ecosystem"',
+                    home_html,
+                    f"Missing localized ecosystem FAQ link in {home_rel}",
+                )
+                manifesto_rel = f"{manifesto_path.lstrip('/')}index.html"
+                manifesto_html = (dist1 / manifesto_rel).read_text(encoding="utf-8")
+                for marker in (
+                    'id="vs-ecosystem"',
+                    'id="faq"',
+                    "OpenCode",
+                    "oh-my-pi",
+                    "Herdr",
+                    "Hermes Agent",
+                    "OpenClaw",
+                    "JetBrains Air",
+                ):
+                    self.assertIn(
+                        marker,
+                        manifesto_html,
+                        f"Missing ecosystem comparison marker {marker!r} in {manifesto_rel}",
+                    )
 
                 # Clean Hero invariant: no Cydonia/Quince, 49 CLI commands, OAuth 2.1, or FinOps noise in Hero
                 hero_match = re.search(r'<section class="hero">[\s\S]*?</section>', home_html)

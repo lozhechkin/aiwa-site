@@ -330,7 +330,9 @@
         "highlight": true
       }
     ],
-    "ritual_html": "<strong>Как агент не забывает обновлять память (без «магии»):</strong> Айва работает <em>поверх</em> вашего <code>AGENTS.md</code>. Добавьте две строки — <em>«В начале сессии читай <code>aiwa start</code>; перед сменой модели фиксируй итог через <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — и любой CLI или IDE будет писать одинаковый прозрачный чекпоинт в Git."
+    "ritual_html": "<strong>Как агент не забывает обновлять память (без «магии»):</strong> Айва работает <em>поверх</em> вашего <code>AGENTS.md</code>. Добавьте две строки — <em>«В начале сессии читай <code>aiwa start</code>; перед сменой модели фиксируй итог через <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — и любой CLI или IDE будет писать одинаковый прозрачный чекпоинт в Git.",
+    "ecosystem_html": "<strong>«Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?»</strong> Нет — это кодинг-агенты, мультиплексоры терминалов, бот-рантаймы или IDE. Айва — это переносимый слой памяти, правил, приватности и FinOps на Markdown + Git <em>под</em> ними (и она работает в связке с ними).",
+    "ecosystem_link_label": "Подробное сравнение и FAQ по связкам"
   },
   "community": {
     "kicker": "Сообщество · Запросы фич · Открытый roadmap",

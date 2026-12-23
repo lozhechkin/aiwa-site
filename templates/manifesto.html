@@ -85,7 +85,35 @@
         <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
           {{manifesto_quote_html}}
         </blockquote>
+      </div>
+    </section>
 
+    <section class="section" id="vs-ecosystem">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{manifesto_eco_kicker}}</div>
+            <h2>{{manifesto_eco_h}}</h2>
+            <p class="lead" style="margin-bottom:0;">{{manifesto_eco_lead}}</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+{{manifesto_eco_headers_html}}
+              </tr>
+            </thead>
+            <tbody>
+{{manifesto_eco_rows_html}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap prose">
         <h2>{{manifesto_faq_h}}</h2>
 {{manifesto_faqs_html}}
       </div>

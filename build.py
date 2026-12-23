@@ -728,6 +728,11 @@ def render_home_html(
         "compare_headers_html": compare_headers,
         "compare_rows_html": "\n".join(compare_rows),
         "compare_ritual_html": compare["ritual_html"],
+        "compare_ecosystem_html": (
+            f'{compare["ecosystem_html"]} '
+            f'<a href="{_esc(page_url_path(code, "manifesto"))}#vs-ecosystem">'
+            f'{_esc(compare["ecosystem_link_label"])} →</a>'
+        ),
         "community_kicker": _esc(community["kicker"]),
         "community_heading": _esc(community["heading"]),
         "community_cta_discussions": _esc(community["cta_discussions"]),
@@ -919,6 +924,19 @@ def render_manifesto_html(
         js_ver=js_ver,
     )
 
+    eco = m["ecosystem"]
+    eco_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in eco["headers"])
+    eco_rows: list[str] = []
+    for row in eco["rows"]:
+        eco_rows.append(
+            "              <tr>\n"
+            f"                <td><strong>{_esc(row['category'])}</strong><br><span class=\"table-sub\">{_esc(row['tools'])}</span></td>\n"
+            f"                <td>{_esc(row['what_it_is'])}</td>\n"
+            f"                <td>{row['why_not_html']}</td>\n"
+            f"                <td>{row['pairing_html']}</td>\n"
+            "              </tr>"
+        )
+
     faq_blocks: list[str] = []
     for question, answer_html in m["faqs"]:
         faq_blocks.append(f"        <h3>{_esc(question)}</h3>\n        <p>{answer_html}</p>")
@@ -932,6 +950,11 @@ def render_manifesto_html(
         "manifesto_inversion_h": _esc(m["inversion_h"]),
         "manifesto_inversion_p_html": m["inversion_p_html"],
         "manifesto_quote_html": m["quote_html"],
+        "manifesto_eco_kicker": _esc(eco["kicker"]),
+        "manifesto_eco_h": _esc(eco["heading"]),
+        "manifesto_eco_lead": _esc(eco["lead"]),
+        "manifesto_eco_headers_html": eco_headers,
+        "manifesto_eco_rows_html": "\n".join(eco_rows),
         "manifesto_faq_h": _esc(m["faq_h"]),
         "manifesto_faqs_html": "\n\n".join(faq_blocks),
     })
