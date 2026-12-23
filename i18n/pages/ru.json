@@ -94,6 +94,16 @@
       "<strong>Preview перед продом:</strong> Статические сайты сверяют SHA-256 дайджест сборки через <code>aiwa deploy-preview</code>, прежде чем <code>aiwa deploy-promote</code> откроет продакшен."
     ]
   },
+  "modules": {
+    "title": "Модули, конструктор стека и дорожная карта — Айва (AIWA 1.0)",
+    "description": "Подключайте только нужные кубики: интерактивный конструктор стека Lego и полный публичный каталог из 16 модулей Айвы.",
+    "brand_tag": "МОДУЛИ",
+    "teaser_kicker": "Модульный DIY-стек · Модель Arduino",
+    "teaser_heading": "12 модулей доступны уже сегодня — собирайте только нужное.",
+    "teaser_body": "Начните с ядра Markdown + Git, а затем добавляйте локальный роутер Ollama за $0, Second Brain Wiki, учёт подписок, Vault & Secrets Guard, Voice to Action, Chief of Staff и AIWA Meta-Eval в интерактивном конструкторе.",
+    "teaser_cta": "Открыть конструктор и модули →",
+    "teaser_roadmap_cta": "Дорожная карта"
+  },
   "faq": {
     "title": "FAQ и сравнение с экосистемой — Айва (AIWA 1.0)",
     "description": "Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 12 честных ответов.",

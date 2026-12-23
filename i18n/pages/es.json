@@ -94,6 +94,16 @@
       "<strong>Preview antes de producción:</strong> Los sitios estáticos verifican el hash SHA-256 mediante <code>aiwa deploy-preview</code> antes de <code>aiwa deploy-promote</code>."
     ]
   },
+  "modules": {
+    "title": "Módulos, Constructor DIY y Hoja de Ruta — AIWA 1.0",
+    "description": "Añade solo los módulos que necesitas: constructor interactivo tipo Lego más el catálogo público completo de 16 módulos de AIWA.",
+    "brand_tag": "MÓDULOS",
+    "teaser_kicker": "Stack DIY modular · Modelo Arduino",
+    "teaser_heading": "12 módulos disponibles hoy — acopla solo lo que necesitas.",
+    "teaser_body": "Empieza con el núcleo Markdown + Git y añade enrutamiento Ollama local a $0, Second Brain Wiki, Gestor de Suscripciones, Vault & Secrets Guard, Voice to Action, Chief of Staff y AIWA Meta-Eval en el constructor interactivo.",
+    "teaser_cta": "Abrir constructor y módulos →",
+    "teaser_roadmap_cta": "Ver hoja de ruta"
+  },
   "faq": {
     "title": "FAQ y Comparativa del Ecosistema — AIWA 1.0",
     "description": "En qué se diferencia AIWA de OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor y Obsidian — y cómo combinarlos.",

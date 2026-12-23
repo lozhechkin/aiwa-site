@@ -94,6 +94,16 @@
       "<strong>上线前预览门控：</strong>静态站点发布需先通过 <code>aiwa deploy-preview</code> 校验 SHA-256 构建摘要，再由 <code>aiwa deploy-promote</code> 切入生产。"
     ]
   },
+  "modules": {
+    "title": "模块库、DIY 拼装器与公开路线图 — AIWA 1.0",
+    "description": "按需拼装所需模块：交互式双模式乐高配置器与完整 16 模块公开目录及路线图。",
+    "brand_tag": "模块",
+    "teaser_kicker": "模块化 DIY 技术栈 · Arduino 模式",
+    "teaser_heading": "12 个模块现已可用——只按需接入你真正要用的。",
+    "teaser_body": "从纯 Markdown + Git 核心起步，在交互式拼装器中按需组合 $0 本地 Ollama 路由、第二大脑维基、订阅 ROI 统计、密钥守卫、语音转行动、幕僚长简报与 AIWA Meta-Eval。",
+    "teaser_cta": "打开拼装器与模块库 →",
+    "teaser_roadmap_cta": "查看公开路线图"
+  },
   "faq": {
     "title": "FAQ 与生态对比 — AIWA 1.0",
     "description": "AIWA 与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Cursor 及 Obsidian 的本质区别、搭配方案与 12 个坦诚问答。",

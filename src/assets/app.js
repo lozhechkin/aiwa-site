@@ -615,8 +615,11 @@
     });
   });
 
-  // Initialize Builder cleanly with first starter kit ("Portable AI Memory")
-  if (presetsMap['portable-ai-memory']) {
+  // Initialize Builder cleanly from URL ?preset=... or default ("Portable AI Memory")
+  const requestedPreset = new URLSearchParams(window.location.search).get('preset');
+  if (requestedPreset && presetsMap[requestedPreset]) {
+    applyPreset(requestedPreset);
+  } else if (presetsMap['portable-ai-memory']) {
     applyPreset('portable-ai-memory');
   } else {
     renderLego();

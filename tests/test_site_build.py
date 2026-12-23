@@ -65,13 +65,13 @@ class TestAiwaSiteBuild(unittest.TestCase):
             m2 = site_build.build_site(REPO_ROOT / "src", dist2)
             self.assertEqual(m1["buildDigest"], m2["buildDigest"])
 
-            # All 36 localized HTML pages (6 locales x 6 page kinds)
+            # All 42 localized HTML pages (6 locales x 7 page kinds)
             expected_html_files = [
                 site_build.page_rel_file(code, kind)
                 for code in site_build.LOCALES
                 for kind in site_build.PAGE_KINDS
             ]
-            self.assertEqual(len(expected_html_files), 36)
+            self.assertEqual(len(expected_html_files), 42)
 
             for rel in (
                 *expected_html_files,
@@ -140,12 +140,13 @@ class TestAiwaSiteBuild(unittest.TestCase):
             self.assertIn("--next-action", llms_full)
             self.assertIn("aiwa doctor", install_prompt)
 
-            # Verify every built HTML page (exact 36 files)
+            # Verify every built HTML page (exact 42 files)
             built_htmls = sorted(dist1.rglob("*.html"))
-            self.assertEqual(len(built_htmls), 36)
+            self.assertEqual(len(built_htmls), 42)
 
             for code in site_build.LOCALES:
                 html_lang, hreflang, og_locale = EXPECTED_LOCALES[code]
+                modules_path = site_build.page_url_path(code, "modules")
                 docs_path = site_build.page_url_path(code, "docs")
                 faq_path = site_build.page_url_path(code, "faq")
                 manifesto_path = site_build.page_url_path(code, "manifesto")
@@ -207,7 +208,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                         f"Active locale missing aria-current in {rel_name}",
                     )
 
-                    # Every page links to localized Docs, FAQ, Manifesto, Agent, and Founder pages
+                    # Every page links to localized Modules, Docs, FAQ, Manifesto, Agent, and Founder pages
+                    self.assertIn(f'href="{modules_path}"', text, f"Missing localized modules link in {rel_name}")
                     self.assertIn(f'href="{docs_path}"', text, f"Missing localized docs link in {rel_name}")
                     self.assertIn(f'href="{faq_path}"', text, f"Missing localized faq link in {rel_name}")
                     self.assertIn(f'href="{manifesto_path}"', text, f"Missing localized manifesto link in {rel_name}")
@@ -219,7 +221,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                         nav_without_lang = re.sub(
                             r'<span class="lang-switch"[\s\S]*?</span>', "", text
                         )
-                        for en_only in ('href="/docs/"', 'href="/faq/"', 'href="/manifesto/"', 'href="/agent/"', 'href="/founder/"'):
+                        for en_only in ('href="/modules/"', 'href="/docs/"', 'href="/faq/"', 'href="/manifesto/"', 'href="/agent/"', 'href="/founder/"'):
                             self.assertNotIn(
                                 en_only,
                                 nav_without_lang,
@@ -258,21 +260,11 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     'data-install-tab="win"',
                     'data-install-tab="noinstall"',
                     'id="demos"',
-                    'id="why"',
                     'id="compare"',
-                    'id="lego"',
-                    'data-builder-mode="scenario"',
-                    'data-builder-mode="component"',
-                    'id="lego-agent-prompt"',
-                    'id="roadmap"',
-                    'data-roadmap-filter="all"',
-                    'data-roadmap-filter="founder"',
+                    'id="modules-teaser"',
                     'class="section section-layer2"',
-                    'class="layer-callout"',
                     'id="community"',
                     'id="idea-form"',
-                    'id="lego-commands"',
-                    'id="lego-tree"',
                     'data-cc-toggle',
                     'data-cc-lang',
                     f'data-locale="{code}"',
@@ -297,28 +289,44 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     8,
                     f"Expected 8 scenario cards in {home_rel}",
                 )
-                self.assertEqual(
-                    len(re.findall(r'data-preset-id="[^"]+"', home_html)),
-                    6,
-                    f"Expected 6 starter-kit presets in {home_rel}",
-                )
-                self.assertEqual(
-                    len(re.findall(r'class="roadmap-card"', home_html)),
-                    16,
-                    f"Expected 16 roadmap cards in {home_rel}",
-                )
-                # Comparison table must stay high on the home page (right below #scenarios, before #lego & #roadmap)
+                # Comparison table must stay high on the home page (right below #scenarios, before #install)
                 pos_scenarios = home_html.index('id="scenarios"')
                 pos_compare = home_html.index('id="compare"')
-                pos_lego = home_html.index('id="lego"')
+                pos_install = home_html.index('id="install"')
                 self.assertTrue(
-                    pos_scenarios < pos_compare < pos_lego,
-                    f"Expected #compare between #scenarios and #lego in {home_rel}",
+                    pos_scenarios < pos_compare < pos_install,
+                    f"Expected #compare between #scenarios and #install in {home_rel}",
                 )
                 self.assertIn(
                     f'href="{faq_path}#vs-ecosystem"',
                     home_html,
                     f"Missing localized ecosystem FAQ link in {home_rel}",
+                )
+
+                modules_rel = f"{modules_path.lstrip('/')}index.html"
+                modules_html = (dist1 / modules_rel).read_text(encoding="utf-8")
+                for mod_marker in (
+                    'id="lego"',
+                    'data-builder-mode="scenario"',
+                    'data-builder-mode="component"',
+                    'id="lego-agent-prompt"',
+                    'id="lego-commands"',
+                    'id="lego-tree"',
+                    'id="roadmap"',
+                    'data-roadmap-filter="all"',
+                    'data-roadmap-filter="founder"',
+                    'class="layer-callout"',
+                ):
+                    self.assertIn(mod_marker, modules_html, f"Missing {mod_marker!r} in {modules_rel}")
+                self.assertEqual(
+                    len(re.findall(r'data-preset-id="[^"]+"', modules_html)),
+                    6,
+                    f"Expected 6 starter-kit presets in {modules_rel}",
+                )
+                self.assertEqual(
+                    len(re.findall(r'class="roadmap-card"', modules_html)),
+                    16,
+                    f"Expected 16 roadmap cards in {modules_rel}",
                 )
                 faq_rel = f"{faq_path.lstrip('/')}index.html"
                 faq_html = (dist1 / faq_rel).read_text(encoding="utf-8")
@@ -366,24 +374,24 @@ class TestAiwaSiteBuild(unittest.TestCase):
                             f"Non-EN page {home_rel} must not include English fallback {slug}-16x9.mp4",
                         )
                 self.assertEqual(
-                    len(re.findall(r'class="lego-toggle"', home_html)),
+                    len(re.findall(r'class="lego-toggle"', modules_html)),
                     6,
-                    f"Expected 6 optional Lego module toggles in {home_rel}",
+                    f"Expected 6 optional Lego module toggles in {modules_rel}",
                 )
                 lego_json_match = re.search(
                     r'<script id="aiwa-i18n-lego" type="application/json">(.*?)</script>',
-                    home_html,
+                    modules_html,
                 )
-                self.assertIsNotNone(lego_json_match, f"Missing aiwa-i18n-lego JSON in {home_rel}")
+                self.assertIsNotNone(lego_json_match, f"Missing aiwa-i18n-lego JSON in {modules_rel}")
                 parsed_lego = json.loads(lego_json_match.group(1))
                 self.assertIn("clone_header", parsed_lego)
                 self.assertIn("mod_llm_router", parsed_lego)
 
                 presets_json_match = re.search(
                     r'<script id="aiwa-builder-presets" type="application/json">(.*?)</script>',
-                    home_html,
+                    modules_html,
                 )
-                self.assertIsNotNone(presets_json_match, f"Missing aiwa-builder-presets JSON in {home_rel}")
+                self.assertIsNotNone(presets_json_match, f"Missing aiwa-builder-presets JSON in {modules_rel}")
                 parsed_presets = json.loads(presets_json_match.group(1))
                 self.assertEqual(len(parsed_presets), 6)
 
