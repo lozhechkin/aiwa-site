@@ -87,7 +87,7 @@
       <div class="wrap prose">
         <div class="eyebrow">FAQ &amp; Ökosystem-Guide · Ehrliche Vergleiche &amp; Kombinationen</div>
         <h1>Häufige Fragen &amp; Ökosystem-Vergleich</h1>
-        <p class="lead">Die häufigste Frage von Entwicklern lautet: „Ist das nicht einfach OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw oder JetBrains Air?“ Hier ist die genaue Schichtenkarte, was wir selbst täglich nutzen, wie AIWA darunter arbeitet und 12 direkte Antworten.</p>
+        <p class="lead">Die häufigste Frage von Entwicklern lautet: „Ist das nicht einfach OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw oder JetBrains Air?“ Hier ist die genaue Schichtenkarte, was wir selbst täglich nutzen, wie AIWA darunter arbeitet und 13 direkte Antworten.</p>
         <div class="layer-callout" style="margin-bottom:0;">
           Du suchst das Working-Backwards-Manifest und die Architektur-These hinter AIWA? <a href="/de/manifesto/">PR-Manifest lesen →</a>
         </div>
@@ -180,19 +180,22 @@
         <h3>7. Wie passt AIWA zu Obsidian, OpenRouter oder LiteLLM?</h3>
         <p><strong>Obsidian</strong> lässt sich direkt auf deinen AIWA-Ordner oder das Second Brain Wiki öffnen (inkl. <code>Obsidian + Working Copy</code> Sync-Rezept). <strong>OpenRouter</strong> und <strong>LiteLLM</strong> bündeln PAYG-APIs und lassen sich bei Bedarf als Reserve-Lane in <code>llm-pool.yaml</code> hinter deinen <code>$0</code>-Ollama-Nodes und Abos eintragen.</p>
 
-        <h3>8. Muss ich Softwareentwickler sein?</h3>
+        <h3>8. Wie löst AIWA die „Token-Steuer“ im Vibe Coding (Einmal-Keys, ablaufende PATs, .env-Wildwuchs)?</h3>
+        <p>AIWA bekämpft manuelle Tokens strukturell in drei Stufen — <strong>Eliminate → Isolate → Audit</strong>: (1) Statische Keys durch CI/Cloud-OIDC, OAuth-CLIs (<code>gh</code>, <code>gcloud</code>, <code>wrangler</code>), GitHub Apps und lokales <code>$0</code>-Ollama + Abos <strong>eliminieren</strong>; (2) verbleibende Deploy-/Messaging-Tokens hinter einem <strong>Agent-Blind Hub</strong> <strong>isolieren</strong> (ein privilegierter lokaler Broker prüft grünes CI und führt Aktionen aus, ohne dass der Agent das Token je lesen kann); (3) unvermeidbare Einmal-Keys im <code>Vault &amp; Secrets Guard</code> (<code>age</code> + secret-freier <code>vault-index.json</code> mit <code>expires_at</code>, <code>scopes</code> und <code>renew_url</code>) via <code>vault check-expiry</code> überwachen.</p>
+
+        <h3>9. Muss ich Softwareentwickler sein?</h3>
         <p>Nein. Du kannst AIWA sogar mit einem einzigen Prompt über einen KI-Agenten einrichten (<a href="/de/agent/">Für Agenten</a>). Im Alltag steuerst du den Ablauf in natürlicher Sprache mit <code>aiwa-start</code> und <code>aiwa-close</code>.</p>
 
-        <h3>9. Wo ist der Haken? Wie wird AIWA monetarisiert?</h3>
+        <h3>10. Wo ist der Haken? Wie wird AIWA monetarisiert?</h3>
         <p>Es gibt keinen Haken und kein SaaS-Upsell. AIWA steht unter der MIT-Lizenz. Du zahlst nur für die KI-Anbieter, die du selbst wählst (oder 0 $ lokal).</p>
 
-        <h3>10. Muss ich Google Drive und GitHub verwenden?</h3>
+        <h3>11. Muss ich Google Drive und GitHub verwenden?</h3>
         <p>Nein. AIWA Core läuft komplett lokal und enthält Sync-Rezepte für Syncthing, iCloud Drive, Dropbox sowie Obsidian + Working Copy auf iOS.</p>
 
-        <h3>11. Warum reine Python-Standardbibliothek ohne externe Pakete?</h3>
+        <h3>12. Warum reine Python-Standardbibliothek ohne externe Pakete?</h3>
         <p>Eine persönliche Arbeitsschicht, die KI-Hypes überdauern soll, muss auch in fünf Jahren auf macOS, Linux, Windows und in CI ohne 140 transitive Abhängigkeiten laufen.</p>
 
-        <h3>12. Gehört AIWA zu aiwa.codes oder Aiwa-Elektronik?</h3>
+        <h3>13. Gehört AIWA zu aiwa.codes oder Aiwa-Elektronik?</h3>
         <p>Nein. AIWA ist ein rekursives Akronym für <em>AI Workspace AIWA</em> (in der GNU-Tradition) und nutzt die Quitte (russ. <em>айва / Cydonia</em>) als Zeichen. Es ist ein unabhängiges MIT-Open-Source-Projekt.</p>
       </div>
     </section>

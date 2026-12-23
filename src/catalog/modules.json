@@ -294,7 +294,7 @@
     {
       "id": "vault-and-secrets-guard",
       "name": "Vault & Secrets Guard",
-      "summary": "Zero-custom-crypto `age` encrypted vault with a secret-free metadata index, read-only host `.env` permission/duplicate/Git-leak auditor, and fail-closed sanitized Markdown search staging.",
+      "summary": "Zero-custom-crypto `age` encrypted vault with a secret-free metadata index (`expires_at`, `scopes`, `renew_url`, `vault check-expiry`), read-only host `.env` permission/duplicate/Git-leak auditor, and fail-closed sanitized Markdown search staging.",
       "user_problem": "Using multiple AI CLI agents increases the risk of accidentally leaking `.env` tokens, loose key permissions, or private notes into local search/MCP indexes.",
       "demonstrable_outcome": "Run `vault_guard.py demo` (or audit real host `.env` permissions & Git leaks read-only, stage secret-free Markdown search mirrors, and render 0600 `.env` files outside Git via `age`).",
       "horizon": "available_today",
@@ -313,9 +313,10 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Vault+%26+Secrets+Guard",
       "install_commands": [
-        "python3 modules/vault-and-secrets-guard/vault_guard.py demo"
+        "python3 modules/vault-and-secrets-guard/vault_guard.py demo",
+        "python3 modules/vault-and-secrets-guard/vault_guard.py vault check-expiry --index vault-index.json --warn-days 14"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2026-12-23"
     },
     {
       "id": "aiwa-eval",
