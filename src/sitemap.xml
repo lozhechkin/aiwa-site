@@ -146,6 +146,78 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://aiwa.build/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/faq/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/ru/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/faq/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/de/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/faq/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/zh/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/faq/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/es/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/faq/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/fr/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/faq/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://aiwa.build/manifesto/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/manifesto/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/manifesto/"/>

@@ -53,11 +53,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="{{nav_menu_open}}" data-label-close="{{nav_menu_close}}">{{nav_menu_open}}</button>
       <nav class="nav" aria-label="{{nav_aria_label}}">
-        <a href="{{locale_path}}#scenarios">{{nav_scenarios}}</a>
-        <a href="{{locale_path}}#lego">{{nav_lego}}</a>
-        <a href="{{locale_path}}#roadmap">{{nav_roadmap}}</a>
-        <a href="{{founder_path}}">{{nav_founder}}</a>
+        <a href="{{locale_path}}#lego">{{nav_modules}}</a>
         <a href="{{docs_path}}">{{nav_docs}}</a>
+        <a href="{{faq_path}}">{{nav_faq}}</a>
+        <a href="{{founder_path}}">{{nav_founder}}</a>
         <a class="nav-agent" href="{{agent_path}}">{{nav_agent}}</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{nav_github}}</a>
         <span class="lang-switch" role="group" aria-label="{{nav_lang_aria_label}}">
@@ -85,37 +84,9 @@
         <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
           {{manifesto_quote_html}}
         </blockquote>
-      </div>
-    </section>
-
-    <section class="section" id="vs-ecosystem">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">{{manifesto_eco_kicker}}</div>
-            <h2>{{manifesto_eco_h}}</h2>
-            <p class="lead" style="margin-bottom:0;">{{manifesto_eco_lead}}</p>
-          </div>
+        <div class="layer-callout" style="margin-top:28px; margin-bottom:0;">
+          {{manifesto_faq_cta_note}} <a href="{{faq_path}}">{{manifesto_faq_cta_link_label}} →</a>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-{{manifesto_eco_headers_html}}
-              </tr>
-            </thead>
-            <tbody>
-{{manifesto_eco_rows_html}}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="wrap prose">
-        <h2>{{manifesto_faq_h}}</h2>
-{{manifesto_faqs_html}}
       </div>
     </section>
   </main>
@@ -130,6 +101,7 @@
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{footer_core_repo}}</a>
         <a href="{{founder_path}}">{{nav_founder}}</a>
         <a href="{{docs_path}}">{{footer_docs}}</a>
+        <a href="{{faq_path}}">{{nav_faq}}</a>
         <a href="{{manifesto_path}}">{{footer_manifesto}}</a>
         <a href="{{agent_path}}">{{nav_agent}}</a>
         <a href="/catalog/modules.json">modules.json</a>

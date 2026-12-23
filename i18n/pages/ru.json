@@ -94,6 +94,18 @@
       "<strong>Preview перед продом:</strong> Статические сайты сверяют SHA-256 дайджест сборки через <code>aiwa deploy-preview</code>, прежде чем <code>aiwa deploy-promote</code> откроет продакшен."
     ]
   },
+  "faq": {
+    "title": "FAQ и сравнение с экосистемой — Айва (AIWA 1.0)",
+    "description": "Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 12 честных ответов.",
+    "brand_tag": "FAQ",
+    "eyebrow": "FAQ и карта экосистемы · Честные сравнения и рабочие связки",
+    "h1": "Частые вопросы и сравнение с экосистемой",
+    "lead": "Первый вопрос, который задают разработчики: «Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?» Ниже — точная карта слоёв, список инструментов, которыми мы пользуемся каждый день, рецепты совместной работы и 12 прямых ответов.",
+    "manifesto_note": "Нужен исходный пресс-релиз Working Backwards и архитектурный тезис Айвы?",
+    "manifesto_link_label": "Читать манифест (PR)",
+    "faq_cta_note": "Ищете подробное сравнение с OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian и 12 прямых ответов FAQ?",
+    "faq_cta_link_label": "Открыть FAQ и сравнение с экосистемой"
+  },
   "manifesto": {
     "title": "Манифест PR/FAQ — AIWA (Айва) Open-Source AI Workspace",
     "description": "Amazon Working Backwards PR/FAQ для Айвы: почему память ИИ должна жить в Markdown и Git, а нейросети — быть сменными модулями.",

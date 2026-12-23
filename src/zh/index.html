@@ -63,11 +63,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
       <nav class="nav" aria-label="主导航">
-        <a href="#scenarios">使用场景</a>
-        <a href="#lego">模块拼装</a>
-        <a href="#roadmap">路线图</a>
-        <a href="/zh/founder/">创始人系统</a>
+        <a href="#lego">模块</a>
         <a href="/zh/docs/">文档</a>
+        <a href="/zh/faq/">FAQ</a>
+        <a href="/zh/founder/">创始人系统</a>
         <a class="nav-agent" href="/zh/agent/">Agent</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="语言">
@@ -774,7 +773,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
           </table>
         </div>
         <div class="layer-callout compare-ritual-box"><strong>Agent 如何记得更新记忆（拒绝黑盒魔法）：</strong>AIWA 直接运行在现有 <code>AGENTS.md</code> <em>之上</em>。只需添加两行规则——<em>「开场运行 <code>aiwa start</code>；切换模型或结束前运行 <code>aiwa close --result ... --evidence ... --next-action ...</code>」</em>——任何 CLI 或 IDE 都会生成一致、可 <code>git diff</code> 的检查点。</div>
-        <div class="layer-callout compare-ritual-box compare-ecosystem-box"><strong>「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」</strong>不是——它们分别是编程 Agent、终端多路复用器、常驻机器人运行时或商业 IDE。AIWA 是位于它们<em>之下</em>的便携 Markdown + Git 记忆、隐私与 FinOps 层（并与你现有的工具直接配合）。 <a href="/zh/manifesto/#vs-ecosystem">查看完整生态对比与搭配指南 FAQ →</a></div>
+        <div class="layer-callout compare-ritual-box compare-ecosystem-box"><strong>「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」</strong>不是——它们分别是编程 Agent、终端多路复用器、常驻机器人运行时或商业 IDE。AIWA 是位于它们<em>之下</em>的便携 Markdown + Git 记忆、隐私与 FinOps 层（并与你现有的工具直接配合）。 <a href="/zh/faq/#vs-ecosystem">查看完整生态对比与搭配指南 FAQ →</a></div>
       </div>
     </section>
 
@@ -1794,6 +1793,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">站点源码</a>
         <a href="/zh/founder/">创始人系统</a>
         <a href="/zh/docs/">文档</a>
+        <a href="/zh/faq/">FAQ</a>
         <a href="/zh/manifesto/">设计理念</a>
         <a href="/zh/agent/">Agent</a>
         <a href="/catalog/modules.json">modules.json</a>

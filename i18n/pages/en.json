@@ -94,6 +94,18 @@
       "<strong>Preview-before-production:</strong> Static sites verify exact SHA-256 build digests via <code>aiwa deploy-preview</code> before <code>aiwa deploy-promote</code> unlocks production."
     ]
   },
+  "faq": {
+    "title": "FAQ & Ecosystem Comparison — AIWA 1.0",
+    "description": "How AIWA differs from — and pairs with — OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor, Obsidian, and API routers, plus 12 honest answers.",
+    "brand_tag": "FAQ",
+    "eyebrow": "FAQ & Ecosystem Guide · Honest Comparisons & Pairing Recipes",
+    "h1": "Frequently Asked Questions & Ecosystem Comparison",
+    "lead": "The #1 question developers ask when they hear about AIWA is: “Isn't that just OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw, or JetBrains Air?” Here is the exact layer map, what we run daily ourselves, how to pair AIWA underneath your existing tools, and 12 direct answers.",
+    "manifesto_note": "Want the Working Backwards press release and architectural thesis behind AIWA?",
+    "manifesto_link_label": "Read the PR Manifesto",
+    "faq_cta_note": "Looking for detailed comparisons with OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian, and 12 direct FAQ answers?",
+    "faq_cta_link_label": "Open FAQ & Ecosystem Comparison"
+  },
   "manifesto": {
     "title": "PR/FAQ Manifesto — AIWA Open-Source AI Workspace",
     "description": "Amazon Working Backwards PR/FAQ for AIWA: why AI memory belongs in plain Markdown and Git, and why LLM providers should be swappable modules.",

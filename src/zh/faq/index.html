@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ 与生态对比 — AIWA 1.0</title>
+  <meta name="description" content="AIWA 与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Cursor 及 Obsidian 的本质区别、搭配方案与 12 个坦诚问答。">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/zh/faq/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/faq/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/faq/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/faq/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/faq/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/faq/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/faq/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/faq/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="FAQ 与生态对比 — AIWA 1.0">
+  <meta property="og:description" content="AIWA 与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Cursor 及 Obsidian 的本质区别、搭配方案与 12 个坦诚问答。">
+  <meta property="og:url" content="https://aiwa.build/zh/faq/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open-Source AI Workspace — 几何金色榅桲标志">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ 与生态对比 — AIWA 1.0">
+  <meta name="twitter:description" content="AIWA 与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Cursor 及 Obsidian 的本质区别、搭配方案与 12 个坦诚问答。">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
+</head>
+<body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/" aria-label="AIWA — 开放式 AI 工作区">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">FAQ</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
+      <nav class="nav" aria-label="主导航">
+        <a href="/zh/#lego">模块</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/faq/" aria-current="page">FAQ</a>
+        <a href="/zh/founder/">创始人系统</a>
+        <a class="nav-agent" href="/zh/agent/">Agent</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="语言">
+          <a href="/faq/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/faq/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/faq/" lang="de" hreflang="de">DE</a>
+          <a href="/zh/faq/" aria-current="page" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/faq/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/faq/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="☾ 深色" data-label-light="☀ 浅色">☾ 深色</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap prose">
+        <div class="eyebrow">FAQ 与生态指南 · 坦诚对比与搭配配方</div>
+        <h1>常见问题与生态对比</h1>
+        <p class="lead">开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 12 个直接回答。</p>
+        <div class="layer-callout" style="margin-bottom:0;">
+          想读 AIWA 背后的 Working Backwards 新闻稿与架构宣言？ <a href="/zh/manifesto/">阅读 PR 宣言 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vs-ecosystem">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">生态地图 · 不是替代品，而是它们之下的基础层</div>
+            <h2>为什么 AIWA 不是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air——以及如何搭配使用</h2>
+            <p class="lead" style="margin-bottom:0;">人们常拿来与 AIWA 对比的工具，大多是编程 Agent、终端多路复用器、常驻机器人守护进程或商业 IDE。AIWA 位于它们之下，提供可移植的 Markdown + Git 记忆、隐私与 FinOps 层。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>类别与工具</th>
+                <th>它实际上是什么</th>
+                <th>为什么 AIWA 不是它</th>
+                <th>如何与 AIWA 搭配（以及我们日常在用什么）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>编程 Agent 与 CLI 执行器</strong><br><span class="table-sub">OpenCode · Pi · OMP (oh-my-pi) · Claude Code · Codex CLI · Gemini CLI · Antigravity</span></td>
+                <td>单次编程会话里的执行引擎：编辑代码、运行 Shell/测试、LSP/DAP 与工具循环。</td>
+                <td>AIWA 不直接改代码，也不争夺你的终端。它掌控<em>会话之间</em>、跨 CLI 以及代码之外（文档、书稿、调研、语音）的权威状态。</td>
+                <td><strong>我们日常在用：</strong>Claude Code、Codex CLI、Gemini CLI / Antigravity、OpenCode 与 <code>$0</code> 本地 Ollama（<code>sub_manager.py</code> 原生扫描其日志；<code>aiwa eval</code> 对比质量）。<strong>Pi</strong> 与 <strong>OMP</strong> 只需在 <code>AGENTS.md</code> 加两行即可同等接入。</td>
+              </tr>
+              <tr>
+                <td><strong>终端 Agent 多路复用器</strong><br><span class="table-sub">Herdr · tmux / Zellij 多窗格</span></td>
+                <td>Rust/PTY 守护进程与终端工作区管理器，用于并行运行 CLI Agent、监控 working/blocked/done 状态并协调窗格。</td>
+                <td>Herdr 管理<strong>运行中的终端进程</strong>；AIWA 管理<strong>磁盘上的持久状态</strong>（经校验的 <code>HANDOFF.md</code>、第二大脑维基、隐私分级、FinOps），关闭窗格、重启或切到网页/手机都不丢上下文。</td>
+                <td><strong>黄金搭档：</strong>用 <strong>Herdr</strong> 并行跑 Claude Code / Codex / OpenCode / Pi 窗格，同时让每个窗格共享同一套 AIWA <code>PROJECT.md</code> + <code>TASKS.md</code> + <code>HANDOFF.md</code> 契约。</td>
+              </tr>
+              <tr>
+                <td><strong>自托管个人 Agent 运行时</strong><br><span class="table-sub">Hermes Agent (NousResearch) · OpenClaw (ex-Clawdbot)</span></td>
+                <td>常驻运行的自托管机器人守护进程，内置记忆/技能及 Telegram、Discord、Slack、WhatsApp 网关。</td>
+                <td>AIWA 核心坚持<strong>零守护进程、零运行时锁定</strong>：连普通网页聊天（无需 API 密钥或高权限常驻进程）都能直接用，并从架构层固化 dry-run、A/B/C 分级与 fail-closed <code>secret</code> 拦截。</td>
+                <td><strong>可选搭配：</strong>若你用 Hermes 或 OpenClaw 做 7×24 消息入口，将其指向 AIWA 的 <code>00 Inbox/</code> 与 <code>vault-guard</code> 脱敏镜像，避免权威记忆锁死在单一机器人里。</td>
+              </tr>
+              <tr>
+                <td><strong>商业 Agentic IDE 与 ADE</strong><br><span class="table-sub">JetBrains Air · Cursor · Windsurf</span></td>
+                <td>面向代码仓库的商业 IDE/ADE（如 JetBrains Air 集成 Junie/ACP、语义代码索引、worktree/Docker 与 Air Governance）。</td>
+                <td>它们专注商业 IDE 内的代码开发。AIWA 采用 <strong>MIT 开源、零依赖、不绑定编辑器</strong>，覆盖书稿、文档、语音转行动、第二大脑维基、幕僚长简报与订阅 ROI。</td>
+                <td><strong>黄金搭档：</strong>在 <strong>JetBrains Air</strong> 或 <strong>Cursor</strong> 中写代码，由 AIWA 持有跨项目记忆与 <code>HANDOFF.md</code>——切到终端 CLI、网页聊天或手机散步也不断档。</td>
+              </tr>
+              <tr>
+                <td><strong>个人知识库（PKM）</strong><br><span class="table-sub">Obsidian（+ AI 插件）· Notion AI</span></td>
+                <td>面向人类阅读与记录的笔记软件与知识图谱。</td>
+                <td>缺少跨模型交接 CLI（<code>aiwa close --result --evidence --next-action</code>）、<code>aiwa check</code> 校验器，以及 fail-closed 路由、密钥审计与 <code>aiwa eval</code>。</td>
+                <td><strong>原生兼容：</strong>AIWA 全程纯 Markdown，可直接把工作区或第二大脑维基作为 <strong>Obsidian</strong> 仓库打开（内置 Obsidian + Working Copy iOS/macOS 同步配方）。</td>
+              </tr>
+              <tr>
+                <td><strong>按量付费 API 代理与网关</strong><br><span class="table-sub">OpenRouter · LiteLLM</span></td>
+                <td>面向云端 LLM 的按量付费（PAYG）API 路由与统一计费网关。</td>
+                <td>围绕 PAYG API 消费设计。AIWA 面向已购包月订阅 + <code>$0</code> 本地 Ollama 的现实场景：防止意外账单、量化订阅 ROI，并阻止 <code>confidential/secret</code> 外泄。</td>
+                <td><strong>可选溢出通道：</strong>可在 <code>llm-pool.yaml</code> 中把 OpenRouter 或 LiteLLM 挂在 <code>$0</code> 本地 Ollama 与包月订阅之后作为备用。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap prose">
+        <h2>常见问题（External FAQ）</h2>
+        <h3>1. AIWA 与 LangChain、CrewAI 或 AutoGPT 等框架有何不同？</h3>
+        <p>Agent 框架会引入新的运行时、SDK 和数据库。AIWA 是一套与厂商无关的文件 + Git 协议，直接横跨你现有的所有助手——Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Windsurf、Cline、OpenCode、Pi/OMP、DeepSeek、Mistral、Grok、Qwen、OpenRouter 以及本地 Ollama / llama.cpp / vLLM——并可在 5 行 YAML 内接入任意未来模型。</p>
+
+        <h3>2. AIWA 与 AGENTS.md、Cline Memory Bank、Basic Memory、Mem0/Graphiti 或 Letta 有何不同？</h3>
+        <p><strong>AGENTS.md</strong> 负责静态仓库规范——AIWA 运行在其<em>之上</em>管理会话状态。<strong>Cline Memory Bank</strong> 将 5–6 个 Markdown 文件绑定在单一 IDE 内，而 AIWA 提供跨模型 CLI（<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>）。<strong>Basic Memory</strong> 擅长 MCP 笔记图谱，<strong>Mem0 / Graphiti</strong> 专注向量/时序数据库召回，<strong>Letta</strong> 提供完整 Agent 运行时——AIWA 坚持用可 <code>git diff</code> 的纯 Markdown + Git 保存核心检查点，零数据库与运行时锁定。</p>
+
+        <h3>3. AIWA 与 OpenCode、Pi 或 OMP 等编程 Agent 有何不同？你们自己用哪些？</h3>
+        <p><strong>OpenCode</strong>、<strong>Pi</strong>（极简 4 工具终端 Agent）和 <strong>OMP / oh-my-pi</strong>（带 LSP/DAP、hashline 编辑与子 Agent 的增强分支）都是单次编程会话里的<em>执行器</em>。AIWA 不替代它们，而是位于其<em>之下</em>的共享项目记忆、任务台账、交接契约、隐私闸门与 FinOps 层。创始人工作区日常同时使用 <strong>Claude Code、Codex CLI、Gemini CLI / Antigravity、OpenCode 与 $0 本地 Ollama</strong>（<code>sub_manager.py</code> 直接扫描其日志，<code>aiwa eval</code> 负责评测对比）。<strong>Pi</strong> 或 <strong>OMP</strong> 只需在 <code>AGENTS.md</code> 加上两行即可在 30 秒内接入。</p>
+
+        <h3>4. AIWA 与 Herdr 等终端 Agent 多路复用器有何不同？</h3>
+        <p><strong>Herdr</strong>（<code>herdr.dev</code>）是用 Rust 编写的终端多路复用器与 PTY 守护进程，擅长并行运行多个 CLI Agent 并监控 <em>working/blocked/done</em> 状态。Herdr 管理<strong>运行中的进程</strong>，AIWA 管理<strong>磁盘上的持久状态</strong>（<code>HANDOFF.md</code>、<code>TASKS.md</code>、第二大脑维基、隐私分级与 FinOps），并覆盖书稿、文档与语音。两者天然互补。</p>
+
+        <h3>5. AIWA 与 Hermes Agent 或 OpenClaw 等自托管个人 Agent 有何不同？</h3>
+        <p><strong>Hermes Agent</strong>（NousResearch）与 <strong>OpenClaw</strong>（前 Clawdbot）是自带记忆与消息网关的常驻守护进程。AIWA 核心零守护进程、连无 API 密钥的网页聊天也能用，并从结构上落实 dry-run、A/B/C 自治分级、fail-closed <code>secret</code> 拦截与无 PAYG 的 <code>aiwa eval</code>。若你同时使用 Hermes 或 OpenClaw，可将其接入 <code>00 Inbox/</code> 与 <code>vault-guard</code> 脱敏镜像。</p>
+
+        <h3>6. JetBrains Air、Cursor、Windsurf 或 Lovable/Bolt 等付费 Agentic IDE 呢？</h3>
+        <p><strong>JetBrains Air</strong>（由 Fleet 演进而来，支持通过 ACP 接入 Junie、Claude Code、Codex、Gemini CLI，提供语义代码索引、worktree/Docker 与 Air Governance）、<strong>Cursor</strong> 与 <strong>Windsurf</strong> 都是以代码仓库为核心的商业开发环境，<strong>Lovable/Bolt</strong> 侧重快速原型。AIWA 则是 MIT 零依赖个人工作层，贯通代码、书稿、文档、语音、维基与 FinOps——可直接与 JetBrains Air 或 Cursor 搭配。</p>
+
+        <h3>7. AIWA 如何与 Obsidian、OpenRouter 或 LiteLLM 配合？</h3>
+        <p>直接把 AIWA 目录或第二大脑维基作为 <strong>Obsidian</strong> 仓库打开即可（内置 <code>Obsidian + Working Copy</code> 同步配方）。<strong>OpenRouter</strong> 与 <strong>LiteLLM</strong> 可按需作为备用线路配置在 <code>llm-pool.yaml</code> 中，排在 <code>$0</code> 本地 Ollama 与包月订阅之后。</p>
+
+        <h3>8. 我需要是软件工程师才能用吗？</h3>
+        <p>不需要。你甚至只需向任意 AI Agent 粘贴一条提示词即可自动完成安装（见<a href="/zh/agent/">面向 Agent</a>）。日常工作只需用自然语言或语音执行 <code>aiwa-start</code> 与 <code>aiwa-close</code>。</p>
+
+        <h3>9. 有什么套路或商业化收费吗？</h3>
+        <p>没有任何套路或付费 SaaS 升级。AIWA 以 MIT 协议完全开源，你只需为你自选的模型服务商付费（使用本地模型则为 $0）。</p>
+
+        <h3>10. 必须使用 Google Drive 和 GitHub 吗？</h3>
+        <p>不必。AIWA 核心完全支持纯本地运行，并内置 Syncthing、iCloud Drive、Dropbox 及 iOS 上 Obsidian + Working Copy 的同步配方。</p>
+
+        <h3>11. 为什么坚持纯 Python 标准库、零第三方依赖？</h3>
+        <p>一个旨在穿越 AI 炒作周期的个人工作层，五年后仍应在 macOS、Linux、Windows 与 CI 上稳定运行，而不会因为 140 个传递依赖崩溃。</p>
+
+        <h3>12. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？</h3>
+        <p>无关。AIWA 是递归缩写 <em>AI Workspace AIWA</em>（致敬 GNU 传统），榅桲果实徽标源自俄语 <em>айва / Cydonia</em>，是独立、非商业的 MIT 开源项目。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code>（<em>Cydonia / 榅桲</em>）— AI Workspace AIWA · MIT 协议 · 与商业项目 <code>aiwa.codes</code> 及 Aiwa 电子品牌无关。
+      </div>
+      <div class="nav">
+        <a href="/zh/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
+        <a href="/zh/founder/">创始人系统</a>
+        <a href="/zh/docs/">文档</a>
+        <a href="/zh/faq/">FAQ</a>
+        <a href="/zh/manifesto/">设计理念</a>
+        <a href="/zh/agent/">Agent</a>
+        <a href="/catalog/modules.json">modules.json</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js?v=83a48553"></script>
+</body>
+</html>
