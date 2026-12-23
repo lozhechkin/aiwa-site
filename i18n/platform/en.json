@@ -252,10 +252,10 @@
     "kicker": "Public Modular Roadmap · Single Source of Truth (catalog/modules.json)",
     "heading": "What ships today, what comes next, and what is on the horizon.",
     "lead": "Rendered directly from the machine-readable public module catalog synced with lozhechkin/aiw. No fabricated release dates — every module separately shows public availability, maturity, and whether a private counterpart is verified as running in the founder's workspace.",
-    "filter_all": "All (15)",
-    "filter_available": "Available today (11)",
+    "filter_all": "All (17)",
+    "filter_available": "Available today (14)",
     "filter_next": "Coming next (0)",
-    "filter_horizon": "On the horizon (4)",
+    "filter_horizon": "On the horizon (3)",
     "filter_founder": "Running in founder's workspace",
     "status_badges": {
       "available": "Available today",
@@ -369,6 +369,13 @@
         "demonstrable_outcome": "Run `aiwa eval run --budget local-only --dry-run` (or live `$0` Ollama evals), check silent drops with `aiwa eval drift --drop-threshold 0.10`, and emit non-mutating `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL` recommendations in `aiwa eval report`.",
         "founder_notes": "Public v1 (Beta) ships as `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) with read-only passive mode, `0600` SQLite WAL store, PEM secret redaction, and fail-closed confidential isolation."
       },
+      "integration-hub": {
+        "name": "Portable Integration Hub",
+        "summary": "Unified connector catalog (`integrations.example.yaml`) with live CLI/MCP readiness checks (`status`), sensitivity/read-only policy gates, and automatic secret + OTP redaction across mail, calendar, docs, and code tools.",
+        "user_problem": "Agents falsely claim 'no access' to already-connected tools or risk leaking credentials and one-time passcodes across fragmented CLI and MCP plugins.",
+        "demonstrable_outcome": "Run `hub_cli.py validate` and `hub_cli.py status` (or check your own `integrations.yaml`) to audit connector readiness, enforce privacy bounds, and scrub tokens/OTP codes before any model reads tool output.",
+        "founder_notes": "Public v1 (Beta) ships in `modules/integration-hub/hub_cli.py` (stdlib only, zero personal config). Founder's workspace uses the same connector catalog across mail, calendar, docs, code, vault, and local LLM nodes."
+      },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
         "summary": "Manage parallel local and remote AI coding agents across isolated Git worktrees, swappable CLI harnesses, task queues, and quota fuses.",
@@ -392,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Research direction: dynamic task decomposition, execution, and replanning across models, local hardware, privacy bounds, remaining quotas, reset windows, and portfolio priorities.",
-        "user_problem": "Static pipelines waste scarce reasoning quotas and ignore real-time model availability, quota reset windows, and shifting project priorities.",
-        "demonstrable_outcome": "Concept / research direction — not yet shipped. Will eventually propose portfolio priorities and dynamically replan execution based on live telemetry and intermediate results.",
-        "founder_notes": "Research direction only. Not yet implemented in either the private or public workspace."
+        "summary": "Multi-provider DAG workflow orchestrator (`workflow_cli.py`, Public Beta): Shadow Mode default + Opt-in Mode, parallel execution, independent cross-provider Critic, automatic failover/replanning, idempotent 0600 SQLite WAL resume, and fail-closed No-PAYG & privacy gates.",
+        "user_problem": "Static pipelines waste scarce reasoning quotas, break when one provider stalls or hits limits, and lack independent verification across models.",
+        "demonstrable_outcome": "Run `workflow_cli.py --db /tmp/aiwa-wf-demo.db demo` offline to execute a multi-provider DAG with parallel branches, cross-provider critic deconfliction, automatic failover, and crash-safe resume in a 0600 SQLite WAL store.",
+        "founder_notes": "Public Beta ships in `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL). Founder's workspace runs live Shadow & Opt-in multi-provider workflows with $0 local Ollama offload."
       }
     },
     "community_cta_contributing": "Contributing Guide →"
@@ -546,12 +553,12 @@
       },
       {
         "id": "founder-horizon",
-        "kicker": "11 · RESEARCH DIRECTION · NOT YET BUILT",
-        "title": "Dynamic Workflow Engine & Portfolio Orchestration",
-        "status_badge": "Concept / Research (not yet running)",
-        "body": "Looking further ahead: dynamic task decomposition and mid-flight replanning that automatically weighs task complexity, model specialization, local hardware availability, privacy bounds, remaining quotas, quota reset windows, and portfolio priorities. Marked strictly as a research direction until a verified implementation exists.",
-        "sample_bar": "Research direction — not yet shipped",
-        "sample": "Status: Concept / RFC phase · Track & shape this direction in GitHub Discussions."
+        "kicker": "11 · DYNAMIC WORKFLOWS · PUBLIC BETA",
+        "title": "Dynamic Workflow Engine & Multi-Provider Orchestration",
+        "status_badge": "Available today (dynamic-workflow-engine, Beta)",
+        "body": "Dynamic task decomposition, parallel DAG execution, independent cross-provider Critic deconfliction, automatic failover/replanning, and idempotent `0600` SQLite WAL resume — with Shadow Mode default, Opt-in Mode, and fail-closed No-PAYG & privacy gates.",
+        "sample_bar": "Offline Dynamic Workflow Engine demo (Public Beta)",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Shadow & Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume."
       }
     ],
     "matrix_h": "Public vs. Founder's Workspace Availability Matrix",
@@ -618,9 +625,9 @@
       ],
       [
         "Dynamic Workflow Engine",
-        "Concept / Research",
-        "Not yet built",
-        "Future research direction — explicitly not promised as available"
+        "Available today (Beta)",
+        "Running (Shadow + Opt-in)",
+        "Public Beta ships stdlib DAG engine (`workflow_cli.py`) with parallel steps, failover & independent Critic"
       ]
     ]
   }

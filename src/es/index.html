@@ -1051,10 +1051,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         </div>
 
         <div class="roadmap-filters" role="group" aria-label="Roadmap Modular Público · Fuente única (catalog/modules.json)">
-          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">Todos (15)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Disponible hoy (11)</button>
+          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">Todos (17)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Disponible hoy (14)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Próximamente (0)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">En el horizonte (4)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">En el horizonte (3)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">En el workspace del fundador</button>
         </div>
 
@@ -1359,6 +1359,56 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">Verificado: 2026-12-22</span>
             </div>
           </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-integration-hub">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Disponible hoy</span>
+              <span class="badge-meta">Madurez: Beta</span>
+              <span class="badge-founder">En uso en el workspace del fundador</span>
+            </div>
+            <h3>Portable Integration Hub</h3>
+            <p class="roadmap-summary">Catálogo unificado de conectores (<code>integrations.example.yaml</code>) con diagnóstico CLI/MCP en vivo (<code>status</code>), puertas de privacidad/solo lectura y redacción automática de secretos y códigos OTP.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problema</dt><dd>Los agentes afirman falsamente «sin acceso» a herramientas ya conectadas o arriesgan filtrar credenciales y códigos OTP entre plugins CLI y MCP dispersos.</dd></div>
+              <div><dt>Resultado</dt><dd>Ejecuta <code>hub_cli.py validate</code> y <code>hub_cli.py status</code> (o valida tu <code>integrations.yaml</code>) para auditar conectores, aplicar límites de privacidad y limpiar secretos/OTP antes de llegar al modelo.</dd></div>
+              <div><dt>Dependencias</dt><dd>AIWA Core</dd></div>
+              <div><dt>Entorno</dt><dd>Python 3.9+ stdlib only</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">La v1 pública (Beta) se publica en <code>modules/integration-hub/hub_cli.py</code> (solo stdlib, cero datos personales). En el workspace del fundador unifica correo, calendario, docs, GitHub, Vault y Ollama local.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/integration-hub" target="_blank" rel="noopener">Código / Spec →</a>
+                <a href="/es/founder/#founder-core">Ver en Founder OS →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Votar / Debatir</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Portable+Integration+Hub" target="_blank" rel="noopener">Proponer / Issue</a>
+              </div>
+              <span class="roadmap-verified">Verificado: 2026-12-23</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-dynamic-workflow-engine">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Disponible hoy</span>
+              <span class="badge-meta">Madurez: Beta</span>
+              <span class="badge-founder">En uso en el workspace del fundador</span>
+            </div>
+            <h3>Dynamic Workflow Engine</h3>
+            <p class="roadmap-summary">Orquestador DAG multiproveedor (<code>workflow_cli.py</code>, Beta pública): Shadow Mode por defecto + Opt-in Mode, ejecución paralela, Critic independiente en otro proveedor, failover/replanificación automática, reanudación idempotente en SQLite WAL <code>0600</code> y barrera No-PAYG fail-closed.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problema</dt><dd>Los pipelines rígidos malgastan cuotas escasas, fallan si un proveedor se detiene y carecen de verificación independiente entre modelos.</dd></div>
+              <div><dt>Resultado</dt><dd>Ejecuta <code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code> sin conexión para probar un DAG multiproveedor con ramas paralelas, crítico independiente, failover automático y reanudación segura en SQLite WAL <code>0600</code>.</dd></div>
+              <div><dt>Dependencias</dt><dd>AIWA Core, Dynamic &amp; Local LLM Router</dd></div>
+              <div><dt>Entorno</dt><dd>Python 3.9+ stdlib (SQLite WAL included)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">La Beta pública vive en <code>modules/dynamic-workflows/workflow_cli.py</code> (Python 3.9+ stdlib + SQLite WAL). En el workspace del fundador opera en modos Shadow y Opt-in con descarga <code>$0</code> a Ollama.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/dynamic-workflows" target="_blank" rel="noopener">Código / Spec →</a>
+                <a href="/es/founder/#founder-horizon">Ver en Founder OS →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Votar / Debatir</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">Proponer / Issue</a>
+              </div>
+              <span class="roadmap-verified">Verificado: 2026-12-23</span>
+            </div>
+          </article>
           <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
             <div class="roadmap-badges">
               <span class="status-pill status-planned_horizon">En el horizonte</span>
@@ -1430,31 +1480,6 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
                 <a href="/es/founder/#founder-mission-control">Ver en Founder OS →</a>
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Votar / Debatir</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Mission+Control" target="_blank" rel="noopener">Proponer / Issue</a>
-              </div>
-              <span class="roadmap-verified">Verificado: 2026-12-21</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="false" id="mod-dynamic-workflow-engine">
-            <div class="roadmap-badges">
-              <span class="status-pill status-research">Concepto / Investigación</span>
-              <span class="badge-meta">Madurez: Concepto</span>
-              
-            </div>
-            <h3>Dynamic Workflow Engine</h3>
-            <p class="roadmap-summary">Línea de investigación: descomposición y replanificación dinámica según complejidad, modelos, hardware, privacidad, cuotas y prioridades.</p>
-            <dl class="roadmap-dl">
-              <div><dt>Problema</dt><dd>Los pipelines rígidos malgastan cuotas escasas e ignoran ventanas de reinicio y prioridades cambiantes.</dd></div>
-              <div><dt>Resultado</dt><dd>Concepto / línea de investigación — aún no implementado. Apunta a orquestación dinámica de portafolio.</dd></div>
-              <div><dt>Dependencias</dt><dd>AIWA Core, Dynamic &amp; Local LLM Router, AI Subscription Manager, Multi-Agent Orchestrator</dd></div>
-              <div><dt>Entorno</dt><dd>TBD (research phase)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">Solo dirección de investigación; aún no existe implementación ni pública ni privada.</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#8-dynamic-workflow-engine-concept--research" target="_blank" rel="noopener">Código / Spec →</a>
-                <a href="/es/founder/#founder-horizon">Ver en Founder OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Votar / Debatir</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BResearch%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">Proponer / Issue</a>
               </div>
               <span class="roadmap-verified">Verificado: 2026-12-21</span>
             </div>

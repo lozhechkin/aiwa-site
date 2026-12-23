@@ -1051,10 +1051,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         </div>
 
         <div class="roadmap-filters" role="group" aria-label="公开模块化路线图 · 单一数据源 (catalog/modules.json)">
-          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">全部 (15)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">今天可用 (11)</button>
+          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">全部 (17)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">今天可用 (14)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">即将推出 (0)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">远景规划 (4)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">远景规划 (3)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">已在创始人工作空间运行</button>
         </div>
 
@@ -1359,6 +1359,56 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               <span class="roadmap-verified">最近核验: 2026-12-22</span>
             </div>
           </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-integration-hub">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">今天可用</span>
+              <span class="badge-meta">成熟度：Beta</span>
+              <span class="badge-founder">已在创始人工作空间运行</span>
+            </div>
+            <h3>便携集成中心 (Portable Integration Hub)</h3>
+            <p class="roadmap-summary">统一连接器目录（<code>integrations.example.yaml</code>），提供 CLI/MCP 实时健康诊断（<code>status</code>）、隐私与只读策略门禁，以及跨邮件、日历、文档和代码工具的自动密钥与 OTP 脱敏。</p>
+            <dl class="roadmap-dl">
+              <div><dt>解决的问题</dt><dd>Agent 常误报“无访问权限”而忽略已接入工具，或在分散的 CLI/MCP 插件间意外泄露凭据和一次性验证码。</dd></div>
+              <div><dt>可验证成果</dt><dd>运行 <code>hub_cli.py validate</code> 与 <code>hub_cli.py status</code>（或校验自定义 <code>integrations.yaml</code>），检查连接器就绪状态、执行隐私边界，并在模型读取输出前自动擦除令牌与 OTP。</dd></div>
+              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">公开 v1（Beta）位于 <code>modules/integration-hub/hub_cli.py</code>（纯标准库，零个人配置）；创始人工作空间以同一目录统一管理邮件、日历、文档、GitHub、保险箱与本地 Ollama。</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/integration-hub" target="_blank" rel="noopener">代码 / 规范 →</a>
+                <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Portable+Integration+Hub" target="_blank" rel="noopener">提议 / Issue</a>
+              </div>
+              <span class="roadmap-verified">最近核验: 2026-12-23</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-dynamic-workflow-engine">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">今天可用</span>
+              <span class="badge-meta">成熟度：Beta</span>
+              <span class="badge-founder">已在创始人工作空间运行</span>
+            </div>
+            <h3>动态工作流引擎 (Dynamic Workflow Engine)</h3>
+            <p class="roadmap-summary">多模型 DAG 工作流编排器（<code>workflow_cli.py</code>，公开 Beta）：默认 Shadow Mode + Opt-in Mode、并行分支执行、跨模型独立 Critic、自动故障转移与重规划、<code>0600</code> SQLite WAL 幂等断点续跑及 fail-closed No-PAYG 保护。</p>
+            <dl class="roadmap-dl">
+              <div><dt>解决的问题</dt><dd>静态流水线浪费稀缺额度，单模型限流或卡死即整体中断，且缺乏独立跨模型核验。</dd></div>
+              <div><dt>可验证成果</dt><dd>离线运行 <code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>，体验带并行分支、独立 Critic 冲突消解、自动切换与 <code>0600</code> SQLite WAL 崩溃恢复的多模型 DAG。</dd></div>
+              <div><dt>依赖项</dt><dd>AIWA Core 核心, 动态与本地 LLM 路由器</dd></div>
+              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">公开 Beta 位于 <code>modules/dynamic-workflows/workflow_cli.py</code>（Python 3.9+ 标准库 + SQLite WAL）；创始人工作空间已在线运行 Shadow 与 Opt-in 多模型工作流并分流至 <code>$0</code> Ollama。</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/dynamic-workflows" target="_blank" rel="noopener">代码 / 规范 →</a>
+                <a href="/zh/founder/#founder-horizon">查看创始人系统 →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">提议 / Issue</a>
+              </div>
+              <span class="roadmap-verified">最近核验: 2026-12-23</span>
+            </div>
+          </article>
           <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
             <div class="roadmap-badges">
               <span class="status-pill status-planned_horizon">远景规划</span>
@@ -1430,31 +1480,6 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
                 <a href="/zh/founder/#founder-mission-control">查看创始人系统 →</a>
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Mission+Control" target="_blank" rel="noopener">提议 / Issue</a>
-              </div>
-              <span class="roadmap-verified">最近核验: 2026-12-21</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="false" id="mod-dynamic-workflow-engine">
-            <div class="roadmap-badges">
-              <span class="status-pill status-research">概念 / 研究中</span>
-              <span class="badge-meta">成熟度：概念</span>
-              
-            </div>
-            <h3>动态工作流引擎 (Dynamic Workflow Engine)</h3>
-            <p class="roadmap-summary">研究方向：结合任务复杂度、模型专长、本地算力、隐私边界、剩余额度、重置窗口与项目优先级进行动态拆解与重规划。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>静态流水线浪费稀缺推理额度，也无法实时响应本地节点状态与优先级变化。</dd></div>
-              <div><dt>可验证成果</dt><dd>概念 / 研究方向——尚未实现。远期目标为动态组合编排与自动优先级建议。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心, 动态与本地 LLM 路由器, AI 订阅管理器 (AI Subscription Manager), 多 Agent 编排器 (Multi-Agent Orchestrator)</dd></div>
-              <div><dt>运行环境</dt><dd>TBD (research phase)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">仅属研究方向，目前在私有与公开工作空间均未上线。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#8-dynamic-workflow-engine-concept--research" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-horizon">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BResearch%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">提议 / Issue</a>
               </div>
               <span class="roadmap-verified">最近核验: 2026-12-21</span>
             </div>

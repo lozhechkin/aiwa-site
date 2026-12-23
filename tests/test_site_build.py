@@ -111,7 +111,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
             # Verify catalog/modules.json integrity & parity
             catalog = json.loads((dist1 / "catalog/modules.json").read_text(encoding="utf-8"))
             self.assertEqual(catalog["schema"], "aiwa-modules-catalog-v1")
-            self.assertEqual(len(catalog["modules"]), 16)
+            self.assertEqual(len(catalog["modules"]), 17)
             self.assertEqual(len(catalog["presets"]), 6)
             self.assertEqual(len(catalog["scenarios"]), 8)
             founder_anchors = {
@@ -302,8 +302,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 )
                 self.assertEqual(
                     len(re.findall(r'class="roadmap-card"', home_html)),
-                    16,
-                    f"Expected 16 roadmap cards in {home_rel}",
+                    17,
+                    f"Expected 17 roadmap cards in {home_rel}",
                 )
                 # Comparison table must stay high on the home page (right below #scenarios, before #lego & #roadmap)
                 pos_scenarios = home_html.index('id="scenarios"')
@@ -604,6 +604,10 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 self.assertNotIn("agy-us", text.lower(), f"Private hostname leaked in {path}")
                 self.assertNotIn("nl-vm", text.lower(), f"Private hostname leaked in {path}")
                 self.assertNotIn("wp64", text.lower(), f"Internal WP64 ID leaked in {path}")
+                self.assertNotIn("wp66", text.lower(), f"Internal WP66 ID leaked in {path}")
+                self.assertNotIn("wp69", text.lower(), f"Internal WP69 ID leaked in {path}")
+                self.assertNotIn("ad-9", text.lower(), f"Internal AD-9 ID leaked in {path}")
+                self.assertNotIn("ad-10", text.lower(), f"Internal AD-10 ID leaked in {path}")
                 self.assertNotIn("aiwa-panel", text.lower(), f"Internal daemon name leaked in {path}")
                 self.assertNotIn("aiwa-llm-gateway", text.lower(), f"Internal daemon name leaked in {path}")
                 self.assertNotIn("aiwa doctor --hints", text, f"Incomplete aiwa doctor --hints (missing --root) in {path}")

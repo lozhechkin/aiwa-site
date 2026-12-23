@@ -252,10 +252,10 @@
     "kicker": "公开模块化路线图 · 单一数据源 (catalog/modules.json)",
     "heading": "今天可用、即将推出与远景规划一目了然。",
     "lead": "直接由与 lozhechkin/aiw 同步的机器可读模块目录渲染。绝不编造发布日期——每个模块独立标明公开可用性、成熟度，以及是否已核验运行于创始人工作空间。",
-    "filter_all": "全部 (15)",
-    "filter_available": "今天可用 (11)",
+    "filter_all": "全部 (17)",
+    "filter_available": "今天可用 (14)",
     "filter_next": "即将推出 (0)",
-    "filter_horizon": "远景规划 (4)",
+    "filter_horizon": "远景规划 (3)",
     "filter_founder": "已在创始人工作空间运行",
     "status_badges": {
       "available": "今天可用",
@@ -369,6 +369,13 @@
         "demonstrable_outcome": "运行 `aiwa eval run --budget local-only --dry-run`（或 `$0` Ollama 实测），通过 `aiwa eval drift --drop-threshold 0.10` 检查退化，并生成只读建议 `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`。",
         "founder_notes": "公开 v1（Beta）随 `aiwa_eval`（`aiwa eval {prod,run,drift,recommend-router,report}`）发布，支持只读被动模式、`0600` SQLite WAL 与 PEM 密钥脱敏。"
       },
+      "integration-hub": {
+        "name": "便携集成中心 (Portable Integration Hub)",
+        "summary": "统一连接器目录（`integrations.example.yaml`），提供 CLI/MCP 实时健康诊断（`status`）、隐私与只读策略门禁，以及跨邮件、日历、文档和代码工具的自动密钥与 OTP 脱敏。",
+        "user_problem": "Agent 常误报“无访问权限”而忽略已接入工具，或在分散的 CLI/MCP 插件间意外泄露凭据和一次性验证码。",
+        "demonstrable_outcome": "运行 `hub_cli.py validate` 与 `hub_cli.py status`（或校验自定义 `integrations.yaml`），检查连接器就绪状态、执行隐私边界，并在模型读取输出前自动擦除令牌与 OTP。",
+        "founder_notes": "公开 v1（Beta）位于 `modules/integration-hub/hub_cli.py`（纯标准库，零个人配置）；创始人工作空间以同一目录统一管理邮件、日历、文档、GitHub、保险箱与本地 Ollama。"
+      },
       "multi-agent-orchestrator": {
         "name": "多 Agent 编排器 (Multi-Agent Orchestrator)",
         "summary": "在隔离的 Git worktree 中并行管理本地与远程编程 Agent，支持可切换 CLI、任务队列与额度熔断。",
@@ -392,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "动态工作流引擎 (Dynamic Workflow Engine)",
-        "summary": "研究方向：结合任务复杂度、模型专长、本地算力、隐私边界、剩余额度、重置窗口与项目优先级进行动态拆解与重规划。",
-        "user_problem": "静态流水线浪费稀缺推理额度，也无法实时响应本地节点状态与优先级变化。",
-        "demonstrable_outcome": "概念 / 研究方向——尚未实现。远期目标为动态组合编排与自动优先级建议。",
-        "founder_notes": "仅属研究方向，目前在私有与公开工作空间均未上线。"
+        "summary": "多模型 DAG 工作流编排器（`workflow_cli.py`，公开 Beta）：默认 Shadow Mode + Opt-in Mode、并行分支执行、跨模型独立 Critic、自动故障转移与重规划、`0600` SQLite WAL 幂等断点续跑及 fail-closed No-PAYG 保护。",
+        "user_problem": "静态流水线浪费稀缺额度，单模型限流或卡死即整体中断，且缺乏独立跨模型核验。",
+        "demonstrable_outcome": "离线运行 `workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`，体验带并行分支、独立 Critic 冲突消解、自动切换与 `0600` SQLite WAL 崩溃恢复的多模型 DAG。",
+        "founder_notes": "公开 Beta 位于 `modules/dynamic-workflows/workflow_cli.py`（Python 3.9+ 标准库 + SQLite WAL）；创始人工作空间已在线运行 Shadow 与 Opt-in 多模型工作流并分流至 `$0` Ollama。"
       }
     },
     "community_cta_contributing": "贡献指南 (CONTRIBUTING) →"
@@ -546,12 +553,12 @@
       },
       {
         "id": "founder-horizon",
-        "kicker": "11 · 研究方向 · 尚未构建",
-        "title": "Dynamic Workflow Engine 与组合级动态编排",
-        "status_badge": "概念 / 研究中（尚未上线）",
-        "body": "更长远的方向：根据任务复杂度、模型专长、本地硬件、隐私边界、剩余额度、额度重置窗口和项目优先级进行动态拆解与中途重规划。在出现已验证实现前，明确标注为研究方向。",
-        "sample_bar": "研究方向 — 尚未发布",
-        "sample": "Status: Concept / RFC phase · Track & shape this direction in GitHub Discussions."
+        "kicker": "11 · DYNAMIC WORKFLOWS · 公开 BETA",
+        "title": "Dynamic Workflow Engine 与多模型动态编排",
+        "status_badge": "今天可用 (dynamic-workflow-engine, Beta)",
+        "body": "支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 `0600` SQLite WAL 幂等断点续跑，默认 Shadow Mode + Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。",
+        "sample_bar": "Dynamic Workflow Engine 离线演示（公开 Beta）",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Shadow & Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume."
       }
     ],
     "matrix_h": "公开版 AIWA 与创始人工作空间能力对照表",
@@ -618,9 +625,9 @@
       ],
       [
         "Dynamic Workflow Engine",
-        "概念 / 研究中",
-        "尚未构建",
-        "远期研究方向——明确不宣传为已可用"
+        "今天可用 (Beta)",
+        "运行中 (Shadow + Opt-in)",
+        "公开 Beta (`workflow_cli.py`)：并行 DAG、故障切换、独立 Critic 与 0600 SQLite WAL"
       ]
     ]
   }

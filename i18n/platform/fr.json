@@ -252,10 +252,10 @@
     "kicker": "Feuille de route modulaire publique · Source unique (catalog/modules.json)",
     "heading": "Ce qui existe aujourd'hui, ce qui arrive ensuite et ce qui est à l'horizon.",
     "lead": "Générée directement depuis le catalogue lisible par machine synchronisé avec lozhechkin/aiw. Aucune date inventée — chaque module sépare disponibilité publique, maturité et usage vérifié dans le workspace du fondateur.",
-    "filter_all": "Tous (15)",
-    "filter_available": "Disponible (11)",
+    "filter_all": "Tous (17)",
+    "filter_available": "Disponible (14)",
     "filter_next": "Prochainement (0)",
-    "filter_horizon": "À l'horizon (4)",
+    "filter_horizon": "À l'horizon (3)",
     "filter_founder": "Actif chez le fondateur",
     "status_badges": {
       "available": "Disponible aujourd'hui",
@@ -369,6 +369,13 @@
         "demonstrable_outcome": "Lancez `aiwa eval run --budget local-only --dry-run` (ou des evals `$0` sur Ollama), vérifiez les dérives avec `aiwa eval drift --drop-threshold 0.10` et obtenez des recommandations non mutantes `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`.",
         "founder_notes": "La v1 publique (Bêta) est livrée dans `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) avec mode lecture seule, SQLite WAL `0600` et masquage des clés PEM."
       },
+      "integration-hub": {
+        "name": "Portable Integration Hub",
+        "summary": "Catalogue unifié de connecteurs (`integrations.example.yaml`) avec diagnostic CLI/MCP (`status`), contrôles de confidentialité/lecture seule et masquage automatique des secrets et codes OTP.",
+        "user_problem": "Les agents déclarent à tort « aucun accès » à des outils déjà connectés ou risquent d'exposer jetons et codes OTP entre plugins CLI et MCP dispersés.",
+        "demonstrable_outcome": "Lancez `hub_cli.py validate` et `hub_cli.py status` (ou validez votre `integrations.yaml`) pour auditer l'état des connecteurs, appliquer les règles de confidentialité et nettoyer secrets/OTP avant lecture LLM.",
+        "founder_notes": "La v1 publique (Bêta) vit dans `modules/integration-hub/hub_cli.py` (stdlib pure, zéro donnée privée). Chez le fondateur, le même catalogue unifie messagerie, agenda, documents, GitHub, coffre et Ollama local."
+      },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
         "summary": "Pilotage d'agents parallèles locaux et distants dans des worktrees Git isolés avec files, CLI échangeables et coupe-circuit quota.",
@@ -392,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Piste de recherche : décomposition et replanification dynamiques selon complexité, modèles, matériel, confidentialité, quotas et priorités.",
-        "user_problem": "Les pipelines figés gaspillent des quotas rares et ignorent les fenêtres de réinitialisation et priorités changeantes.",
-        "demonstrable_outcome": "Concept / recherche — pas encore implémenté. Vise l'orchestration dynamique de portefeuille.",
-        "founder_notes": "Direction de recherche uniquement ; pas encore implémenté ni en privé ni en public."
+        "summary": "Orchestrateur DAG multi-fournisseurs (`workflow_cli.py`, Bêta publique) : Shadow Mode par défaut + Opt-in Mode, exécution parallèle, Critic indépendant sur un autre fournisseur, bascule/replanification automatique, reprise idempotente SQLite WAL `0600` et garde No-PAYG fail-closed.",
+        "user_problem": "Les pipelines figés gaspillent des quotas rares, bloquent dès qu'un fournisseur échoue et manquent de contre-vérification indépendante entre modèles.",
+        "demonstrable_outcome": "Lancez `workflow_cli.py --db /tmp/aiwa-wf-demo.db demo` hors ligne pour exécuter un DAG multi-fournisseurs avec branches parallèles, critique indépendant, bascule automatique et reprise sûre en SQLite WAL `0600`.",
+        "founder_notes": "La Bêta publique est livrée dans `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL). Chez le fondateur, les workflows Shadow et Opt-in tournent avec délestage `$0` vers Ollama."
       }
     },
     "community_cta_contributing": "Guide de contribution →"
@@ -546,12 +553,12 @@
       },
       {
         "id": "founder-horizon",
-        "kicker": "11 · PISTE DE RECHERCHE · PAS ENCORE CONSTRUIT",
-        "title": "Dynamic Workflow Engine et orchestration de portefeuille",
-        "status_badge": "Concept / Recherche (pas encore actif)",
-        "body": "À plus long terme : décomposition dynamique et replanification intégrant complexité, spécialisation des modèles, matériel local, confidentialité, quotas restants, fenêtres de réinitialisation et priorités. Clairement marqué comme recherche tant qu'aucune implémentation vérifiée n'existe.",
-        "sample_bar": "Piste de recherche — non publiée",
-        "sample": "Status: Concept / RFC phase · Track & shape this direction in GitHub Discussions."
+        "kicker": "11 · DYNAMIC WORKFLOWS · BÊTA PUBLIQUE",
+        "title": "Dynamic Workflow Engine et orchestration multi-fournisseurs",
+        "status_badge": "Disponible aujourd'hui (dynamic-workflow-engine, Bêta)",
+        "body": "Décomposition dynamique, exécution DAG parallèle, Critic indépendant sur un autre fournisseur, bascule/replanification automatique et reprise idempotente SQLite WAL `0600` — avec Shadow Mode par défaut, Opt-in Mode et garde No-PAYG fail-closed.",
+        "sample_bar": "Démo hors ligne Dynamic Workflow Engine (Bêta publique)",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Shadow & Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume."
       }
     ],
     "matrix_h": "Matrice de disponibilité : AIWA Public vs. Workspace du fondateur",
@@ -618,9 +625,9 @@
       ],
       [
         "Dynamic Workflow Engine",
-        "Concept / Recherche",
-        "Pas encore construit",
-        "Piste de recherche — jamais promis comme disponible"
+        "Disponible aujourd'hui (Bêta)",
+        "Actif (Shadow + Opt-in)",
+        "Bêta publique (`workflow_cli.py`) : DAG parallèle, bascule, Critic indépendant et SQLite WAL 0600"
       ]
     ]
   }

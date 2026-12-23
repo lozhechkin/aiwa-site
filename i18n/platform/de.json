@@ -252,10 +252,10 @@
     "kicker": "Öffentliche Modul-Roadmap · Single Source of Truth (catalog/modules.json)",
     "heading": "Was heute läuft, was als Nächstes kommt und was am Horizont liegt.",
     "lead": "Direkt aus dem maschinenlesbaren Modulkatalog von lozhechkin/aiw gerendert. Keine erfundenen Release-Daten — jedes Modul trennt klar zwischen öffentlicher Verfügbarkeit, Reifegrad und geprüftem Einsatz beim Gründer.",
-    "filter_all": "Alle (15)",
-    "filter_available": "Heute verfügbar (11)",
+    "filter_all": "Alle (17)",
+    "filter_available": "Heute verfügbar (14)",
     "filter_next": "Als Nächstes (0)",
-    "filter_horizon": "Am Horizont (4)",
+    "filter_horizon": "Am Horizont (3)",
     "filter_founder": "Läuft im Workspace des Gründers",
     "status_badges": {
       "available": "Heute verfügbar",
@@ -369,6 +369,13 @@
         "demonstrable_outcome": "Mit `aiwa eval run --budget local-only --dry-run` (oder `$0`-Ollama-Läufen) prüfen, Drift über `aiwa eval drift --drop-threshold 0.10` erkennen und nicht-mutierende `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`-Empfehlungen erhalten.",
         "founder_notes": "Öffentliche v1 (Beta) als `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) mit Read-only-Modus, `0600`-SQLite-WAL und PEM-Secret-Redaktion."
       },
+      "integration-hub": {
+        "name": "Portable Integration Hub",
+        "summary": "Einheitlicher Konnektor-Katalog (`integrations.example.yaml`) mit Live-CLI/MCP-Diagnose (`status`), Datenschutz-/Read-only-Gates und automatischer Secret- & OTP-Redaktion.",
+        "user_problem": "Agenten melden fälschlich „kein Zugriff“ auf bereits verbundene Tools oder riskieren das Durchsickern von Tokens und Einmalcodes über verstreute Plugins.",
+        "demonstrable_outcome": "Mit `hub_cli.py validate` und `hub_cli.py status` (oder eigenem `integrations.yaml`) Konnektor-Status prüfen, Datenschutzgrenzen erzwingen und Secrets/OTP vor der LLM-Ausgabe bereinigen.",
+        "founder_notes": "Öffentliche v1 (Beta) in `modules/integration-hub/hub_cli.py` (nur stdlib, null private Daten). Im Founder-Workspace verbindet derselbe Katalog Mail, Kalender, Docs, GitHub, Vault und lokales Ollama."
+      },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
         "summary": "Steuerung paralleler lokaler und entfernter KI-Agenten in isolierten Git-Worktrees mit austauschbaren CLIs und Quoten-Schutz.",
@@ -392,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Forschungsrichtung: dynamische Aufgabenzerlegung und Umplanung nach Komplexität, Modellstärken, Hardware, Datenschutz, Quoten und Prioritäten.",
-        "user_problem": "Starre Pipelines verschwenden knappe Reasoning-Quoten und ignorieren aktuelle Hardware- und Reset-Fenster.",
-        "demonstrable_outcome": "Konzept / Forschungsrichtung — noch nicht umgesetzt. Ziel ist dynamische Portfolio-Orchestrierung.",
-        "founder_notes": "Reines Forschungskonzept. Noch weder privat noch öffentlich produktiv."
+        "summary": "Multi-Provider-DAG-Orchestrator (`workflow_cli.py`, Public Beta): Shadow Mode als Standard + Opt-in Mode, Parallelisierung, unabhängiger Cross-Provider-Critic, Failover/Umplanung, idempotenter `0600`-SQLite-WAL-Resume und Fail-Closed-No-PAYG-Schutz.",
+        "user_problem": "Starre Pipelines verschwenden knappe Quoten, scheitern bei Ausfall eines Anbieters und bieten keine unabhängige Gegenprüfung durch ein anderes Modell.",
+        "demonstrable_outcome": "Offline `workflow_cli.py --db /tmp/aiwa-wf-demo.db demo` ausführen, um einen Multi-Provider-DAG mit parallelen Zweigen, Cross-Provider-Critic, automatischem Failover und Crash-Resume zu testen.",
+        "founder_notes": "Öffentliche Beta in `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL). Im Founder-Workspace laufen produktive Shadow- & Opt-in-Workflows mit `$0`-Ollama-Offload."
       }
     },
     "community_cta_contributing": "Contributing-Guide →"
@@ -546,12 +553,12 @@
       },
       {
         "id": "founder-horizon",
-        "kicker": "11 · FORSCHUNGSRICHTUNG · NOCH NICHT GEBAUT",
-        "title": "Dynamic Workflow Engine & Portfolio-Orchestrierung",
-        "status_badge": "Konzept / Forschung (noch nicht aktiv)",
-        "body": "Blick nach vorn: dynamische Aufgabenzerlegung und Umplanung anhand von Komplexität, Modellspezialisierung, lokaler Hardware, Datenschutz, Restquoten, Reset-Fenstern und Projektprioritäten. Bewusst als Forschung markiert, bis eine geprüfte Umsetzung existiert.",
-        "sample_bar": "Forschungsrichtung — noch nicht veröffentlicht",
-        "sample": "Status: Concept / RFC phase · Track & shape this direction in GitHub Discussions."
+        "kicker": "11 · DYNAMIC WORKFLOWS · PUBLIC BETA",
+        "title": "Dynamic Workflow Engine & Multi-Provider-Orchestrierung",
+        "status_badge": "Heute verfügbar (dynamic-workflow-engine, Beta)",
+        "body": "Dynamische Aufgabenzerlegung, parallele DAG-Ausführung, unabhängiger Cross-Provider-Critic, automatisches Failover/Umplanung und idempotenter `0600`-SQLite-WAL-Resume — mit Shadow Mode als Standard, Opt-in Mode und Fail-Closed-No-PAYG-Schutz.",
+        "sample_bar": "Offline-Demo Dynamic Workflow Engine (Public Beta)",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Shadow & Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume."
       }
     ],
     "matrix_h": "Verfügbarkeitsmatrix: Public AIWA vs. Founder's Workspace",
@@ -618,9 +625,9 @@
       ],
       [
         "Dynamic Workflow Engine",
-        "Konzept / Forschung",
-        "Noch nicht gebaut",
-        "Zukünftige Forschungsrichtung — klar nicht als verfügbar markiert"
+        "Heute verfügbar (Beta)",
+        "Läuft (Shadow + Opt-in)",
+        "Öffentliche Beta (`workflow_cli.py`): paralleler DAG, Failover, unabhängiger Critic & SQLite WAL 0600"
       ]
     ]
   }
