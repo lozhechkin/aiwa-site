@@ -63,11 +63,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Меню ☰" data-label-close="Закрыть ✕">Меню ☰</button>
       <nav class="nav" aria-label="Основная навигация">
-        <a href="#scenarios">Сценарии</a>
-        <a href="#lego">Конструктор</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="/ru/founder/">ОС автора</a>
+        <a href="#lego">Модули</a>
         <a href="/ru/docs/">Документация</a>
+        <a href="/ru/faq/">FAQ</a>
+        <a href="/ru/founder/">ОС автора</a>
         <a class="nav-agent" href="/ru/agent/">Агентам</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Язык">
@@ -775,7 +774,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
           </table>
         </div>
         <div class="layer-callout compare-ritual-box"><strong>Как агент не забывает обновлять память (без «магии»):</strong> Айва работает <em>поверх</em> вашего <code>AGENTS.md</code>. Добавьте две строки — <em>«В начале сессии читай <code>aiwa start</code>; перед сменой модели фиксируй итог через <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — и любой CLI или IDE будет писать одинаковый прозрачный чекпоинт в Git.</div>
-        <div class="layer-callout compare-ritual-box compare-ecosystem-box"><strong>«Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?»</strong> Нет — это кодинг-агенты, мультиплексоры терминалов, бот-рантаймы или IDE. Айва — это переносимый слой памяти, правил, приватности и FinOps на Markdown + Git <em>под</em> ними (и она работает в связке с ними). <a href="/ru/manifesto/#vs-ecosystem">Подробное сравнение и FAQ по связкам →</a></div>
+        <div class="layer-callout compare-ritual-box compare-ecosystem-box"><strong>«Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?»</strong> Нет — это кодинг-агенты, мультиплексоры терминалов, бот-рантаймы или IDE. Айва — это переносимый слой памяти, правил, приватности и FinOps на Markdown + Git <em>под</em> ними (и она работает в связке с ними). <a href="/ru/faq/#vs-ecosystem">Подробное сравнение и FAQ по связкам →</a></div>
       </div>
     </section>
 
@@ -1795,6 +1794,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">Исходники сайта</a>
         <a href="/ru/founder/">ОС автора</a>
         <a href="/ru/docs/">Документация</a>
+        <a href="/ru/faq/">FAQ</a>
         <a href="/ru/manifesto/">Зачем Айва</a>
         <a href="/ru/agent/">Агентам</a>
         <a href="/catalog/modules.json">modules.json</a>

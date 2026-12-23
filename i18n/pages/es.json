@@ -94,6 +94,18 @@
       "<strong>Preview antes de producción:</strong> Los sitios estáticos verifican el hash SHA-256 mediante <code>aiwa deploy-preview</code> antes de <code>aiwa deploy-promote</code>."
     ]
   },
+  "faq": {
+    "title": "FAQ y Comparativa del Ecosistema — AIWA 1.0",
+    "description": "En qué se diferencia AIWA de OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor y Obsidian — y cómo combinarlos.",
+    "brand_tag": "FAQ",
+    "eyebrow": "FAQ y Guía del Ecosistema · Comparativas honestas y combinaciones",
+    "h1": "Preguntas Frecuentes y Comparativa del Ecosistema",
+    "lead": "La primera pregunta que hacen los desarrolladores es: «¿No es esto OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw o JetBrains Air?» Aquí tienes el mapa exacto de capas, lo que usamos a diario, cómo combinar AIWA debajo y 12 respuestas directas.",
+    "manifesto_note": "¿Buscas el comunicado Working Backwards y la tesis arquitectónica de AIWA?",
+    "manifesto_link_label": "Leer el Manifiesto PR",
+    "faq_cta_note": "¿Buscas comparativas detalladas con OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian y 12 respuestas del FAQ?",
+    "faq_cta_link_label": "Abrir FAQ y Comparativa del Ecosistema"
+  },
   "manifesto": {
     "title": "Manifiesto PR/FAQ — AIWA Open-Source AI Workspace",
     "description": "PR/FAQ estilo Amazon Working Backwards de AIWA: por qué tu memoria de IA pertenece a Markdown y Git y los LLM deben ser intercambiables.",

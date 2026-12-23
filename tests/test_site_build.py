@@ -65,13 +65,13 @@ class TestAiwaSiteBuild(unittest.TestCase):
             m2 = site_build.build_site(REPO_ROOT / "src", dist2)
             self.assertEqual(m1["buildDigest"], m2["buildDigest"])
 
-            # All 30 localized HTML pages (6 locales x 5 page kinds)
+            # All 36 localized HTML pages (6 locales x 6 page kinds)
             expected_html_files = [
                 site_build.page_rel_file(code, kind)
                 for code in site_build.LOCALES
                 for kind in site_build.PAGE_KINDS
             ]
-            self.assertEqual(len(expected_html_files), 30)
+            self.assertEqual(len(expected_html_files), 36)
 
             for rel in (
                 *expected_html_files,
@@ -140,13 +140,14 @@ class TestAiwaSiteBuild(unittest.TestCase):
             self.assertIn("--next-action", llms_full)
             self.assertIn("aiwa doctor", install_prompt)
 
-            # Verify every built HTML page (exact 30 files)
+            # Verify every built HTML page (exact 36 files)
             built_htmls = sorted(dist1.rglob("*.html"))
-            self.assertEqual(len(built_htmls), 30)
+            self.assertEqual(len(built_htmls), 36)
 
             for code in site_build.LOCALES:
                 html_lang, hreflang, og_locale = EXPECTED_LOCALES[code]
                 docs_path = site_build.page_url_path(code, "docs")
+                faq_path = site_build.page_url_path(code, "faq")
                 manifesto_path = site_build.page_url_path(code, "manifesto")
                 agent_path = site_build.page_url_path(code, "agent")
                 founder_path = site_build.page_url_path(code, "founder")
@@ -206,8 +207,9 @@ class TestAiwaSiteBuild(unittest.TestCase):
                         f"Active locale missing aria-current in {rel_name}",
                     )
 
-                    # Every page links to localized Docs, Manifesto, Agent, and Founder pages
+                    # Every page links to localized Docs, FAQ, Manifesto, Agent, and Founder pages
                     self.assertIn(f'href="{docs_path}"', text, f"Missing localized docs link in {rel_name}")
+                    self.assertIn(f'href="{faq_path}"', text, f"Missing localized faq link in {rel_name}")
                     self.assertIn(f'href="{manifesto_path}"', text, f"Missing localized manifesto link in {rel_name}")
                     self.assertIn(f'href="{agent_path}"', text, f"Missing localized agent link in {rel_name}")
                     self.assertIn(f'href="{founder_path}"', text, f"Missing localized founder link in {rel_name}")
@@ -217,7 +219,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                         nav_without_lang = re.sub(
                             r'<span class="lang-switch"[\s\S]*?</span>', "", text
                         )
-                        for en_only in ('href="/docs/"', 'href="/manifesto/"', 'href="/agent/"', 'href="/founder/"'):
+                        for en_only in ('href="/docs/"', 'href="/faq/"', 'href="/manifesto/"', 'href="/agent/"', 'href="/founder/"'):
                             self.assertNotIn(
                                 en_only,
                                 nav_without_lang,
@@ -314,12 +316,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     f"Expected #compare between #scenarios and #lego in {home_rel}",
                 )
                 self.assertIn(
-                    f'href="{manifesto_path}#vs-ecosystem"',
+                    f'href="{faq_path}#vs-ecosystem"',
                     home_html,
                     f"Missing localized ecosystem FAQ link in {home_rel}",
                 )
-                manifesto_rel = f"{manifesto_path.lstrip('/')}index.html"
-                manifesto_html = (dist1 / manifesto_rel).read_text(encoding="utf-8")
+                faq_rel = f"{faq_path.lstrip('/')}index.html"
+                faq_html = (dist1 / faq_rel).read_text(encoding="utf-8")
                 for marker in (
                     'id="vs-ecosystem"',
                     'id="faq"',
@@ -332,8 +334,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 ):
                     self.assertIn(
                         marker,
-                        manifesto_html,
-                        f"Missing ecosystem comparison marker {marker!r} in {manifesto_rel}",
+                        faq_html,
+                        f"Missing ecosystem comparison marker {marker!r} in {faq_rel}",
                     )
 
                 # Clean Hero invariant: no Cydonia/Quince, 49 CLI commands, OAuth 2.1, or FinOps noise in Hero

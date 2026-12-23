@@ -94,6 +94,18 @@
       "<strong>上线前预览门控：</strong>静态站点发布需先通过 <code>aiwa deploy-preview</code> 校验 SHA-256 构建摘要，再由 <code>aiwa deploy-promote</code> 切入生产。"
     ]
   },
+  "faq": {
+    "title": "FAQ 与生态对比 — AIWA 1.0",
+    "description": "AIWA 与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Cursor 及 Obsidian 的本质区别、搭配方案与 12 个坦诚问答。",
+    "brand_tag": "FAQ",
+    "eyebrow": "FAQ 与生态指南 · 坦诚对比与搭配配方",
+    "h1": "常见问题与生态对比",
+    "lead": "开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 12 个直接回答。",
+    "manifesto_note": "想读 AIWA 背后的 Working Backwards 新闻稿与架构宣言？",
+    "manifesto_link_label": "阅读 PR 宣言",
+    "faq_cta_note": "想看与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Obsidian 的完整对比以及 12 个 FAQ 解答？",
+    "faq_cta_link_label": "打开 FAQ 与生态对比"
+  },
   "manifesto": {
     "title": "PR/FAQ 宣言 — AIWA 开源 AI 工作区",
     "description": "AIWA 的 Amazon Working Backwards PR/FAQ：为什么 AI 记忆必须留在纯 Markdown 与 Git 中，以及为什么每个模型都应可热插拔。",

@@ -32,7 +32,7 @@ TEMPLATES_DIR = REPO_ROOT / "templates"
 CATALOG_PATH = REPO_ROOT / "catalog" / "modules.json"
 SITE_ORIGIN = "https://aiwa.build"
 LOCALES = ("en", "ru", "de", "zh", "es", "fr")
-PAGE_KINDS = ("home", "docs", "manifesto", "agent", "founder")
+PAGE_KINDS = ("home", "docs", "faq", "manifesto", "agent", "founder")
 FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".kdbx")
 PLACEHOLDER_RE = re.compile(r"\{\{[a-z0-9_]+\}\}")
 BACKTICK_RE = re.compile(r"`([^`]+)`")
@@ -188,6 +188,7 @@ def _common_replacements(
         "video_lang_suffix": "" if code == "en" else f".{code}",
         "locale_path": _esc(page_url_path(code, "home")),
         "docs_path": _esc(page_url_path(code, "docs")),
+        "faq_path": _esc(page_url_path(code, "faq")),
         "manifesto_path": _esc(page_url_path(code, "manifesto")),
         "agent_path": _esc(page_url_path(code, "agent")),
         "founder_path": _esc(page_url_path(code, "founder")),
@@ -206,6 +207,8 @@ def _common_replacements(
         "nav_founder": _esc(nav["founder"]),
         "nav_community": _esc(nav["community"]),
         "nav_docs": _esc(nav["docs"]),
+        "nav_modules": _esc(nav["modules"]),
+        "nav_faq": _esc(nav["faq"]),
         "nav_manifesto": _esc(nav["manifesto"]),
         "nav_agent": _esc(nav["agent"]),
         "nav_github": _esc(nav["github"]),
@@ -730,7 +733,7 @@ def render_home_html(
         "compare_ritual_html": compare["ritual_html"],
         "compare_ecosystem_html": (
             f'{compare["ecosystem_html"]} '
-            f'<a href="{_esc(page_url_path(code, "manifesto"))}#vs-ecosystem">'
+            f'<a href="{_esc(page_url_path(code, "faq"))}#vs-ecosystem">'
             f'{_esc(compare["ecosystem_link_label"])} →</a>'
         ),
         "community_kicker": _esc(community["kicker"]),
@@ -913,6 +916,7 @@ def render_manifesto_html(
     js_ver: str = "0",
 ) -> str:
     m = page_catalogs[code]["manifesto"]
+    f = page_catalogs[code]["faq"]
     replacements = _common_replacements(
         code,
         "manifesto",
@@ -920,6 +924,42 @@ def render_manifesto_html(
         title=m["title"],
         description=m["description"],
         brand_tag=m["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
+    )
+
+    replacements.update({
+        "manifesto_eyebrow": _esc(m["eyebrow"]),
+        "manifesto_h1": _esc(m["h1"]),
+        "manifesto_lead": _esc(m["lead"]),
+        "manifesto_problem_h": _esc(m["problem_h"]),
+        "manifesto_problem_p": _esc(m["problem_p"]),
+        "manifesto_inversion_h": _esc(m["inversion_h"]),
+        "manifesto_inversion_p_html": m["inversion_p_html"],
+        "manifesto_quote_html": m["quote_html"],
+        "manifesto_faq_cta_note": _esc(f["faq_cta_note"]),
+        "manifesto_faq_cta_link_label": _esc(f["faq_cta_link_label"]),
+    })
+    return _apply_template(template, replacements, f"manifesto:{code}")
+
+
+def render_faq_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
+    template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
+) -> str:
+    m = page_catalogs[code]["manifesto"]
+    f = page_catalogs[code]["faq"]
+    replacements = _common_replacements(
+        code,
+        "faq",
+        catalogs,
+        title=f["title"],
+        description=f["description"],
+        brand_tag=f["brand_tag"],
         css_ver=css_ver,
         js_ver=js_ver,
     )
@@ -942,23 +982,20 @@ def render_manifesto_html(
         faq_blocks.append(f"        <h3>{_esc(question)}</h3>\n        <p>{answer_html}</p>")
 
     replacements.update({
-        "manifesto_eyebrow": _esc(m["eyebrow"]),
-        "manifesto_h1": _esc(m["h1"]),
-        "manifesto_lead": _esc(m["lead"]),
-        "manifesto_problem_h": _esc(m["problem_h"]),
-        "manifesto_problem_p": _esc(m["problem_p"]),
-        "manifesto_inversion_h": _esc(m["inversion_h"]),
-        "manifesto_inversion_p_html": m["inversion_p_html"],
-        "manifesto_quote_html": m["quote_html"],
-        "manifesto_eco_kicker": _esc(eco["kicker"]),
-        "manifesto_eco_h": _esc(eco["heading"]),
-        "manifesto_eco_lead": _esc(eco["lead"]),
-        "manifesto_eco_headers_html": eco_headers,
-        "manifesto_eco_rows_html": "\n".join(eco_rows),
-        "manifesto_faq_h": _esc(m["faq_h"]),
-        "manifesto_faqs_html": "\n\n".join(faq_blocks),
+        "faq_eyebrow": _esc(f["eyebrow"]),
+        "faq_h1": _esc(f["h1"]),
+        "faq_lead": _esc(f["lead"]),
+        "faq_manifesto_note": _esc(f["manifesto_note"]),
+        "faq_manifesto_link_label": _esc(f["manifesto_link_label"]),
+        "faq_eco_kicker": _esc(eco["kicker"]),
+        "faq_eco_h": _esc(eco["heading"]),
+        "faq_eco_lead": _esc(eco["lead"]),
+        "faq_eco_headers_html": eco_headers,
+        "faq_eco_rows_html": "\n".join(eco_rows),
+        "faq_section_h": _esc(m["faq_h"]),
+        "faq_items_html": "\n\n".join(faq_blocks),
     })
-    return _apply_template(template, replacements, f"manifesto:{code}")
+    return _apply_template(template, replacements, f"faq:{code}")
 
 
 def render_agent_html(
@@ -1040,6 +1077,7 @@ def render_sitemap_xml(catalogs: dict[str, dict[str, Any]]) -> str:
     kind_meta = {
         "home": ("weekly", "1.0", "0.9"),
         "docs": ("weekly", "0.9", "0.8"),
+        "faq": ("weekly", "0.9", "0.8"),
         "manifesto": ("monthly", "0.8", "0.7"),
         "agent": ("weekly", "0.9", "0.8"),
         "founder": ("weekly", "0.9", "0.8"),
@@ -1109,6 +1147,9 @@ def render_generated_files(
         ).encode("utf-8")
         generated[page_rel_file(code, "docs")] = render_docs_html(
             code, catalogs, page_catalogs, templates["docs"], css_ver=css_ver, js_ver=js_ver
+        ).encode("utf-8")
+        generated[page_rel_file(code, "faq")] = render_faq_html(
+            code, catalogs, page_catalogs, templates["faq"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
         generated[page_rel_file(code, "manifesto")] = render_manifesto_html(
             code, catalogs, page_catalogs, templates["manifesto"], css_ver=css_ver, js_ver=js_ver

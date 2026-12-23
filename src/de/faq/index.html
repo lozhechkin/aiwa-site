@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ &amp; Ökosystem-Vergleich — AIWA 1.0</title>
+  <meta name="description" content="Wie sich AIWA von OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor und Obsidian unterscheidet — und wie sie zusammenspielen.">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="https://aiwa.build/de/faq/">
+  <link rel="alternate" hreflang="en" href="https://aiwa.build/faq/">
+  <link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/faq/">
+  <link rel="alternate" hreflang="de" href="https://aiwa.build/de/faq/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/faq/">
+  <link rel="alternate" hreflang="es" href="https://aiwa.build/es/faq/">
+  <link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/faq/">
+  <link rel="alternate" hreflang="x-default" href="https://aiwa.build/faq/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="FAQ &amp; Ökosystem-Vergleich — AIWA 1.0">
+  <meta property="og:description" content="Wie sich AIWA von OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor und Obsidian unterscheidet — und wie sie zusammenspielen.">
+  <meta property="og:url" content="https://aiwa.build/de/faq/">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIWA Open-Source AI Workspace — geometrisches goldenes Quitten-Logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ &amp; Ökosystem-Vergleich — AIWA 1.0">
+  <meta name="twitter:description" content="Wie sich AIWA von OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor und Obsidian unterscheidet — und wie sie zusammenspielen.">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=8e6852ae">
+</head>
+<body data-locale="de" data-copied-label="Kopiert" data-copy-fallback-label="Text markieren" data-cc-on="CC: AN" data-cc-off="CC: AUS">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/de/" aria-label="AIWA — Offener KI-Arbeitsbereich">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">AIWA</span>
+        <span class="brand-tag">FAQ</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menü ☰" data-label-close="Schließen ✕">Menü ☰</button>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="/de/#lego">Module</a>
+        <a href="/de/docs/">Doku</a>
+        <a href="/de/faq/" aria-current="page">FAQ</a>
+        <a href="/de/founder/">Founder OS</a>
+        <a class="nav-agent" href="/de/agent/">Agenten</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" role="group" aria-label="Sprache">
+          <a href="/faq/" lang="en" hreflang="en">EN</a>
+          <a href="/ru/faq/" lang="ru" hreflang="ru">RU</a>
+          <a href="/de/faq/" aria-current="page" lang="de" hreflang="de">DE</a>
+          <a href="/zh/faq/" lang="zh-Hans" hreflang="zh-Hans">ZH</a>
+          <a href="/es/faq/" lang="es" hreflang="es">ES</a>
+          <a href="/fr/faq/" lang="fr" hreflang="fr">FR</a>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="☾ Dunkel" data-label-light="☀ Hell">☾ Dunkel</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap prose">
+        <div class="eyebrow">FAQ &amp; Ökosystem-Guide · Ehrliche Vergleiche &amp; Kombinationen</div>
+        <h1>Häufige Fragen &amp; Ökosystem-Vergleich</h1>
+        <p class="lead">Die häufigste Frage von Entwicklern lautet: „Ist das nicht einfach OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw oder JetBrains Air?“ Hier ist die genaue Schichtenkarte, was wir selbst täglich nutzen, wie AIWA darunter arbeitet und 12 direkte Antworten.</p>
+        <div class="layer-callout" style="margin-bottom:0;">
+          Du suchst das Working-Backwards-Manifest und die Architektur-These hinter AIWA? <a href="/de/manifesto/">PR-Manifest lesen →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vs-ecosystem">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Ökosystem-Karte · Kein Ersatz, sondern die Schicht darunter</div>
+            <h2>Warum AIWA nicht OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw oder JetBrains Air ist — und wie sie zusammenspielen</h2>
+            <p class="lead" style="margin-bottom:0;">Die meisten Tools, mit denen AIWA verglichen wird, sind Coding-Agenten, Terminal-Multiplexer, Dauerlauf-Bot-Daemons oder kommerzielle IDEs. AIWA liegt darunter als portable Markdown+Git-Schicht für Speicher, Datenschutz und FinOps.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategorie &amp; Tools</th>
+                <th>Was es tatsächlich ist</th>
+                <th>Warum AIWA das nicht ist</th>
+                <th>Kombination mit AIWA (und was wir nutzen)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Coding-Agenten &amp; CLI-Harnesses</strong><br><span class="table-sub">OpenCode · Pi · OMP (oh-my-pi) · Claude Code · Codex CLI · Gemini CLI · Antigravity</span></td>
+                <td>Die Ausführungs-Engine in einer Coding-Session: bearbeitet Dateien, startet Shell/Tests, LSP/DAP und Tool-Loops.</td>
+                <td>AIWA editiert keinen Code und ersetzt dein Terminal nicht. Es verwaltet den kanonischen Zustand <em>zwischen</em> Sessions, über mehrere CLIs hinweg und über Code hinaus (Docs, Bücher, Recherche, Sprache).</td>
+                <td><strong>Bei uns täglich im Einsatz:</strong> Claude Code, Codex CLI, Gemini CLI / Antigravity, OpenCode und lokales <code>$0</code>-Ollama (<code>sub_manager.py</code> scannt ihre Logs; <code>aiwa eval</code> vergleicht sie). <strong>Pi</strong> und <strong>OMP</strong> bindest du per 2-Zeilen-<code>AGENTS.md</code> genauso an.</td>
+              </tr>
+              <tr>
+                <td><strong>Terminal-Agent-Multiplexer</strong><br><span class="table-sub">Herdr · tmux / Zellij Agent-Panes</span></td>
+                <td>Rust/PTY-Daemon und Terminal-Workspace für parallele CLI-Agenten mit Live-Status (working/blocked/done) und Pane-Koordination.</td>
+                <td>Herdr verwaltet <strong>laufende Terminal-Prozesse</strong>. AIWA verwaltet <strong>dauerhaften Speicher auf der Festplatte</strong> (<code>HANDOFF.md</code>, Second Brain Wiki, Privacy-Klassen, FinOps), der Neustarts, Web-Chats und Mobilgeräte überlebt.</td>
+                <td><strong>Saubere Kombi:</strong> parallele Claude-Code-/Codex-/OpenCode-/Pi-Sessions in <strong>Herdr</strong> laufen lassen, während alle Panes denselben AIWA-Vertrag (<code>PROJECT.md</code> + <code>TASKS.md</code> + <code>HANDOFF.md</code>) nutzen.</td>
+              </tr>
+              <tr>
+                <td><strong>Self-Hosted Personal-Agent-Runtimes</strong><br><span class="table-sub">Hermes Agent (NousResearch) · OpenClaw (ex-Clawdbot)</span></td>
+                <td>Dauerhaft laufende Self-Hosted-Bot-Daemons mit eigenem Speicher/Skills und Telegram-, Discord-, Slack- oder WhatsApp-Gateways.</td>
+                <td>AIWA Core ist <strong>ohne Daemon und ohne Runtime-Lock-in</strong>: funktioniert auch mit normalen Web-Chats (ohne API-Keys oder Dauerprozess mit OS-Rechten). Dry-run, A/B/C-Autonomie und Fail-closed-<code>secret</code> sind strukturell.</td>
+                <td><strong>Optionale Kombi:</strong> Wenn Hermes oder OpenClaw 24/7 Nachrichten annimmt, leite sie in AIWAs <code>00 Inbox/</code> und bereinigte <code>vault-guard</code>-Spiegel — so bleibt der Projektspeicher außerhalb einzelner Bots.</td>
+              </tr>
+              <tr>
+                <td><strong>Kommerzielle Agentic IDEs &amp; ADEs</strong><br><span class="table-sub">JetBrains Air · Cursor · Windsurf</span></td>
+                <td>Kostenpflichtige codezentrierte IDEs und ADEs (z. B. JetBrains Air mit Junie/ACP, semantischen Indizes, Worktrees/Docker und Air Governance).</td>
+                <td>Optimiert für Repo-Coding in einer kommerziellen IDE. AIWA ist <strong>MIT, ohne Abhängigkeiten, editorunabhängig</strong> und deckt Bücher, Docs, Voice-to-Action, Second Brain Wiki, Chief of Staff und Abo-ROI ab.</td>
+                <td><strong>Saubere Kombi:</strong> in <strong>JetBrains Air</strong> oder <strong>Cursor</strong> programmieren, während AIWA projektübergreifenden Speicher und <code>HANDOFF.md</code> hält — kein Kontextverlust beim Wechsel zu CLI, Web-Chat oder Handy.</td>
+              </tr>
+              <tr>
+                <td><strong>Wissensdatenbanken (PKM)</strong><br><span class="table-sub">Obsidian (+ KI-Plugins) · Notion AI</span></td>
+                <td>Notiz-Apps, Wissensgraphen und Dokument-Workspaces für Menschen.</td>
+                <td>Kein Cross-Model-Handoff-CLI (<code>aiwa close --result --evidence --next-action</code>), kein <code>aiwa check</code>, kein Fail-closed-Router, Vault-Prüfer oder <code>aiwa eval</code>.</td>
+                <td><strong>Nativ kompatibel:</strong> AIWA nutzt reines Markdown — öffne deinen Workspace oder das Second Brain Wiki direkt als <strong>Obsidian</strong>-Vault (inkl. Obsidian + Working Copy Sync-Rezept).</td>
+              </tr>
+              <tr>
+                <td><strong>Bezahlte API-Proxies &amp; Gateways</strong><br><span class="table-sub">OpenRouter · LiteLLM</span></td>
+                <td>Pay-as-you-go (PAYG) API-Router und Abrechnungs-Gateways für Cloud-LLMs.</td>
+                <td>Für PAYG-API-Abrechnung gebaut. AIWA richtet sich an Nutzer mit laufenden Abos + <code>$0</code> lokalem Ollama: verhindert unerwartete API-Kosten, misst Abo-ROI und blockiert <code>confidential/secret</code>-Leaks.</td>
+                <td><strong>Optionale Lane:</strong> OpenRouter oder LiteLLM lassen sich in <code>llm-pool.yaml</code> als Reserve hinter deinen <code>$0</code>-Ollama-Nodes und Abos eintragen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap prose">
+        <h2>Häufige Fragen (External FAQ)</h2>
+        <h3>1. Wie unterscheidet sich AIWA von Agent-Frameworks wie LangChain oder CrewAI?</h3>
+        <p>Frameworks bringen eine neue Runtime, ein SDK und eine Datenbank mit. AIWA ist ein anbieterunabhängiges Datei-und-Git-Protokoll, das <em>über alle</em> bestehenden Assistenten hinweg arbeitet — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, Pi/OMP, DeepSeek, Mistral, Grok, Qwen, OpenRouter oder lokales Ollama / llama.cpp / vLLM — und neue Anbieter in 5 Zeilen YAML integriert.</p>
+
+        <h3>2. Wie unterscheidet sich AIWA von AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti oder Letta?</h3>
+        <p><strong>AGENTS.md</strong> definiert statische Repo-Regeln — AIWA läuft <em>darauf</em> und verwaltet den laufenden Session-Status. <strong>Cline Memory Bank</strong> nutzt 5–6 Markdown-Dateien innerhalb einer IDE, während AIWA ein anbieterunabhängiges CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) über alle Modelle hinweg bietet. <strong>Basic Memory</strong> fokussiert auf MCP-Notizgraphen, <strong>Mem0 / Graphiti</strong> auf Vektor-/Graph-Datenbanken und <strong>Letta</strong> auf eine eigene Agent-Runtime — AIWA hält Checkpoints als reines, per <code>git diff</code> prüfbares Markdown ohne Datenbank-Lock-in.</p>
+
+        <h3>3. Wie unterscheidet sich AIWA von Coding-Agenten wie OpenCode, Pi oder OMP — und was nutzt ihr selbst?</h3>
+        <p><strong>OpenCode</strong>, <strong>Pi</strong> (minimalistischer 4-Tool-Terminal-Agent) und <strong>OMP / oh-my-pi</strong> (Fork mit LSP/DAP, Hashline-Edits und Subagenten) sind <em>Ausführungs-Harnesses</em> innerhalb einer Coding-Session. AIWA ersetzt sie nicht, sondern liefert die gemeinsame Projekt-Memory-, Aufgaben-, Handoff-, Privacy- und FinOps-Schicht <em>darunter</em>. Im Gründer-Workspace laufen täglich <strong>Claude Code, Codex CLI, Gemini CLI / Antigravity, OpenCode und lokales $0-Ollama</strong> parallel (<code>sub_manager.py</code> scannt ihre Logs; <code>aiwa eval</code> benchmarkt sie). <strong>Pi</strong> oder <strong>OMP</strong> funktionieren mit zwei Zeilen in <code>AGENTS.md</code> genauso.</p>
+
+        <h3>4. Wie unterscheidet sich AIWA von Terminal-Multiplexern wie Herdr?</h3>
+        <p><strong>Herdr</strong> (<code>herdr.dev</code>) ist ein Rust-Terminal-Multiplexer und PTY-Daemon für parallele CLI-Agenten mit Live-Status (<em>working/blocked/done</em>). Herdr steuert <strong>laufende Prozesse</strong>; AIWA sichert <strong>dauerhaften Projektzustand auf der Platte</strong> (<code>HANDOFF.md</code>, <code>TASKS.md</code>, Second Brain Wiki, Privacy-Klassen, Abo-FinOps) auch für Bücher, Docs und Sprache. Beide ergänzen sich ideal.</p>
+
+        <h3>5. Wie unterscheidet sich AIWA von Self-Hosted-Agenten wie Hermes Agent oder OpenClaw?</h3>
+        <p><strong>Hermes Agent</strong> (NousResearch) und <strong>OpenClaw</strong> (ex-Clawdbot) sind dauerhaft laufende Bot-Daemons mit eigenem Speicher und Messenger-Gateways. AIWA Core verzichtet bewusst auf Daemons, funktioniert sogar in normalen Web-Chats ohne API-Keys und verankert Dry-run, A/B/C-Autonomie, Fail-closed-<code>secret</code> und No-PAYG-<code>aiwa eval</code> strukturell. Optionale Module lassen sich modular anstecken — und wer Hermes/OpenClaw nutzt, kann sie an AIWAs <code>00 Inbox/</code> anbinden.</p>
+
+        <h3>6. Was ist mit bezahlten Agentic IDEs wie JetBrains Air, Cursor, Windsurf oder Lovable/Bolt?</h3>
+        <p><strong>JetBrains Air</strong> (aus Fleet weiterentwickelte BYO-Agent-ADE mit Junie, Claude Code, Codex und Gemini CLI via ACP, semantischen Indizes, Worktrees/Docker und Air Governance), <strong>Cursor</strong> und <strong>Windsurf</strong> sind kommerzielle Code-Umgebungen, <strong>Lovable/Bolt</strong> schnelle Prototypen-Generatoren. AIWA ist ein freies MIT-System ohne Abhängigkeiten über Code, Bücher, Docs, Sprache, Wiki und FinOps hinweg — und kombiniert sich direkt mit JetBrains Air oder Cursor.</p>
+
+        <h3>7. Wie passt AIWA zu Obsidian, OpenRouter oder LiteLLM?</h3>
+        <p><strong>Obsidian</strong> lässt sich direkt auf deinen AIWA-Ordner oder das Second Brain Wiki öffnen (inkl. <code>Obsidian + Working Copy</code> Sync-Rezept). <strong>OpenRouter</strong> und <strong>LiteLLM</strong> bündeln PAYG-APIs und lassen sich bei Bedarf als Reserve-Lane in <code>llm-pool.yaml</code> hinter deinen <code>$0</code>-Ollama-Nodes und Abos eintragen.</p>
+
+        <h3>8. Muss ich Softwareentwickler sein?</h3>
+        <p>Nein. Du kannst AIWA sogar mit einem einzigen Prompt über einen KI-Agenten einrichten (<a href="/de/agent/">Für Agenten</a>). Im Alltag steuerst du den Ablauf in natürlicher Sprache mit <code>aiwa-start</code> und <code>aiwa-close</code>.</p>
+
+        <h3>9. Wo ist der Haken? Wie wird AIWA monetarisiert?</h3>
+        <p>Es gibt keinen Haken und kein SaaS-Upsell. AIWA steht unter der MIT-Lizenz. Du zahlst nur für die KI-Anbieter, die du selbst wählst (oder 0 $ lokal).</p>
+
+        <h3>10. Muss ich Google Drive und GitHub verwenden?</h3>
+        <p>Nein. AIWA Core läuft komplett lokal und enthält Sync-Rezepte für Syncthing, iCloud Drive, Dropbox sowie Obsidian + Working Copy auf iOS.</p>
+
+        <h3>11. Warum reine Python-Standardbibliothek ohne externe Pakete?</h3>
+        <p>Eine persönliche Arbeitsschicht, die KI-Hypes überdauern soll, muss auch in fünf Jahren auf macOS, Linux, Windows und in CI ohne 140 transitive Abhängigkeiten laufen.</p>
+
+        <h3>12. Gehört AIWA zu aiwa.codes oder Aiwa-Elektronik?</h3>
+        <p>Nein. AIWA ist ein rekursives Akronym für <em>AI Workspace AIWA</em> (in der GNU-Tradition) und nutzt die Quitte (russ. <em>айва / Cydonia</em>) als Zeichen. Es ist ein unabhängiges MIT-Open-Source-Projekt.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AIWA</strong> <code>/\\\/\//\</code> (<em>Cydonia / Quitte</em>) — AI Workspace AIWA · MIT-Lizenz · Nicht verbunden mit <code>aiwa.codes</code> oder Aiwa Electronics.
+      </div>
+      <div class="nav">
+        <a href="/de/">AIWA</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core-Repo</a>
+        <a href="/de/founder/">Founder OS</a>
+        <a href="/de/docs/">Docs</a>
+        <a href="/de/faq/">FAQ</a>
+        <a href="/de/manifesto/">Warum AIWA</a>
+        <a href="/de/agent/">Agenten</a>
+        <a href="/catalog/modules.json">modules.json</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js?v=83a48553"></script>
+</body>
+</html>

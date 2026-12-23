@@ -35,11 +35,11 @@
 - **Coming next (0 — First extraction wave complete · Vote on the next wave in GitHub Discussions #105).**
 - **On the horizon (4):** `multi-agent-orchestrator`, `autonomous-product-owner`, `mission-control`, `dynamic-workflow-engine` (Concept / Research).
 
-## Localized Pages (Identical Structure in All 6 Languages — 30 Pages)
+## Localized Pages (Identical Structure in All 6 Languages — 36 Pages)
 
-- English: https://aiwa.build/ | https://aiwa.build/founder/ | https://aiwa.build/docs/ | https://aiwa.build/manifesto/ | https://aiwa.build/agent/
-- Russian: https://aiwa.build/ru/ | https://aiwa.build/ru/founder/ | https://aiwa.build/ru/docs/ | https://aiwa.build/ru/manifesto/ | https://aiwa.build/ru/agent/
-- German: https://aiwa.build/de/ | https://aiwa.build/de/founder/ | https://aiwa.build/de/docs/ | https://aiwa.build/de/manifesto/ | https://aiwa.build/de/agent/
-- Chinese: https://aiwa.build/zh/ | https://aiwa.build/zh/founder/ | https://aiwa.build/zh/docs/ | https://aiwa.build/zh/manifesto/ | https://aiwa.build/zh/agent/
-- Spanish: https://aiwa.build/es/ | https://aiwa.build/es/founder/ | https://aiwa.build/es/docs/ | https://aiwa.build/es/manifesto/ | https://aiwa.build/es/agent/
-- French: https://aiwa.build/fr/ | https://aiwa.build/fr/founder/ | https://aiwa.build/fr/docs/ | https://aiwa.build/fr/manifesto/ | https://aiwa.build/fr/agent/
+- English: https://aiwa.build/ | https://aiwa.build/founder/ | https://aiwa.build/docs/ | https://aiwa.build/faq/ | https://aiwa.build/manifesto/ | https://aiwa.build/agent/
+- Russian: https://aiwa.build/ru/ | https://aiwa.build/ru/founder/ | https://aiwa.build/ru/docs/ | https://aiwa.build/ru/faq/ | https://aiwa.build/ru/manifesto/ | https://aiwa.build/ru/agent/
+- German: https://aiwa.build/de/ | https://aiwa.build/de/founder/ | https://aiwa.build/de/docs/ | https://aiwa.build/de/faq/ | https://aiwa.build/de/manifesto/ | https://aiwa.build/de/agent/
+- Chinese: https://aiwa.build/zh/ | https://aiwa.build/zh/founder/ | https://aiwa.build/zh/docs/ | https://aiwa.build/zh/faq/ | https://aiwa.build/zh/manifesto/ | https://aiwa.build/zh/agent/
+- Spanish: https://aiwa.build/es/ | https://aiwa.build/es/founder/ | https://aiwa.build/es/docs/ | https://aiwa.build/es/faq/ | https://aiwa.build/es/manifesto/ | https://aiwa.build/es/agent/
+- French: https://aiwa.build/fr/ | https://aiwa.build/fr/founder/ | https://aiwa.build/fr/docs/ | https://aiwa.build/fr/faq/ | https://aiwa.build/fr/manifesto/ | https://aiwa.build/fr/agent/
