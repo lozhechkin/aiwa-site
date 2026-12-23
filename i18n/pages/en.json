@@ -94,6 +94,16 @@
       "<strong>Preview-before-production:</strong> Static sites verify exact SHA-256 build digests via <code>aiwa deploy-preview</code> before <code>aiwa deploy-promote</code> unlocks production."
     ]
   },
+  "modules": {
+    "title": "Modules, DIY Stack Builder & Public Roadmap — AIWA 1.0",
+    "description": "Snap on only the modules you need: interactive two-mode DIY Lego stack configurator plus the full 16-module public catalog and roadmap for AIWA.",
+    "brand_tag": "MODULES",
+    "teaser_kicker": "Modular DIY Stack · Arduino Model",
+    "teaser_heading": "12 modules available today — snap on only what you need.",
+    "teaser_body": "Start with plain Markdown + Git Core, then combine local $0 Ollama routing, Second Brain Wiki, AI Subscription Manager, Vault & Secrets Guard, Voice to Action, Chief of Staff, and AIWA Meta-Eval in the interactive Stack Builder.",
+    "teaser_cta": "Open Stack Builder & Modules →",
+    "teaser_roadmap_cta": "View Public Roadmap"
+  },
   "faq": {
     "title": "FAQ & Ecosystem Comparison — AIWA 1.0",
     "description": "How AIWA differs from — and pairs with — OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor, Obsidian, and API routers, plus 12 honest answers.",
