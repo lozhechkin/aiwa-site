@@ -1,16 +1,16 @@
 {
   "hero": {
-    "eyebrow": "Open-Source Personal AI Workspace · Arduino-Style Modularity",
-    "h1_line1": "Build your own AI workspace.",
-    "h1_line2": "Start with one problem today.",
-    "subhook": "Own your AI memory. Swap any model.",
-    "lead_html": "<strong>AIWA</strong> is a zero-dependency open-source toolkit built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.",
-    "cta_try": "Try AIWA",
-    "cta_explore": "Explore what you can build",
+    "eyebrow": "Open-Source Workspace Layer · Zero Daemon · Zero Lock-In",
+    "h1_line1": "The open workspace layer",
+    "h1_line2": "underneath your AI agents.",
+    "subhook": "Own your memory. Swap any model. Keep secrets agent-blind.",
+    "lead_html": "<strong>AIWA</strong> is not another coding agent, terminal multiplexer, or always-on bot daemon. It is the portable <strong>Markdown + Git</strong> layer underneath Claude Code, Codex, OpenCode, Pi/OMP, Herdr, JetBrains Air, Cursor, and <code>$0</code> local Ollama — unifying cross-model handoffs, token &amp; secret hygiene, and subscription ROI in one zero-dependency MIT toolkit.",
+    "cta_try": "Try AIWA in 2 min",
+    "cta_explore": "Explore scenarios",
     "meta_strip": [
-      "Python 3.9+ stdlib · Zero deps",
-      "Plain Markdown + Git",
-      "MIT · Zero telemetry"
+      "Not an agent or bot daemon",
+      "Plain Markdown + Git · Zero deps",
+      "MIT · Agent-blind secrets"
     ],
     "walkthrough_title": "Interactive Demo · Real Cross-Model Handoff",
     "walkthrough_play": "Play 4-step demo ▸",

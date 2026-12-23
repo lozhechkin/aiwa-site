@@ -1,7 +1,7 @@
 # AIWA — AI Workspace AIWA (v1.0.0)
 
-> Build your own AI workspace. Start with one problem today.
-> Own your AI memory. Swap any model.
+> The open workspace layer underneath your AI agents — not another coding agent, multiplexer, or always-on bot daemon.
+> Own your memory. Swap any model. Keep secrets agent-blind.
 > Local-first, MIT-licensed, zero-dependency modular toolkit built on plain Markdown + Git.
 
 - Website: https://aiwa.build
