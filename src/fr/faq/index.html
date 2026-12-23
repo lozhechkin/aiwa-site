@@ -87,7 +87,7 @@
       <div class="wrap prose">
         <div class="eyebrow">FAQ &amp; Guide de l&#x27;écosystème · Comparatifs honnêtes et associations</div>
         <h1>Questions fréquentes &amp; Comparatif de l&#x27;écosystème</h1>
-        <p class="lead">La première question des développeurs est : « N&#x27;est-ce pas simplement OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw ou JetBrains Air ? » Voici la carte exacte des couches, ce que nous utilisons chaque jour, comment combiner AIWA en dessous et 12 réponses directes.</p>
+        <p class="lead">La première question des développeurs est : « N&#x27;est-ce pas simplement OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw ou JetBrains Air ? » Voici la carte exacte des couches, ce que nous utilisons chaque jour, comment combiner AIWA en dessous et 13 réponses directes.</p>
         <div class="layer-callout" style="margin-bottom:0;">
           Vous cherchez le manifeste Working Backwards et la thèse architecturale d&#x27;AIWA ? <a href="/fr/manifesto/">Lire le Manifeste PR →</a>
         </div>
@@ -180,19 +180,22 @@
         <h3>7. Comment AIWA s&#x27;intègre-t-il avec Obsidian, OpenRouter ou LiteLLM ?</h3>
         <p>Ouvrez votre dossier AIWA ou Second Brain Wiki directement comme coffre <strong>Obsidian</strong> (recette <code>Obsidian + Working Copy</code> incluse). <strong>OpenRouter</strong> et <strong>LiteLLM</strong> peuvent s'ajouter en débordement optionnel dans <code>llm-pool.yaml</code> derrière vos nœuds Ollama à <code>0 $</code> et vos abonnements.</p>
 
-        <h3>8. Faut-il être développeur ?</h3>
+        <h3>8. Comment AIWA résout-il la « taxe aux tokens » du vibe coding (clés à usage unique, PAT expirés, .env partout) ?</h3>
+        <p>AIWA règle le problème en trois couches — <strong>Eliminate → Isolate → Audit</strong> : (1) <strong>Éliminer</strong> les clés statiques via fédération OIDC CI/cloud, CLI OAuth à renouvellement auto (<code>gh</code>, <code>gcloud</code>, <code>wrangler</code>), GitHub Apps et Ollama local à <code>0 $</code> + abonnements ; (2) <strong>Isoler</strong> les jetons de déploiement/messagerie derrière un <strong>Agent-Blind Hub</strong> (un courtier local privilégié qui vérifie le CI vert sans que l'agent puisse lire le jeton) ; (3) <strong>Auditer</strong> les clés inévitables dans <code>Vault &amp; Secrets Guard</code> (coffre <code>age</code> + <code>vault-index.json</code> sans secrets avec <code>expires_at</code>, <code>scopes</code> et <code>renew_url</code> pour <code>vault check-expiry</code>).</p>
+
+        <h3>9. Faut-il être développeur ?</h3>
         <p>Non. Vous pouvez même installer AIWA en collant un seul prompt dans n'importe quel agent IA (<a href="/fr/agent/">Pour Agents</a>). Au quotidien, utilisez simplement <code>aiwa-start</code> et <code>aiwa-close</code>.</p>
 
-        <h3>9. Quel est le piège ? Comment est-ce monétisé ?</h3>
+        <h3>10. Quel est le piège ? Comment est-ce monétisé ?</h3>
         <p>Aucun piège ni SaaS caché. AIWA est distribuée sous licence MIT. Vous ne payez que les fournisseurs IA de votre choix (ou 0 $ en local).</p>
 
-        <h3>10. Faut-il utiliser Google Drive et GitHub ?</h3>
+        <h3>11. Faut-il utiliser Google Drive et GitHub ?</h3>
         <p>Non. AIWA Core tourne entièrement en local et inclut des recettes pour Syncthing, iCloud Drive, Dropbox et Obsidian + Working Copy sur iOS.</p>
 
-        <h3>11. Pourquoi Python standard pur sans dépendance externe ?</h3>
+        <h3>12. Pourquoi Python standard pur sans dépendance externe ?</h3>
         <p>Une couche personnelle conçue pour survivre aux cycles de hype doit tourner dans cinq ans sur macOS, Linux, Windows et CI sans casser sur 140 paquets transitifs.</p>
 
-        <h3>12. AIWA est-elle liée à aiwa.codes ou à l&#x27;électronique Aiwa ?</h3>
+        <h3>13. AIWA est-elle liée à aiwa.codes ou à l&#x27;électronique Aiwa ?</h3>
         <p>Non. AIWA est un acronyme récursif pour <em>AI Workspace AIWA</em> (dans la tradition GNU), et son emblème de coing vient du russe <em>айва / Cydonia</em>. C'est un projet open source MIT indépendant.</p>
       </div>
     </section>

@@ -106,11 +106,11 @@
   },
   "faq": {
     "title": "FAQ & Ecosystem Comparison — AIWA 1.0",
-    "description": "How AIWA differs from — and pairs with — OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor, Obsidian, and API routers, plus 12 honest answers.",
+    "description": "How AIWA differs from — and pairs with — OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor, Obsidian, and API routers, plus how it solves the Token Tax.",
     "brand_tag": "FAQ",
     "eyebrow": "FAQ & Ecosystem Guide · Honest Comparisons & Pairing Recipes",
     "h1": "Frequently Asked Questions & Ecosystem Comparison",
-    "lead": "The #1 question developers ask when they hear about AIWA is: “Isn't that just OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw, or JetBrains Air?” Here is the exact layer map, what we run daily ourselves, how to pair AIWA underneath your existing tools, and 12 direct answers.",
+    "lead": "The #1 question developers ask when they hear about AIWA is: “Isn't that just OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw, or JetBrains Air?” Here is the exact layer map, what we run daily ourselves, how to pair AIWA underneath your existing tools, and 13 direct answers.",
     "manifesto_note": "Want the Working Backwards press release and architectural thesis behind AIWA?",
     "manifesto_link_label": "Read the PR Manifesto",
     "faq_cta_note": "Looking for detailed comparisons with OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian, and 12 direct FAQ answers?",
@@ -214,23 +214,27 @@
         "<strong>Obsidian</strong> is a great Markdown UI for humans, not an agent handoff CLI or privacy/FinOps router — so AIWA treats it as a companion viewer: open your AIWA folder or Second Brain Wiki directly as an Obsidian vault (see our <code>Obsidian + Working Copy</code> sync recipe in <code>modules/sync-and-factory</code>). <strong>OpenRouter</strong> and <strong>LiteLLM</strong> route pay-as-you-go API calls; AIWA's <code>llm-router</code>, <code>ai-subscription-manager</code>, and <code>aiwa eval</code> are built first for flat-rate subscriptions + <code>$0</code> local Ollama, while letting you add OpenRouter or LiteLLM as an optional overflow lane in <code>llm-pool.yaml</code>."
       ],
       [
-        "8. Do I need to be a software engineer?",
+        "8. How does AIWA solve the “Token Tax” of vibe coding — one-time API keys, expiring tokens, and .env sprawl?",
+        "AI writes an app in 5 minutes, then you lose 45 minutes babysitting one-time tokens across unfamiliar dashboards. Instead of stuffing every key into a monolithic bot daemon (one prompt injection away from full exfiltration), AIWA attacks tokens in three layers — <strong>Eliminate → Isolate → Audit</strong>: (1) <strong>Eliminate</strong> static keys via CI/cloud OIDC federation, auto-refreshing OAuth CLIs (<code>gh</code>, <code>gcloud</code>, <code>wrangler</code>), GitHub Apps, and <code>$0</code> local Ollama + CLI subscriptions; (2) <strong>Isolate</strong> remaining deploy/messaging tokens behind an <strong>Agent-Blind Hub</strong> (a privileged local broker that verifies green CI and executes actions on behalf of an unprivileged agent that cannot read the token); (3) <strong>Audit</strong> unavoidable one-time keys in <code>Vault &amp; Secrets Guard</code> (<code>age</code> vault + secret-free <code>vault-index.json</code> storing <code>expires_at</code>, <code>scopes</code>, and direct <code>renew_url</code> deep-links so <code>vault check-expiry</code> flags expiring keys early without exposing values)."
+      ],
+      [
+        "9. Do I need to be a software engineer?",
         "No. You can even install AIWA by pasting one prompt into any AI agent (<a href=\"/agent/\">For Agents</a>). For daily work, you interact in plain language (or voice) using <code>aiwa-start</code> and <code>aiwa-close</code>. Engineers can layer on GitHub PR queues, dynamic LLM routing, Cloudflare Workers, and OpenSSH-signed releases."
       ],
       [
-        "9. What is the catch? How is this monetized?",
+        "10. What is the catch? How is this monetized?",
         "There is no catch and no SaaS upsell. AIWA is released under the MIT license to share a battle-tested personal workflow. You pay only the AI providers you already choose (or $0 with local models)."
       ],
       [
-        "10. Do I have to use Google Drive and GitHub?",
+        "11. Do I have to use Google Drive and GitHub?",
         "No. Google Drive + GitHub is one reference setup, but AIWA Core works completely locally and includes multi-host sync recipes for Syncthing, iCloud Drive, Dropbox, and Obsidian + Working Copy on iOS."
       ],
       [
-        "11. Why pure Python standard library with zero external dependencies?",
+        "12. Why pure Python standard library with zero external dependencies?",
         "A personal operating layer meant to outlive AI hype cycles should still run cleanly in five years on macOS, Linux, Windows, or CI without breaking on 140 transitive packages."
       ],
       [
-        "12. Is AIWA affiliated with aiwa.codes or Aiwa electronics?",
+        "13. Is AIWA affiliated with aiwa.codes or Aiwa electronics?",
         "No. AIWA is a recursive acronym for <em>AI Workspace AIWA</em> (in the GNU tradition) and borrows its quince fruit emblem from the Russian word <em>айва / Cydonia</em>. It is an independent, non-commercial MIT open-source project."
       ]
     ]

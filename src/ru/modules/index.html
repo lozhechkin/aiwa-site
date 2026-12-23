@@ -515,7 +515,7 @@
               <span class="badge-founder">Работает в workspace основателя</span>
             </div>
             <h3>Vault &amp; Secrets Guard</h3>
-            <p class="roadmap-summary">Шифрованный <code>age</code>-сейф с метаиндексом без секретов, read-only аудит прав <code>.env</code>/дублей/Git-утечек и fail-closed санитайзер Markdown для локального поиска.</p>
+            <p class="roadmap-summary">Шифрованный <code>age</code>-сейф с метаиндексом продления без секретов (<code>expires_at</code>, <code>scopes</code>, <code>renew_url</code>, <code>vault check-expiry</code>), read-only аудит прав <code>.env</code>/дублей/Git-утечек и fail-closed санитайзер Markdown для локального поиска.</p>
             <dl class="roadmap-dl">
               <div><dt>Проблема</dt><dd>При работе нескольких CLI-агентов растёт риск утечки <code>.env</code>, слабых прав на ключи или попадания приватных заметок в локальный поиск/MCP.</dd></div>
               <div><dt>Результат</dt><dd>Запустите <code>vault_guard.py demo</code> (или проверьте права <code>.env</code> и Git-утечки в read-only режиме, соберите чистое зеркало для поиска и рендерите <code>0600</code> <code>.env</code> вне Git через <code>age</code>).</dd></div>
@@ -530,7 +530,7 @@
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Голосовать</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Vault+%26+Secrets+Guard" target="_blank" rel="noopener">Предложить / Issue</a>
               </div>
-              <span class="roadmap-verified">Проверено: 2026-12-21</span>
+              <span class="roadmap-verified">Проверено: 2026-12-23</span>
             </div>
           </article>
           <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-aiwa-eval">

@@ -87,7 +87,7 @@
       <div class="wrap prose">
         <div class="eyebrow">FAQ 与生态指南 · 坦诚对比与搭配配方</div>
         <h1>常见问题与生态对比</h1>
-        <p class="lead">开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 12 个直接回答。</p>
+        <p class="lead">开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 13 个直接回答。</p>
         <div class="layer-callout" style="margin-bottom:0;">
           想读 AIWA 背后的 Working Backwards 新闻稿与架构宣言？ <a href="/zh/manifesto/">阅读 PR 宣言 →</a>
         </div>
@@ -180,19 +180,22 @@
         <h3>7. AIWA 如何与 Obsidian、OpenRouter 或 LiteLLM 配合？</h3>
         <p>直接把 AIWA 目录或第二大脑维基作为 <strong>Obsidian</strong> 仓库打开即可（内置 <code>Obsidian + Working Copy</code> 同步配方）。<strong>OpenRouter</strong> 与 <strong>LiteLLM</strong> 可按需作为备用线路配置在 <code>llm-pool.yaml</code> 中，排在 <code>$0</code> 本地 Ollama 与包月订阅之后。</p>
 
-        <h3>8. 我需要是软件工程师才能用吗？</h3>
+        <h3>8. AIWA 如何解决 Vibe Coding 的「Token 税」（仅显示一次的 API Key、过期 PAT 与满地 .env）？</h3>
+        <p>AIWA 通过三层架构解决——<strong>消除 → 隔离 → 审计（Eliminate → Isolate → Audit）</strong>：(1) <strong>消除</strong>静态密钥：CI/云端优先用 OIDC 联合身份、自动刷新的 OAuth CLI（<code>gh</code>、<code>gcloud</code>、<code>wrangler</code>）、GitHub Apps 及 <code>$0</code> 本地 Ollama + 订阅 CLI；(2) <strong>隔离</strong>剩余部署/消息令牌：放在 <strong>Agent-Blind Hub</strong>（特权本地代理，校验 CI 通过后代为执行，AI Agent 物理上无法读取令牌）；(3) <strong>审计</strong>无法避免的一次性密钥：用 <code>Vault &amp; Secrets Guard</code>（<code>age</code> 保险箱 + 无密钥 <code>vault-index.json</code>，记录 <code>expires_at</code>、<code>scopes</code> 与直达 <code>renew_url</code>，通过 <code>vault check-expiry</code> 提前生成续期卡片而不暴露密钥值）。</p>
+
+        <h3>9. 我需要是软件工程师才能用吗？</h3>
         <p>不需要。你甚至只需向任意 AI Agent 粘贴一条提示词即可自动完成安装（见<a href="/zh/agent/">面向 Agent</a>）。日常工作只需用自然语言或语音执行 <code>aiwa-start</code> 与 <code>aiwa-close</code>。</p>
 
-        <h3>9. 有什么套路或商业化收费吗？</h3>
+        <h3>10. 有什么套路或商业化收费吗？</h3>
         <p>没有任何套路或付费 SaaS 升级。AIWA 以 MIT 协议完全开源，你只需为你自选的模型服务商付费（使用本地模型则为 $0）。</p>
 
-        <h3>10. 必须使用 Google Drive 和 GitHub 吗？</h3>
+        <h3>11. 必须使用 Google Drive 和 GitHub 吗？</h3>
         <p>不必。AIWA 核心完全支持纯本地运行，并内置 Syncthing、iCloud Drive、Dropbox 及 iOS 上 Obsidian + Working Copy 的同步配方。</p>
 
-        <h3>11. 为什么坚持纯 Python 标准库、零第三方依赖？</h3>
+        <h3>12. 为什么坚持纯 Python 标准库、零第三方依赖？</h3>
         <p>一个旨在穿越 AI 炒作周期的个人工作层，五年后仍应在 macOS、Linux、Windows 与 CI 上稳定运行，而不会因为 140 个传递依赖崩溃。</p>
 
-        <h3>12. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？</h3>
+        <h3>13. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？</h3>
         <p>无关。AIWA 是递归缩写 <em>AI Workspace AIWA</em>（致敬 GNU 传统），榅桲果实徽标源自俄语 <em>айва / Cydonia</em>，是独立、非商业的 MIT 开源项目。</p>
       </div>
     </section>

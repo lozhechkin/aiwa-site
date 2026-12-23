@@ -357,7 +357,7 @@
       },
       "vault-and-secrets-guard": {
         "name": "Vault & Secrets Guard",
-        "summary": "Шифрованный `age`-сейф с метаиндексом без секретов, read-only аудит прав `.env`/дублей/Git-утечек и fail-closed санитайзер Markdown для локального поиска.",
+        "summary": "Шифрованный `age`-сейф с метаиндексом продления без секретов (`expires_at`, `scopes`, `renew_url`, `vault check-expiry`), read-only аудит прав `.env`/дублей/Git-утечек и fail-closed санитайзер Markdown для локального поиска.",
         "user_problem": "При работе нескольких CLI-агентов растёт риск утечки `.env`, слабых прав на ключи или попадания приватных заметок в локальный поиск/MCP.",
         "demonstrable_outcome": "Запустите `vault_guard.py demo` (или проверьте права `.env` и Git-утечки в read-only режиме, соберите чистое зеркало для поиска и рендерите `0600` `.env` вне Git через `age`).",
         "founder_notes": "Публичная v1 (Beta) уже доступна в `modules/vault-and-secrets-guard/vault_guard.py` (Python 3.9+ stdlib + опциональный `age`), без привязки к приватной инфраструктуре."

@@ -339,6 +339,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     "Hermes Agent",
                     "OpenClaw",
                     "JetBrains Air",
+                    "Agent-Blind Hub",
+                    "vault check-expiry",
                 ):
                     self.assertIn(
                         marker,

@@ -110,7 +110,7 @@
     "brand_tag": "FAQ",
     "eyebrow": "FAQ y Guía del Ecosistema · Comparativas honestas y combinaciones",
     "h1": "Preguntas Frecuentes y Comparativa del Ecosistema",
-    "lead": "La primera pregunta que hacen los desarrolladores es: «¿No es esto OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw o JetBrains Air?» Aquí tienes el mapa exacto de capas, lo que usamos a diario, cómo combinar AIWA debajo y 12 respuestas directas.",
+    "lead": "La primera pregunta que hacen los desarrolladores es: «¿No es esto OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw o JetBrains Air?» Aquí tienes el mapa exacto de capas, lo que usamos a diario, cómo combinar AIWA debajo y 13 respuestas directas.",
     "manifesto_note": "¿Buscas el comunicado Working Backwards y la tesis arquitectónica de AIWA?",
     "manifesto_link_label": "Leer el Manifiesto PR",
     "faq_cta_note": "¿Buscas comparativas detalladas con OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian y 12 respuestas del FAQ?",
@@ -214,23 +214,27 @@
         "Abre tu carpeta AIWA o Second Brain Wiki directamente como bóveda de <strong>Obsidian</strong> (incluye receta <code>Obsidian + Working Copy</code>). <strong>OpenRouter</strong> y <strong>LiteLLM</strong> pueden añadirse como respaldo opcional en <code>llm-pool.yaml</code> detrás de tus nodos Ollama a <code>$0</code> y tus suscripciones."
       ],
       [
-        "8. ¿Necesito ser ingeniero de software?",
+        "8. ¿Cómo resuelve AIWA el «impuesto de tokens» del vibe coding (claves de un solo uso, PATs caducados y caos de .env)?",
+        "AIWA ataca el problema en tres niveles — <strong>Eliminate → Isolate → Audit</strong>: (1) <strong>Elimina</strong> claves estáticas con federación OIDC en CI/nube, CLIs OAuth con auto-refresco (<code>gh</code>, <code>gcloud</code>, <code>wrangler</code>), GitHub Apps y Ollama local a <code>$0</code> + suscripciones; (2) <strong>Aísla</strong> tokens de despliegue/mensajería detrás de un <strong>Agent-Blind Hub</strong> (un broker local privilegiado que valida CI verde y actúa sin que el agente pueda leer el secreto); (3) <strong>Audita</strong> las claves inevitables con <code>Vault &amp; Secrets Guard</code> (bóveda <code>age</code> + <code>vault-index.json</code> sin secretos con <code>expires_at</code>, <code>scopes</code> y <code>renew_url</code> para <code>vault check-expiry</code>)."
+      ],
+      [
+        "9. ¿Necesito ser ingeniero de software?",
         "No. Incluso puedes instalar AIWA pegando un solo prompt en cualquier agente IA (<a href=\"/es/agent/\">Para Agentes</a>). En el día a día interactúas en lenguaje natural con <code>aiwa-start</code> y <code>aiwa-close</code>."
       ],
       [
-        "9. ¿Cuál es el truco? ¿Cómo se monetiza?",
+        "10. ¿Cuál es el truco? ¿Cómo se monetiza?",
         "No hay truco ni SaaS oculto. AIWA se publica bajo licencia MIT. Solo pagas a los proveedores de IA que tú elijas (o $0 en local)."
       ],
       [
-        "10. ¿Tengo que usar Google Drive y GitHub?",
+        "11. ¿Tengo que usar Google Drive y GitHub?",
         "No. AIWA Core funciona totalmente en local e incluye recetas para Syncthing, iCloud Drive, Dropbox y Obsidian + Working Copy en iOS."
       ],
       [
-        "11. ¿Por qué Python estándar puro con cero dependencias?",
+        "12. ¿Por qué Python estándar puro con cero dependencias?",
         "Una capa personal pensada para sobrevivir ciclos de hype debe seguir funcionando en cinco años en macOS, Linux, Windows y CI sin romperse por 140 paquetes transitivos."
       ],
       [
-        "12. ¿Tiene relación AIWA con aiwa.codes o la electrónica Aiwa?",
+        "13. ¿Tiene relación AIWA con aiwa.codes o la electrónica Aiwa?",
         "No. AIWA es un acrónimo recursivo de <em>AI Workspace AIWA</em> (en la tradición de GNU) y toma su emblema de membrillo del ruso <em>айва / Cydonia</em>. Es un proyecto open source MIT independiente."
       ]
     ]
