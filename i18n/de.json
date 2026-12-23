@@ -330,7 +330,9 @@
         "highlight": true
       }
     ],
-    "ritual_html": "<strong>Wie Agenten das Speicher-Update nicht vergessen (ohne Magie):</strong> AIWA läuft <em>auf</em> deiner bestehenden <code>AGENTS.md</code>. Zwei Zeilen genügen — <em>„Starte mit <code>aiwa start</code>; vor Modellwechsel sichere den Stand mit <code>aiwa close --result ... --evidence ... --next-action ...</code>“</em> — und jedes CLI/IDE schreibt denselben Git-prüfbaren Checkpoint."
+    "ritual_html": "<strong>Wie Agenten das Speicher-Update nicht vergessen (ohne Magie):</strong> AIWA läuft <em>auf</em> deiner bestehenden <code>AGENTS.md</code>. Zwei Zeilen genügen — <em>„Starte mit <code>aiwa start</code>; vor Modellwechsel sichere den Stand mit <code>aiwa close --result ... --evidence ... --next-action ...</code>“</em> — und jedes CLI/IDE schreibt denselben Git-prüfbaren Checkpoint.",
+    "ecosystem_html": "<strong>„Ist das nicht einfach OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw oder JetBrains Air?“</strong> Nein — das sind Coding-Agenten, Terminal-Multiplexer, Bot-Runtimes oder IDEs. AIWA ist die portable Markdown+Git-Schicht für Speicher, Datenschutz und FinOps <em>darunter</em> (und arbeitet direkt mit ihnen zusammen).",
+    "ecosystem_link_label": "Vollständiger Ökosystem-Vergleich & Pairing-FAQ"
   },
   "community": {
     "kicker": "Community · Feature-Wünsche · Offene Roadmap",
