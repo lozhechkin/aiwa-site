@@ -65,13 +65,13 @@ class TestAiwaSiteBuild(unittest.TestCase):
             m2 = site_build.build_site(REPO_ROOT / "src", dist2)
             self.assertEqual(m1["buildDigest"], m2["buildDigest"])
 
-            # All 42 localized HTML pages (6 locales x 7 page kinds)
+            # All 48 localized HTML pages (6 locales x 8 page kinds)
             expected_html_files = [
                 site_build.page_rel_file(code, kind)
                 for code in site_build.LOCALES
                 for kind in site_build.PAGE_KINDS
             ]
-            self.assertEqual(len(expected_html_files), 42)
+            self.assertEqual(len(expected_html_files), 48)
 
             for rel in (
                 *expected_html_files,
@@ -140,9 +140,9 @@ class TestAiwaSiteBuild(unittest.TestCase):
             self.assertIn("--next-action", llms_full)
             self.assertIn("aiwa doctor", install_prompt)
 
-            # Verify every built HTML page (exact 42 files)
+            # Verify every built HTML page (exact 48 files)
             built_htmls = sorted(dist1.rglob("*.html"))
-            self.assertEqual(len(built_htmls), 42)
+            self.assertEqual(len(built_htmls), 48)
 
             for code in site_build.LOCALES:
                 html_lang, hreflang, og_locale = EXPECTED_LOCALES[code]
@@ -152,6 +152,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 manifesto_path = site_build.page_url_path(code, "manifesto")
                 agent_path = site_build.page_url_path(code, "agent")
                 founder_path = site_build.page_url_path(code, "founder")
+                privacy_path = site_build.page_url_path(code, "privacy")
 
                 for kind in site_build.PAGE_KINDS:
                     rel_name = site_build.page_rel_file(code, kind)
@@ -215,13 +216,14 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     self.assertIn(f'href="{manifesto_path}"', text, f"Missing localized manifesto link in {rel_name}")
                     self.assertIn(f'href="{agent_path}"', text, f"Missing localized agent link in {rel_name}")
                     self.assertIn(f'href="{founder_path}"', text, f"Missing localized founder link in {rel_name}")
+                    self.assertIn(f'href="{privacy_path}"', text, f"Missing localized privacy link in {rel_name}")
 
                     # Non-EN pages must NEVER link to English subpages outside language switcher
                     if code != "en":
                         nav_without_lang = re.sub(
                             r'<span class="lang-switch"[\s\S]*?</span>', "", text
                         )
-                        for en_only in ('href="/modules/"', 'href="/docs/"', 'href="/faq/"', 'href="/manifesto/"', 'href="/agent/"', 'href="/founder/"'):
+                        for en_only in ('href="/modules/"', 'href="/docs/"', 'href="/faq/"', 'href="/manifesto/"', 'href="/agent/"', 'href="/founder/"', 'href="/privacy/"'):
                             self.assertNotIn(
                                 en_only,
                                 nav_without_lang,
@@ -425,6 +427,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
                         f"Missing founder section anchor #{anchor} in {founder_rel}",
                     )
 
+                privacy_rel = site_build.page_rel_file(code, "privacy")
+                privacy_html = (dist1 / privacy_rel).read_text(encoding="utf-8")
+                self.assertIn('id="privacy-policy"', privacy_html, f"Missing privacy section in {privacy_rel}")
+                self.assertIn("Data Not Collected", privacy_html, f"Missing App Store label in {privacy_rel}")
+                self.assertIn("aiwa://pair", privacy_html, f"Missing pairing URI mention in {privacy_rel}")
+
                 # Agent-page interactive prompt builder parity across all 6 locales
                 agent_rel = site_build.page_rel_file(code, "agent")
                 agent_html = (dist1 / agent_rel).read_text(encoding="utf-8")
@@ -565,6 +573,11 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     pcat["agent"]["h1"],
                     en_pages["agent"]["h1"],
                     f"Untranslated agent h1 in {code}",
+                )
+                self.assertNotEqual(
+                    pcat["privacy"]["h1"],
+                    en_pages["privacy"]["h1"],
+                    f"Untranslated privacy h1 in {code}",
                 )
 
         platform_catalogs = site_build.load_platform_catalogs(REPO_ROOT / "i18n")

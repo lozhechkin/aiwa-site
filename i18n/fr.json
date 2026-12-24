@@ -386,7 +386,8 @@
     "core_repo": "Dépôt principal",
     "site_source": "Sources du site",
     "docs": "Docs",
-    "manifesto": "Pourquoi AIWA"
+    "manifesto": "Pourquoi AIWA",
+    "privacy": "Confidentialité"
   },
   "install": {
     "kicker": "Essayez AIWA en 2 minutes",
