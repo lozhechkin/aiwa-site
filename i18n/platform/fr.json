@@ -1,16 +1,16 @@
 {
   "hero": {
-    "eyebrow": "Couche Workspace Open Source · Sans Daemon · Sans Lock-In",
-    "h1_line1": "La couche workspace ouverte",
-    "h1_line2": "sous tous vos agents IA.",
-    "subhook": "Votre mémoire. Modèles interchangeables. Secrets hors d'accès agent.",
-    "lead_html": "<strong>AIWA</strong> n'est ni un autre agent de code, ni un multiplexeur terminal, ni un daemon de bot permanent. C'est la couche portable <strong>Markdown + Git</strong> sous Claude Code, Codex, OpenCode, Pi/OMP, Herdr, JetBrains Air, Cursor et Ollama local à <code>0 $</code> — unifiant passations multi-modèles, hygiène des jetons et ROI des abonnements sans dépendance.",
-    "cta_try": "Essayer en 2 min",
-    "cta_explore": "Voir les scénarios",
+    "eyebrow": "AI Workspace Personnel Open Source · Modularité type Arduino",
+    "h1_line1": "Construisez votre propre AI Workspace.",
+    "h1_line2": "Commencez par un problème aujourd'hui.",
+    "subhook": "Votre mémoire IA vous appartient. Changez de modèle à tout moment.",
+    "lead_html": "<strong>AIWA</strong> est un outil open source sans dépendance bâti sur <strong>Markdown + Git</strong>. Réglez un problème concret en deux minutes — transférez vos tâches en cours entre Claude, Codex, Gemini, Cursor et Ollama local — puis ajoutez routage local, suivi d'abonnements, Second Brain Wiki et automatisation au fil de vos besoins.",
+    "cta_try": "Essayer AIWA",
+    "cta_explore": "Voir ce que vous pouvez bâtir",
     "meta_strip": [
-      "Ni agent ni bot daemon",
-      "Markdown brut + Git · Zéro dép.",
-      "MIT · Secrets agent-blind"
+      "Python 3.9+ stdlib · Zéro dépendance",
+      "Markdown brut + Git",
+      "MIT · Zéro télémétrie"
     ],
     "walkthrough_title": "Démo interactive · Véritable handoff multi-modèles",
     "walkthrough_play": "Lancer la démo (4 étapes) ▸",
