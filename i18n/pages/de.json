@@ -340,5 +340,69 @@
       "p_r3": "Installiere die CLI ohne Abhängigkeiten (python3 -m pip install --no-deps .), initialisiere mit aiwa setup und prüfe mit aiwa doctor --root <workspace> --hints sowie aiwa check.",
       "p_r4": "Validiere gewählte Zusatzmodule zuerst per Dry-Run/Offline-Test und berichte erstellte Pfade und nächste Schritte."
     }
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung — AIWA (aiwa.build & AIWA Mobile)",
+    "description": "Kein Tracking, Data Not Collected, Bring Your Own AIWA Server. Datenschutzerklärung für aiwa.build und die Open-Source-App AIWA Mobile.",
+    "brand_tag": "Datenschutz",
+    "eyebrow": "DATENSCHUTZ · DATA NOT COLLECTED",
+    "h1": "Kein Tracking. Ihre Daten bleiben auf Ihrer eigenen Hardware.",
+    "lead": "AIWA (aiwa.build, die Open-Source-CLI aiw und die iOS-App AIWA Mobile) basiert auf einem Bring-Your-Own-Server-Modell. Wir betreiben keine zentrale Nutzerdatenbank, binden keine Analyse-SDKs ein und erheben keine personenbezogenen Daten.",
+    "summary_html": "<strong>App-Store-Datenschutz-Zusammenfassung:</strong> <code>Data Not Collected</code> · Keine Drittanbieter-Analytik, keine Werbe-SDKs, kein App-übergreifendes Tracking. AIWA Mobile kommuniziert ausschließlich mit Ihrem selbst gehosteten AIWA-Server.",
+    "table_h": "Auf einen Blick",
+    "table_headers": [
+      "Kategorie",
+      "Status",
+      "Umgang in AIWA"
+    ],
+    "table_rows": [
+      [
+        "Personenbezogene Daten",
+        "Keine",
+        "Weder `aiwa.build` noch AIWA Mobile erheben, speichern oder verkaufen personenbezogene Daten, Nutzungsanalysen oder Gerätekennungen."
+      ],
+      [
+        "Serververbindung",
+        "BYO Server",
+        "AIWA Mobile verbindet sich nur mit dem per QR-Code oder `aiwa://pair` gekoppelten HTTPS-Endpunkt sowie einem lokalen Offline-Demo-Modus."
+      ],
+      [
+        "Zugangsdaten & Tokens",
+        "iOS Keychain",
+        "Server-URLs und Zugriffstokens werden ausschließlich im geschützten Geräte-Schlüsselbund (`expo-secure-store`) gespeichert."
+      ],
+      [
+        "Offline-Wiki & Plugins",
+        "Lokaler Cache",
+        "Optionale Offline-Wiki-Snapshots und lokale Mini-Apps liegen im privaten App-Cache (ohne Cloud-Backup), wobei `access:`-Felder entfernt werden."
+      ],
+      [
+        "Mikrofon & Fotos",
+        "Nur bei Bedarf",
+        "Optionale Sprachdiktate senden Audio nur an Ihren eigenen Server; optionale Fotosuche läuft lokal ohne Upload Ihrer Mediathek."
+      ]
+    ],
+    "sections": [
+      [
+        "1. Bring Your Own AIWA Server",
+        "AIWA Mobile ist ein Open-Source-Client für Ihren eigenen Workspace-Server (z. B. das Modul <code>mobile-companion</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw</a>). Vor der Kopplung funktioniert der Offline-Demo-Modus ohne Netzwerkzugriffe. Danach gehen alle Anfragen direkt an Ihre konfigurierte URL."
+      ],
+      [
+        "2. Statische Website ohne Tracking",
+        "<code>aiwa.build</code> ist eine rein statische Website ohne Cookies, Tracking-Pixel oder Verhaltensanalyse. Die Theme-Auswahl (Hell/Dunkel) bleibt lokal im Browser."
+      ],
+      [
+        "3. Gerätesicherheit & Geheimnishygiene",
+        "Tokens und Endpunkte liegen im iOS-Schlüsselbund. Offline-Wiki-Snapshots entfernen sensible <code>access:</code>-Felder und Secret-Muster automatisch vor dem Caching. Das Trennen des Servers löscht lokale Zugangsdaten und Caches sofort."
+      ],
+      [
+        "4. Datenschutz für Kinder",
+        "Da AIWA keinerlei personenbezogene Daten erhebt und keine Benutzerkonten auf Entwickler-Servern führt, werden keine Daten von Kindern oder Erwachsenen erhoben."
+      ],
+      [
+        "5. Open-Source-Prüfbarkeit & Kontakt",
+        "Protokoll, Companion-Server und Website stehen unter MIT-Lizenz offen zur Prüfung bereit. Datenschutzfragen können unter <a href=\"https://github.com/lozhechkin/aiw/issues\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw/issues</a> gestellt werden. Gültig ab: 24. Dezember 2026."
+      ]
+    ]
   }
 }

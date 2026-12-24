@@ -386,7 +386,8 @@
     "core_repo": "核心仓库",
     "site_source": "站点源码",
     "docs": "文档",
-    "manifesto": "设计理念"
+    "manifesto": "设计理念",
+    "privacy": "隐私政策"
   },
   "install": {
     "kicker": "2 分钟试用 AIWA",

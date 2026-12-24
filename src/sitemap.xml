@@ -505,4 +505,76 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://aiwa.build/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/privacy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/ru/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/privacy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/de/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/privacy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/zh/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/privacy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/es/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/privacy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://aiwa.build/fr/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiwa.build/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiwa.build/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiwa.build/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aiwa.build/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aiwa.build/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aiwa.build/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiwa.build/privacy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

@@ -340,5 +340,69 @@
       "p_r3": "安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验。",
       "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。"
     }
+  },
+  "privacy": {
+    "title": "隐私政策 — AIWA (aiwa.build 与 AIWA Mobile)",
+    "description": "零追踪、Data Not Collected、自带 AIWA 服务器（Bring Your Own Server）。aiwa.build 与开源应用 AIWA Mobile 的隐私政策。",
+    "brand_tag": "隐私政策",
+    "eyebrow": "隐私政策 · DATA NOT COLLECTED",
+    "h1": "零追踪。你的数据始终留在你自己的硬件上。",
+    "lead": "AIWA（aiwa.build、开源命令行工具 aiw 与 iOS 应用 AIWA Mobile）采用自带服务器（Bring Your Own Server）架构。我们不运营集中式用户数据库，不集成分析 SDK，也不收集任何个人数据。",
+    "summary_html": "<strong>App Store 隐私摘要：</strong> <code>Data Not Collected</code> · 零第三方分析、零广告 SDK、零跨应用追踪。AIWA Mobile 仅与你主动配对的自托管 AIWA 服务器通信。",
+    "table_h": "隐私一览",
+    "table_headers": [
+      "类别",
+      "状态",
+      "AIWA 的处理方式"
+    ],
+    "table_rows": [
+      [
+        "个人数据收集",
+        "无",
+        "`aiwa.build` 与 AIWA Mobile 均不收集、存储或出售任何个人数据、使用遥测或设备标识符。"
+      ],
+      [
+        "后端连接",
+        "BYO Server",
+        "AIWA Mobile 仅连接你通过二维码或 `aiwa://pair` 链接配对的 HTTPS 服务器，并内置纯离线演示模式（Demo Mode）。"
+      ],
+      [
+        "凭据与令牌",
+        "iOS Keychain",
+        "服务器地址与访问令牌严格保存在设备钥匙串（`expo-secure-store`）中，绝不发送给任何第三方。"
+      ],
+      [
+        "离线维基与插件",
+        "本地缓存",
+        "可选的离线维基快照与本地小应用保存在应用私有缓存目录（不参与云端备份），并自动剔除 `access:` 敏感字段。"
+      ],
+      [
+        "麦克风与照片",
+        "按需授权",
+        "语音听写仅将音频发送至你的个人服务器；照片搜索在设备本地完成，不上传你的相册。"
+      ]
+    ],
+    "sections": [
+      [
+        "1. 自带 AIWA 服务器（Bring Your Own Server）",
+        "AIWA Mobile 是面向你个人工作区服务器的开源客户端（例如 <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw</a> 中的 <code>mobile-companion</code> 模块）。配对前可在完全离线的 Demo Mode 中体验，零网络请求；配对后所有请求直连你配置的服务器地址。"
+      ],
+      [
+        "2. 零追踪静态网站",
+        "<code>aiwa.build</code> 是纯静态网站，不使用 Cookie、第三方追踪像素或行为分析。浅色/深色主题偏好仅保存在浏览器的本地存储中。"
+      ],
+      [
+        "3. 设备端安全与密钥卫生",
+        "访问令牌与服务器地址保存在 iOS Keychain 中。离线维基快照在缓存前会自动剥离 <code>access:</code> 字段和疑似密钥文本。在设置中解除配对会立即清除本地令牌与缓存。"
+      ],
+      [
+        "4. 儿童隐私保护",
+        "由于 AIWA 不收集任何个人数据，也不在开发者服务器上维护用户账号，我们不会收集或保留儿童或成人的个人信息。"
+      ],
+      [
+        "5. 开源可审计与联系方式",
+        "AIWA 协议、伴侣服务器与网站均以 MIT 协议开源。如有隐私相关问题，请在 <a href=\"https://github.com/lozhechkin/aiw/issues\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw/issues</a> 提交反馈。生效日期：2026 年 12 月 24 日。"
+      ]
+    ]
   }
 }

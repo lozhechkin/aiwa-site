@@ -340,5 +340,69 @@
       "p_r3": "Installe la CLI sans dépendance (python3 -m pip install --no-deps .), initialise avec aiwa setup et vérifie avec aiwa doctor --root <workspace> --hints et aiwa check.",
       "p_r4": "Valide les modules sélectionnés via dry-run/tests hors ligne puis récapitule les chemins créés et les prochaines étapes."
     }
+  },
+  "privacy": {
+    "title": "Politique de confidentialité — AIWA (aiwa.build & AIWA Mobile)",
+    "description": "Zéro pistage, Data Not Collected, Bring Your Own AIWA Server. Politique de confidentialité de aiwa.build et de l'application open-source AIWA Mobile.",
+    "brand_tag": "Confidentialité",
+    "eyebrow": "CONFIDENTIALITÉ · DATA NOT COLLECTED",
+    "h1": "Zéro pistage. Vos données restent sur votre propre matériel.",
+    "lead": "AIWA (aiwa.build, la CLI open-source aiw et l'application iOS AIWA Mobile) repose sur une architecture Bring Your Own Server. Nous n'exploitons aucune base utilisateurs centrale, aucun SDK d'analyse et ne collectons aucune donnée personnelle.",
+    "summary_html": "<strong>Résumé App Store :</strong> <code>Data Not Collected</code> · Zéro analytique tierce, zéro SDK publicitaire, zéro suivi inter-applications. AIWA Mobile communique uniquement avec le serveur AIWA auto-hébergé que vous associez.",
+    "table_h": "En un coup d'œil",
+    "table_headers": [
+      "Catégorie",
+      "Statut",
+      "Fonctionnement dans AIWA"
+    ],
+    "table_rows": [
+      [
+        "Collecte de données",
+        "Aucune",
+        "Ni `aiwa.build` ni AIWA Mobile ne collectent, ne stockent ni ne vendent de données personnelles, de télémétrie ou d'identifiants d'appareil."
+      ],
+      [
+        "Connexion serveur",
+        "BYO Server",
+        "AIWA Mobile ne se connecte qu'au point de terminaison HTTPS associé par QR code ou `aiwa://pair`, plus un Mode Démo hors ligne local."
+      ],
+      [
+        "Identifiants et jetons",
+        "iOS Keychain",
+        "Les URLs et jetons d'accès sont conservés strictement dans le trousseau sécurisé de l'appareil (`expo-secure-store`) et jamais partagés."
+      ],
+      [
+        "Wiki hors ligne & plugins",
+        "Cache local",
+        "Les instantanés wiki et mini-apps locales résident dans le cache privé de l'application (exclu des sauvegardes cloud) sans champs `access:`."
+      ],
+      [
+        "Micro et photos",
+        "À la demande",
+        "La dictée vocale envoie l'audio uniquement à votre serveur ; la recherche photo s'exécute sur l'appareil sans téléverser votre photothèque."
+      ]
+    ],
+    "sections": [
+      [
+        "1. Votre propre serveur (Bring Your Own AIWA Server)",
+        "AIWA Mobile est un client open-source pour votre propre serveur d'espace de travail (par exemple le module <code>mobile-companion</code> dans <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw</a>). Avant l'association, un Mode Démo 100 % hors ligne fonctionne sans aucune requête réseau."
+      ],
+      [
+        "2. Site statique sans suivi",
+        "<code>aiwa.build</code> est un site purement statique sans cookies, sans pixels de suivi et sans analyse comportementale. Le choix du thème (clair/sombre) reste uniquement dans le stockage local de votre navigateur."
+      ],
+      [
+        "3. Sécurité locale et hygiène des secrets",
+        "Les jetons et adresses serveur vivent dans iOS Keychain. Les instantanés wiki hors ligne suppriment automatiquement les blocs <code>access:</code> et motifs de secrets avant mise en cache. Dissocier un serveur efface immédiatement jetons et cache."
+      ],
+      [
+        "4. Confidentialité des enfants",
+        "Comme AIWA ne collecte aucune donnée personnelle et n'héberge aucun compte utilisateur, aucune donnée personnelle d'enfant ou d'adulte n'est collectée ni conservée."
+      ],
+      [
+        "5. Auditabilité open-source et contact",
+        "Le protocole AIWA, le serveur compagnon et le site web sont open-source sous licence MIT. Pour toute question relative à la confidentialité, ouvrez un ticket sur <a href=\"https://github.com/lozhechkin/aiw/issues\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw/issues</a>. Date d'entrée en vigueur : 24 décembre 2026."
+      ]
+    ]
   }
 }

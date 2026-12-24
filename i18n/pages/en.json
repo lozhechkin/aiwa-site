@@ -340,5 +340,69 @@
       "p_r3": "Install zero-dependency CLI (python3 -m pip install --no-deps .), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check.",
       "p_r4": "Validate selected optional modules via dry-run/offline tests first, then report created paths and next steps."
     }
+  },
+  "privacy": {
+    "title": "Privacy Policy — AIWA (aiwa.build & AIWA Mobile)",
+    "description": "Zero tracking, Data Not Collected, Bring Your Own AIWA Server. Privacy policy for aiwa.build and the open-source AIWA Mobile companion app.",
+    "brand_tag": "Privacy",
+    "eyebrow": "PRIVACY POLICY · DATA NOT COLLECTED",
+    "h1": "Zero tracking. Your data stays on your own hardware.",
+    "lead": "AIWA (aiwa.build, the open-source aiw CLI, and the AIWA Mobile iOS app) is built on a Bring Your Own Server architecture. We do not operate a central user database, do not run analytics SDKs, and do not collect personal data.",
+    "summary_html": "<strong>App Store Privacy Summary:</strong> <code>Data Not Collected</code> · Zero third-party analytics, zero ad SDKs, zero cross-app tracking. AIWA Mobile communicates exclusively with the self-hosted AIWA server you explicitly pair.",
+    "table_h": "At a glance",
+    "table_headers": [
+      "Category",
+      "Status",
+      "How AIWA handles it"
+    ],
+    "table_rows": [
+      [
+        "Personal Data Collection",
+        "None",
+        "Neither `aiwa.build` nor AIWA Mobile collects, stores, or sells personal data, usage analytics, or device identifiers."
+      ],
+      [
+        "Backend Connection",
+        "BYO Server",
+        "AIWA Mobile connects only to the HTTPS endpoint you pair via QR code or `aiwa://pair` URI, plus an offline Demo Mode with local sample data."
+      ],
+      [
+        "Credentials & Tokens",
+        "iOS Keychain",
+        "Pairing URLs and access tokens are stored strictly in the device Keychain (`expo-secure-store`) and never transmitted to any third party."
+      ],
+      [
+        "Offline Wiki & Plugins",
+        "On-Device Cache",
+        "Optional offline wiki snapshots and local mini-apps are stored in the app's private cache directory (excluded from cloud backup) with `access:` fields stripped."
+      ],
+      [
+        "Microphone & Photos",
+        "On-Demand Only",
+        "Optional voice dictation sends audio strictly to your paired server; optional photo search runs on-device without uploading your photo library."
+      ]
+    ],
+    "sections": [
+      [
+        "1. Bring Your Own AIWA Server",
+        "AIWA Mobile is an open-source client for your own workspace server (for example, the open-source <code>mobile-companion</code> module in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw</a>). Before pairing, the app can be explored in a 100% offline Demo Mode that makes zero network requests. After pairing, every request goes directly from your device to the URL you configured."
+      ],
+      [
+        "2. Zero Tracking & Static Website",
+        "<code>aiwa.build</code> is a static website with no cookies, no third-party tracking pixels, and no behavioral analytics. Theme preference (light/dark) is stored solely in your browser's local storage."
+      ],
+      [
+        "3. On-Device Security & Secret Hygiene",
+        "Access tokens and server endpoints live in iOS Keychain storage on your device. Offline wiki snapshots automatically strip sensitive <code>access:</code> fields and secret-like tokens before caching. Removing a paired server in Settings immediately clears stored credentials and local caches."
+      ],
+      [
+        "4. Children's Privacy & Compliance",
+        "Because AIWA collects no personal data and operates no user accounts on developer-hosted servers, no personal information from children or adults is collected or retained by us."
+      ],
+      [
+        "5. Open-Source Auditability & Contact",
+        "AIWA's protocol, companion server, and website are open source under the MIT license. Questions or privacy inquiries can be filed publicly at <a href=\"https://github.com/lozhechkin/aiw/issues\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw/issues</a>. Effective date: December 24, 2026."
+      ]
+    ]
   }
 }

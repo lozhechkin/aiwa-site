@@ -32,7 +32,7 @@ TEMPLATES_DIR = REPO_ROOT / "templates"
 CATALOG_PATH = REPO_ROOT / "catalog" / "modules.json"
 SITE_ORIGIN = "https://aiwa.build"
 LOCALES = ("en", "ru", "de", "zh", "es", "fr")
-PAGE_KINDS = ("home", "modules", "docs", "faq", "manifesto", "agent", "founder")
+PAGE_KINDS = ("home", "modules", "docs", "faq", "manifesto", "agent", "founder", "privacy")
 FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".kdbx")
 PLACEHOLDER_RE = re.compile(r"\{\{[a-z0-9_]+\}\}")
 BACKTICK_RE = re.compile(r"`([^`]+)`")
@@ -193,6 +193,7 @@ def _common_replacements(
         "manifesto_path": _esc(page_url_path(code, "manifesto")),
         "agent_path": _esc(page_url_path(code, "agent")),
         "founder_path": _esc(page_url_path(code, "founder")),
+        "privacy_path": _esc(page_url_path(code, "privacy")),
         "brand_aria": _esc(meta["brand_aria"]),
         "brand_sr": _esc(meta["brand_sr"]),
         "brand_tag": _esc(brand_tag),
@@ -221,6 +222,7 @@ def _common_replacements(
         "footer_site_source": _esc(footer["site_source"]),
         "footer_docs": _esc(footer["docs"]),
         "footer_manifesto": _esc(footer["manifesto"]),
+        "footer_privacy": _esc(footer["privacy"]),
     }
 
 
@@ -1082,6 +1084,52 @@ def render_agent_html(
     return _apply_template(template, replacements, f"agent:{code}")
 
 
+def render_privacy_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
+    template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
+) -> str:
+    p = page_catalogs[code]["privacy"]
+    replacements = _common_replacements(
+        code,
+        "privacy",
+        catalogs,
+        title=p["title"],
+        description=p["description"],
+        brand_tag=p["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
+    )
+    headers_html = "\n".join(f"                <th>{_esc(h)}</th>" for h in p["table_headers"])
+    rows_html: list[str] = []
+    for label, status, detail in p["table_rows"]:
+        rows_html.append(
+            "              <tr>\n"
+            f"                <td><strong>{_esc(label)}</strong></td>\n"
+            f"                <td><code>{_esc(status)}</code></td>\n"
+            f"                <td>{_format_backticks(detail)}</td>\n"
+            "              </tr>"
+        )
+    sections_html: list[str] = []
+    for heading, body_html in p["sections"]:
+        sections_html.append(f"        <h2>{_esc(heading)}</h2>\n        <p>{body_html}</p>")
+
+    replacements.update({
+        "privacy_eyebrow": _esc(p["eyebrow"]),
+        "privacy_h1": _esc(p["h1"]),
+        "privacy_lead": _esc(p["lead"]),
+        "privacy_summary_html": p["summary_html"],
+        "privacy_table_h": _esc(p["table_h"]),
+        "privacy_table_headers_html": headers_html,
+        "privacy_table_rows_html": "\n".join(rows_html),
+        "privacy_sections_html": "\n\n".join(sections_html),
+    })
+    return _apply_template(template, replacements, f"privacy:{code}")
+
+
 def render_sitemap_xml(catalogs: dict[str, dict[str, Any]]) -> str:
     url_entries: list[str] = []
     kind_meta = {
@@ -1092,6 +1140,7 @@ def render_sitemap_xml(catalogs: dict[str, dict[str, Any]]) -> str:
         "manifesto": ("monthly", "0.8", "0.7"),
         "agent": ("weekly", "0.9", "0.8"),
         "founder": ("weekly", "0.9", "0.8"),
+        "privacy": ("monthly", "0.7", "0.6"),
     }
     for kind in PAGE_KINDS:
         freq, prio_en, prio_other = kind_meta[kind]
@@ -1181,6 +1230,9 @@ def render_generated_files(
         ).encode("utf-8")
         generated[page_rel_file(code, "founder")] = render_founder_html(
             code, catalogs, platform_catalogs, templates["founder"], css_ver=css_ver, js_ver=js_ver
+        ).encode("utf-8")
+        generated[page_rel_file(code, "privacy")] = render_privacy_html(
+            code, catalogs, page_catalogs, templates["privacy"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
 
     generated["sitemap.xml"] = render_sitemap_xml(catalogs).encode("utf-8")
