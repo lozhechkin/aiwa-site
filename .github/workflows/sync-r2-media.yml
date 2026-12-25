@@ -1,0 +1,51 @@
+name: Sync R2 Media Mirror
+
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "GitHub Release tag containing MP4 assets"
+        required: false
+        default: "media-v1"
+      upload:
+        description: "Upload missing MP4s to R2 when Cloudflare secrets are configured"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-r2-media
+  cancel-in-progress: false
+
+jobs:
+  verify-and-sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Check or sync GitHub Release MP4s to Cloudflare R2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.event.release.tag_name || 'media-v1' }}
+          WANT_UPLOAD: ${{ github.event.inputs.upload || 'true' }}
+        run: |
+          set -euo pipefail
+          if [ "${WANT_UPLOAD}" = "true" ] && [ -n "${CLOUDFLARE_API_TOKEN}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            python3 scripts/sync_r2_media.py --tag "${RELEASE_TAG}" --upload
+          else
+            if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+              echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not configured in environment 'production'; running read-only parity check."
+            fi
+            python3 scripts/sync_r2_media.py --tag "${RELEASE_TAG}"
+          fi

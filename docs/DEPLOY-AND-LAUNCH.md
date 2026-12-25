@@ -38,4 +38,14 @@ vhs videos/01-quickstart/demo.tape
 vhs videos/02-llm-router/demo.tape
 ```
 
-Upload generated MP4/WebP files to a public Cloudflare R2 bucket (e.g., `media.aiwa.build`) rather than committing large binaries to Git.
+Upload generated MP4/WebP files to GitHub Release `media-v1` and keep the public Cloudflare R2 mirror (`aiwa-media` / `https://media.aiwa.build/v1/`) in parity:
+
+```bash
+# Read-only parity check (verifies every MP4 in media-v1 returns HTTP 200/206 on media.aiwa.build/v1/)
+python3 scripts/sync_r2_media.py
+
+# Upload any missing MP4s directly to Cloudflare R2 (requires scoped CF env vars, or trigger sync-r2-media.yml)
+python3 scripts/sync_r2_media.py --upload
+```
+
+GitHub Actions workflow `.github/workflows/sync-r2-media.yml` runs automatically on release publish/edit (and via manual `workflow_dispatch`): it checks parity in read-only mode by default, and uploads missing MP4s automatically when `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` are set in the `production` environment.
