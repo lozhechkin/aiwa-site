@@ -63,11 +63,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Меню ☰" data-label-close="Закрыть ✕">Меню ☰</button>
       <nav class="nav" aria-label="Основная навигация">
-        <a href="/ru/#scenarios">Сценарии</a>
-        <a href="/ru/#lego">Конструктор</a>
-        <a href="/ru/#roadmap">Roadmap</a>
-        <a href="/ru/founder/" aria-current="page">ОС автора</a>
+        <a href="/ru/modules/">Модули</a>
         <a href="/ru/docs/">Документация</a>
+        <a href="/ru/faq/">FAQ</a>
+        <a href="/ru/founder/" aria-current="page">ОС автора</a>
         <a class="nav-agent" href="/ru/agent/">Агентам</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Язык">
@@ -321,11 +320,11 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </div>
               <span class="badge-founder">Доступно сегодня (dynamic-workflow-engine, Beta)</span>
             </div>
-            <p>Динамическая декомпозиция задач, параллельное исполнение DAG, независимый cross-provider Critic, автоматический failover/перепланирование и идемпотентный resume в <code>0600</code> SQLite WAL — с Shadow Mode по умолчанию, Opt-in Mode и fail-closed защитой No-PAYG и приватности.</p>
+            <p>Динамическая декомпозиция задач, параллельное исполнение DAG, независимый cross-model Critic, автоматический failover/перепланирование и идемпотентный resume в <code>0600</code> SQLite WAL — с Shadow Mode по умолчанию, Opt-in Mode через подключаемый Python-колбэк <code>step_runner(wf, step)</code> и fail-closed защитой No-PAYG и приватности.</p>
             <div class="term">
-              <div class="term-bar"><span>Офлайн-демо Dynamic Workflow Engine (публичная Beta)</span></div>
+              <div class="term-bar"><span>Офлайн dry-run демо Diamond DAG (публичная Beta)</span></div>
               <pre>$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo
--&gt; Shadow &amp; Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume.</pre>
+-&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs).</pre>
             </div>
           </article>
         </div>
@@ -400,7 +399,7 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
                 <td><strong>Dynamic Workflow Engine</strong></td>
                 <td>Доступно сегодня (Beta)</td>
                 <td>Работает (Shadow + Opt-in)</td>
-                <td>Публичная Beta (<code>workflow_cli.py</code>): параллельный DAG, failover, независимый Critic и SQLite WAL 0600</td>
+                <td>Публичная Beta (<code>workflow_cli.py</code>): dry-run демо, контракт <code>step_runner</code>, параллельный DAG, failover, независимый Critic и SQLite WAL 0600</td>
               </tr>
             </tbody>
           </table>
@@ -424,15 +423,18 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
       <div class="nav">
         <a href="/ru/">AIWA · АЙВА</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Репозиторий ядра</a>
+        <a href="/ru/modules/">Модули</a>
         <a href="/ru/founder/">ОС автора</a>
         <a href="/ru/docs/">Документация</a>
+        <a href="/ru/faq/">FAQ</a>
         <a href="/ru/manifesto/">Зачем Айва</a>
         <a href="/ru/agent/">Агентам</a>
+        <a href="/ru/privacy/">Приватность</a>
         <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=83a48553"></script>
+  <script src="/assets/app.js?v=307dbc6d"></script>
 </body>
 </html>

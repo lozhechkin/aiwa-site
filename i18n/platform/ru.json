@@ -357,7 +357,7 @@
       },
       "vault-and-secrets-guard": {
         "name": "Vault & Secrets Guard",
-        "summary": "Шифрованный `age`-сейф с метаиндексом без секретов, read-only аудит прав `.env`/дублей/Git-утечек и fail-closed санитайзер Markdown для локального поиска.",
+        "summary": "Шифрованный `age`-сейф с метаиндексом продления без секретов (`expires_at`, `scopes`, `renew_url`, `vault check-expiry`), read-only аудит прав `.env`/дублей/Git-утечек и fail-closed санитайзер Markdown для локального поиска.",
         "user_problem": "При работе нескольких CLI-агентов растёт риск утечки `.env`, слабых прав на ключи или попадания приватных заметок в локальный поиск/MCP.",
         "demonstrable_outcome": "Запустите `vault_guard.py demo` (или проверьте права `.env` и Git-утечки в read-only режиме, соберите чистое зеркало для поиска и рендерите `0600` `.env` вне Git через `age`).",
         "founder_notes": "Публичная v1 (Beta) уже доступна в `modules/vault-and-secrets-guard/vault_guard.py` (Python 3.9+ stdlib + опциональный `age`), без привязки к приватной инфраструктуре."
@@ -371,10 +371,10 @@
       },
       "integration-hub": {
         "name": "Портативный хаб интеграций (Integration Hub)",
-        "summary": "Единый каталог коннекторов (`integrations.example.yaml`) с диагностикой готовности CLI/MCP (`status`), фильтрами приватности и автоматической очисткой секретов и OTP-кодов по почте, календарю, документам и коду.",
-        "user_problem": "Агенты ошибочно отвечают «нет доступа» к уже подключённым инструментам или рискуют протащить токены и одноразовые коды между разрозненными CLI и MCP-плагинами.",
-        "demonstrable_outcome": "Запустите `hub_cli.py validate` и `hub_cli.py status` (или проверьте свой `integrations.yaml`), чтобы продиагностировать коннекторы, задать границы приватности и вычистить секреты/OTP до передачи вывода в LLM.",
-        "founder_notes": "Публичная v1 (Beta) доступна в `modules/integration-hub/hub_cli.py` (Python stdlib, без персональных данных). В workspace основателя тот же реестр объединяет почту, календарь, документы, GitHub, Vault и локальный Ollama."
+        "summary": "Декларативный YAML-каталог коннекторов без секретов (`integrations.example.yaml`), офлайн и `--live` CLI-диагностика (`status`), детерминированная синхронизация блока в `AGENTS.md`/`CLAUDE.md`, fail-closed запрет секретов и лёгкий read-only MCP stdio-сервер метаданных.",
+        "user_problem": "При переходе между ИИ-клиентами каждый ассистент видит только свои встроенные плагины и забывает про уже установленные локальные CLI.",
+        "demonstrable_outcome": "Запустите `hub_cli.py validate`, `hub_cli.py status` и `hub_cli.py sync-agents` (или `hub_cli.py mcp`), чтобы проверить готовность локальных CLI, обновить таблицу в `AGENTS.md`, заблокировать секреты в YAML и отдать read-only метаданные коннекторов по MCP stdio.",
+        "founder_notes": "Публичная v1 (Beta) доступна в `modules/integration-hub/hub_cli.py` (Python stdlib, без персональных данных): реестр, синхронизатор `AGENTS.md` и read-only MCP-сервер из 3 инструментов. В workspace основателя каталог дополнен приватными коннекторами почты, календаря, Drive, GitHub, Vault и локального Ollama."
       },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
@@ -399,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Мультипровайдерный DAG-оркестратор (`workflow_cli.py`, публичная Beta): Shadow Mode по умолчанию + Opt-in Mode, параллельное исполнение, независимый cross-provider Critic, автоматический failover/перепланирование, идемпотентный resume в SQLite WAL `0600` и fail-closed защита No-PAYG.",
-        "user_problem": "Жёсткие пайплайны сжигают дорогие квоты, ломаются при сбое одного провайдера и не обеспечивают независимую кросс-модельную проверку результата.",
-        "demonstrable_outcome": "Запустите `workflow_cli.py --db /tmp/aiwa-wf-demo.db demo` офлайн, чтобы прогнать мультипровайдерный DAG с параллельными ветками, независимым критиком, failover и восстановлением после сбоя в `0600` SQLite WAL.",
-        "founder_notes": "Публичная Beta доступна в `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL). В workspace основателя работают боевые Shadow и Opt-in мультипровайдерные пайплайны с разгрузкой на `$0` Ollama."
+        "summary": "Портативный мультипровайдерный DAG-оркестратор (`workflow_cli.py`, публичная Beta): Shadow Mode по умолчанию + Opt-in Mode с подключаемым Python-колбэком `step_runner`, параллельное исполнение, независимый cross-model Critic, автоматический failover/перепланирование, идемпотентный resume в SQLite WAL `0600` и fail-closed защита No-PAYG.",
+        "user_problem": "Жёсткие одномодельные пайплайны сжигают дорогие квоты, встают при сбое провайдера и заставляют одну модель проверять саму себя.",
+        "demonstrable_outcome": "Запустите воспроизводимый dry-run Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) с параллельными ветками и независимым кросс-модельным критиком в `0600` SQLite WAL, а для боевого opt-in подключите свой Python-колбэк `step_runner(wf, step)`.",
+        "founder_notes": "Публичная Beta в `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL) поставляет движок и контракт `step_runner` без привязки к флагам конкретного CLI (failover и crash-resume подтверждены тестами). В workspace основателя работают opt-in пайплайны через Codex, Antigravity и `$0` Ollama."
       }
     },
     "community_cta_contributing": "Гайд контрибьютора →"
@@ -556,9 +556,9 @@
         "kicker": "11 · DYNAMIC WORKFLOWS · ПУБЛИЧНАЯ BETA",
         "title": "Dynamic Workflow Engine и мультипровайдерная оркестрация",
         "status_badge": "Доступно сегодня (dynamic-workflow-engine, Beta)",
-        "body": "Динамическая декомпозиция задач, параллельное исполнение DAG, независимый cross-provider Critic, автоматический failover/перепланирование и идемпотентный resume в `0600` SQLite WAL — с Shadow Mode по умолчанию, Opt-in Mode и fail-closed защитой No-PAYG и приватности.",
-        "sample_bar": "Офлайн-демо Dynamic Workflow Engine (публичная Beta)",
-        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Shadow & Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume."
+        "body": "Динамическая декомпозиция задач, параллельное исполнение DAG, независимый cross-model Critic, автоматический failover/перепланирование и идемпотентный resume в `0600` SQLite WAL — с Shadow Mode по умолчанию, Opt-in Mode через подключаемый Python-колбэк `step_runner(wf, step)` и fail-closed защитой No-PAYG и приватности.",
+        "sample_bar": "Офлайн dry-run демо Diamond DAG (публичная Beta)",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs)."
       }
     ],
     "matrix_h": "Сравнение публичной Айвы и workspace основателя",
@@ -627,7 +627,7 @@
         "Dynamic Workflow Engine",
         "Доступно сегодня (Beta)",
         "Работает (Shadow + Opt-in)",
-        "Публичная Beta (`workflow_cli.py`): параллельный DAG, failover, независимый Critic и SQLite WAL 0600"
+        "Публичная Beta (`workflow_cli.py`): dry-run демо, контракт `step_runner`, параллельный DAG, failover, независимый Critic и SQLite WAL 0600"
       ]
     ]
   }

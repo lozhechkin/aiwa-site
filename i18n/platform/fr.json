@@ -371,10 +371,10 @@
       },
       "integration-hub": {
         "name": "Portable Integration Hub",
-        "summary": "Catalogue unifié de connecteurs (`integrations.example.yaml`) avec diagnostic CLI/MCP (`status`), contrôles de confidentialité/lecture seule et masquage automatique des secrets et codes OTP.",
-        "user_problem": "Les agents déclarent à tort « aucun accès » à des outils déjà connectés ou risquent d'exposer jetons et codes OTP entre plugins CLI et MCP dispersés.",
-        "demonstrable_outcome": "Lancez `hub_cli.py validate` et `hub_cli.py status` (ou validez votre `integrations.yaml`) pour auditer l'état des connecteurs, appliquer les règles de confidentialité et nettoyer secrets/OTP avant lecture LLM.",
-        "founder_notes": "La v1 publique (Bêta) vit dans `modules/integration-hub/hub_cli.py` (stdlib pure, zéro donnée privée). Chez le fondateur, le même catalogue unifie messagerie, agenda, documents, GitHub, coffre et Ollama local."
+        "summary": "Catalogue déclaratif sans secret (`integrations.example.yaml`), diagnostic CLI hors ligne et `--live` (`status`), synchroniseur déterministe de `AGENTS.md`/`CLAUDE.md`, rejet fail-closed des secrets et serveur MCP stdio de métadonnées en lecture seule.",
+        "user_problem": "Changer de client IA casse la visibilité des outils : chaque assistant ne voit que ses propres plugins et ignore les CLIs déjà installées.",
+        "demonstrable_outcome": "Lancez `hub_cli.py validate`, `hub_cli.py status` et `hub_cli.py sync-agents` (ou `hub_cli.py mcp`) pour auditer les CLIs locales, synchroniser `AGENTS.md`, bloquer tout secret inline et exposer des métadonnées MCP en lecture seule.",
+        "founder_notes": "La v1 publique (Bêta) vit dans `modules/integration-hub/hub_cli.py` (stdlib pure, zéro donnée privée) : registre, synchroniseur `AGENTS.md` et serveur MCP lecture seule à 3 outils. Le fondateur étend ce catalogue avec ses connecteurs privés mail, agenda, Drive, GitHub, coffre et Ollama."
       },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
@@ -399,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Orchestrateur DAG multi-fournisseurs (`workflow_cli.py`, Bêta publique) : Shadow Mode par défaut + Opt-in Mode, exécution parallèle, Critic indépendant sur un autre fournisseur, bascule/replanification automatique, reprise idempotente SQLite WAL `0600` et garde No-PAYG fail-closed.",
-        "user_problem": "Les pipelines figés gaspillent des quotas rares, bloquent dès qu'un fournisseur échoue et manquent de contre-vérification indépendante entre modèles.",
-        "demonstrable_outcome": "Lancez `workflow_cli.py --db /tmp/aiwa-wf-demo.db demo` hors ligne pour exécuter un DAG multi-fournisseurs avec branches parallèles, critique indépendant, bascule automatique et reprise sûre en SQLite WAL `0600`.",
-        "founder_notes": "La Bêta publique est livrée dans `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL). Chez le fondateur, les workflows Shadow et Opt-in tournent avec délestage `$0` vers Ollama."
+        "summary": "Orchestrateur DAG multi-fournisseurs portable (`workflow_cli.py`, Bêta publique) : Shadow Mode par défaut + Opt-in Mode via callback Python `step_runner`, exécution parallèle, Critic indépendant inter-modèles, bascule/replanification automatique, reprise idempotente SQLite WAL `0600` et garde No-PAYG fail-closed.",
+        "user_problem": "Les pipelines figés mono-modèle gaspillent des quotas rares, bloquent dès qu'un fournisseur échoue et laissent un modèle s'auto-évaluer.",
+        "demonstrable_outcome": "Lancez le dry-run reproductible Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) montrant branches parallèles et Critic inter-modèles en SQLite WAL `0600`, puis branchez votre callback Python `step_runner(wf, step)` pour l'exécution opt-in réelle.",
+        "founder_notes": "La Bêta publique (`modules/dynamic-workflows/workflow_cli.py`, stdlib + SQLite WAL) fournit le moteur DAG et le contrat `step_runner` (bascule et reprise vérifiées par les tests). Chez le fondateur, les workflows opt-in tournent sur Codex, Antigravity et Ollama `$0`."
       }
     },
     "community_cta_contributing": "Guide de contribution →"
@@ -556,9 +556,9 @@
         "kicker": "11 · DYNAMIC WORKFLOWS · BÊTA PUBLIQUE",
         "title": "Dynamic Workflow Engine et orchestration multi-fournisseurs",
         "status_badge": "Disponible aujourd'hui (dynamic-workflow-engine, Bêta)",
-        "body": "Décomposition dynamique, exécution DAG parallèle, Critic indépendant sur un autre fournisseur, bascule/replanification automatique et reprise idempotente SQLite WAL `0600` — avec Shadow Mode par défaut, Opt-in Mode et garde No-PAYG fail-closed.",
-        "sample_bar": "Démo hors ligne Dynamic Workflow Engine (Bêta publique)",
-        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Shadow & Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume."
+        "body": "Décomposition dynamique, exécution DAG parallèle, Critic indépendant inter-modèles, bascule/replanification automatique et reprise idempotente SQLite WAL `0600` — avec Shadow Mode par défaut, Opt-in Mode via un callback Python `step_runner(wf, step)` et garde No-PAYG fail-closed.",
+        "sample_bar": "Démo dry-run hors ligne Diamond DAG (Bêta publique)",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs)."
       }
     ],
     "matrix_h": "Matrice de disponibilité : AIWA Public vs. Workspace du fondateur",
@@ -627,7 +627,7 @@
         "Dynamic Workflow Engine",
         "Disponible aujourd'hui (Bêta)",
         "Actif (Shadow + Opt-in)",
-        "Bêta publique (`workflow_cli.py`) : DAG parallèle, bascule, Critic indépendant et SQLite WAL 0600"
+        "Bêta publique (`workflow_cli.py`) : démo dry-run, contrat `step_runner`, DAG parallèle, bascule, Critic indépendant et SQLite WAL 0600"
       ]
     ]
   }

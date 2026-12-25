@@ -32,7 +32,7 @@ TEMPLATES_DIR = REPO_ROOT / "templates"
 CATALOG_PATH = REPO_ROOT / "catalog" / "modules.json"
 SITE_ORIGIN = "https://aiwa.build"
 LOCALES = ("en", "ru", "de", "zh", "es", "fr")
-PAGE_KINDS = ("home", "docs", "manifesto", "agent", "founder")
+PAGE_KINDS = ("home", "modules", "docs", "faq", "manifesto", "agent", "founder", "privacy")
 FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".kdbx")
 PLACEHOLDER_RE = re.compile(r"\{\{[a-z0-9_]+\}\}")
 BACKTICK_RE = re.compile(r"`([^`]+)`")
@@ -187,10 +187,13 @@ def _common_replacements(
         "locale_code": _esc(code),
         "video_lang_suffix": "" if code == "en" else f".{code}",
         "locale_path": _esc(page_url_path(code, "home")),
+        "modules_path": _esc(page_url_path(code, "modules")),
         "docs_path": _esc(page_url_path(code, "docs")),
+        "faq_path": _esc(page_url_path(code, "faq")),
         "manifesto_path": _esc(page_url_path(code, "manifesto")),
         "agent_path": _esc(page_url_path(code, "agent")),
         "founder_path": _esc(page_url_path(code, "founder")),
+        "privacy_path": _esc(page_url_path(code, "privacy")),
         "brand_aria": _esc(meta["brand_aria"]),
         "brand_sr": _esc(meta["brand_sr"]),
         "brand_tag": _esc(brand_tag),
@@ -206,6 +209,8 @@ def _common_replacements(
         "nav_founder": _esc(nav["founder"]),
         "nav_community": _esc(nav["community"]),
         "nav_docs": _esc(nav["docs"]),
+        "nav_modules": _esc(nav["modules"]),
+        "nav_faq": _esc(nav["faq"]),
         "nav_manifesto": _esc(nav["manifesto"]),
         "nav_agent": _esc(nav["agent"]),
         "nav_github": _esc(nav["github"]),
@@ -217,12 +222,14 @@ def _common_replacements(
         "footer_site_source": _esc(footer["site_source"]),
         "footer_docs": _esc(footer["docs"]),
         "footer_manifesto": _esc(footer["manifesto"]),
+        "footer_privacy": _esc(footer["privacy"]),
     }
 
 
 def render_home_html(
     code: str,
     catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
     platform_catalogs: dict[str, dict[str, Any]],
     modules_catalog: dict[str, Any],
     template: str,
@@ -230,24 +237,21 @@ def render_home_html(
     js_ver: str = "0",
 ) -> str:
     cat = catalogs[code]
+    pages_mod = page_catalogs[code]["modules"]
     plat = platform_catalogs[code]
     meta = cat["meta"]
     hero_old = cat["hero"]
     hero = plat["hero"]
     install = cat["install"]
     demos = cat["demos"]
-    arch = cat["arch"]
-    why = cat["why"]
-    lego = cat["lego"]
     compare = cat["compare"]
     community = cat["community"]
     form = community["form"]
     scenarios_sec = plat["scenarios_section"]
-    builder_sec = plat["builder_section"]
     roadmap_sec = plat["roadmap_section"]
     founder_teaser = plat["founder_teaser"]
     ui = cat["ui"]
-    founder_path = page_url_path(code, "founder")
+    modules_path = page_url_path(code, "modules")
 
     # Index catalog metadata
     modules_by_id = {m["id"]: m for m in modules_catalog["modules"]}
@@ -364,8 +368,8 @@ def render_home_html(
             f'                <h3>{_esc(sc["num"])}. {_esc(sc["title"])}</h3>\n'
             f'              </div>\n'
             f'              <div class="scenario-head-actions">\n'
-            f'                <button class="btn btn-primary" type="button" data-load-preset="{_esc(preset_id)}">{_esc(scenarios_sec["lbl_open_builder"])}</button>\n'
-            f'                <a class="btn btn-secondary" href="#roadmap">{_esc(scenarios_sec["lbl_view_roadmap"])}</a>\n'
+            f'                <a class="btn btn-primary" href="{_esc(modules_path)}?preset={_esc(preset_id)}#lego">{_esc(scenarios_sec["lbl_open_builder"])}</a>\n'
+            f'                <a class="btn btn-secondary" href="{_esc(modules_path)}#roadmap">{_esc(scenarios_sec["lbl_view_roadmap"])}</a>\n'
             f'              </div>\n'
             f'            </div>\n'
             f'            <div class="scenario-pane-grid">\n'
@@ -425,7 +429,196 @@ def render_home_html(
             f'          </article>'
         )
 
-    # Two-mode Builder: 6 Starter Kits + 6 optional component checkboxes
+    # Demo tabs
+    demo_tab_blocks: list[str] = []
+    for tab in demos["tabs"]:
+        is_default = tab["id"] == "trailer"
+        cls = "demo-tab is-active" if is_default else "demo-tab"
+        selected = "true" if is_default else "false"
+        demo_tab_blocks.append(
+            f'          <button class="{cls}" type="button" role="tab" '
+            f'aria-selected="{selected}" data-demo-tab="{_esc(tab["id"])}">\n'
+            f'            <span class="demo-tab-num">{_esc(tab["num"])}</span>\n'
+            f'            <span class="demo-tab-title">{_esc(tab["title"])}</span>\n'
+            f'            <span class="demo-tab-sub">{_esc(tab["sub"])}</span>\n'
+            f'          </button>'
+        )
+
+    # Comparison table
+    compare_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in compare["headers"])
+    compare_rows: list[str] = []
+    for row in compare["rows"]:
+        if row["highlight"]:
+            first_cell = f'<strong>{_esc(row["name"])}</strong>'
+            mem_cell = f'<strong>{_esc(row["memory"])}</strong>'
+            sw_cell = f'<strong>{row["switch_html"]}</strong>'
+            aud_cell = f'<strong>{_esc(row["audit"])}</strong>'
+            fit_cell = f'<strong>{_esc(row["fit"])}</strong>'
+        else:
+            first_cell = (
+                f'<strong>{_esc(row["name"])}</strong><br>'
+                f'<span style="color:var(--ink-muted)">{_esc(row["sub"])}</span>'
+            )
+            mem_cell = _esc(row["memory"])
+            sw_cell = row["switch_html"]
+            aud_cell = _esc(row["audit"])
+            fit_cell = _esc(row["fit"])
+        compare_rows.append(
+            f'              <tr>\n'
+            f'                <td>{first_cell}</td>\n'
+            f'                <td>{mem_cell}</td>\n'
+            f'                <td>{sw_cell}</td>\n'
+            f'                <td>{aud_cell}</td>\n'
+            f'                <td>{fit_cell}</td>\n'
+            f'              </tr>'
+        )
+
+    # Community cards
+    community_cards: list[str] = []
+    for card in community["cards"]:
+        community_cards.append(
+            f'          <article class="card">\n'
+            f'            <div class="card-num">{_esc(card["num"])}</div>\n'
+            f'            <h3>{_esc(card["title"])}</h3>\n'
+            f'            <p>{card["body_html"]}</p>\n'
+            f'            <div class="community-card-foot">\n'
+            f'              <a href="{_esc(card["link_url"])}" target="_blank" rel="noopener">{_esc(card["link_text"])}</a>\n'
+            f'            </div>\n'
+            f'          </article>'
+        )
+
+    replacements = _common_replacements(
+        code,
+        "home",
+        catalogs,
+        title=meta["title"],
+        description=meta["description"],
+        brand_tag=meta["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
+    )
+    replacements.update({
+        "hero_eyebrow": _esc(hero["eyebrow"]),
+        "hero_h1_line1": _esc(hero["h1_line1"]),
+        "hero_h1_line2": _esc(hero["h1_line2"]),
+        "hero_subhook": _esc(hero["subhook"]),
+        "hero_lead_html": hero["lead_html"],
+        "hero_cta_try": _esc(hero["cta_try"]),
+        "hero_cta_explore": _esc(hero["cta_explore"]),
+        "hero_cta_docs": _esc(hero_old["cta_docs"]),
+        "hero_meta_strip": "\n".join(hero_meta_lines),
+        "hero_walkthrough_title": _esc(hero["walkthrough_title"]),
+        "hero_walkthrough_play": _esc(hero["walkthrough_play"]),
+        "hero_walkthrough_pause": _esc(hero["walkthrough_pause"]),
+        "hero_walkthrough_note": _esc(hero["walkthrough_note"]),
+        "hero_wt_tabs_html": "\n".join(wt_tabs),
+        "hero_wt_panes_html": "\n".join(wt_panes),
+        "scenarios_kicker": _esc(scenarios_sec["kicker"]),
+        "scenarios_heading": _esc(scenarios_sec["heading"]),
+        "scenarios_lead": _esc(scenarios_sec["lead"]),
+        "scenarios_group_core_title": _esc(scenarios_sec["group_core_title"]),
+        "scenarios_group_core_sub": _esc(scenarios_sec["group_core_sub"]),
+        "scenarios_group_ext_title": _esc(scenarios_sec["group_ext_title"]),
+        "scenarios_group_ext_sub": _esc(scenarios_sec["group_ext_sub"]),
+        "scenario_cards_core_html": "\n".join(scenario_cards_core),
+        "scenario_cards_ext_html": "\n".join(scenario_cards_ext),
+        "scenario_panes_html": "\n".join(scenario_panes),
+        "install_kicker": _esc(install["kicker"]),
+        "install_heading": _esc(install["heading"]),
+        "install_lead": _esc(install["lead"]),
+        "install_tablist_aria": _esc(install["tablist_aria"]),
+        "install_tabs_html": "\n".join(install_tab_blocks),
+        "install_cmd_bar_agent": _esc(install["cmd_bar_agent"]),
+        "install_agent_prompt_short": _esc(install["agent_prompt_short"]),
+        "install_agent_builder_link": _esc(install["agent_builder_link"]),
+        "install_cmd_bar_unix": _esc(install["cmd_bar_unix"]),
+        "install_cmd_bar_win": _esc(install["cmd_bar_win"]),
+        "install_cmd_bar_noinstall": _esc(install["cmd_bar_noinstall"]),
+        "install_steps_html": "\n".join(install_step_cards),
+        "install_prompt_bar": _esc(install["prompt_bar"]),
+        "install_prompt_text": _esc(install["prompt_text"]),
+        "modules_teaser_kicker": _esc(pages_mod["teaser_kicker"]),
+        "modules_teaser_heading": _esc(pages_mod["teaser_heading"]),
+        "modules_teaser_body": _esc(pages_mod["teaser_body"]),
+        "modules_teaser_cta": _esc(pages_mod["teaser_cta"]),
+        "modules_teaser_roadmap_cta": _esc(pages_mod["teaser_roadmap_cta"]),
+        "founder_teaser_kicker": _esc(founder_teaser["kicker"]),
+        "founder_teaser_heading": _esc(founder_teaser["heading"]),
+        "founder_teaser_body": _esc(founder_teaser["body"]),
+        "founder_teaser_cta": _esc(founder_teaser["cta"]),
+        "demos_kicker": _esc(demos["kicker"]),
+        "demos_heading": _esc(demos["heading"]),
+        "demos_download_short": _esc(demos["download_short"]),
+        "demos_tablist_aria": _esc(demos["tablist_aria"]),
+        "demos_tabs_html": "\n".join(demo_tab_blocks),
+        "demo_ident_caption_html": demos["panes"]["ident"]["caption_html"],
+        "demo_ident_link_square": _esc(demos["panes"]["ident"]["link_square"]),
+        "demo_ident_link_wide": _esc(demos["panes"]["ident"]["link_wide"]),
+        "demo_trailer_caption_html": demos["panes"]["trailer"]["caption_html"],
+        "demo_trailer_link_all": _esc(demos["panes"]["trailer"]["link_all"]),
+        "demo_quickstart_caption_html": demos["panes"]["quickstart"]["caption_html"],
+        "demo_quickstart_link_guide": _esc(demos["panes"]["quickstart"]["link_guide"]),
+        "demo_router_caption_html": demos["panes"]["router"]["caption_html"],
+        "demo_router_link_modules": _esc(demos["panes"]["router"]["link_modules"]),
+        "compare_kicker": _esc(compare["kicker"]),
+        "compare_heading": _esc(compare["heading"]),
+        "compare_headers_html": compare_headers,
+        "compare_rows_html": "\n".join(compare_rows),
+        "compare_ritual_html": compare["ritual_html"],
+        "compare_ecosystem_html": (
+            f'{compare["ecosystem_html"]} '
+            f'<a href="{_esc(page_url_path(code, "faq"))}#vs-ecosystem">'
+            f'{_esc(compare["ecosystem_link_label"])} →</a>'
+        ),
+        "community_kicker": _esc(community["kicker"]),
+        "community_heading": _esc(community["heading"]),
+        "community_cta_discussions": _esc(community["cta_discussions"]),
+        "community_cards_html": "\n".join(community_cards),
+        "form_aria_label": _esc(form["aria_label"]),
+        "form_heading": _esc(form["heading"]),
+        "form_kind_label": _esc(form["kind_label"]),
+        "form_opt_idea": _esc(form["options"]["idea"]),
+        "form_opt_feature": _esc(form["options"]["feature"]),
+        "form_opt_bug": _esc(form["options"]["bug"]),
+        "form_opt_question": _esc(form["options"]["question"]),
+        "form_title_label": _esc(form["title_label"]),
+        "form_title_placeholder": _esc(form["title_placeholder"]),
+        "form_body_label": _esc(form["body_label"]),
+        "form_body_placeholder": _esc(form["body_placeholder"]),
+        "form_note": _esc(form["note"]),
+        "form_submit": _esc(form["submit"]),
+    })
+
+    return _apply_template(template, replacements, f"home:{code}")
+
+
+def render_modules_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
+    platform_catalogs: dict[str, dict[str, Any]],
+    modules_catalog: dict[str, Any],
+    template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
+) -> str:
+    cat = catalogs[code]
+    pages_mod = page_catalogs[code]["modules"]
+    plat = platform_catalogs[code]
+    lego = cat["lego"]
+    builder_sec = plat["builder_section"]
+    roadmap_sec = plat["roadmap_section"]
+    founder_path = page_url_path(code, "founder")
+
+    modules_by_id = {m["id"]: m for m in modules_catalog["modules"]}
+    presets_by_id = {p["id"]: p for p in modules_catalog["presets"]}
+    mod_copy = roadmap_sec["module_copy"]
+
+    def _mod_name(mod_id: str) -> str:
+        if mod_id in mod_copy and mod_copy[mod_id].get("name"):
+            return mod_copy[mod_id]["name"]
+        return modules_by_id[mod_id]["name"]
+
     preset_cards: list[str] = []
     preset_js_map: dict[str, dict[str, Any]] = {}
     for idx, pr in enumerate(builder_sec["presets"]):
@@ -478,7 +671,6 @@ def render_home_html(
             f'              </label>'
         )
 
-    # Interactive 3-Horizon Roadmap Cards rendered from catalog/modules.json
     roadmap_cards: list[str] = []
     for m in modules_catalog["modules"]:
         mid = m["id"]
@@ -532,144 +724,20 @@ def render_home_html(
             f'          </article>'
         )
 
-    # Demo tabs
-    demo_tab_blocks: list[str] = []
-    for tab in demos["tabs"]:
-        is_default = tab["id"] == "trailer"
-        cls = "demo-tab is-active" if is_default else "demo-tab"
-        selected = "true" if is_default else "false"
-        demo_tab_blocks.append(
-            f'          <button class="{cls}" type="button" role="tab" '
-            f'aria-selected="{selected}" data-demo-tab="{_esc(tab["id"])}">\n'
-            f'            <span class="demo-tab-num">{_esc(tab["num"])}</span>\n'
-            f'            <span class="demo-tab-title">{_esc(tab["title"])}</span>\n'
-            f'            <span class="demo-tab-sub">{_esc(tab["sub"])}</span>\n'
-            f'          </button>'
-        )
-
-    # Architecture diagram
-    arch_blocks: list[str] = []
-    for idx, lane in enumerate(arch["lanes"]):
-        if idx > 0:
-            arch_blocks.append('            <div class="arch-arrow" aria-hidden="true">⇄</div>')
-        col_cls = "arch-col arch-col-core" if lane["is_core"] else "arch-col"
-        items_html = "\n".join(f"                <li>{item}</li>" for item in lane["items_html"])
-        arch_blocks.append(
-            f'            <div class="{col_cls}">\n'
-            f'              <h3>{_esc(lane["title"])}</h3>\n'
-            f'              <ul class="arch-list">\n'
-            f'{items_html}\n'
-            f'              </ul>\n'
-            f'            </div>'
-        )
-
-    # Why cards
-    why_cards: list[str] = []
-    for card in why["cards"]:
-        why_cards.append(
-            f'          <article class="card">\n'
-            f'            <div class="card-num">{_esc(card["num"])}</div>\n'
-            f'            <h3>{_esc(card["title"])}</h3>\n'
-            f'            <p>{card["body_html"]}</p>\n'
-            f'          </article>'
-        )
-
-    # Comparison table
-    compare_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in compare["headers"])
-    compare_rows: list[str] = []
-    for row in compare["rows"]:
-        if row["highlight"]:
-            first_cell = f'<strong>{_esc(row["name"])}</strong>'
-            mem_cell = f'<strong>{_esc(row["memory"])}</strong>'
-            sw_cell = f'<strong>{row["switch_html"]}</strong>'
-            aud_cell = f'<strong>{_esc(row["audit"])}</strong>'
-            fit_cell = f'<strong>{_esc(row["fit"])}</strong>'
-        else:
-            first_cell = (
-                f'<strong>{_esc(row["name"])}</strong><br>'
-                f'<span style="color:var(--ink-muted)">{_esc(row["sub"])}</span>'
-            )
-            mem_cell = _esc(row["memory"])
-            sw_cell = row["switch_html"]
-            aud_cell = _esc(row["audit"])
-            fit_cell = _esc(row["fit"])
-        compare_rows.append(
-            f'              <tr>\n'
-            f'                <td>{first_cell}</td>\n'
-            f'                <td>{mem_cell}</td>\n'
-            f'                <td>{sw_cell}</td>\n'
-            f'                <td>{aud_cell}</td>\n'
-            f'                <td>{fit_cell}</td>\n'
-            f'              </tr>'
-        )
-
-    # Community cards
-    community_cards: list[str] = []
-    for card in community["cards"]:
-        community_cards.append(
-            f'          <article class="card">\n'
-            f'            <div class="card-num">{_esc(card["num"])}</div>\n'
-            f'            <h3>{_esc(card["title"])}</h3>\n'
-            f'            <p>{card["body_html"]}</p>\n'
-            f'            <div class="community-card-foot">\n'
-            f'              <a href="{_esc(card["link_url"])}" target="_blank" rel="noopener">{_esc(card["link_text"])}</a>\n'
-            f'            </div>\n'
-            f'          </article>'
-        )
-
     lego_js_json = json.dumps(lego["js_comments"], ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
     builder_presets_json = json.dumps(preset_js_map, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
 
     replacements = _common_replacements(
         code,
-        "home",
+        "modules",
         catalogs,
-        title=meta["title"],
-        description=meta["description"],
-        brand_tag=meta["brand_tag"],
+        title=pages_mod["title"],
+        description=pages_mod["description"],
+        brand_tag=pages_mod["brand_tag"],
         css_ver=css_ver,
         js_ver=js_ver,
     )
     replacements.update({
-        "hero_eyebrow": _esc(hero["eyebrow"]),
-        "hero_h1_line1": _esc(hero["h1_line1"]),
-        "hero_h1_line2": _esc(hero["h1_line2"]),
-        "hero_subhook": _esc(hero["subhook"]),
-        "hero_lead_html": hero["lead_html"],
-        "hero_cta_try": _esc(hero["cta_try"]),
-        "hero_cta_explore": _esc(hero["cta_explore"]),
-        "hero_cta_docs": _esc(hero_old["cta_docs"]),
-        "hero_meta_strip": "\n".join(hero_meta_lines),
-        "hero_walkthrough_title": _esc(hero["walkthrough_title"]),
-        "hero_walkthrough_play": _esc(hero["walkthrough_play"]),
-        "hero_walkthrough_pause": _esc(hero["walkthrough_pause"]),
-        "hero_walkthrough_note": _esc(hero["walkthrough_note"]),
-        "hero_wt_tabs_html": "\n".join(wt_tabs),
-        "hero_wt_panes_html": "\n".join(wt_panes),
-        "scenarios_kicker": _esc(scenarios_sec["kicker"]),
-        "scenarios_heading": _esc(scenarios_sec["heading"]),
-        "scenarios_lead": _esc(scenarios_sec["lead"]),
-        "scenarios_group_core_title": _esc(scenarios_sec["group_core_title"]),
-        "scenarios_group_core_sub": _esc(scenarios_sec["group_core_sub"]),
-        "scenarios_group_ext_title": _esc(scenarios_sec["group_ext_title"]),
-        "scenarios_group_ext_sub": _esc(scenarios_sec["group_ext_sub"]),
-        "scenario_cards_core_html": "\n".join(scenario_cards_core),
-        "scenario_cards_ext_html": "\n".join(scenario_cards_ext),
-        "scenario_panes_html": "\n".join(scenario_panes),
-        "install_kicker": _esc(install["kicker"]),
-        "install_heading": _esc(install["heading"]),
-        "install_lead": _esc(install["lead"]),
-        "install_tablist_aria": _esc(install["tablist_aria"]),
-        "install_tabs_html": "\n".join(install_tab_blocks),
-        "install_cmd_bar_agent": _esc(install["cmd_bar_agent"]),
-        "install_agent_prompt_short": _esc(install["agent_prompt_short"]),
-        "install_agent_builder_link": _esc(install["agent_builder_link"]),
-        "install_cmd_bar_unix": _esc(install["cmd_bar_unix"]),
-        "install_cmd_bar_win": _esc(install["cmd_bar_win"]),
-        "install_cmd_bar_noinstall": _esc(install["cmd_bar_noinstall"]),
-        "install_steps_html": "\n".join(install_step_cards),
-        "install_prompt_bar": _esc(install["prompt_bar"]),
-        "install_prompt_text": _esc(install["prompt_text"]),
         "builder_kicker": _esc(builder_sec["kicker"]),
         "builder_heading": _esc(builder_sec["heading"]),
         "builder_callout_html": builder_sec["callout_html"],
@@ -698,58 +766,10 @@ def render_home_html(
         "roadmap_cta_catalog": _esc(roadmap_sec["community_cta_catalog"]),
         "roadmap_cta_backlog": _esc(roadmap_sec["community_cta_backlog"]),
         "roadmap_cta_contributing": _esc(roadmap_sec["community_cta_contributing"]),
-        "founder_teaser_kicker": _esc(founder_teaser["kicker"]),
-        "founder_teaser_heading": _esc(founder_teaser["heading"]),
-        "founder_teaser_body": _esc(founder_teaser["body"]),
-        "founder_teaser_cta": _esc(founder_teaser["cta"]),
-        "demos_kicker": _esc(demos["kicker"]),
-        "demos_heading": _esc(demos["heading"]),
-        "demos_download_short": _esc(demos["download_short"]),
-        "demos_tablist_aria": _esc(demos["tablist_aria"]),
-        "demos_tabs_html": "\n".join(demo_tab_blocks),
-        "demo_ident_caption_html": demos["panes"]["ident"]["caption_html"],
-        "demo_ident_link_square": _esc(demos["panes"]["ident"]["link_square"]),
-        "demo_ident_link_wide": _esc(demos["panes"]["ident"]["link_wide"]),
-        "demo_trailer_caption_html": demos["panes"]["trailer"]["caption_html"],
-        "demo_trailer_link_all": _esc(demos["panes"]["trailer"]["link_all"]),
-        "demo_quickstart_caption_html": demos["panes"]["quickstart"]["caption_html"],
-        "demo_quickstart_link_guide": _esc(demos["panes"]["quickstart"]["link_guide"]),
-        "demo_router_caption_html": demos["panes"]["router"]["caption_html"],
-        "demo_router_link_modules": _esc(demos["panes"]["router"]["link_modules"]),
-        "arch_kicker": _esc(arch["kicker"]),
-        "arch_heading": _esc(arch["heading"]),
-        "arch_lanes_html": "\n".join(arch_blocks),
-        "why_kicker": _esc(why["kicker"]),
-        "why_heading": _esc(why["heading"]),
-        "why_cta_manifesto": _esc(why["cta_manifesto"]),
-        "why_cards_html": "\n".join(why_cards),
-        "compare_kicker": _esc(compare["kicker"]),
-        "compare_heading": _esc(compare["heading"]),
-        "compare_headers_html": compare_headers,
-        "compare_rows_html": "\n".join(compare_rows),
-        "compare_ritual_html": compare["ritual_html"],
-        "community_kicker": _esc(community["kicker"]),
-        "community_heading": _esc(community["heading"]),
-        "community_cta_discussions": _esc(community["cta_discussions"]),
-        "community_cards_html": "\n".join(community_cards),
-        "form_aria_label": _esc(form["aria_label"]),
-        "form_heading": _esc(form["heading"]),
-        "form_kind_label": _esc(form["kind_label"]),
-        "form_opt_idea": _esc(form["options"]["idea"]),
-        "form_opt_feature": _esc(form["options"]["feature"]),
-        "form_opt_bug": _esc(form["options"]["bug"]),
-        "form_opt_question": _esc(form["options"]["question"]),
-        "form_title_label": _esc(form["title_label"]),
-        "form_title_placeholder": _esc(form["title_placeholder"]),
-        "form_body_label": _esc(form["body_label"]),
-        "form_body_placeholder": _esc(form["body_placeholder"]),
-        "form_note": _esc(form["note"]),
-        "form_submit": _esc(form["submit"]),
         "lego_js_json": lego_js_json,
         "builder_presets_json": builder_presets_json,
     })
-
-    return _apply_template(template, replacements, f"home:{code}")
+    return _apply_template(template, replacements, f"modules:{code}")
 
 
 def render_founder_html(
@@ -908,6 +928,7 @@ def render_manifesto_html(
     js_ver: str = "0",
 ) -> str:
     m = page_catalogs[code]["manifesto"]
+    f = page_catalogs[code]["faq"]
     replacements = _common_replacements(
         code,
         "manifesto",
@@ -919,10 +940,6 @@ def render_manifesto_html(
         js_ver=js_ver,
     )
 
-    faq_blocks: list[str] = []
-    for question, answer_html in m["faqs"]:
-        faq_blocks.append(f"        <h3>{_esc(question)}</h3>\n        <p>{answer_html}</p>")
-
     replacements.update({
         "manifesto_eyebrow": _esc(m["eyebrow"]),
         "manifesto_h1": _esc(m["h1"]),
@@ -932,10 +949,65 @@ def render_manifesto_html(
         "manifesto_inversion_h": _esc(m["inversion_h"]),
         "manifesto_inversion_p_html": m["inversion_p_html"],
         "manifesto_quote_html": m["quote_html"],
-        "manifesto_faq_h": _esc(m["faq_h"]),
-        "manifesto_faqs_html": "\n\n".join(faq_blocks),
+        "manifesto_faq_cta_note": _esc(f["faq_cta_note"]),
+        "manifesto_faq_cta_link_label": _esc(f["faq_cta_link_label"]),
     })
     return _apply_template(template, replacements, f"manifesto:{code}")
+
+
+def render_faq_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
+    template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
+) -> str:
+    m = page_catalogs[code]["manifesto"]
+    f = page_catalogs[code]["faq"]
+    replacements = _common_replacements(
+        code,
+        "faq",
+        catalogs,
+        title=f["title"],
+        description=f["description"],
+        brand_tag=f["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
+    )
+
+    eco = m["ecosystem"]
+    eco_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in eco["headers"])
+    eco_rows: list[str] = []
+    for row in eco["rows"]:
+        eco_rows.append(
+            "              <tr>\n"
+            f"                <td><strong>{_esc(row['category'])}</strong><br><span class=\"table-sub\">{_esc(row['tools'])}</span></td>\n"
+            f"                <td>{_esc(row['what_it_is'])}</td>\n"
+            f"                <td>{row['why_not_html']}</td>\n"
+            f"                <td>{row['pairing_html']}</td>\n"
+            "              </tr>"
+        )
+
+    faq_blocks: list[str] = []
+    for question, answer_html in m["faqs"]:
+        faq_blocks.append(f"        <h3>{_esc(question)}</h3>\n        <p>{answer_html}</p>")
+
+    replacements.update({
+        "faq_eyebrow": _esc(f["eyebrow"]),
+        "faq_h1": _esc(f["h1"]),
+        "faq_lead": _esc(f["lead"]),
+        "faq_manifesto_note": _esc(f["manifesto_note"]),
+        "faq_manifesto_link_label": _esc(f["manifesto_link_label"]),
+        "faq_eco_kicker": _esc(eco["kicker"]),
+        "faq_eco_h": _esc(eco["heading"]),
+        "faq_eco_lead": _esc(eco["lead"]),
+        "faq_eco_headers_html": eco_headers,
+        "faq_eco_rows_html": "\n".join(eco_rows),
+        "faq_section_h": _esc(m["faq_h"]),
+        "faq_items_html": "\n\n".join(faq_blocks),
+    })
+    return _apply_template(template, replacements, f"faq:{code}")
 
 
 def render_agent_html(
@@ -1012,14 +1084,63 @@ def render_agent_html(
     return _apply_template(template, replacements, f"agent:{code}")
 
 
+def render_privacy_html(
+    code: str,
+    catalogs: dict[str, dict[str, Any]],
+    page_catalogs: dict[str, dict[str, Any]],
+    template: str,
+    css_ver: str = "0",
+    js_ver: str = "0",
+) -> str:
+    p = page_catalogs[code]["privacy"]
+    replacements = _common_replacements(
+        code,
+        "privacy",
+        catalogs,
+        title=p["title"],
+        description=p["description"],
+        brand_tag=p["brand_tag"],
+        css_ver=css_ver,
+        js_ver=js_ver,
+    )
+    headers_html = "\n".join(f"                <th>{_esc(h)}</th>" for h in p["table_headers"])
+    rows_html: list[str] = []
+    for label, status, detail in p["table_rows"]:
+        rows_html.append(
+            "              <tr>\n"
+            f"                <td><strong>{_esc(label)}</strong></td>\n"
+            f"                <td><code>{_esc(status)}</code></td>\n"
+            f"                <td>{_format_backticks(detail)}</td>\n"
+            "              </tr>"
+        )
+    sections_html: list[str] = []
+    for heading, body_html in p["sections"]:
+        sections_html.append(f"        <h2>{_esc(heading)}</h2>\n        <p>{body_html}</p>")
+
+    replacements.update({
+        "privacy_eyebrow": _esc(p["eyebrow"]),
+        "privacy_h1": _esc(p["h1"]),
+        "privacy_lead": _esc(p["lead"]),
+        "privacy_summary_html": p["summary_html"],
+        "privacy_table_h": _esc(p["table_h"]),
+        "privacy_table_headers_html": headers_html,
+        "privacy_table_rows_html": "\n".join(rows_html),
+        "privacy_sections_html": "\n\n".join(sections_html),
+    })
+    return _apply_template(template, replacements, f"privacy:{code}")
+
+
 def render_sitemap_xml(catalogs: dict[str, dict[str, Any]]) -> str:
     url_entries: list[str] = []
     kind_meta = {
         "home": ("weekly", "1.0", "0.9"),
+        "modules": ("weekly", "0.9", "0.8"),
         "docs": ("weekly", "0.9", "0.8"),
+        "faq": ("weekly", "0.9", "0.8"),
         "manifesto": ("monthly", "0.8", "0.7"),
         "agent": ("weekly", "0.9", "0.8"),
         "founder": ("weekly", "0.9", "0.8"),
+        "privacy": ("monthly", "0.7", "0.6"),
     }
     for kind in PAGE_KINDS:
         freq, prio_en, prio_other = kind_meta[kind]
@@ -1078,14 +1199,28 @@ def render_generated_files(
         generated[page_rel_file(code, "home")] = render_home_html(
             code,
             catalogs,
+            page_catalogs,
             platform_catalogs,
             modules_catalog,
             templates["home"],
             css_ver=css_ver,
             js_ver=js_ver,
         ).encode("utf-8")
+        generated[page_rel_file(code, "modules")] = render_modules_html(
+            code,
+            catalogs,
+            page_catalogs,
+            platform_catalogs,
+            modules_catalog,
+            templates["modules"],
+            css_ver=css_ver,
+            js_ver=js_ver,
+        ).encode("utf-8")
         generated[page_rel_file(code, "docs")] = render_docs_html(
             code, catalogs, page_catalogs, templates["docs"], css_ver=css_ver, js_ver=js_ver
+        ).encode("utf-8")
+        generated[page_rel_file(code, "faq")] = render_faq_html(
+            code, catalogs, page_catalogs, templates["faq"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
         generated[page_rel_file(code, "manifesto")] = render_manifesto_html(
             code, catalogs, page_catalogs, templates["manifesto"], css_ver=css_ver, js_ver=js_ver
@@ -1095,6 +1230,9 @@ def render_generated_files(
         ).encode("utf-8")
         generated[page_rel_file(code, "founder")] = render_founder_html(
             code, catalogs, platform_catalogs, templates["founder"], css_ver=css_ver, js_ver=js_ver
+        ).encode("utf-8")
+        generated[page_rel_file(code, "privacy")] = render_privacy_html(
+            code, catalogs, page_catalogs, templates["privacy"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
 
     generated["sitemap.xml"] = render_sitemap_xml(catalogs).encode("utf-8")

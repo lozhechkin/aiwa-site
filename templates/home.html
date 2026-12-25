@@ -53,11 +53,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="{{nav_menu_open}}" data-label-close="{{nav_menu_close}}">{{nav_menu_open}}</button>
       <nav class="nav" aria-label="{{nav_aria_label}}">
-        <a href="#scenarios">{{nav_scenarios}}</a>
-        <a href="#lego">{{nav_lego}}</a>
-        <a href="#roadmap">{{nav_roadmap}}</a>
-        <a href="{{founder_path}}">{{nav_founder}}</a>
+        <a href="{{modules_path}}">{{nav_modules}}</a>
         <a href="{{docs_path}}">{{nav_docs}}</a>
+        <a href="{{faq_path}}">{{nav_faq}}</a>
+        <a href="{{founder_path}}">{{nav_founder}}</a>
         <a class="nav-agent" href="{{agent_path}}">{{nav_agent}}</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{nav_github}}</a>
         <span class="lang-switch" role="group" aria-label="{{nav_lang_aria_label}}">
@@ -165,6 +164,7 @@
           </table>
         </div>
         <div class="layer-callout compare-ritual-box">{{compare_ritual_html}}</div>
+        <div class="layer-callout compare-ritual-box compare-ecosystem-box">{{compare_ecosystem_html}}</div>
       </div>
     </section>
 
@@ -254,98 +254,18 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       </div>
     </section>
 
-    <!-- Two-Mode Modular Stack Builder (Arduino Model) -->
-    <section class="section section-layer2" id="lego">
+    <!-- Modules & Stack Builder Teaser (Full Builder & Roadmap live on /modules/) -->
+    <section class="section section-layer2" id="modules-teaser">
       <div class="wrap">
-        <div class="section-head">
+        <div class="founder-teaser">
           <div>
-            <div class="section-kicker">{{builder_kicker}}</div>
-            <h2>{{builder_heading}}</h2>
-          </div>
-        </div>
-        <div class="layer-callout">{{builder_callout_html}}</div>
-
-        <div class="builder-mode-tabs" role="tablist" aria-label="{{builder_kicker}}">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-builder-mode="scenario">{{builder_mode_scenario}}</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-builder-mode="component">{{builder_mode_component}}</button>
-        </div>
-
-        <div class="lego-grid">
-          <div>
-            <div class="preset-list" data-builder-panel="scenario">
-{{builder_presets_html}}
-            </div>
-
-            <div class="lego-list" data-builder-panel="component" role="group" aria-label="{{lego_group_aria}}" hidden>
-              <label class="lego-item">
-                <input type="checkbox" checked disabled>
-                <div class="lego-meta">
-                  <div class="lego-title"><span>{{lego_core_title}}</span><span class="lego-badge">{{lego_core_badge}}</span></div>
-                  <div class="lego-desc">{{lego_core_desc_html}}</div>
-                </div>
-              </label>
-{{lego_modules_html}}
-            </div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:16px;">
-            <div class="term">
-              <div class="term-bar">
-                <span>{{lego_commands_bar}}</span>
-                <button class="copy-btn" type="button" data-copy-target="lego-commands">{{ui_copy}}</button>
-              </div>
-              <pre id="lego-commands"></pre>
-            </div>
-            <div class="term">
-              <div class="term-bar">
-                <span>{{builder_agent_prompt_bar}}</span>
-                <button class="copy-btn" type="button" data-copy-target="lego-agent-prompt">{{ui_copy}}</button>
-              </div>
-              <pre id="lego-agent-prompt" class="install-prompt-pre"></pre>
-            </div>
-            <div class="term">
-              <div class="term-bar">
-                <span>{{lego_tree_bar}}</span>
-              </div>
-              <pre id="lego-tree"></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Public Modular Roadmap (Driven by catalog/modules.json) -->
-    <section id="roadmap" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">{{roadmap_kicker}}</div>
-            <h2>{{roadmap_heading}}</h2>
-            <p class="lead" style="margin-bottom:0; max-width:78ch;">{{roadmap_lead}}</p>
-          </div>
-        </div>
-
-        <div class="roadmap-filters" role="group" aria-label="{{roadmap_kicker}}">
-          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">{{roadmap_filter_all}}</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">{{roadmap_filter_available}}</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">{{roadmap_filter_next}}</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">{{roadmap_filter_horizon}}</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="founder">{{roadmap_filter_founder}}</button>
-        </div>
-
-        <div class="roadmap-grid">
-{{roadmap_cards_html}}
-        </div>
-
-        <div class="roadmap-community-box">
-          <div>
-            <h3>{{roadmap_community_title}}</h3>
-            <p>{{roadmap_community_body}}</p>
+            <div class="section-kicker">{{modules_teaser_kicker}}</div>
+            <h2>{{modules_teaser_heading}}</h2>
+            <p class="lead" style="margin-bottom:0; max-width:68ch;">{{modules_teaser_body}}</p>
           </div>
           <div class="actions" style="margin-bottom:0;">
-            <a class="btn btn-secondary" href="/catalog/modules.json">{{roadmap_cta_catalog}}</a>
-            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md" target="_blank" rel="noopener">{{roadmap_cta_backlog}}</a>
-            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">{{roadmap_cta_contributing}}</a>
+            <a class="btn btn-primary" href="{{modules_path}}">{{modules_teaser_cta}}</a>
+            <a class="btn btn-secondary" href="{{modules_path}}#roadmap">{{modules_teaser_roadmap_cta}}</a>
           </div>
         </div>
       </div>
@@ -484,43 +404,10 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
                   <option value="es">ES</option>
                   <option value="fr">FR</option>
                 </select>
-                <a href="#lego">{{demo_router_link_modules}}</a>
+                <a href="{{modules_path}}#lego">{{demo_router_link_modules}}</a>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture Diagram -->
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">{{arch_kicker}}</div>
-            <h2>{{arch_heading}}</h2>
-          </div>
-        </div>
-        <div class="arch-box">
-          <div class="arch-lanes">
-{{arch_lanes_html}}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why Plain Markdown + Git (4 focused cards) -->
-    <section class="section" id="why">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">{{why_kicker}}</div>
-            <h2>{{why_heading}}</h2>
-          </div>
-          <a class="btn btn-secondary" href="{{manifesto_path}}">{{why_cta_manifesto}}</a>
-        </div>
-        <div class="grid-4">
-{{why_cards_html}}
         </div>
       </div>
     </section>
@@ -577,17 +464,18 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
       <div class="nav">
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{footer_core_repo}}</a>
         <a href="https://github.com/lozhechkin/aiwa-site" target="_blank" rel="noopener">{{footer_site_source}}</a>
+        <a href="{{modules_path}}">{{nav_modules}}</a>
         <a href="{{founder_path}}">{{nav_founder}}</a>
         <a href="{{docs_path}}">{{footer_docs}}</a>
+        <a href="{{faq_path}}">{{nav_faq}}</a>
         <a href="{{manifesto_path}}">{{footer_manifesto}}</a>
         <a href="{{agent_path}}">{{nav_agent}}</a>
+        <a href="{{privacy_path}}">{{footer_privacy}}</a>
         <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-lego" type="application/json">{{lego_js_json}}</script>
-  <script id="aiwa-builder-presets" type="application/json">{{builder_presets_json}}</script>
   <script src="/assets/app.js?v={{js_ver}}"></script>
 </body>
 </html>

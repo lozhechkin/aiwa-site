@@ -63,11 +63,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Меню ☰" data-label-close="Закрыть ✕">Меню ☰</button>
       <nav class="nav" aria-label="Основная навигация">
-        <a href="/ru/#scenarios">Сценарии</a>
-        <a href="/ru/#lego">Конструктор</a>
-        <a href="/ru/#roadmap">Roadmap</a>
-        <a href="/ru/founder/">ОС автора</a>
+        <a href="/ru/modules/">Модули</a>
         <a href="/ru/docs/">Документация</a>
+        <a href="/ru/faq/">FAQ</a>
+        <a href="/ru/founder/">ОС автора</a>
         <a class="nav-agent" href="/ru/agent/">Агентам</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Язык">
@@ -100,31 +99,9 @@
         <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
           «Мы привыкли относиться к ИИ как к приложению, куда приходим в гости. Но когда внутри чужих чатов лежат ваши книги, код, исследования и решения, быть гостем опасно. В Айве мозг и память принадлежат вам — в обычном тексте и Git. Любая облачная модель или локальный движок на вашем железе становятся сменным картриджем, который меняется за пять минут без потери единой строчки контекста». — <strong>Александр Ложечкин</strong>
         </blockquote>
-
-        <h2>Частые вопросы (External FAQ)</h2>
-        <h3>1. Чем Айва отличается от агентных фреймворков вроде LangChain, CrewAI или AutoGPT?</h3>
-        <p>Агентные фреймворки тащат за собой новый рантайм, SDK и базу данных. Айва — это независимый от вендоров файлово-Git протокол, который работает <em>поверх</em> любых ассистентов, которыми вы уже пользуетесь (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter, локальные Ollama / llama.cpp / LM Studio / vLLM), и позволяет подключить любую будущую модель через <code>AGENTS.md</code> или 5 строк в <code>llm-pool.yaml</code> без правок ядра.</p>
-
-        <h3>2. Чем AIWA отличается от AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti и Letta?</h3>
-        <p><strong>AGENTS.md</strong> хранит статичные правила репозитория — Айва работает <em>поверх</em> него и управляет живым состоянием между сессиями. <strong>Cline Memory Bank</strong> держит 5–6 Markdown-файлов внутри одной IDE с ручным ритуалом <code>update memory bank</code>, тогда как Айва даёт кросс-модельный CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) для Claude Code, Codex, Gemini, Cursor и Ollama. <strong>Basic Memory</strong> хорош как MCP-граф заметок, <strong>Mem0 / Graphiti</strong> решают векторный и темпоральный поиск в БД, а <strong>Letta</strong> — это полноценный агентский рантайм; Айва же держит канонические чекпоинты в прозрачном Markdown + Git без векторных БД и привязки к рантайму.</p>
-
-        <h3>3. Чем Айва отличается от Lovable, Bolt или Cursor?</h3>
-        <p>Cursor — это IDE; Lovable делает быстрые прототипы. Ни один из них не ведёт долгоживущую кросс-проектную память между текстами, исследованиями, базами знаний и кодом сразу у нескольких провайдеров. Айва работает в связке с Cursor, Claude Code, Codex, Antigravity и любыми другими инструментами как сменными воркерами.</p>
-
-        <h3>4. Нужно ли быть программистом?</h3>
-        <p>Нет. Вы можете развернуть Айву вообще одним промптом через любого ИИ-агента (<a href="/ru/agent/">Для агентов</a>). В повседневной работе достаточно обычного языка или голоса с командами <code>aiwa-start</code> и <code>aiwa-close</code>. Инженеры могут дополнительно пристегнуть очереди PR, динамический LLM-роутер, Cloudflare Workers и OpenSSH-подписи релизов.</p>
-
-        <h3>5. В чём подвох? Как это монетизируется?</h3>
-        <p>Никакого подвоха и скрытого SaaS. Айва выпущена под лицензией MIT, чтобы поделиться проверенным на себе рабочим процессом. Вы платите только тем ИИ-провайдерам, которых сами выбрали (или $0 при работе на локальных моделях).</p>
-
-        <h3>6. Обязательно ли использовать Google Drive и GitHub?</h3>
-        <p>Нет. Google Drive + GitHub — лишь один из референсных вариантов. Ядро Айвы работает полностью локально и включает рецепты синхронизации для Syncthing, iCloud Drive, Dropbox и связки Obsidian + Working Copy на iOS.</p>
-
-        <h3>7. Почему чистая стандартная библиотека Python без внешних зависимостей?</h3>
-        <p>Личный операционный слой, который должен пережить очередную волну хайпа, обязан запускаться и через пять лет на macOS, Linux, Windows и в CI, не ломаясь из-за 140 транзитивных пакетов.</p>
-
-        <h3>8. Связана ли Айва с aiwa.codes или электроникой Aiwa?</h3>
-        <p>Нет. AIWA (Айва) — это рекурсивный акроним <em>AI Workspace AIWA</em> (в традиции GNU), а символ плода взят от русского слова <em>айва / Cydonia</em>. Это независимый некоммерческий open-source проект под лицензией MIT.</p>
+        <div class="layer-callout" style="margin-top:28px; margin-bottom:0;">
+          Ищете подробное сравнение с OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian и 12 прямых ответов FAQ? <a href="/ru/faq/">Открыть FAQ и сравнение с экосистемой →</a>
+        </div>
       </div>
     </section>
   </main>
@@ -137,15 +114,18 @@
       <div class="nav">
         <a href="/ru/">AIWA · АЙВА</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Репозиторий ядра</a>
+        <a href="/ru/modules/">Модули</a>
         <a href="/ru/founder/">ОС автора</a>
         <a href="/ru/docs/">Документация</a>
+        <a href="/ru/faq/">FAQ</a>
         <a href="/ru/manifesto/">Зачем Айва</a>
         <a href="/ru/agent/">Агентам</a>
+        <a href="/ru/privacy/">Приватность</a>
         <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=83a48553"></script>
+  <script src="/assets/app.js?v=307dbc6d"></script>
 </body>
 </html>

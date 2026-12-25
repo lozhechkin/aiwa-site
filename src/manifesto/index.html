@@ -63,11 +63,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menu ☰" data-label-close="Close ✕">Menu ☰</button>
       <nav class="nav" aria-label="Primary">
-        <a href="/#scenarios">Scenarios</a>
-        <a href="/#lego">Builder</a>
-        <a href="/#roadmap">Roadmap</a>
-        <a href="/founder/">Founder&#x27;s OS</a>
+        <a href="/modules/">Modules</a>
         <a href="/docs/">Docs</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/founder/">Founder&#x27;s OS</a>
         <a class="nav-agent" href="/agent/">Agents</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Language">
@@ -100,31 +99,9 @@
         <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
           “We got used to treating AI like an app we visit as guests. When your books, code, research, and decisions live inside those chats, being a guest is dangerous. In AIWA, the brain and memory belong to you in plain text and Git. Any cloud model or local engine on your own hardware is an interchangeable cartridge you can swap in five minutes without losing a single line of context.” — <strong>Alexander Lozhechkin</strong>
         </blockquote>
-
-        <h2>External FAQ</h2>
-        <h3>1. How is AIWA different from agent frameworks like LangChain, CrewAI, or AutoGPT?</h3>
-        <p>Agent frameworks introduce a new runtime, SDK, and database. AIWA is a provider-agnostic file-and-Git protocol that works <em>across</em> any assistant you already use — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter, or local Ollama / llama.cpp / LM Studio / vLLM — and lets you wire in any future model via <code>AGENTS.md</code> or 5 lines of YAML in <code>llm-pool.yaml</code> without touching core code.</p>
-
-        <h3>2. How is AIWA different from AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti, or Letta?</h3>
-        <p><strong>AGENTS.md</strong> defines static repo rules — AIWA runs <em>on top</em> of it to manage live session state. <strong>Cline Memory Bank</strong> uses 5–6 Markdown files inside one IDE with a manual <code>update memory bank</code> ritual, whereas AIWA adds a provider-neutral CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) across Claude Code, Codex, Gemini, Cursor, and Ollama. <strong>Basic Memory</strong> excels at MCP note graphs, while <strong>Mem0 / Graphiti</strong> provide vector/temporal DB recall and <strong>Letta</strong> supplies a full stateful agent runtime — AIWA keeps your canonical checkpoints in plain Git-diffable Markdown with zero database or runtime lock-in.</p>
-
-        <h3>3. How is AIWA different from Lovable, Bolt, or Cursor?</h3>
-        <p>Cursor is an IDE; Lovable generates quick prototypes. Neither manages durable cross-project memory across writing, research, knowledge bases, and code across multiple providers. AIWA pairs directly with Cursor, Claude Code, Codex, Antigravity, and any other assistant as interchangeable workers.</p>
-
-        <h3>4. Do I need to be a software engineer?</h3>
-        <p>No. You can even install AIWA by pasting one prompt into any AI agent (<a href="/agent/">For Agents</a>). For daily work, you interact in plain language (or voice) using <code>aiwa-start</code> and <code>aiwa-close</code>. Engineers can layer on GitHub PR queues, dynamic LLM routing, Cloudflare Workers, and OpenSSH-signed releases.</p>
-
-        <h3>5. What is the catch? How is this monetized?</h3>
-        <p>There is no catch and no SaaS upsell. AIWA is released under the MIT license to share a battle-tested personal workflow. You pay only the AI providers you already choose (or $0 with local models).</p>
-
-        <h3>6. Do I have to use Google Drive and GitHub?</h3>
-        <p>No. Google Drive + GitHub is one reference setup, but AIWA Core works completely locally and includes multi-host sync recipes for Syncthing, iCloud Drive, Dropbox, and Obsidian + Working Copy on iOS.</p>
-
-        <h3>7. Why pure Python standard library with zero external dependencies?</h3>
-        <p>A personal operating layer meant to outlive AI hype cycles should still run cleanly in five years on macOS, Linux, Windows, or CI without breaking on 140 transitive packages.</p>
-
-        <h3>8. Is AIWA affiliated with aiwa.codes or Aiwa electronics?</h3>
-        <p>No. AIWA is a recursive acronym for <em>AI Workspace AIWA</em> (in the GNU tradition) and borrows its quince fruit emblem from the Russian word <em>айва / Cydonia</em>. It is an independent, non-commercial MIT open-source project.</p>
+        <div class="layer-callout" style="margin-top:28px; margin-bottom:0;">
+          Looking for detailed comparisons with OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian, and 12 direct FAQ answers? <a href="/faq/">Open FAQ &amp; Ecosystem Comparison →</a>
+        </div>
       </div>
     </section>
   </main>
@@ -137,15 +114,18 @@
       <div class="nav">
         <a href="/">AIWA</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Core Repo</a>
+        <a href="/modules/">Modules</a>
         <a href="/founder/">Founder&#x27;s OS</a>
         <a href="/docs/">Docs</a>
+        <a href="/faq/">FAQ</a>
         <a href="/manifesto/">Why AIWA</a>
         <a href="/agent/">Agents</a>
+        <a href="/privacy/">Privacy</a>
         <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=83a48553"></script>
+  <script src="/assets/app.js?v=307dbc6d"></script>
 </body>
 </html>

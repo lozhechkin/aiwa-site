@@ -94,6 +94,28 @@
       "<strong>上线前预览门控：</strong>静态站点发布需先通过 <code>aiwa deploy-preview</code> 校验 SHA-256 构建摘要，再由 <code>aiwa deploy-promote</code> 切入生产。"
     ]
   },
+  "modules": {
+    "title": "模块库、DIY 拼装器与公开路线图 — AIWA 1.0",
+    "description": "按需拼装所需模块：交互式双模式乐高配置器与完整 16 模块公开目录及路线图。",
+    "brand_tag": "模块",
+    "teaser_kicker": "模块化 DIY 技术栈 · Arduino 模式",
+    "teaser_heading": "12 个模块现已可用——只按需接入你真正要用的。",
+    "teaser_body": "从纯 Markdown + Git 核心起步，在交互式拼装器中按需组合 $0 本地 Ollama 路由、第二大脑维基、订阅 ROI 统计、密钥守卫、语音转行动、幕僚长简报与 AIWA Meta-Eval。",
+    "teaser_cta": "打开拼装器与模块库 →",
+    "teaser_roadmap_cta": "查看公开路线图"
+  },
+  "faq": {
+    "title": "FAQ 与生态对比 — AIWA 1.0",
+    "description": "AIWA 与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Cursor 及 Obsidian 的本质区别、搭配方案与 12 个坦诚问答。",
+    "brand_tag": "FAQ",
+    "eyebrow": "FAQ 与生态指南 · 坦诚对比与搭配配方",
+    "h1": "常见问题与生态对比",
+    "lead": "开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 13 个直接回答。",
+    "manifesto_note": "想读 AIWA 背后的 Working Backwards 新闻稿与架构宣言？",
+    "manifesto_link_label": "阅读 PR 宣言",
+    "faq_cta_note": "想看与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Obsidian 的完整对比以及 12 个 FAQ 解答？",
+    "faq_cta_link_label": "打开 FAQ 与生态对比"
+  },
   "manifesto": {
     "title": "PR/FAQ 宣言 — AIWA 开源 AI 工作区",
     "description": "AIWA 的 Amazon Working Backwards PR/FAQ：为什么 AI 记忆必须留在纯 Markdown 与 Git 中，以及为什么每个模型都应可热插拔。",
@@ -106,38 +128,113 @@
     "inversion_h": "架构翻转",
     "inversion_p_html": "AIWA 彻底翻转了这一关系。你的权威项目状态不再存放在模型厂商云端，而是以人类可读的 Markdown（<code>AGENTS.md</code>、<code>PROJECT.md</code>、<code>TASKS.md</code>、<code>HANDOFF.md</code>、可移植 <code>SKILL.md</code> 与可选第二大脑维基）保存在你自己的存储中，并与同步目录之外的 Git 仓库配合。每一个模型都是可随时更换的引擎。",
     "quote_html": "“我们习惯了把 AI 当作一个去做客的应用。但当你的书稿、代码、调研和决策全住在别人家聊天框里时，做客是很危险的。在 AIWA 里，大脑和记忆完全以纯文本和 Git 归你所有。任何云端大模型或本地引擎都是可热插拔的卡带，五分钟即可切换，不丢失一行上下文。” — <strong>Alexander Lozhechkin</strong>",
+    "ecosystem": {
+      "kicker": "生态地图 · 不是替代品，而是它们之下的基础层",
+      "heading": "为什么 AIWA 不是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air——以及如何搭配使用",
+      "lead": "人们常拿来与 AIWA 对比的工具，大多是编程 Agent、终端多路复用器、常驻机器人守护进程或商业 IDE。AIWA 位于它们之下，提供可移植的 Markdown + Git 记忆、隐私与 FinOps 层。",
+      "headers": [
+        "类别与工具",
+        "它实际上是什么",
+        "为什么 AIWA 不是它",
+        "如何与 AIWA 搭配（以及我们日常在用什么）"
+      ],
+      "rows": [
+        {
+          "category": "编程 Agent 与 CLI 执行器",
+          "tools": "OpenCode · Pi · OMP (oh-my-pi) · Claude Code · Codex CLI · Gemini CLI · Antigravity",
+          "what_it_is": "单次编程会话里的执行引擎：编辑代码、运行 Shell/测试、LSP/DAP 与工具循环。",
+          "why_not_html": "AIWA 不直接改代码，也不争夺你的终端。它掌控<em>会话之间</em>、跨 CLI 以及代码之外（文档、书稿、调研、语音）的权威状态。",
+          "pairing_html": "<strong>我们日常在用：</strong>Claude Code、Codex CLI、Gemini CLI / Antigravity、OpenCode 与 <code>$0</code> 本地 Ollama（<code>sub_manager.py</code> 原生扫描其日志；<code>aiwa eval</code> 对比质量）。<strong>Pi</strong> 与 <strong>OMP</strong> 只需在 <code>AGENTS.md</code> 加两行即可同等接入。"
+        },
+        {
+          "category": "终端 Agent 多路复用器",
+          "tools": "Herdr · tmux / Zellij 多窗格",
+          "what_it_is": "Rust/PTY 守护进程与终端工作区管理器，用于并行运行 CLI Agent、监控 working/blocked/done 状态并协调窗格。",
+          "why_not_html": "Herdr 管理<strong>运行中的终端进程</strong>；AIWA 管理<strong>磁盘上的持久状态</strong>（经校验的 <code>HANDOFF.md</code>、第二大脑维基、隐私分级、FinOps），关闭窗格、重启或切到网页/手机都不丢上下文。",
+          "pairing_html": "<strong>黄金搭档：</strong>用 <strong>Herdr</strong> 并行跑 Claude Code / Codex / OpenCode / Pi 窗格，同时让每个窗格共享同一套 AIWA <code>PROJECT.md</code> + <code>TASKS.md</code> + <code>HANDOFF.md</code> 契约。"
+        },
+        {
+          "category": "自托管个人 Agent 运行时",
+          "tools": "Hermes Agent (NousResearch) · OpenClaw (ex-Clawdbot)",
+          "what_it_is": "常驻运行的自托管机器人守护进程，内置记忆/技能及 Telegram、Discord、Slack、WhatsApp 网关。",
+          "why_not_html": "AIWA 核心坚持<strong>零守护进程、零运行时锁定</strong>：连普通网页聊天（无需 API 密钥或高权限常驻进程）都能直接用，并从架构层固化 dry-run、A/B/C 分级与 fail-closed <code>secret</code> 拦截。",
+          "pairing_html": "<strong>可选搭配：</strong>若你用 Hermes 或 OpenClaw 做 7×24 消息入口，将其指向 AIWA 的 <code>00 Inbox/</code> 与 <code>vault-guard</code> 脱敏镜像，避免权威记忆锁死在单一机器人里。"
+        },
+        {
+          "category": "商业 Agentic IDE 与 ADE",
+          "tools": "JetBrains Air · Cursor · Windsurf",
+          "what_it_is": "面向代码仓库的商业 IDE/ADE（如 JetBrains Air 集成 Junie/ACP、语义代码索引、worktree/Docker 与 Air Governance）。",
+          "why_not_html": "它们专注商业 IDE 内的代码开发。AIWA 采用 <strong>MIT 开源、零依赖、不绑定编辑器</strong>，覆盖书稿、文档、语音转行动、第二大脑维基、幕僚长简报与订阅 ROI。",
+          "pairing_html": "<strong>黄金搭档：</strong>在 <strong>JetBrains Air</strong> 或 <strong>Cursor</strong> 中写代码，由 AIWA 持有跨项目记忆与 <code>HANDOFF.md</code>——切到终端 CLI、网页聊天或手机散步也不断档。"
+        },
+        {
+          "category": "个人知识库（PKM）",
+          "tools": "Obsidian（+ AI 插件）· Notion AI",
+          "what_it_is": "面向人类阅读与记录的笔记软件与知识图谱。",
+          "why_not_html": "缺少跨模型交接 CLI（<code>aiwa close --result --evidence --next-action</code>）、<code>aiwa check</code> 校验器，以及 fail-closed 路由、密钥审计与 <code>aiwa eval</code>。",
+          "pairing_html": "<strong>原生兼容：</strong>AIWA 全程纯 Markdown，可直接把工作区或第二大脑维基作为 <strong>Obsidian</strong> 仓库打开（内置 Obsidian + Working Copy iOS/macOS 同步配方）。"
+        },
+        {
+          "category": "按量付费 API 代理与网关",
+          "tools": "OpenRouter · LiteLLM",
+          "what_it_is": "面向云端 LLM 的按量付费（PAYG）API 路由与统一计费网关。",
+          "why_not_html": "围绕 PAYG API 消费设计。AIWA 面向已购包月订阅 + <code>$0</code> 本地 Ollama 的现实场景：防止意外账单、量化订阅 ROI，并阻止 <code>confidential/secret</code> 外泄。",
+          "pairing_html": "<strong>可选溢出通道：</strong>可在 <code>llm-pool.yaml</code> 中把 OpenRouter 或 LiteLLM 挂在 <code>$0</code> 本地 Ollama 与包月订阅之后作为备用。"
+        }
+      ]
+    },
     "faq_h": "常见问题（External FAQ）",
     "faqs": [
       [
         "1. AIWA 与 LangChain、CrewAI 或 AutoGPT 等框架有何不同？",
-        "Agent 框架会引入新的运行时、SDK 和数据库。AIWA 是一套与厂商无关的文件 + Git 协议，直接横跨你现有的所有助手——Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Windsurf、Cline、OpenCode、DeepSeek、Mistral、Grok、Qwen、OpenRouter 以及本地 Ollama / llama.cpp / vLLM——并可在 5 行 YAML 内接入任意未来模型。"
+        "Agent 框架会引入新的运行时、SDK 和数据库。AIWA 是一套与厂商无关的文件 + Git 协议，直接横跨你现有的所有助手——Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Windsurf、Cline、OpenCode、Pi/OMP、DeepSeek、Mistral、Grok、Qwen、OpenRouter 以及本地 Ollama / llama.cpp / vLLM——并可在 5 行 YAML 内接入任意未来模型。"
       ],
       [
         "2. AIWA 与 AGENTS.md、Cline Memory Bank、Basic Memory、Mem0/Graphiti 或 Letta 有何不同？",
         "<strong>AGENTS.md</strong> 负责静态仓库规范——AIWA 运行在其<em>之上</em>管理会话状态。<strong>Cline Memory Bank</strong> 将 5–6 个 Markdown 文件绑定在单一 IDE 内，而 AIWA 提供跨模型 CLI（<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>）。<strong>Basic Memory</strong> 擅长 MCP 笔记图谱，<strong>Mem0 / Graphiti</strong> 专注向量/时序数据库召回，<strong>Letta</strong> 提供完整 Agent 运行时——AIWA 坚持用可 <code>git diff</code> 的纯 Markdown + Git 保存核心检查点，零数据库与运行时锁定。"
       ],
       [
-        "3. AIWA 与 Lovable、Bolt 或 Cursor 有何不同？",
-        "Cursor 是 IDE，Lovable 擅长快速原型，它们都不负责跨写作、调研、知识库与代码的多服务商长期记忆。AIWA 可直接搭配 Cursor、Claude Code、Codex 等作为可互换执行引擎。"
+        "3. AIWA 与 OpenCode、Pi 或 OMP 等编程 Agent 有何不同？你们自己用哪些？",
+        "<strong>OpenCode</strong>、<strong>Pi</strong>（极简 4 工具终端 Agent）和 <strong>OMP / oh-my-pi</strong>（带 LSP/DAP、hashline 编辑与子 Agent 的增强分支）都是单次编程会话里的<em>执行器</em>。AIWA 不替代它们，而是位于其<em>之下</em>的共享项目记忆、任务台账、交接契约、隐私闸门与 FinOps 层。创始人工作区日常同时使用 <strong>Claude Code、Codex CLI、Gemini CLI / Antigravity、OpenCode 与 $0 本地 Ollama</strong>（<code>sub_manager.py</code> 直接扫描其日志，<code>aiwa eval</code> 负责评测对比）。<strong>Pi</strong> 或 <strong>OMP</strong> 只需在 <code>AGENTS.md</code> 加上两行即可在 30 秒内接入。"
       ],
       [
-        "4. 我需要是软件工程师才能用吗？",
+        "4. AIWA 与 Herdr 等终端 Agent 多路复用器有何不同？",
+        "<strong>Herdr</strong>（<code>herdr.dev</code>）是用 Rust 编写的终端多路复用器与 PTY 守护进程，擅长并行运行多个 CLI Agent 并监控 <em>working/blocked/done</em> 状态。Herdr 管理<strong>运行中的进程</strong>，AIWA 管理<strong>磁盘上的持久状态</strong>（<code>HANDOFF.md</code>、<code>TASKS.md</code>、第二大脑维基、隐私分级与 FinOps），并覆盖书稿、文档与语音。两者天然互补。"
+      ],
+      [
+        "5. AIWA 与 Hermes Agent 或 OpenClaw 等自托管个人 Agent 有何不同？",
+        "<strong>Hermes Agent</strong>（NousResearch）与 <strong>OpenClaw</strong>（前 Clawdbot）是自带记忆与消息网关的常驻守护进程。AIWA 核心零守护进程、连无 API 密钥的网页聊天也能用，并从结构上落实 dry-run、A/B/C 自治分级、fail-closed <code>secret</code> 拦截与无 PAYG 的 <code>aiwa eval</code>。若你同时使用 Hermes 或 OpenClaw，可将其接入 <code>00 Inbox/</code> 与 <code>vault-guard</code> 脱敏镜像。"
+      ],
+      [
+        "6. JetBrains Air、Cursor、Windsurf 或 Lovable/Bolt 等付费 Agentic IDE 呢？",
+        "<strong>JetBrains Air</strong>（由 Fleet 演进而来，支持通过 ACP 接入 Junie、Claude Code、Codex、Gemini CLI，提供语义代码索引、worktree/Docker 与 Air Governance）、<strong>Cursor</strong> 与 <strong>Windsurf</strong> 都是以代码仓库为核心的商业开发环境，<strong>Lovable/Bolt</strong> 侧重快速原型。AIWA 则是 MIT 零依赖个人工作层，贯通代码、书稿、文档、语音、维基与 FinOps——可直接与 JetBrains Air 或 Cursor 搭配。"
+      ],
+      [
+        "7. AIWA 如何与 Obsidian、OpenRouter 或 LiteLLM 配合？",
+        "直接把 AIWA 目录或第二大脑维基作为 <strong>Obsidian</strong> 仓库打开即可（内置 <code>Obsidian + Working Copy</code> 同步配方）。<strong>OpenRouter</strong> 与 <strong>LiteLLM</strong> 可按需作为备用线路配置在 <code>llm-pool.yaml</code> 中，排在 <code>$0</code> 本地 Ollama 与包月订阅之后。"
+      ],
+      [
+        "8. AIWA 如何解决 Vibe Coding 的「Token 税」（仅显示一次的 API Key、过期 PAT 与满地 .env）？",
+        "AIWA 通过三层架构解决——<strong>消除 → 隔离 → 审计（Eliminate → Isolate → Audit）</strong>：(1) <strong>消除</strong>静态密钥：CI/云端优先用 OIDC 联合身份、自动刷新的 OAuth CLI（<code>gh</code>、<code>gcloud</code>、<code>wrangler</code>）、GitHub Apps 及 <code>$0</code> 本地 Ollama + 订阅 CLI；(2) <strong>隔离</strong>剩余部署/消息令牌：放在 <strong>Agent-Blind Hub</strong>（特权本地代理，校验 CI 通过后代为执行，AI Agent 物理上无法读取令牌）；(3) <strong>审计</strong>无法避免的一次性密钥：用 <code>Vault &amp; Secrets Guard</code>（<code>age</code> 保险箱 + 无密钥 <code>vault-index.json</code>，记录 <code>expires_at</code>、<code>scopes</code> 与直达 <code>renew_url</code>，通过 <code>vault check-expiry</code> 提前生成续期卡片而不暴露密钥值）。"
+      ],
+      [
+        "9. 我需要是软件工程师才能用吗？",
         "不需要。你甚至只需向任意 AI Agent 粘贴一条提示词即可自动完成安装（见<a href=\"/zh/agent/\">面向 Agent</a>）。日常工作只需用自然语言或语音执行 <code>aiwa-start</code> 与 <code>aiwa-close</code>。"
       ],
       [
-        "5. 有什么套路或商业化收费吗？",
+        "10. 有什么套路或商业化收费吗？",
         "没有任何套路或付费 SaaS 升级。AIWA 以 MIT 协议完全开源，你只需为你自选的模型服务商付费（使用本地模型则为 $0）。"
       ],
       [
-        "6. 必须使用 Google Drive 和 GitHub 吗？",
+        "11. 必须使用 Google Drive 和 GitHub 吗？",
         "不必。AIWA 核心完全支持纯本地运行，并内置 Syncthing、iCloud Drive、Dropbox 及 iOS 上 Obsidian + Working Copy 的同步配方。"
       ],
       [
-        "7. 为什么坚持纯 Python 标准库、零第三方依赖？",
+        "12. 为什么坚持纯 Python 标准库、零第三方依赖？",
         "一个旨在穿越 AI 炒作周期的个人工作层，五年后仍应在 macOS、Linux、Windows 与 CI 上稳定运行，而不会因为 140 个传递依赖崩溃。"
       ],
       [
-        "8. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？",
+        "13. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？",
         "无关。AIWA 是递归缩写 <em>AI Workspace AIWA</em>（致敬 GNU 传统），榅桲果实徽标源自俄语 <em>айва / Cydonia</em>，是独立、非商业的 MIT 开源项目。"
       ]
     ]
@@ -243,5 +340,69 @@
       "p_r3": "安装零依赖 CLI（python3 -m pip install --no-deps .），运行 aiwa setup 并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验。",
       "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。"
     }
+  },
+  "privacy": {
+    "title": "隐私政策 — AIWA (aiwa.build 与 AIWA Mobile)",
+    "description": "零追踪、Data Not Collected、自带 AIWA 服务器（Bring Your Own Server）。aiwa.build 与开源应用 AIWA Mobile 的隐私政策。",
+    "brand_tag": "隐私政策",
+    "eyebrow": "隐私政策 · DATA NOT COLLECTED",
+    "h1": "零追踪。你的数据始终留在你自己的硬件上。",
+    "lead": "AIWA（aiwa.build、开源命令行工具 aiw 与 iOS 应用 AIWA Mobile）采用自带服务器（Bring Your Own Server）架构。我们不运营集中式用户数据库，不集成分析 SDK，也不收集任何个人数据。",
+    "summary_html": "<strong>App Store 隐私摘要：</strong> <code>Data Not Collected</code> · 零第三方分析、零广告 SDK、零跨应用追踪。AIWA Mobile 仅与你主动配对的自托管 AIWA 服务器通信。",
+    "table_h": "隐私一览",
+    "table_headers": [
+      "类别",
+      "状态",
+      "AIWA 的处理方式"
+    ],
+    "table_rows": [
+      [
+        "个人数据收集",
+        "无",
+        "`aiwa.build` 与 AIWA Mobile 均不收集、存储或出售任何个人数据、使用遥测或设备标识符。"
+      ],
+      [
+        "后端连接",
+        "BYO Server",
+        "AIWA Mobile 仅连接你通过二维码或 `aiwa://pair` 链接配对的 HTTPS 服务器，并内置纯离线演示模式（Demo Mode）。"
+      ],
+      [
+        "凭据与令牌",
+        "iOS Keychain",
+        "服务器地址与访问令牌严格保存在设备钥匙串（`expo-secure-store`）中，绝不发送给任何第三方。"
+      ],
+      [
+        "离线维基与插件",
+        "本地缓存",
+        "可选的离线维基快照与本地小应用保存在应用私有缓存目录（不参与云端备份），并自动剔除 `access:` 敏感字段。"
+      ],
+      [
+        "麦克风与照片",
+        "按需授权",
+        "语音听写仅将音频发送至你的个人服务器；照片搜索在设备本地完成，不上传你的相册。"
+      ]
+    ],
+    "sections": [
+      [
+        "1. 自带 AIWA 服务器（Bring Your Own Server）",
+        "AIWA Mobile 是面向你个人工作区服务器的开源客户端（例如 <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw</a> 中的 <code>mobile-companion</code> 模块）。配对前可在完全离线的 Demo Mode 中体验，零网络请求；配对后所有请求直连你配置的服务器地址。"
+      ],
+      [
+        "2. 零追踪静态网站",
+        "<code>aiwa.build</code> 是纯静态网站，不使用 Cookie、第三方追踪像素或行为分析。浅色/深色主题偏好仅保存在浏览器的本地存储中。"
+      ],
+      [
+        "3. 设备端安全与密钥卫生",
+        "访问令牌与服务器地址保存在 iOS Keychain 中。离线维基快照在缓存前会自动剥离 <code>access:</code> 字段和疑似密钥文本。在设置中解除配对会立即清除本地令牌与缓存。"
+      ],
+      [
+        "4. 儿童隐私保护",
+        "由于 AIWA 不收集任何个人数据，也不在开发者服务器上维护用户账号，我们不会收集或保留儿童或成人的个人信息。"
+      ],
+      [
+        "5. 开源可审计与联系方式",
+        "AIWA 协议、伴侣服务器与网站均以 MIT 协议开源。如有隐私相关问题，请在 <a href=\"https://github.com/lozhechkin/aiw/issues\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw/issues</a> 提交反馈。生效日期：2026 年 12 月 24 日。"
+      ]
+    ]
   }
 }

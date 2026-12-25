@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="{{html_lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#F7F4EC">
+  <link rel="canonical" href="{{canonical_url}}">
+{{hreflang_links}}
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://aiwa.build/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/assets/aiwa-quince-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/aiwa-icon-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AIWA">
+  <meta property="og:locale" content="{{og_locale}}">
+{{og_locale_alternates}}
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical_url}}">
+  <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{og_image_alt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700{{fonts_extra}}&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v={{css_ver}}">
+</head>
+<body data-locale="{{locale_code}}" data-copied-label="{{ui_copied}}" data-copy-fallback-label="{{ui_copy_fallback}}" data-cc-on="{{ui_cc_on}}" data-cc-off="{{ui_cc_off}}">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{locale_path}}" aria-label="{{brand_aria}}">
+        <img class="brand-mark brand-mark-light" src="/assets/aiwa-quince-mark.svg" alt="">
+        <img class="brand-mark brand-mark-dark" src="/assets/aiwa-quince-ascii-mark.svg" alt="">
+        <svg class="brand-slash" viewBox="0 0 244 72" fill="none" aria-hidden="true">
+          <polygon points="24,6 35,6 15,66 4,66" fill="currentColor"/>
+          <polygon points="40.5,6 60.5,66 49.5,66 35,22.5" fill="currentColor"/>
+          <polygon points="55,6 66,6 86,66 75,66" fill="var(--quince)"/>
+          <polygon points="80.5,6 91.5,6 106,49.5 100.5,66" fill="currentColor"/>
+          <polygon points="126,6 137,6 117,66 106,66" fill="currentColor"/>
+          <polygon points="142.5,6 157,49.5 151.5,66 137,22.5" fill="currentColor"/>
+          <polygon points="177,6 188,6 168,66 157,66" fill="currentColor"/>
+          <polygon points="202.5,6 213.5,6 193.5,66 182.5,66" fill="currentColor"/>
+          <polygon points="219,6 239,66 228,66 213.5,22.5" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">{{brand_sr}}</span>
+        <span class="brand-tag">{{brand_tag}}</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="{{nav_menu_open}}" data-label-close="{{nav_menu_close}}">{{nav_menu_open}}</button>
+      <nav class="nav" aria-label="{{nav_aria_label}}">
+        <a href="{{modules_path}}" aria-current="page">{{nav_modules}}</a>
+        <a href="{{docs_path}}">{{nav_docs}}</a>
+        <a href="{{faq_path}}">{{nav_faq}}</a>
+        <a href="{{founder_path}}">{{nav_founder}}</a>
+        <a class="nav-agent" href="{{agent_path}}">{{nav_agent}}</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{nav_github}}</a>
+        <span class="lang-switch" role="group" aria-label="{{nav_lang_aria_label}}">
+{{lang_switch_links}}
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="{{nav_theme_dark}}" data-label-light="{{nav_theme_light}}">{{nav_theme_dark}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Two-Mode Modular Stack Builder (Arduino Model) -->
+    <section class="section section-layer2" id="lego">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{builder_kicker}}</div>
+            <h1>{{builder_heading}}</h1>
+          </div>
+          <a class="btn btn-secondary" href="#roadmap">{{nav_roadmap}} ↓</a>
+        </div>
+        <div class="layer-callout">{{builder_callout_html}}</div>
+
+        <div class="builder-mode-tabs" role="tablist" aria-label="{{builder_kicker}}">
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-builder-mode="scenario">{{builder_mode_scenario}}</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-builder-mode="component">{{builder_mode_component}}</button>
+        </div>
+
+        <div class="lego-grid">
+          <div>
+            <div class="preset-list" data-builder-panel="scenario">
+{{builder_presets_html}}
+            </div>
+
+            <div class="lego-list" data-builder-panel="component" role="group" aria-label="{{lego_group_aria}}" hidden>
+              <label class="lego-item">
+                <input type="checkbox" checked disabled>
+                <div class="lego-meta">
+                  <div class="lego-title"><span>{{lego_core_title}}</span><span class="lego-badge">{{lego_core_badge}}</span></div>
+                  <div class="lego-desc">{{lego_core_desc_html}}</div>
+                </div>
+              </label>
+{{lego_modules_html}}
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="term">
+              <div class="term-bar">
+                <span>{{lego_commands_bar}}</span>
+                <button class="copy-btn" type="button" data-copy-target="lego-commands">{{ui_copy}}</button>
+              </div>
+              <pre id="lego-commands"></pre>
+            </div>
+            <div class="term">
+              <div class="term-bar">
+                <span>{{builder_agent_prompt_bar}}</span>
+                <button class="copy-btn" type="button" data-copy-target="lego-agent-prompt">{{ui_copy}}</button>
+              </div>
+              <pre id="lego-agent-prompt" class="install-prompt-pre"></pre>
+            </div>
+            <div class="term">
+              <div class="term-bar">
+                <span>{{lego_tree_bar}}</span>
+              </div>
+              <pre id="lego-tree"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Modular Roadmap (Driven by catalog/modules.json) -->
+    <section id="roadmap" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">{{roadmap_kicker}}</div>
+            <h2>{{roadmap_heading}}</h2>
+            <p class="lead" style="margin-bottom:0; max-width:78ch;">{{roadmap_lead}}</p>
+          </div>
+        </div>
+
+        <div class="roadmap-filters" role="group" aria-label="{{roadmap_kicker}}">
+          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">{{roadmap_filter_all}}</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">{{roadmap_filter_available}}</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">{{roadmap_filter_next}}</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">{{roadmap_filter_horizon}}</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="founder">{{roadmap_filter_founder}}</button>
+        </div>
+
+        <div class="roadmap-grid">
+{{roadmap_cards_html}}
+        </div>
+
+        <div class="roadmap-community-box">
+          <div>
+            <h3>{{roadmap_community_title}}</h3>
+            <p>{{roadmap_community_body}}</p>
+          </div>
+          <div class="actions" style="margin-bottom:0;">
+            <a class="btn btn-secondary" href="/catalog/modules.json">{{roadmap_cta_catalog}}</a>
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md" target="_blank" rel="noopener">{{roadmap_cta_backlog}}</a>
+            <a class="btn btn-secondary" href="https://github.com/lozhechkin/aiw/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">{{roadmap_cta_contributing}}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        {{footer_copy_html}}
+      </div>
+      <div class="nav">
+        <a href="{{locale_path}}">{{brand_sr}}</a>
+        <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">{{footer_core_repo}}</a>
+        <a href="{{modules_path}}">{{nav_modules}}</a>
+        <a href="{{founder_path}}">{{nav_founder}}</a>
+        <a href="{{docs_path}}">{{footer_docs}}</a>
+        <a href="{{faq_path}}">{{nav_faq}}</a>
+        <a href="{{manifesto_path}}">{{footer_manifesto}}</a>
+        <a href="{{agent_path}}">{{nav_agent}}</a>
+        <a href="{{privacy_path}}">{{footer_privacy}}</a>
+        <a href="/catalog/modules.json">modules.json</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script id="aiwa-i18n-lego" type="application/json">{{lego_js_json}}</script>
+  <script id="aiwa-builder-presets" type="application/json">{{builder_presets_json}}</script>
+  <script src="/assets/app.js?v={{js_ver}}"></script>
+</body>
+</html>

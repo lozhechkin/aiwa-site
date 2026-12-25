@@ -63,11 +63,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="Menú ☰" data-label-close="Cerrar ✕">Menú ☰</button>
       <nav class="nav" aria-label="Navegación principal">
-        <a href="/es/#scenarios">Escenarios</a>
-        <a href="/es/#lego">Constructor</a>
-        <a href="/es/#roadmap">Roadmap</a>
-        <a href="/es/founder/">OS autor</a>
+        <a href="/es/modules/">Módulos</a>
         <a href="/es/docs/">Docs</a>
+        <a href="/es/faq/">FAQ</a>
+        <a href="/es/founder/">OS autor</a>
         <a class="nav-agent" href="/es/agent/">Agentes</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="Idioma">
@@ -100,31 +99,9 @@
         <blockquote style="border-left:3px solid var(--quince); margin:24px 0; padding:8px 18px; background:var(--surface);">
           «Nos acostumbramos a tratar la IA como una app a la que entramos como invitados. Cuando tus libros, código, investigación y decisiones viven en esos chats, ser invitado es peligroso. En AIWA el cerebro y la memoria son tuyos en texto plano y Git. Cualquier modelo en la nube o motor local se cambia en cinco minutos sin perder una línea de contexto.» — <strong>Alexander Lozhechkin</strong>
         </blockquote>
-
-        <h2>Preguntas frecuentes (External FAQ)</h2>
-        <h3>1. ¿En qué se diferencia AIWA de frameworks como LangChain, CrewAI o AutoGPT?</h3>
-        <p>Los frameworks introducen un nuevo runtime, SDK y base de datos. AIWA es un protocolo de archivos y Git agnóstico al proveedor que funciona <em>entre</em> cualquier asistente que ya uses — Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter u Ollama / llama.cpp / vLLM local — y añade modelos futuros en 5 líneas de YAML.</p>
-
-        <h3>2. ¿En qué se diferencia AIWA de AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti o Letta?</h3>
-        <p><strong>AGENTS.md</strong> define reglas estáticas del repo — AIWA funciona <em>encima</em> para gestionar el estado vivo entre sesiones. <strong>Cline Memory Bank</strong> mantiene 5–6 archivos Markdown en un solo IDE, mientras AIWA añade una CLI independiente del proveedor (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>). <strong>Basic Memory</strong> destaca en grafos de notas MCP, <strong>Mem0 / Graphiti</strong> en bases vectoriales/temporales y <strong>Letta</strong> como runtime completo — AIWA mantiene los checkpoints en Markdown + Git auditables sin bloqueo de base de datos ni runtime.</p>
-
-        <h3>3. ¿En qué se diferencia de Lovable, Bolt o Cursor?</h3>
-        <p>Cursor es un IDE; Lovable crea prototipos rápidos. Ninguno gestiona memoria duradera entre proyectos de escritura, investigación, bases de conocimiento y código a través de múltiples proveedores. AIWA trabaja junto a todos ellos como motores intercambiables.</p>
-
-        <h3>4. ¿Necesito ser ingeniero de software?</h3>
-        <p>No. Incluso puedes instalar AIWA pegando un solo prompt en cualquier agente IA (<a href="/es/agent/">Para Agentes</a>). En el día a día interactúas en lenguaje natural con <code>aiwa-start</code> y <code>aiwa-close</code>.</p>
-
-        <h3>5. ¿Cuál es el truco? ¿Cómo se monetiza?</h3>
-        <p>No hay truco ni SaaS oculto. AIWA se publica bajo licencia MIT. Solo pagas a los proveedores de IA que tú elijas (o $0 en local).</p>
-
-        <h3>6. ¿Tengo que usar Google Drive y GitHub?</h3>
-        <p>No. AIWA Core funciona totalmente en local e incluye recetas para Syncthing, iCloud Drive, Dropbox y Obsidian + Working Copy en iOS.</p>
-
-        <h3>7. ¿Por qué Python estándar puro con cero dependencias?</h3>
-        <p>Una capa personal pensada para sobrevivir ciclos de hype debe seguir funcionando en cinco años en macOS, Linux, Windows y CI sin romperse por 140 paquetes transitivos.</p>
-
-        <h3>8. ¿Tiene relación AIWA con aiwa.codes o la electrónica Aiwa?</h3>
-        <p>No. AIWA es un acrónimo recursivo de <em>AI Workspace AIWA</em> (en la tradición de GNU) y toma su emblema de membrillo del ruso <em>айва / Cydonia</em>. Es un proyecto open source MIT independiente.</p>
+        <div class="layer-callout" style="margin-top:28px; margin-bottom:0;">
+          ¿Buscas comparativas detalladas con OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian y 12 respuestas del FAQ? <a href="/es/faq/">Abrir FAQ y Comparativa del Ecosistema →</a>
+        </div>
       </div>
     </section>
   </main>
@@ -137,15 +114,18 @@
       <div class="nav">
         <a href="/es/">AIWA</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">Repo principal</a>
+        <a href="/es/modules/">Módulos</a>
         <a href="/es/founder/">OS autor</a>
         <a href="/es/docs/">Docs</a>
+        <a href="/es/faq/">FAQ</a>
         <a href="/es/manifesto/">Por qué AIWA</a>
         <a href="/es/agent/">Agentes</a>
+        <a href="/es/privacy/">Privacidad</a>
         <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=83a48553"></script>
+  <script src="/assets/app.js?v=307dbc6d"></script>
 </body>
 </html>

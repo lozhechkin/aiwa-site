@@ -25,6 +25,8 @@
     "lego": "Builder",
     "community": "Community",
     "docs": "Docs",
+    "modules": "Modules",
+    "faq": "FAQ",
     "manifesto": "Why AIWA",
     "github": "GitHub",
     "theme_dark": "☾ Dark",
@@ -330,7 +332,9 @@
         "highlight": true
       }
     ],
-    "ritual_html": "<strong>How agents remember to update memory (zero magic):</strong> AIWA runs <em>on top</em> of your existing <code>AGENTS.md</code>. Add two lines — <em>“Run <code>aiwa start</code> at session open; before switching models or ending, save verified state with <code>aiwa close --result ... --evidence ... --next-action ...</code>”</em> — and every CLI or IDE writes the exact same Git-diffable checkpoint."
+    "ritual_html": "<strong>How agents remember to update memory (zero magic):</strong> AIWA runs <em>on top</em> of your existing <code>AGENTS.md</code>. Add two lines — <em>“Run <code>aiwa start</code> at session open; before switching models or ending, save verified state with <code>aiwa close --result ... --evidence ... --next-action ...</code>”</em> — and every CLI or IDE writes the exact same Git-diffable checkpoint.",
+    "ecosystem_html": "<strong>“Isn't this just OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw, or JetBrains Air?”</strong> No — those are coding agents, terminal multiplexers, bot runtimes, or IDEs. AIWA is the portable Markdown + Git memory, privacy, and FinOps layer <em>underneath</em> them (and pairs directly with the ones you already use).",
+    "ecosystem_link_label": "Read the full ecosystem comparison & pairing FAQ"
   },
   "community": {
     "kicker": "Community · Feature Requests · Open Roadmap",
@@ -382,7 +386,8 @@
     "core_repo": "Core Repo",
     "site_source": "Site Source",
     "docs": "Docs",
-    "manifesto": "Why AIWA"
+    "manifesto": "Why AIWA",
+    "privacy": "Privacy"
   },
   "install": {
     "kicker": "Try AIWA in 2 Minutes",

@@ -94,6 +94,28 @@
       "<strong>Preview перед продом:</strong> Статические сайты сверяют SHA-256 дайджест сборки через <code>aiwa deploy-preview</code>, прежде чем <code>aiwa deploy-promote</code> откроет продакшен."
     ]
   },
+  "modules": {
+    "title": "Модули, конструктор стека и дорожная карта — Айва (AIWA 1.0)",
+    "description": "Подключайте только нужные кубики: интерактивный конструктор стека Lego и полный публичный каталог из 16 модулей Айвы.",
+    "brand_tag": "МОДУЛИ",
+    "teaser_kicker": "Модульный DIY-стек · Модель Arduino",
+    "teaser_heading": "12 модулей доступны уже сегодня — собирайте только нужное.",
+    "teaser_body": "Начните с ядра Markdown + Git, а затем добавляйте локальный роутер Ollama за $0, Second Brain Wiki, учёт подписок, Vault & Secrets Guard, Voice to Action, Chief of Staff и AIWA Meta-Eval в интерактивном конструкторе.",
+    "teaser_cta": "Открыть конструктор и модули →",
+    "teaser_roadmap_cta": "Дорожная карта"
+  },
+  "faq": {
+    "title": "FAQ и сравнение с экосистемой — Айва (AIWA 1.0)",
+    "description": "Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 12 честных ответов.",
+    "brand_tag": "FAQ",
+    "eyebrow": "FAQ и карта экосистемы · Честные сравнения и рабочие связки",
+    "h1": "Частые вопросы и сравнение с экосистемой",
+    "lead": "Первый вопрос, который задают разработчики: «Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?» Ниже — точная карта слоёв, список инструментов, которыми мы пользуемся каждый день, рецепты совместной работы и 13 прямых ответов.",
+    "manifesto_note": "Нужен исходный пресс-релиз Working Backwards и архитектурный тезис Айвы?",
+    "manifesto_link_label": "Читать манифест (PR)",
+    "faq_cta_note": "Ищете подробное сравнение с OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian и 12 прямых ответов FAQ?",
+    "faq_cta_link_label": "Открыть FAQ и сравнение с экосистемой"
+  },
   "manifesto": {
     "title": "Манифест PR/FAQ — AIWA (Айва) Open-Source AI Workspace",
     "description": "Amazon Working Backwards PR/FAQ для Айвы: почему память ИИ должна жить в Markdown и Git, а нейросети — быть сменными модулями.",
@@ -106,38 +128,113 @@
     "inversion_h": "Инверсия архитектуры",
     "inversion_p_html": "Айва переворачивает стек. Вместо хранения памяти внутри вендора LLM ваш канонический контекст живёт у вас в человекочитаемом Markdown (<code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, переносимых пакетах <code>SKILL.md</code> и опциональной вики «Второй мозг») в связке с Git-репозиториями за пределами папок синхронизации. Любая модель становится сменным двигателем.",
     "quote_html": "«Мы привыкли относиться к ИИ как к приложению, куда приходим в гости. Но когда внутри чужих чатов лежат ваши книги, код, исследования и решения, быть гостем опасно. В Айве мозг и память принадлежат вам — в обычном тексте и Git. Любая облачная модель или локальный движок на вашем железе становятся сменным картриджем, который меняется за пять минут без потери единой строчки контекста». — <strong>Александр Ложечкин</strong>",
+    "ecosystem": {
+      "kicker": "Карта экосистемы · Не замена, а слой под ними",
+      "heading": "Почему Айва — это не OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw и не JetBrains Air — и как использовать их вместе",
+      "lead": "Большинство инструментов, с которыми нас сравнивают, — это кодинг-агенты, терминальные мультиплексоры, постоянно работающие бот-демоны или коммерческие IDE. Айва лежит под ними всеми как переносимый слой памяти, приватности и FinOps на Markdown + Git.",
+      "headers": [
+        "Категория и инструменты",
+        "Что это на самом деле",
+        "Почему Айва — не это",
+        "Как сочетать с Айвой (и чем пользуемся мы)"
+      ],
+      "rows": [
+        {
+          "category": "Кодинг-агенты и CLI-харнессы",
+          "tools": "OpenCode · Pi · OMP (oh-my-pi) · Claude Code · Codex CLI · Gemini CLI · Antigravity",
+          "what_it_is": "Движок исполнения внутри сессии: правит код, запускает shell/тесты, LSP/DAP и агентские циклы.",
+          "why_not_html": "Айва не редактирует код и не спорит за ваш терминал. Она хранит каноническое состояние <em>между</em> сессиями, между разными CLI и за пределами кода (документы, книги, исследования, голос).",
+          "pairing_html": "<strong>Мы используем каждый день:</strong> Claude Code, Codex CLI, Gemini CLI / Antigravity, OpenCode и локальный Ollama за <code>$0</code> (<code>sub_manager.py</code> читает их логи; <code>aiwa eval</code> сравнивает их качество). <strong>Pi</strong> и <strong>OMP</strong> подключаются точно так же двумя строками в <code>AGENTS.md</code>."
+        },
+        {
+          "category": "Мультиплексоры терминальных агентов",
+          "tools": "Herdr · tmux / Zellij-панели агентов",
+          "what_it_is": "Rust/PTY-демон и менеджер терминальных панелей: держит параллельные CLI-агенты, отслеживает статусы working/blocked/done и оркестрирует панели.",
+          "why_not_html": "Herdr управляет <strong>живыми процессами в терминале</strong>. Айва управляет <strong>долгоживущим состоянием на диске</strong> (проверенный <code>HANDOFF.md</code>, Second Brain Wiki, классы приватности, FinOps), которое переживает закрытие панелей, перезагрузку и переход в веб-чат или телефон.",
+          "pairing_html": "<strong>Отличная связка:</strong> гоняйте параллельные сессии Claude Code / Codex / OpenCode / Pi внутри панелей <strong>Herdr</strong>, пока каждая панель читает и пишет общий контракт <code>PROJECT.md</code> + <code>TASKS.md</code> + <code>HANDOFF.md</code>."
+        },
+        {
+          "category": "Self-hosted рантаймы личных агентов",
+          "tools": "Hermes Agent (NousResearch) · OpenClaw (ex-Clawdbot)",
+          "what_it_is": "Постоянно работающие self-hosted бот-демоны со своей памятью/навыками и шлюзами в Telegram, Discord, Slack и WhatsApp.",
+          "why_not_html": "Ядро Айвы — <strong>без демонов и без привязки к рантайму</strong>: работает даже с обычными веб-чатами (без API-ключей и постоянно крутящегося бота с широкими правами на ОС). Безопасность (dry-run, уровни A/B/C, fail-closed <code>secret</code>) заложена в архитектуру.",
+          "pairing_html": "<strong>Опциональная связка:</strong> если вы держите Hermes или OpenClaw для 24/7-приёма сообщений, направьте их в <code>00 Inbox/</code> Айвы и очищенные зеркала <code>vault-guard</code>, чтобы каноническая память не жила внутри одного бота."
+        },
+        {
+          "category": "Коммерческие агентские IDE и ADE",
+          "tools": "JetBrains Air · Cursor · Windsurf",
+          "what_it_is": "Платные кодовые IDE и агентские среды разработки (например, JetBrains Air с Junie/ACP, семантическими индексами, worktree/Docker и Air Governance).",
+          "why_not_html": "Они оптимизируют разработку внутри коммерческой IDE. Айва — <strong>MIT, ноль зависимостей, без привязки к редактору</strong> — и охватывает книги, документы, голос, Second Brain Wiki, Chief of Staff и экономику подписок.",
+          "pairing_html": "<strong>Отличная связка:</strong> пишите код в <strong>JetBrains Air</strong> или <strong>Cursor</strong>, пока Айва держит кросс-проектную память и <code>HANDOFF.md</code> — переход из IDE в терминальный CLI, веб-чат или прогулку с телефоном не теряет ни строчки контекста."
+        },
+        {
+          "category": "Базы знаний (PKM)",
+          "tools": "Obsidian (+ ИИ-плагины) · Notion AI",
+          "what_it_is": "Приложения для личных заметок, графов знаний и рабочих документов человека.",
+          "why_not_html": "В них нет кросс-модельного handoff CLI (<code>aiwa close --result --evidence --next-action</code>), валидатора <code>aiwa check</code>, fail-closed роутера, аудита секретов и <code>aiwa eval</code>.",
+          "pairing_html": "<strong>Нативная совместимость:</strong> Айва хранит обычный Markdown, поэтому откройте её папку или Second Brain Wiki прямо как хранилище <strong>Obsidian</strong> (в <code>modules/sync-and-factory</code> есть готовый рецепт Obsidian + Working Copy для iOS/macOS)."
+        },
+        {
+          "category": "Платные API-прокси и агрегаторы",
+          "tools": "OpenRouter · LiteLLM",
+          "what_it_is": "Прокси и единый биллинг для поштучных платных API-вызовов (PAYG) к облачным LLM.",
+          "why_not_html": "Они строятся вокруг PAYG-биллинга. Айва исходит из реальности 2026: у вас уже есть фиксированные подписки + локальный Ollama за <code>$0</code> — защищает от лишних списаний, считает ROI подписок и не выпускает <code>confidential/secret</code> в облако.",
+          "pairing_html": "<strong>Опциональный резерв:</strong> при желании пропишите OpenRouter или LiteLLM в <code>llm-pool.yaml</code> как резервную ветку после локальных узлов Ollama за <code>$0</code> и ваших подписок."
+        }
+      ]
+    },
     "faq_h": "Частые вопросы (External FAQ)",
     "faqs": [
       [
         "1. Чем Айва отличается от агентных фреймворков вроде LangChain, CrewAI или AutoGPT?",
-        "Агентные фреймворки тащат за собой новый рантайм, SDK и базу данных. Айва — это независимый от вендоров файлово-Git протокол, который работает <em>поверх</em> любых ассистентов, которыми вы уже пользуетесь (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, DeepSeek, Mistral, Grok, Qwen, OpenRouter, локальные Ollama / llama.cpp / LM Studio / vLLM), и позволяет подключить любую будущую модель через <code>AGENTS.md</code> или 5 строк в <code>llm-pool.yaml</code> без правок ядра."
+        "Агентные фреймворки тащат за собой новый рантайм, SDK и базу данных. Айва — это независимый от вендоров файлово-Git протокол, который работает <em>поверх</em> любых ассистентов, которыми вы уже пользуетесь (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Windsurf, Cline, OpenCode, Pi/OMP, DeepSeek, Mistral, Grok, Qwen, OpenRouter, локальные Ollama / llama.cpp / LM Studio / vLLM), и позволяет подключить любую будущую модель через <code>AGENTS.md</code> или 5 строк в <code>llm-pool.yaml</code> без правок ядра."
       ],
       [
         "2. Чем AIWA отличается от AGENTS.md, Cline Memory Bank, Basic Memory, Mem0/Graphiti и Letta?",
-        "<strong>AGENTS.md</strong> хранит статичные правила репозитория — Айва работает <em>поверх</em> него и управляет живым состоянием между сессиями. <strong>Cline Memory Bank</strong> держит 5–6 Markdown-файлов внутри одной IDE с ручным ритуалом <code>update memory bank</code>, тогда как Айва даёт кросс-модельный CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) для Claude Code, Codex, Gemini, Cursor и Ollama. <strong>Basic Memory</strong> хорош как MCP-граф заметок, <strong>Mem0 / Graphiti</strong> решают векторный и темпоральный поиск в БД, а <strong>Letta</strong> — это полноценный агентский рантайм; Айва же держит канонические чекпоинты в прозрачном Markdown + Git без векторных БД и привязки к рантайму."
+        "<strong>AGENTS.md</strong> хранит статичные правила репозитория — Айва работает <em>поверх</em> него и управляет живым состоянием между сессиями. <strong>Cline Memory Bank</strong> держит 5–6 Markdown-файлов внутри одной IDE с ручным ритуалом <code>update memory bank</code>, тогда как Айва даёт кросс-модельный CLI (<code>aiwa close --result --evidence --next-action</code> / <code>aiwa start</code> / <code>aiwa check</code>) для Claude Code, Codex, Gemini, Cursor, OpenCode и Ollama. <strong>Basic Memory</strong> хорош как MCP-граф заметок, <strong>Mem0 / Graphiti</strong> решают векторный и темпоральный поиск в БД, а <strong>Letta</strong> — это полноценный агентский рантайм; Айва же держит канонические чекпоинты в прозрачном Markdown + Git без векторных БД и привязки к рантайму."
       ],
       [
-        "3. Чем Айва отличается от Lovable, Bolt или Cursor?",
-        "Cursor — это IDE; Lovable делает быстрые прототипы. Ни один из них не ведёт долгоживущую кросс-проектную память между текстами, исследованиями, базами знаний и кодом сразу у нескольких провайдеров. Айва работает в связке с Cursor, Claude Code, Codex, Antigravity и любыми другими инструментами как сменными воркерами."
+        "3. Чем Айва отличается от кодинг-агентов OpenCode, Pi и OMP (oh-my-pi) — и чем пользуемся мы сами?",
+        "<strong>OpenCode</strong>, <strong>Pi</strong> (минималистичный терминальный агент с 4 базовыми инструментами) и <strong>OMP / oh-my-pi</strong> (его расширенный форк с LSP/DAP, hashline-правками и субагентами) — это <em>движки исполнения</em> внутри кодовой сессии. Айва их не заменяет: она даёт общую память проектов, реестр задач, handoff-контракт, контуры приватности и FinOps <em>под</em> ними. В рабочей системе основателя ежедневно вместе работают <strong>Claude Code, Codex CLI, Gemini CLI / Antigravity, OpenCode и локальный Ollama за $0</strong> (<code>sub_manager.py</code> нативно читает логи Codex, Claude/ccusage, OpenCode, Kimi и Ollama; <code>aiwa eval</code> сравнивает провайдеров). <strong>Pi</strong> или <strong>OMP</strong> подключаются к тому же пространству за 30 секунд — двумя строками <code>aiwa start</code> / <code>aiwa close</code> в <code>AGENTS.md</code>."
       ],
       [
-        "4. Нужно ли быть программистом?",
+        "4. Чем Айва отличается от терминального мультиплексора Herdr?",
+        "<strong>Herdr</strong> (<code>herdr.dev</code>) — это Rust-мультиплексор и PTY-демон для параллельного запуска терминальных кодинг-агентов (Claude Code, Codex, OpenCode, Pi), отслеживания их живых статусов (<em>working/blocked/done</em>) и обмена командами между панелями. Herdr управляет <strong>живыми процессами</strong>, а Айва — <strong>каноническим состоянием на диске</strong>: проверенным <code>HANDOFF.md</code>, сквозным <code>TASKS.md</code>, Second Brain Wiki, классами приватности (<code>confidential</code> / <code>secret</code>) и учётом подписок — не только для кода, но и для книг, документов и голоса. Они отлично дополняют друг друга: Herdr крутит параллельные панели, а Айва держит единый проверяемый источник истины."
+      ],
+      [
+        "5. Чем Айва отличается от self-hosted бот-рантаймов вроде Hermes Agent или OpenClaw?",
+        "<strong>Hermes Agent</strong> (NousResearch) и <strong>OpenClaw</strong> (ex-Clawdbot) — это постоянно работающие self-hosted демоны со встроенной памятью/навыками и шлюзами в Telegram/Discord/Slack/WhatsApp: вы фактически переезжаете жить внутрь одного агентского рантайма. У Айвы обратный принцип: <strong>ноль демонов в ядре</strong>, открытые файлы под <code>git diff</code>, совместимость даже с обычными веб-чатами (ChatGPT, Claude, Gemini) без API-ключей и жёсткие архитектурные барьеры (dry-run по умолчанию, уровни автономии A/B/C, fail-closed блокировка <code>secret</code> и No-PAYG режим в <code>aiwa eval</code>). Вместо монолитного бота с широкими правами модули подключаются как LEGO — а если вы всё же запускаете Hermes или OpenClaw, направляйте их в <code>00 Inbox/</code> и очищенные зеркала <code>vault-guard</code>."
+      ],
+      [
+        "6. А как насчёт платных агентских IDE вроде JetBrains Air, Cursor, Windsurf или Lovable/Bolt?",
+        "<strong>JetBrains Air</strong> (выросший из Fleet в агентскую среду разработки формата Bring-Your-Own-Agent с поддержкой Junie, Claude Code, Codex и Gemini CLI через ACP, семантическими индексами JetBrains, параллельными worktree/Docker и Air Teams/Governance), <strong>Cursor</strong> и <strong>Windsurf</strong> — это коммерческие среды для работы с кодовыми репозиториями, а <strong>Lovable/Bolt</strong> — генераторы быстрых прототипов. Ни один из них не является открытой MIT-системой без зависимостей для всех ваших проектов: книг, документов, голосовых заметок, Second Brain Wiki, брифов Chief of Staff и локального роутинга Ollama за <code>$0</code>. Используйте их вместе: пишите код в JetBrains Air или Cursor, а каноническую память и handoff держите в Айве — при переходе в CLI, веб-чат или телефон контекст не теряется."
+      ],
+      [
+        "7. Как Айва сочетается с Obsidian, OpenRouter и LiteLLM?",
+        "<strong>Obsidian</strong> — отличный Markdown-интерфейс для человека, но не CLI передачи сессий и не privacy/FinOps-роутер: откройте папку Айвы или Second Brain Wiki прямо как хранилище Obsidian (готовый рецепт <code>Obsidian + Working Copy</code> для iOS/macOS лежит в <code>modules/sync-and-factory</code>). <strong>OpenRouter</strong> и <strong>LiteLLM</strong> маршрутизируют поштучные PAYG API-запросы; в Айве <code>llm-router</code>, <code>ai-subscription-manager</code> и <code>aiwa eval</code> сначала работают с вашими фиксированными подписками и локальным Ollama за <code>$0</code>, а OpenRouter или LiteLLM можно добавить опциональной резервной строкой в <code>llm-pool.yaml</code>."
+      ],
+      [
+        "8. Как Айва решает «налог на токены» в вайбкодинге — одноразовые API-ключи, протухающие PAT и россыпь .env?",
+        "ИИ пишет сервис за 5 минут, а потом уходит 45 минут на ручную возню с одноразовыми токенами в незнакомых админках. Вместо того чтобы скармливать все ключи одному бот-демону (одна prompt-инъекция — и утекло всё), Айва закрывает проблему на трёх уровнях — <strong>Eliminate → Isolate → Audit</strong>: (1) <strong>Убираем статические ключи</strong> через OIDC-федерацию для CI/облака, OAuth CLI с автообновлением (<code>gh</code>, <code>gcloud</code>, <code>wrangler</code>), GitHub Apps и локальный Ollama за <code>$0</code> + подписки CLI; (2) <strong>Изолируем оставшиеся ключи за Agent-Blind Hub</strong> — привилегированным локальным брокером (например, Deploy Hub), который сам проверяет зелёный CI и деплоит, пока агент физически не может прочитать сам токен; (3) <strong>Аудируем неизбежные одноразовые ключи</strong> через <code>Vault &amp; Secrets Guard</code> (<code>age</code>-сейф + секрет-фри <code>vault-index.json</code> с <code>expires_at</code>, <code>scopes</code> и прямой ссылкой <code>renew_url</code>, чтобы <code>vault check-expiry</code> заранее присылал готовую карточку продления без доступа к значениям)."
+      ],
+      [
+        "9. Нужно ли быть программистом?",
         "Нет. Вы можете развернуть Айву вообще одним промптом через любого ИИ-агента (<a href=\"/ru/agent/\">Для агентов</a>). В повседневной работе достаточно обычного языка или голоса с командами <code>aiwa-start</code> и <code>aiwa-close</code>. Инженеры могут дополнительно пристегнуть очереди PR, динамический LLM-роутер, Cloudflare Workers и OpenSSH-подписи релизов."
       ],
       [
-        "5. В чём подвох? Как это монетизируется?",
+        "10. В чём подвох? Как это монетизируется?",
         "Никакого подвоха и скрытого SaaS. Айва выпущена под лицензией MIT, чтобы поделиться проверенным на себе рабочим процессом. Вы платите только тем ИИ-провайдерам, которых сами выбрали (или $0 при работе на локальных моделях)."
       ],
       [
-        "6. Обязательно ли использовать Google Drive и GitHub?",
+        "11. Обязательно ли использовать Google Drive и GitHub?",
         "Нет. Google Drive + GitHub — лишь один из референсных вариантов. Ядро Айвы работает полностью локально и включает рецепты синхронизации для Syncthing, iCloud Drive, Dropbox и связки Obsidian + Working Copy на iOS."
       ],
       [
-        "7. Почему чистая стандартная библиотека Python без внешних зависимостей?",
+        "12. Почему чистая стандартная библиотека Python без внешних зависимостей?",
         "Личный операционный слой, который должен пережить очередную волну хайпа, обязан запускаться и через пять лет на macOS, Linux, Windows и в CI, не ломаясь из-за 140 транзитивных пакетов."
       ],
       [
-        "8. Связана ли Айва с aiwa.codes или электроникой Aiwa?",
+        "13. Связана ли Айва с aiwa.codes или электроникой Aiwa?",
         "Нет. AIWA (Айва) — это рекурсивный акроним <em>AI Workspace AIWA</em> (в традиции GNU), а символ плода взят от русского слова <em>айва / Cydonia</em>. Это независимый некоммерческий open-source проект под лицензией MIT."
       ]
     ]
@@ -243,5 +340,69 @@
       "p_r3": "Установи CLI без зависимостей (python3 -m pip install --no-deps .), инициализируй через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.",
       "p_r4": "Проверь выбранные опциональные модули через dry-run/офлайн-тесты и сообщи созданные пути и следующие шаги."
     }
+  },
+  "privacy": {
+    "title": "Политика приватности — AIWA (aiwa.build и AIWA Mobile)",
+    "description": "Без трекинга, Data Not Collected, собственный сервер (Bring Your Own AIWA Server). Политика приватности сайта aiwa.build и приложения AIWA Mobile.",
+    "brand_tag": "Приватность",
+    "eyebrow": "ПОЛИТИКА ПРИВАТНОСТИ · DATA NOT COLLECTED",
+    "h1": "Без трекинга. Ваши данные остаются на вашем оборудовании.",
+    "lead": "AIWA (сайт aiwa.build, открытый CLI aiw и мобильное приложение AIWA Mobile для iOS) построена по принципу Bring Your Own Server. Мы не ведём центральную базу пользователей, не встраиваем SDK аналитики и не собираем персональные данные.",
+    "summary_html": "<strong>Ярлык приватности App Store:</strong> <code>Data Not Collected</code> · Без сторонней аналитики, рекламы и межприложенческого трекинга. AIWA Mobile общается только с тем self-hosted сервером AIWA, который вы сами подключили.",
+    "table_h": "Коротко о главном",
+    "table_headers": [
+      "Категория",
+      "Статус",
+      "Как это работает в AIWA"
+    ],
+    "table_rows": [
+      [
+        "Сбор персональных данных",
+        "Нет",
+        "Ни `aiwa.build`, ни AIWA Mobile не собирают, не хранят и не передают третьим лицам персональные данные, телеметрию или идентификаторы устройств."
+      ],
+      [
+        "Подключение к серверу",
+        "BYO Server",
+        "AIWA Mobile обращается только к HTTPS-адресу, который вы привязали по QR-коду или ссылке `aiwa://pair`, а без сервера работает офлайн в Demo Mode."
+      ],
+      [
+        "Ключи и токены",
+        "iOS Keychain",
+        "URL сервера и токены доступа хранятся строго в защищённом хранилище устройства (`expo-secure-store`) и никогда не уходят сторонним сервисам."
+      ],
+      [
+        "Офлайн-вики и мини-аппы",
+        "Локальный кэш",
+        "Опциональный снимок вики и локальные плагины сохраняются в приватном кэше приложения (без резервного копирования в облако), а поля `access:` автоматически вырезаются."
+      ],
+      [
+        "Микрофон и фото",
+        "По запросу",
+        "Голосовая диктовка отправляет аудио только на ваш сервер; поиск по фото работает на устройстве без загрузки медиатеки в облако."
+      ]
+    ],
+    "sections": [
+      [
+        "1. Собственный сервер (Bring Your Own AIWA Server)",
+        "AIWA Mobile — открытый клиент для вашего собственного сервера рабочего пространства (например, модуль <code>mobile-companion</code> в <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw</a>). До привязки приложение доступно в полностью автономном Demo Mode без единого сетевого запроса. После привязки все запросы идут напрямую с вашего устройства на указанный вами URL."
+      ],
+      [
+        "2. Статический сайт без трекинга",
+        "<code>aiwa.build</code> — статический сайт без cookie-трекеров, сторонних пикселей и поведенческой аналитики. Выбор светлой или тёмной темы хранится только в локальном хранилище вашего браузера."
+      ],
+      [
+        "3. Безопасность на устройстве и гигиена секретов",
+        "Токены доступа и адрес сервера хранятся в iOS Keychain. При создании офлайн-снимка вики чувствительные поля <code>access:</code> и строки, похожие на секреты, автоматически удаляются до кэширования. Сброс подключения в настройках мгновенно удаляет токены и локальный кэш."
+      ],
+      [
+        "4. Конфиденциальность детей",
+        "Поскольку AIWA не собирает персональные данные и не держит пользовательских учётных записей на серверах разработчика, мы не собираем и не храним личную информацию ни взрослых, ни детей."
+      ],
+      [
+        "5. Открытый код и обратная связь",
+        "Протокол AIWA, сервер-компаньон и исходники сайта открыты под лицензией MIT. Вопросы по приватности можно задать в <a href=\"https://github.com/lozhechkin/aiw/issues\" target=\"_blank\" rel=\"noopener\">github.com/lozhechkin/aiw/issues</a>. Дата вступления в силу: 24 декабря 2026 года."
+      ]
+    ]
   }
 }

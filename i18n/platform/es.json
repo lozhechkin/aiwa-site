@@ -371,10 +371,10 @@
       },
       "integration-hub": {
         "name": "Portable Integration Hub",
-        "summary": "Catálogo unificado de conectores (`integrations.example.yaml`) con diagnóstico CLI/MCP en vivo (`status`), puertas de privacidad/solo lectura y redacción automática de secretos y códigos OTP.",
-        "user_problem": "Los agentes afirman falsamente «sin acceso» a herramientas ya conectadas o arriesgan filtrar credenciales y códigos OTP entre plugins CLI y MCP dispersos.",
-        "demonstrable_outcome": "Ejecuta `hub_cli.py validate` y `hub_cli.py status` (o valida tu `integrations.yaml`) para auditar conectores, aplicar límites de privacidad y limpiar secretos/OTP antes de llegar al modelo.",
-        "founder_notes": "La v1 pública (Beta) se publica en `modules/integration-hub/hub_cli.py` (solo stdlib, cero datos personales). En el workspace del fundador unifica correo, calendario, docs, GitHub, Vault y Ollama local."
+        "summary": "Catálogo declarativo sin secretos (`integrations.example.yaml`), diagnóstico CLI offline y `--live` (`status`), sincronizador determinista de `AGENTS.md`/`CLAUDE.md`, rechazo fail-closed de secretos y servidor MCP stdio de metadatos en solo lectura.",
+        "user_problem": "Al cambiar de cliente de IA, cada asistente solo ve sus propios plugins y olvida las herramientas CLI ya instaladas localmente.",
+        "demonstrable_outcome": "Ejecuta `hub_cli.py validate`, `hub_cli.py status` y `hub_cli.py sync-agents` (o `hub_cli.py mcp`) para auditar CLIs locales, sincronizar `AGENTS.md`, rechazar secretos inline y servir metadatos MCP en solo lectura.",
+        "founder_notes": "La v1 pública (Beta) se publica en `modules/integration-hub/hub_cli.py` (solo stdlib, cero datos personales): registro, sincronizador `AGENTS.md` y servidor MCP de 3 herramientas. El fundador añade conectores privados de correo, calendario, Drive, GitHub, Vault y Ollama."
       },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
@@ -399,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Orquestador DAG multiproveedor (`workflow_cli.py`, Beta pública): Shadow Mode por defecto + Opt-in Mode, ejecución paralela, Critic independiente en otro proveedor, failover/replanificación automática, reanudación idempotente en SQLite WAL `0600` y barrera No-PAYG fail-closed.",
-        "user_problem": "Los pipelines rígidos malgastan cuotas escasas, fallan si un proveedor se detiene y carecen de verificación independiente entre modelos.",
-        "demonstrable_outcome": "Ejecuta `workflow_cli.py --db /tmp/aiwa-wf-demo.db demo` sin conexión para probar un DAG multiproveedor con ramas paralelas, crítico independiente, failover automático y reanudación segura en SQLite WAL `0600`.",
-        "founder_notes": "La Beta pública vive en `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL). En el workspace del fundador opera en modos Shadow y Opt-in con descarga `$0` a Ollama."
+        "summary": "Orquestador DAG multiproveedor portable (`workflow_cli.py`, Beta pública): Shadow Mode por defecto + Opt-in Mode mediante callback Python `step_runner`, ejecución paralela, Critic independiente entre modelos, failover/replanificación automática, reanudación idempotente SQLite WAL `0600` y barrera No-PAYG fail-closed.",
+        "user_problem": "Los pipelines rígidos de un solo modelo queman cuotas escasas, se detienen ante fallos de proveedor y dejan que un modelo evalúe su propio trabajo.",
+        "demonstrable_outcome": "Ejecuta un dry-run reproducible de Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) con ramas paralelas y asignación de Critic entre modelos en SQLite WAL `0600`, y conecta tu callback Python `step_runner(wf, step)` para ejecución real opt-in.",
+        "founder_notes": "La Beta pública (`modules/dynamic-workflows/workflow_cli.py`, stdlib + SQLite WAL) entrega el motor DAG y el contrato `step_runner` (failover y recuperación verificados por tests). En el workspace del fundador corre en opt-in sobre Codex, Antigravity y Ollama `$0`."
       }
     },
     "community_cta_contributing": "Guía de contribución →"
@@ -556,9 +556,9 @@
         "kicker": "11 · DYNAMIC WORKFLOWS · BETA PÚBLICA",
         "title": "Dynamic Workflow Engine y orquestación multiproveedor",
         "status_badge": "Disponible hoy (dynamic-workflow-engine, Beta)",
-        "body": "Descomposición dinámica, ejecución DAG en paralelo, Critic independiente en otro proveedor, failover/replanificación automática y reanudación idempotente en SQLite WAL `0600` — con Shadow Mode por defecto, Opt-in Mode y barreras No-PAYG fail-closed.",
-        "sample_bar": "Demo sin conexión de Dynamic Workflow Engine (Beta pública)",
-        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Shadow & Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume."
+        "body": "Descomposición dinámica, ejecución DAG en paralelo, Critic independiente entre modelos, failover/replanificación automática y reanudación idempotente en SQLite WAL `0600` — con Shadow Mode por defecto, Opt-in Mode vía callback Python `step_runner(wf, step)` y barreras No-PAYG fail-closed.",
+        "sample_bar": "Demo dry-run offline de Diamond DAG (Beta pública)",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs)."
       }
     ],
     "matrix_h": "Matriz de disponibilidad: AIWA Público vs. Workspace del Fundador",
@@ -627,7 +627,7 @@
         "Dynamic Workflow Engine",
         "Disponible hoy (Beta)",
         "En uso (Shadow + Opt-in)",
-        "Beta pública (`workflow_cli.py`): DAG paralelo, failover, Critic independiente y SQLite WAL 0600"
+        "Beta pública (`workflow_cli.py`): demo dry-run, contrato `step_runner`, DAG paralelo, failover, Critic independiente y SQLite WAL 0600"
       ]
     ]
   }

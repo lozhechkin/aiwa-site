@@ -294,7 +294,7 @@
     {
       "id": "vault-and-secrets-guard",
       "name": "Vault & Secrets Guard",
-      "summary": "Zero-custom-crypto `age` encrypted vault with a secret-free metadata index, read-only host `.env` permission/duplicate/Git-leak auditor, and fail-closed sanitized Markdown search staging.",
+      "summary": "Zero-custom-crypto `age` encrypted vault with a secret-free metadata index (`expires_at`, `scopes`, `renew_url`, `vault check-expiry`), read-only host `.env` permission/duplicate/Git-leak auditor, and fail-closed sanitized Markdown search staging.",
       "user_problem": "Using multiple AI CLI agents increases the risk of accidentally leaking `.env` tokens, loose key permissions, or private notes into local search/MCP indexes.",
       "demonstrable_outcome": "Run `vault_guard.py demo` (or audit real host `.env` permissions & Git leaks read-only, stage secret-free Markdown search mirrors, and render 0600 `.env` files outside Git via `age`).",
       "horizon": "available_today",
@@ -313,9 +313,10 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Vault+%26+Secrets+Guard",
       "install_commands": [
-        "python3 modules/vault-and-secrets-guard/vault_guard.py demo"
+        "python3 modules/vault-and-secrets-guard/vault_guard.py demo",
+        "python3 modules/vault-and-secrets-guard/vault_guard.py vault check-expiry --index vault-index.json --warn-days 14"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2026-12-23"
     },
     {
       "id": "aiwa-eval",
@@ -347,18 +348,18 @@
     {
       "id": "integration-hub",
       "name": "Portable Integration Hub",
-      "summary": "Unified connector catalog (`integrations.example.yaml`) with live CLI/MCP health diagnostics (`status`), sensitivity/read-only policy gates, and automatic secret + OTP redaction across mail, calendar, docs, and code connectors.",
-      "user_problem": "Agents silently claim 'no access' to connected tools or leak credentials and one-time codes across fragmented CLI and MCP plugins.",
-      "demonstrable_outcome": "Run `hub_cli.py validate` and `hub_cli.py status` (or validate your own `integrations.yaml`) to audit connector readiness, enforce sensitivity and read-only privacy bounds, and scrub tokens/OTP codes before any agent sees tool output.",
+      "summary": "Zero-secret declarative connector catalog (`integrations.example.yaml`), offline & opt-in `--live` CLI health diagnostics (`status`), deterministic `AGENTS.md`/`CLAUDE.md` block syncer (`sync-agents`), fail-closed secret rejection, and a thin read-only MCP stdio metadata server.",
+      "user_problem": "Switching between AI clients breaks connector awareness because each assistant sees only its own plugins and misses installed local CLIs.",
+      "demonstrable_outcome": "Run `hub_cli.py validate`, `hub_cli.py status`, and `hub_cli.py sync-agents` (or `hub_cli.py mcp`) to audit local CLI readiness, sync `AGENTS.md`, reject inline secrets fail-closed, and serve read-only connector metadata over MCP stdio.",
       "horizon": "available_today",
       "status": "available",
       "maturity": "beta",
       "running_in_founder_workspace": true,
-      "founder_notes": "Public v1 (Beta) ships in `modules/integration-hub/hub_cli.py` (Python 3.9+ stdlib, zero personal config). Founder's workspace uses the same connector registry across Gmail, Outlook read-only bridge, Calendar, Drive, GitHub, Vault, and local Ollama.",
+      "founder_notes": "Public v1 (Beta) ships in `modules/integration-hub/hub_cli.py` (Python 3.9+ stdlib, zero personal config): declarative registry, `AGENTS.md` syncer, and 3-tool read-only MCP metadata server. Founder's workspace extends the same catalog with private mail, calendar, Drive, GitHub, Vault, and local Ollama connectors.",
       "founder_section_anchor": "founder-core",
       "dependencies": ["aiwa-core"],
       "runtime_requirements": "Python 3.9+ stdlib only",
-      "infrastructure_requirements": "Local machine only (optional user-configured CLI/MCP connectors)",
+      "infrastructure_requirements": "Local workstation only (zero new OAuth tokens)",
       "supported_platforms": ["macOS", "Linux", "Windows"],
       "code_path": "modules/integration-hub",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/integration-hub",
@@ -369,23 +370,23 @@
         "python3 modules/integration-hub/hub_cli.py validate",
         "python3 modules/integration-hub/hub_cli.py status"
       ],
-      "last_verified": "2026-12-23"
+      "last_verified": "2026-12-25"
     },
     {
       "id": "dynamic-workflow-engine",
       "name": "Dynamic Workflow Engine",
-      "summary": "Multi-provider DAG workflow orchestrator (`workflow_cli.py`, Public Beta): Shadow Mode default + Opt-in Mode, parallel execution, independent cross-provider Critic, automatic failover/replanning, idempotent 0600 SQLite WAL resume, and fail-closed No-PAYG & privacy gates.",
-      "user_problem": "Static pipelines waste scarce reasoning quotas, break when one provider stalls or hits limits, and lack independent verification across models.",
-      "demonstrable_outcome": "Run `workflow_cli.py --db /tmp/aiwa-wf-demo.db demo` offline to execute a multi-provider DAG with parallel branches, cross-provider critic deconfliction, automatic failover, and crash-safe resume in a 0600 SQLite WAL store.",
+      "summary": "Portable multi-provider DAG orchestrator (`workflow_cli.py`, Public Beta): Shadow Mode default + Opt-in Mode via pluggable Python `step_runner`, parallel execution, independent cross-model Critic, automatic failover/replanning, idempotent 0600 SQLite WAL resume, and fail-closed No-PAYG & privacy gates.",
+      "user_problem": "Static single-model pipelines burn scarce reasoning quotas, stall on provider errors, and let one model grade its own homework.",
+      "demonstrable_outcome": "Run a reproducible Diamond DAG dry-run (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) showing parallel branches and cross-model Critic assignment in 0600 SQLite WAL, and plug in a custom Python `step_runner(wf, step)` callback for live opt-in execution (fail-closed without one).",
       "horizon": "available_today",
       "status": "available",
       "maturity": "beta",
       "running_in_founder_workspace": true,
-      "founder_notes": "Public Beta ships in `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL, zero personal infrastructure). Founder's workspace runs live Shadow & Opt-in multi-provider workflows with $0 local Ollama offload.",
+      "founder_notes": "Public Beta ships the self-contained stdlib + SQLite WAL DAG engine in `modules/dynamic-workflows/workflow_cli.py` with a pluggable `step_runner` contract (no hardcoded vendor CLI wrappers; failover & crash-safe resume verified by the test suite). Founder's workspace runs opt-in workflows across Codex, Antigravity, and $0 local Ollama nodes.",
       "founder_section_anchor": "founder-horizon",
       "dependencies": ["aiwa-core", "llm-router"],
       "runtime_requirements": "Python 3.9+ stdlib (SQLite WAL included)",
-      "infrastructure_requirements": "Local machine only (optional Ollama or subscription CLIs)",
+      "infrastructure_requirements": "Local workstation only (pluggable Python `step_runner` callback for live CLI providers)",
       "supported_platforms": ["macOS", "Linux", "Windows"],
       "code_path": "modules/dynamic-workflows",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/dynamic-workflows",
@@ -395,7 +396,7 @@
       "install_commands": [
         "python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo"
       ],
-      "last_verified": "2026-12-23"
+      "last_verified": "2026-12-25"
     },
     {
       "id": "multi-agent-orchestrator",

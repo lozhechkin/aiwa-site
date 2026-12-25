@@ -63,11 +63,10 @@
       </a>
       <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-label-open="菜单 ☰" data-label-close="关闭 ✕">菜单 ☰</button>
       <nav class="nav" aria-label="主导航">
-        <a href="/zh/#scenarios">使用场景</a>
-        <a href="/zh/#lego">模块拼装</a>
-        <a href="/zh/#roadmap">路线图</a>
-        <a href="/zh/founder/" aria-current="page">创始人系统</a>
+        <a href="/zh/modules/">模块</a>
         <a href="/zh/docs/">文档</a>
+        <a href="/zh/faq/">FAQ</a>
+        <a href="/zh/founder/" aria-current="page">创始人系统</a>
         <a class="nav-agent" href="/zh/agent/">Agent</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">GitHub</a>
         <span class="lang-switch" role="group" aria-label="语言">
@@ -321,11 +320,11 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </div>
               <span class="badge-founder">今天可用 (dynamic-workflow-engine, Beta)</span>
             </div>
-            <p>支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 <code>0600</code> SQLite WAL 幂等断点续跑，默认 Shadow Mode + Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。</p>
+            <p>支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 <code>0600</code> SQLite WAL 幂等断点续跑，默认 Shadow Mode + 通过可插拔 Python <code>step_runner(wf, step)</code> 回调启用 Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。</p>
             <div class="term">
-              <div class="term-bar"><span>Dynamic Workflow Engine 离线演示（公开 Beta）</span></div>
+              <div class="term-bar"><span>Diamond DAG 离线 dry-run 演示（公开 Beta）</span></div>
               <pre>$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo
--&gt; Shadow &amp; Opt-in DAG verified: parallel branches + independent cross-provider Critic + crash-safe resume.</pre>
+-&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs).</pre>
             </div>
           </article>
         </div>
@@ -400,7 +399,7 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
                 <td><strong>Dynamic Workflow Engine</strong></td>
                 <td>今天可用 (Beta)</td>
                 <td>运行中 (Shadow + Opt-in)</td>
-                <td>公开 Beta (<code>workflow_cli.py</code>)：并行 DAG、故障切换、独立 Critic 与 0600 SQLite WAL</td>
+                <td>公开 Beta (<code>workflow_cli.py</code>)：dry-run 演示、可插拔 <code>step_runner</code> 契约、并行 DAG、故障切换、独立 Critic 与 0600 SQLite WAL</td>
               </tr>
             </tbody>
           </table>
@@ -424,15 +423,18 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
       <div class="nav">
         <a href="/zh/">AIWA</a>
         <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">核心仓库</a>
+        <a href="/zh/modules/">模块</a>
         <a href="/zh/founder/">创始人系统</a>
         <a href="/zh/docs/">文档</a>
+        <a href="/zh/faq/">FAQ</a>
         <a href="/zh/manifesto/">设计理念</a>
         <a href="/zh/agent/">Agent</a>
+        <a href="/zh/privacy/">隐私政策</a>
         <a href="/catalog/modules.json">modules.json</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=83a48553"></script>
+  <script src="/assets/app.js?v=307dbc6d"></script>
 </body>
 </html>

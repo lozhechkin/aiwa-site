@@ -25,6 +25,8 @@
     "lego": "模块拼装",
     "community": "社区",
     "docs": "文档",
+    "modules": "模块",
+    "faq": "FAQ",
     "manifesto": "为何选择 AIWA",
     "github": "GitHub",
     "theme_dark": "☾ 深色",
@@ -330,7 +332,9 @@
         "highlight": true
       }
     ],
-    "ritual_html": "<strong>Agent 如何记得更新记忆（拒绝黑盒魔法）：</strong>AIWA 直接运行在现有 <code>AGENTS.md</code> <em>之上</em>。只需添加两行规则——<em>「开场运行 <code>aiwa start</code>；切换模型或结束前运行 <code>aiwa close --result ... --evidence ... --next-action ...</code>」</em>——任何 CLI 或 IDE 都会生成一致、可 <code>git diff</code> 的检查点。"
+    "ritual_html": "<strong>Agent 如何记得更新记忆（拒绝黑盒魔法）：</strong>AIWA 直接运行在现有 <code>AGENTS.md</code> <em>之上</em>。只需添加两行规则——<em>「开场运行 <code>aiwa start</code>；切换模型或结束前运行 <code>aiwa close --result ... --evidence ... --next-action ...</code>」</em>——任何 CLI 或 IDE 都会生成一致、可 <code>git diff</code> 的检查点。",
+    "ecosystem_html": "<strong>「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」</strong>不是——它们分别是编程 Agent、终端多路复用器、常驻机器人运行时或商业 IDE。AIWA 是位于它们<em>之下</em>的便携 Markdown + Git 记忆、隐私与 FinOps 层（并与你现有的工具直接配合）。",
+    "ecosystem_link_label": "查看完整生态对比与搭配指南 FAQ"
   },
   "community": {
     "kicker": "社区 · 功能建议 · 开放路线图",
@@ -382,7 +386,8 @@
     "core_repo": "核心仓库",
     "site_source": "站点源码",
     "docs": "文档",
-    "manifesto": "设计理念"
+    "manifesto": "设计理念",
+    "privacy": "隐私政策"
   },
   "install": {
     "kicker": "2 分钟试用 AIWA",
