@@ -358,7 +358,7 @@
       const selected = Array.from(agentMods).filter((el) => el.checked).map((el) => el.value);
       const modsText = selected.length ? selected.join(', ') : ta('mods_none', 'core CLI only (no optional modules yet)');
       const lines = [
-        ta('p_intro', 'Install and configure AIWA 1.0 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.'),
+        ta('p_intro', 'Install and configure AIWA v1.1.0 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.'),
         '',
         ta('p_params', 'Target configuration:'),
         '- ' + ta('p_ws', 'Workspace folder') + ': ' + ws,

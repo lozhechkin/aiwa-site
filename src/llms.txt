@@ -1,4 +1,4 @@
-# AIWA — AI Workspace AIWA (v1.0.0)
+# AIWA — AI Workspace AIWA (v1.1.0)
 
 > The open workspace layer underneath your AI agents — not another coding agent, multiplexer, or always-on bot daemon.
 > Own your memory. Swap any model. Keep secrets agent-blind.

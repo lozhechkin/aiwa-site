@@ -1,4 +1,4 @@
-Install and onboard AIWA 1.0 (https://github.com/lozhechkin/aiw) on my machine by following the official machine-readable runbook at https://aiwa.build/llms-full.txt and module catalog at https://aiwa.build/catalog/modules.json.
+Install and onboard AIWA v1.1.0 (https://github.com/lozhechkin/aiw) on my machine by following the official machine-readable runbook at https://aiwa.build/llms-full.txt and module catalog at https://aiwa.build/catalog/modules.json.
 
 Rules you must follow:
 1. Before making any changes, ask me up to 3 short questions (only if not already answered):
