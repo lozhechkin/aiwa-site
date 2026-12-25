@@ -98,18 +98,46 @@ def _check_home_interactions(page: Any, vp_name: str, errors: list[str]) -> None
         if rows < 6:
             errors.append(f"[{vp_name} /] #compare expected >= 6 rows, got {rows}")
 
-    # 4. Hero walkthrough tabs & play/pause button
+    # 4. Hero walkthrough tabs & play/pause button + zero right-edge terminal clipping
     wt_tabs = page.locator("[data-wt-step]")
-    if wt_tabs.count() >= 2:
-        wt_tabs.nth(1).click()
-        if wt_tabs.nth(1).get_attribute("aria-selected") != "true":
-            errors.append(f"[{vp_name} /] hero walkthrough tab 2 did not activate")
+    for idx in range(wt_tabs.count()):
+        wt_tabs.nth(idx).click()
+        if wt_tabs.nth(idx).get_attribute("aria-selected") != "true":
+            errors.append(f"[{vp_name} /] hero walkthrough tab {idx + 1} did not activate")
+        clipped_px = page.evaluate(
+            "() => { const pre = document.querySelector('#hero-walkthrough .wt-pane.is-active pre'); "
+            "return pre ? Math.max(0, pre.scrollWidth - pre.clientWidth) : -1; }"
+        )
+        if clipped_px != 0:
+            errors.append(f"[{vp_name} /] hero walkthrough step {idx + 1} terminal clipped by {clipped_px}px")
+    if wt_tabs.count():
+        wt_tabs.nth(0).click()
     wt_play = page.locator("[data-wt-play]")
     if wt_play.count() == 1:
         wt_play.click()
         if "is-playing" not in (wt_play.get_attribute("class") or ""):
             errors.append(f"[{vp_name} /] walkthrough play toggle did not enter is-playing")
         wt_play.click()
+
+    # Mobile touch-target regression check (min-height >= 40px on all visible controls)
+    if vp_name == "mobile":
+        too_small = page.evaluate(
+            """() => {
+                const bad = [];
+                const sel = 'button, a.btn, select, .wt-tab, .install-tab, .demo-tab, .scenario-card, .cc-btn, .copy-btn, .menu-btn, .theme-btn';
+                for (const el of document.querySelectorAll(sel)) {
+                    const r = el.getBoundingClientRect();
+                    const s = getComputedStyle(el);
+                    if (s.display === 'none' || s.visibility === 'hidden' || r.width === 0 || r.height === 0) continue;
+                    if (r.height < 40 || r.width < 40) {
+                        bad.push(`${el.className || el.tagName}(${Math.round(r.width)}x${Math.round(r.height)})`);
+                    }
+                }
+                return bad;
+            }"""
+        )
+        if too_small:
+            errors.append(f"[{vp_name} /] touch targets <40px: {', '.join(too_small)}")
 
     # 5. Scenario selector buttons
     sc_btns = page.locator("[data-scenario-btn]")

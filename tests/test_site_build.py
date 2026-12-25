@@ -635,6 +635,11 @@ class TestAiwaSiteBuild(unittest.TestCase):
         self.assertNotIn("var(--font-sans)", css)
         self.assertIn(".scenario-grid", css)
         self.assertIn(".roadmap-grid", css)
+        # Fresh-Eyes UX Audit regressions: hero terminal wraps cleanly & mobile touch targets >= 40px
+        self.assertIn(".walkthrough .term pre", css)
+        self.assertIn("white-space: pre-wrap;", css)
+        self.assertIn("overflow-wrap: anywhere;", css)
+        self.assertIn("min-height: 40px;", css)
 
         scan_roots = (REPO_ROOT / "src", REPO_ROOT / "i18n", REPO_ROOT / "templates", REPO_ROOT / "catalog")
         for root in scan_roots:
