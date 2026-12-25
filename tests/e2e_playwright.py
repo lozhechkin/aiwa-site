@@ -242,7 +242,7 @@ def run_suite(base_url: str, *, skip_external_videos: bool = False) -> dict[str,
         ("desktop", {"viewport": {"width": 1440, "height": 900}, "is_mobile": False, "has_touch": False}),
         ("mobile", {"viewport": {"width": 390, "height": 844}, "is_mobile": True, "has_touch": True}),
     ]
-    routes = ["/", "/docs/", "/manifesto/", "/faq/", "/modules/", "/privacy/", "/ru/"]
+    routes = ["/", "/docs/", "/manifesto/", "/faq/", "/modules/", "/agent/", "/founder/", "/privacy/", "/ru/"]
 
     bucket: dict[str, list[str]] = {
         "pageerrors": [],
@@ -322,6 +322,24 @@ def run_suite(base_url: str, *, skip_external_videos: bool = False) -> dict[str,
                         if overflow > 2:
                             bucket["assertion_errors"].append(
                                 f"[{label_holder['label']}] horizontal overflow: +{overflow}px"
+                            )
+                        too_small_inputs = page.evaluate(
+                            """() => {
+                                const bad = [];
+                                for (const el of document.querySelectorAll('button, a.btn, select, input[type="text"], .menu-btn, .copy-btn, .cc-btn, .install-tab, .roadmap-filter, .wt-play-btn, .wt-tab')) {
+                                    const r = el.getBoundingClientRect();
+                                    const s = getComputedStyle(el);
+                                    if (s.display === 'none' || s.visibility === 'hidden' || r.width === 0 || r.height === 0) continue;
+                                    if (r.height < 40 || r.width < 40) {
+                                        bad.push(`${el.tagName.toLowerCase()}.${el.className || el.id}(${Math.round(r.width)}x${Math.round(r.height)})`);
+                                    }
+                                }
+                                return bad;
+                            }"""
+                        )
+                        if too_small_inputs:
+                            bucket["assertion_errors"].append(
+                                f"[{label_holder['label']}] mobile touch targets <40px: {', '.join(too_small_inputs)}"
                             )
 
                     if route == "/":

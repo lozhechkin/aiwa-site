@@ -1,10 +1,10 @@
-# AIWA 1.0 — Full Machine-Readable Specification & Agent Bootstrap Runbook
+# AIWA 1.1 — Full Machine-Readable Specification & Agent Bootstrap Runbook
 
 Source: https://aiwa.build/llms-full.txt
 Repository: https://github.com/lozhechkin/aiw (MIT License)
 Module Catalog: https://aiwa.build/catalog/modules.json
 Founder Reference: https://aiwa.build/founder/
-Version: 1.0.0 (GA)
+Version: 1.1.0 (GA)
 
 ---
 
@@ -49,7 +49,7 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
    - Run `python3 aiworkspace.py doctor --workspace-parent "<parent-of-workspace>" --require-git --json`.
 3. **Zero-dependency CLI install:**
    - Run `python3 -m pip install --no-deps .` (or skip pip and invoke `python3 aiworkspace.py` directly if the user prefers no-install mode).
-   - Verify `aiwa --version` prints `1.0.0`.
+   - Verify `aiwa --version` prints `1.1.0`.
 4. **Initialize workspace (idempotent — preserves existing files):**
    - Run `aiwa setup "<workspace>" "<project-slug>"` (append `--claude-md` if the user uses Claude Code; append `--github <repo-url> --checkout <outside-sync-path>` only if the user provides an existing GitHub repo).
 5. **Verify invariants (read-only):**

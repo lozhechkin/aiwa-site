@@ -640,6 +640,15 @@ class TestAiwaSiteBuild(unittest.TestCase):
         self.assertIn("white-space: pre-wrap;", css)
         self.assertIn("overflow-wrap: anywhere;", css)
         self.assertIn("min-height: 40px;", css)
+        self.assertIn("min-height: 44px;", css)
+        # Ensure .term pre wraps globally across /modules/, /docs/, /agent/, and /
+        term_pre_match = re.search(r"\.term pre\s*\{[^}]+\}", css)
+        self.assertIsNotNone(term_pre_match)
+        self.assertIn("white-space: pre-wrap;", term_pre_match.group(0))
+        # Ensure machine-readable endpoints and PROJECT.md reflect v1.1.0
+        self.assertIn("1.1.0", (REPO_ROOT / "PROJECT.md").read_text(encoding="utf-8"))
+        self.assertIn("v1.1.0", (REPO_ROOT / "src" / "llms.txt").read_text(encoding="utf-8"))
+        self.assertIn("1.1.0", (REPO_ROOT / "src" / "llms-full.txt").read_text(encoding="utf-8"))
 
         scan_roots = (REPO_ROOT / "src", REPO_ROOT / "i18n", REPO_ROOT / "templates", REPO_ROOT / "catalog")
         for root in scan_roots:
