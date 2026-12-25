@@ -667,6 +667,21 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 self.assertNotIn("aiwa-llm-gateway", text.lower(), f"Internal daemon name leaked in {path}")
                 self.assertNotIn("aiwa doctor --hints", text, f"Incomplete aiwa doctor --hints (missing --root) in {path}")
 
+    def test_no_dead_r2_video_fallbacks(self) -> None:
+        # Regression: media.aiwa.build/v1/ mirrors only the 3 base EN videos.
+        # Ident and localized MP4s must point to GitHub Releases only.
+        for html_path in sorted((REPO_ROOT / "src").rglob("index.html")):
+            text = html_path.read_text(encoding="utf-8")
+            self.assertNotIn(
+                "https://media.aiwa.build/v1/00-logo-ident-16x9.mp4",
+                text,
+                f"Dead R2 ident fallback in {html_path}",
+            )
+            self.assertIsNone(
+                re.search(r"https://media\.aiwa\.build/v1/[^\"'\s]+\.(?:ru|de|es|fr|zh)\.mp4", text),
+                f"Dead localized R2 video fallback in {html_path}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
