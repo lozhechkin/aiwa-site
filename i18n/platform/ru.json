@@ -252,10 +252,10 @@
     "kicker": "Публичный модульный Roadmap · Единый источник (catalog/modules.json)",
     "heading": "Что доступно сегодня, что выйдет следующим и что на горизонте.",
     "lead": "Рендерится напрямую из машиночитаемого каталога, синхронизированного с lozhechkin/aiw. Никаких выдуманных дат релизов — у каждого модуля отдельно показаны публичная доступность, зрелость и подтверждённая работа аналога в workspace основателя.",
-    "filter_all": "Все (15)",
-    "filter_available": "Доступно сегодня (11)",
+    "filter_all": "Все (17)",
+    "filter_available": "Доступно сегодня (14)",
     "filter_next": "Скоро (0)",
-    "filter_horizon": "На горизонте (4)",
+    "filter_horizon": "На горизонте (3)",
     "filter_founder": "Работает у основателя",
     "status_badges": {
       "available": "Доступно сегодня",
@@ -369,6 +369,13 @@
         "demonstrable_outcome": "Запустите `aiwa eval run --budget local-only --dry-run` (или `$0`-оценку на Ollama), проверьте просадки `aiwa eval drift --drop-threshold 0.10` и получите немутирующие рекомендации `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`.",
         "founder_notes": "Публичная v1 (Beta) доступна в пакете `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) с read-only режимом, защищённой SQLite WAL (`0600`), очисткой PEM-секретов и строгой локальной изоляцией."
       },
+      "integration-hub": {
+        "name": "Портативный хаб интеграций (Integration Hub)",
+        "summary": "Декларативный YAML-каталог коннекторов без секретов (`integrations.example.yaml`), офлайн и `--live` CLI-диагностика (`status`), детерминированная синхронизация блока в `AGENTS.md`/`CLAUDE.md`, fail-closed запрет секретов и лёгкий read-only MCP stdio-сервер метаданных.",
+        "user_problem": "При переходе между ИИ-клиентами каждый ассистент видит только свои встроенные плагины и забывает про уже установленные локальные CLI.",
+        "demonstrable_outcome": "Запустите `hub_cli.py validate`, `hub_cli.py status` и `hub_cli.py sync-agents` (или `hub_cli.py mcp`), чтобы проверить готовность локальных CLI, обновить таблицу в `AGENTS.md`, заблокировать секреты в YAML и отдать read-only метаданные коннекторов по MCP stdio.",
+        "founder_notes": "Публичная v1 (Beta) доступна в `modules/integration-hub/hub_cli.py` (Python stdlib, без персональных данных): реестр, синхронизатор `AGENTS.md` и read-only MCP-сервер из 3 инструментов. В workspace основателя каталог дополнен приватными коннекторами почты, календаря, Drive, GitHub, Vault и локального Ollama."
+      },
       "multi-agent-orchestrator": {
         "name": "Multi-Agent Orchestrator",
         "summary": "Управление параллельными локальными и удалёнными ИИ-агентами в изолированных Git worktree с очередями задач, сменными CLI и предохранителем квот.",
@@ -392,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Исследовательское направление: динамическая декомпозиция, исполнение и перепланирование задач с учётом сложности, моделей, квот, окон обновления, приватности и приоритетов портфеля.",
-        "user_problem": "Жёсткие пайплайны неэффективно тратят дорогие квоты и не учитывают в реальном времени доступность локальных узлов и смену приоритетов.",
-        "demonstrable_outcome": "Концепция / исследовательское направление — ещё не реализовано. В перспективе сможет предлагать приоритеты проектов и перестраивать план на лету.",
-        "founder_notes": "Исследовательское направление. Пока не запущено ни в публичной, ни в приватной версии."
+        "summary": "Портативный мультипровайдерный DAG-оркестратор (`workflow_cli.py`, публичная Beta): Shadow Mode по умолчанию + Opt-in Mode с подключаемым Python-колбэком `step_runner`, параллельное исполнение, независимый cross-model Critic, автоматический failover/перепланирование, идемпотентный resume в SQLite WAL `0600` и fail-closed защита No-PAYG.",
+        "user_problem": "Жёсткие одномодельные пайплайны сжигают дорогие квоты, встают при сбое провайдера и заставляют одну модель проверять саму себя.",
+        "demonstrable_outcome": "Запустите воспроизводимый dry-run Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) с параллельными ветками и независимым кросс-модельным критиком в `0600` SQLite WAL, а для боевого opt-in подключите свой Python-колбэк `step_runner(wf, step)`.",
+        "founder_notes": "Публичная Beta в `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL) поставляет движок и контракт `step_runner` без привязки к флагам конкретного CLI (failover и crash-resume подтверждены тестами). В workspace основателя работают opt-in пайплайны через Codex, Antigravity и `$0` Ollama."
       }
     },
     "community_cta_contributing": "Гайд контрибьютора →"
@@ -546,12 +553,12 @@
       },
       {
         "id": "founder-horizon",
-        "kicker": "11 · ИССЛЕДОВАТЕЛЬСКОЕ НАПРАВЛЕНИЕ · ЕЩЁ НЕ РЕАЛИЗОВАНО",
-        "title": "Dynamic Workflow Engine и портфельная оркестрация",
-        "status_badge": "Концепция / Исследование (не запущено)",
-        "body": "Перспективное направление: динамическое планирование и перепланирование задач с учётом сложности, специализации моделей, локального железа, приватности, стоимости, остатка квот, времени до их обновления и приоритетов портфеля. Честно отмечено как исследование до появления подтверждённой реализации.",
-        "sample_bar": "Статус: исследование / RFC",
-        "sample": "Статус: концепция и обсуждение · Следите и предлагайте идеи в GitHub Discussions."
+        "kicker": "11 · DYNAMIC WORKFLOWS · ПУБЛИЧНАЯ BETA",
+        "title": "Dynamic Workflow Engine и мультипровайдерная оркестрация",
+        "status_badge": "Доступно сегодня (dynamic-workflow-engine, Beta)",
+        "body": "Динамическая декомпозиция задач, параллельное исполнение DAG, независимый cross-model Critic, автоматический failover/перепланирование и идемпотентный resume в `0600` SQLite WAL — с Shadow Mode по умолчанию, Opt-in Mode через подключаемый Python-колбэк `step_runner(wf, step)` и fail-closed защитой No-PAYG и приватности.",
+        "sample_bar": "Офлайн dry-run демо Diamond DAG (публичная Beta)",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs)."
       }
     ],
     "matrix_h": "Сравнение публичной Айвы и workspace основателя",
@@ -618,9 +625,9 @@
       ],
       [
         "Dynamic Workflow Engine",
-        "Концепция / Исследование",
-        "Ещё не реализовано",
-        "Перспективное направление — честно отмечено как исследование"
+        "Доступно сегодня (Beta)",
+        "Работает (Shadow + Opt-in)",
+        "Публичная Beta (`workflow_cli.py`): dry-run демо, контракт `step_runner`, параллельный DAG, failover, независимый Critic и SQLite WAL 0600"
       ]
     ]
   }

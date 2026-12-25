@@ -315,15 +315,16 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
           <article class="founder-block" id="founder-horizon">
             <div class="founder-block-head">
               <div>
-                <div class="section-kicker">11 · RESEARCH DIRECTION · NOT YET BUILT</div>
-                <h3>Dynamic Workflow Engine &amp; Portfolio Orchestration</h3>
+                <div class="section-kicker">11 · DYNAMIC WORKFLOWS · PUBLIC BETA</div>
+                <h3>Dynamic Workflow Engine &amp; Multi-Provider Orchestration</h3>
               </div>
-              <span class="badge-founder">Concept / Research (not yet running)</span>
+              <span class="badge-founder">Available today (dynamic-workflow-engine, Beta)</span>
             </div>
-            <p>Looking further ahead: dynamic task decomposition and mid-flight replanning that automatically weighs task complexity, model specialization, local hardware availability, privacy bounds, remaining quotas, quota reset windows, and portfolio priorities. Marked strictly as a research direction until a verified implementation exists.</p>
+            <p>Dynamic task decomposition, parallel DAG execution, independent cross-model Critic enforcement, automatic failover/replanning, and idempotent <code>0600</code> SQLite WAL resume — with Shadow Mode default, Opt-in Mode via a pluggable Python <code>step_runner(wf, step)</code> callback, and fail-closed No-PAYG &amp; privacy gates.</p>
             <div class="term">
-              <div class="term-bar"><span>Research direction — not yet shipped</span></div>
-              <pre>Status: Concept / RFC phase · Track &amp; shape this direction in GitHub Discussions.</pre>
+              <div class="term-bar"><span>Offline Diamond DAG dry-run demo (Public Beta)</span></div>
+              <pre>$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo
+-&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs).</pre>
             </div>
           </article>
         </div>
@@ -396,9 +397,9 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>Dynamic Workflow Engine</strong></td>
-                <td>Concept / Research</td>
-                <td>Not yet built</td>
-                <td>Future research direction — explicitly not promised as available</td>
+                <td>Available today (Beta)</td>
+                <td>Running (Shadow + Opt-in)</td>
+                <td>Public Beta ships stdlib DAG engine (<code>workflow_cli.py</code>), dry-run demo &amp; pluggable <code>step_runner</code> contract (parallel steps, failover &amp; independent Critic)</td>
               </tr>
             </tbody>
           </table>

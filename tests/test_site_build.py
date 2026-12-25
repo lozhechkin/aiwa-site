@@ -111,7 +111,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
             # Verify catalog/modules.json integrity & parity
             catalog = json.loads((dist1 / "catalog/modules.json").read_text(encoding="utf-8"))
             self.assertEqual(catalog["schema"], "aiwa-modules-catalog-v1")
-            self.assertEqual(len(catalog["modules"]), 16)
+            self.assertEqual(len(catalog["modules"]), 17)
             self.assertEqual(len(catalog["presets"]), 6)
             self.assertEqual(len(catalog["scenarios"]), 8)
             founder_anchors = {
@@ -327,8 +327,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 )
                 self.assertEqual(
                     len(re.findall(r'class="roadmap-card"', modules_html)),
-                    16,
-                    f"Expected 16 roadmap cards in {modules_rel}",
+                    17,
+                    f"Expected 17 roadmap cards in {modules_rel}",
                 )
                 faq_rel = f"{faq_path.lstrip('/')}index.html"
                 faq_html = (dist1 / faq_rel).read_text(encoding="utf-8")
@@ -650,7 +650,19 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 self.assertNotIn("lozhechkin.me", text.lower(), f"Private domain leaked in {path}")
                 self.assertNotIn("agy-us", text.lower(), f"Private hostname leaked in {path}")
                 self.assertNotIn("nl-vm", text.lower(), f"Private hostname leaked in {path}")
-                self.assertNotIn("wp64", text.lower(), f"Internal WP64 ID leaked in {path}")
+                if path.suffix.lower() not in {".png", ".webp", ".jpg", ".jpeg", ".gif", ".ico", ".mp4", ".woff", ".woff2"}:
+                    self.assertIsNone(
+                        re.search(r"\bwp\d{2,}\b", text, re.IGNORECASE),
+                        f"Internal work-package ID leaked in {path}",
+                    )
+                    self.assertIsNone(
+                        re.search(r"\bad-\d+\b", text, re.IGNORECASE),
+                        f"Internal decision ID leaked in {path}",
+                    )
+                    self.assertIsNone(
+                        re.search(r"\bt-\d{3,}\b", text, re.IGNORECASE),
+                        f"Internal task ID leaked in {path}",
+                    )
                 self.assertNotIn("aiwa-panel", text.lower(), f"Internal daemon name leaked in {path}")
                 self.assertNotIn("aiwa-llm-gateway", text.lower(), f"Internal daemon name leaked in {path}")
                 self.assertNotIn("aiwa doctor --hints", text, f"Incomplete aiwa doctor --hints (missing --root) in {path}")

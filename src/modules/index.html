@@ -250,10 +250,10 @@
         </div>
 
         <div class="roadmap-filters" role="group" aria-label="Public Modular Roadmap · Single Source of Truth (catalog/modules.json)">
-          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">All (15)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Available today (11)</button>
+          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">All (17)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Available today (14)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Coming next (0)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">On the horizon (4)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">On the horizon (3)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">Running in founder&#x27;s workspace</button>
         </div>
 
@@ -558,6 +558,56 @@
               <span class="roadmap-verified">Verified: 2026-12-22</span>
             </div>
           </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-integration-hub">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Available today</span>
+              <span class="badge-meta">Maturity: Beta</span>
+              <span class="badge-founder">Running in the founder&#x27;s workspace</span>
+            </div>
+            <h3>Portable Integration Hub</h3>
+            <p class="roadmap-summary">Zero-secret declarative connector catalog (<code>integrations.example.yaml</code>), offline &amp; opt-in <code>--live</code> CLI diagnostics (<code>status</code>), deterministic <code>AGENTS.md</code>/<code>CLAUDE.md</code> block syncer, fail-closed secret rejection, and a thin read-only MCP stdio metadata server.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problem</dt><dd>Switching between AI clients breaks connector awareness because each assistant sees only its own plugins and misses installed local CLIs.</dd></div>
+              <div><dt>Outcome</dt><dd>Run <code>hub_cli.py validate</code>, <code>hub_cli.py status</code>, and <code>hub_cli.py sync-agents</code> (or <code>hub_cli.py mcp</code>) to audit local CLI readiness, sync <code>AGENTS.md</code>, reject inline secrets fail-closed, and serve read-only connector metadata over MCP stdio.</dd></div>
+              <div><dt>Dependencies</dt><dd>AIWA Core</dd></div>
+              <div><dt>Runtime</dt><dd>Python 3.9+ stdlib only</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Public v1 (Beta) ships in <code>modules/integration-hub/hub_cli.py</code> (stdlib only, zero personal config): registry, <code>AGENTS.md</code> syncer, and 3-tool read-only MCP metadata server. Founder&#x27;s workspace extends the same catalog with private mail, calendar, Drive, GitHub, Vault, and local Ollama connectors.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/integration-hub" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="/founder/#founder-core">See in Founder&#x27;s OS →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Portable+Integration+Hub" target="_blank" rel="noopener">Request / Issue</a>
+              </div>
+              <span class="roadmap-verified">Verified: 2026-12-25</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-dynamic-workflow-engine">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Available today</span>
+              <span class="badge-meta">Maturity: Beta</span>
+              <span class="badge-founder">Running in the founder&#x27;s workspace</span>
+            </div>
+            <h3>Dynamic Workflow Engine</h3>
+            <p class="roadmap-summary">Portable multi-provider DAG orchestrator (<code>workflow_cli.py</code>, Public Beta): Shadow Mode default + Opt-in Mode via pluggable Python <code>step_runner</code>, parallel execution, independent cross-model Critic, automatic failover/replanning, idempotent 0600 SQLite WAL resume, and fail-closed No-PAYG &amp; privacy gates.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problem</dt><dd>Static single-model pipelines burn scarce reasoning quotas, stall on provider errors, and let one model grade its own homework.</dd></div>
+              <div><dt>Outcome</dt><dd>Run a reproducible Diamond DAG dry-run (<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>) showing parallel branches and cross-model Critic assignment in 0600 SQLite WAL, and plug in a custom Python <code>step_runner(wf, step)</code> callback for live opt-in execution.</dd></div>
+              <div><dt>Dependencies</dt><dd>AIWA Core, Dynamic &amp; Local LLM Router</dd></div>
+              <div><dt>Runtime</dt><dd>Python 3.9+ stdlib (SQLite WAL included)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Public Beta ships the self-contained stdlib + SQLite WAL DAG engine in <code>modules/dynamic-workflows/workflow_cli.py</code> with a pluggable <code>step_runner</code> contract (failover &amp; crash-safe resume verified by tests). Founder&#x27;s workspace runs opt-in workflows across Codex, Antigravity, and $0 local Ollama.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/dynamic-workflows" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="/founder/#founder-horizon">See in Founder&#x27;s OS →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">Request / Issue</a>
+              </div>
+              <span class="roadmap-verified">Verified: 2026-12-25</span>
+            </div>
+          </article>
           <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
             <div class="roadmap-badges">
               <span class="status-pill status-planned_horizon">On the horizon</span>
@@ -629,31 +679,6 @@
                 <a href="/founder/#founder-mission-control">See in Founder&#x27;s OS →</a>
                 <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Mission+Control" target="_blank" rel="noopener">Request / Issue</a>
-              </div>
-              <span class="roadmap-verified">Verified: 2026-12-21</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="false" id="mod-dynamic-workflow-engine">
-            <div class="roadmap-badges">
-              <span class="status-pill status-research">Concept / Research</span>
-              <span class="badge-meta">Maturity: Concept</span>
-              
-            </div>
-            <h3>Dynamic Workflow Engine</h3>
-            <p class="roadmap-summary">Research direction: dynamic task decomposition, execution, and replanning across models, local hardware, privacy bounds, remaining quotas, reset windows, and portfolio priorities.</p>
-            <dl class="roadmap-dl">
-              <div><dt>Problem</dt><dd>Static pipelines waste scarce reasoning quotas and ignore real-time model availability, quota reset windows, and shifting project priorities.</dd></div>
-              <div><dt>Outcome</dt><dd>Concept / research direction — not yet shipped. Will eventually propose portfolio priorities and dynamically replan execution based on live telemetry and intermediate results.</dd></div>
-              <div><dt>Dependencies</dt><dd>AIWA Core, Dynamic &amp; Local LLM Router, AI Subscription Manager, Multi-Agent Orchestrator</dd></div>
-              <div><dt>Runtime</dt><dd>TBD (research phase)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">Research direction only. Not yet implemented in either the private or public workspace.</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#8-dynamic-workflow-engine-concept--research" target="_blank" rel="noopener">Code / Spec →</a>
-                <a href="/founder/#founder-horizon">See in Founder&#x27;s OS →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Vote / Discuss</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BResearch%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">Request / Issue</a>
               </div>
               <span class="roadmap-verified">Verified: 2026-12-21</span>
             </div>

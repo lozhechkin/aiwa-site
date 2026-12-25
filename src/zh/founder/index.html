@@ -315,15 +315,16 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
           <article class="founder-block" id="founder-horizon">
             <div class="founder-block-head">
               <div>
-                <div class="section-kicker">11 · 研究方向 · 尚未构建</div>
-                <h3>Dynamic Workflow Engine 与组合级动态编排</h3>
+                <div class="section-kicker">11 · DYNAMIC WORKFLOWS · 公开 BETA</div>
+                <h3>Dynamic Workflow Engine 与多模型动态编排</h3>
               </div>
-              <span class="badge-founder">概念 / 研究中（尚未上线）</span>
+              <span class="badge-founder">今天可用 (dynamic-workflow-engine, Beta)</span>
             </div>
-            <p>更长远的方向：根据任务复杂度、模型专长、本地硬件、隐私边界、剩余额度、额度重置窗口和项目优先级进行动态拆解与中途重规划。在出现已验证实现前，明确标注为研究方向。</p>
+            <p>支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 <code>0600</code> SQLite WAL 幂等断点续跑，默认 Shadow Mode + 通过可插拔 Python <code>step_runner(wf, step)</code> 回调启用 Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。</p>
             <div class="term">
-              <div class="term-bar"><span>研究方向 — 尚未发布</span></div>
-              <pre>Status: Concept / RFC phase · Track &amp; shape this direction in GitHub Discussions.</pre>
+              <div class="term-bar"><span>Diamond DAG 离线 dry-run 演示（公开 Beta）</span></div>
+              <pre>$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo
+-&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs).</pre>
             </div>
           </article>
         </div>
@@ -396,9 +397,9 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>Dynamic Workflow Engine</strong></td>
-                <td>概念 / 研究中</td>
-                <td>尚未构建</td>
-                <td>远期研究方向——明确不宣传为已可用</td>
+                <td>今天可用 (Beta)</td>
+                <td>运行中 (Shadow + Opt-in)</td>
+                <td>公开 Beta (<code>workflow_cli.py</code>)：dry-run 演示、可插拔 <code>step_runner</code> 契约、并行 DAG、故障切换、独立 Critic 与 0600 SQLite WAL</td>
               </tr>
             </tbody>
           </table>

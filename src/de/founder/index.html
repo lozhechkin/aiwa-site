@@ -315,15 +315,16 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
           <article class="founder-block" id="founder-horizon">
             <div class="founder-block-head">
               <div>
-                <div class="section-kicker">11 · FORSCHUNGSRICHTUNG · NOCH NICHT GEBAUT</div>
-                <h3>Dynamic Workflow Engine &amp; Portfolio-Orchestrierung</h3>
+                <div class="section-kicker">11 · DYNAMIC WORKFLOWS · PUBLIC BETA</div>
+                <h3>Dynamic Workflow Engine &amp; Multi-Provider-Orchestrierung</h3>
               </div>
-              <span class="badge-founder">Konzept / Forschung (noch nicht aktiv)</span>
+              <span class="badge-founder">Heute verfügbar (dynamic-workflow-engine, Beta)</span>
             </div>
-            <p>Blick nach vorn: dynamische Aufgabenzerlegung und Umplanung anhand von Komplexität, Modellspezialisierung, lokaler Hardware, Datenschutz, Restquoten, Reset-Fenstern und Projektprioritäten. Bewusst als Forschung markiert, bis eine geprüfte Umsetzung existiert.</p>
+            <p>Dynamische Aufgabenzerlegung, parallele DAG-Ausführung, unabhängiger Cross-Model-Critic, automatisches Failover/Umplanung und idempotenter <code>0600</code>-SQLite-WAL-Resume — mit Shadow Mode als Standard, Opt-in Mode über steckbaren Python-<code>step_runner(wf, step)</code>-Callback und Fail-Closed-No-PAYG-Schutz.</p>
             <div class="term">
-              <div class="term-bar"><span>Forschungsrichtung — noch nicht veröffentlicht</span></div>
-              <pre>Status: Concept / RFC phase · Track &amp; shape this direction in GitHub Discussions.</pre>
+              <div class="term-bar"><span>Offline-Diamond-DAG-Dry-Run-Demo (Public Beta)</span></div>
+              <pre>$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo
+-&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs).</pre>
             </div>
           </article>
         </div>
@@ -396,9 +397,9 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </tr>
               <tr>
                 <td><strong>Dynamic Workflow Engine</strong></td>
-                <td>Konzept / Forschung</td>
-                <td>Noch nicht gebaut</td>
-                <td>Zukünftige Forschungsrichtung — klar nicht als verfügbar markiert</td>
+                <td>Heute verfügbar (Beta)</td>
+                <td>Läuft (Shadow + Opt-in)</td>
+                <td>Öffentliche Beta (<code>workflow_cli.py</code>): Dry-Run-Demo, <code>step_runner</code>-Vertrag, paralleler DAG, Failover, unabhängiger Critic &amp; SQLite WAL 0600</td>
               </tr>
             </tbody>
           </table>

@@ -252,10 +252,10 @@
     "kicker": "公开模块化路线图 · 单一数据源 (catalog/modules.json)",
     "heading": "今天可用、即将推出与远景规划一目了然。",
     "lead": "直接由与 lozhechkin/aiw 同步的机器可读模块目录渲染。绝不编造发布日期——每个模块独立标明公开可用性、成熟度，以及是否已核验运行于创始人工作空间。",
-    "filter_all": "全部 (15)",
-    "filter_available": "今天可用 (11)",
+    "filter_all": "全部 (17)",
+    "filter_available": "今天可用 (14)",
     "filter_next": "即将推出 (0)",
-    "filter_horizon": "远景规划 (4)",
+    "filter_horizon": "远景规划 (3)",
     "filter_founder": "已在创始人工作空间运行",
     "status_badges": {
       "available": "今天可用",
@@ -369,6 +369,13 @@
         "demonstrable_outcome": "运行 `aiwa eval run --budget local-only --dry-run`（或 `$0` Ollama 实测），通过 `aiwa eval drift --drop-threshold 0.10` 检查退化，并生成只读建议 `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`。",
         "founder_notes": "公开 v1（Beta）随 `aiwa_eval`（`aiwa eval {prod,run,drift,recommend-router,report}`）发布，支持只读被动模式、`0600` SQLite WAL 与 PEM 密钥脱敏。"
       },
+      "integration-hub": {
+        "name": "便携集成中心 (Portable Integration Hub)",
+        "summary": "无密钥声明式连接器目录（`integrations.example.yaml`），提供离线与可选 `--live` CLI 诊断（`status`）、确定性 `AGENTS.md`/`CLAUDE.md` 同步、fail-closed 密钥拦截及轻量只读 MCP stdio 元数据服务。",
+        "user_problem": "切换不同 AI 客户端时，每个助手只认识自家内置插件，看不到本机已安装的 CLI 工具。",
+        "demonstrable_outcome": "运行 `hub_cli.py validate`、`hub_cli.py status` 与 `hub_cli.py sync-agents`（或 `hub_cli.py mcp`），检查本机 CLI 就绪度、同步 `AGENTS.md`、阻断 YAML 内联密钥并通过 MCP stdio 提供只读连接器元数据。",
+        "founder_notes": "公开 v1（Beta）位于 `modules/integration-hub/hub_cli.py`（纯标准库，零个人配置），包含目录校验、`AGENTS.md` 同步与 3 工具只读 MCP 元数据服务；创始人工作空间在此目录上扩展了私有邮件、日历、云盘、GitHub、保险箱与本地 Ollama 连接器。"
+      },
       "multi-agent-orchestrator": {
         "name": "多 Agent 编排器 (Multi-Agent Orchestrator)",
         "summary": "在隔离的 Git worktree 中并行管理本地与远程编程 Agent，支持可切换 CLI、任务队列与额度熔断。",
@@ -392,10 +399,10 @@
       },
       "dynamic-workflow-engine": {
         "name": "动态工作流引擎 (Dynamic Workflow Engine)",
-        "summary": "研究方向：结合任务复杂度、模型专长、本地算力、隐私边界、剩余额度、重置窗口与项目优先级进行动态拆解与重规划。",
-        "user_problem": "静态流水线浪费稀缺推理额度，也无法实时响应本地节点状态与优先级变化。",
-        "demonstrable_outcome": "概念 / 研究方向——尚未实现。远期目标为动态组合编排与自动优先级建议。",
-        "founder_notes": "仅属研究方向，目前在私有与公开工作空间均未上线。"
+        "summary": "便携多模型 DAG 编排器（`workflow_cli.py`，公开 Beta）：默认 Shadow Mode + 通过可插拔 Python `step_runner` 回调启用 Opt-in Mode、并行分支执行、跨模型独立 Critic、自动故障转移与重规划、`0600` SQLite WAL 幂等续跑及 fail-closed No-PAYG 保护。",
+        "user_problem": "静态单模型流水线浪费稀缺额度，单提供商故障即中断，且缺乏独立跨模型核验。",
+        "demonstrable_outcome": "离线运行可复现的 Diamond DAG dry-run（`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`），在 `0600` SQLite WAL 中验证并行分支与跨模型 Critic 分配，并可接入自定义 Python `step_runner(wf, step)` 回调执行真实 Opt-in 流程。",
+        "founder_notes": "公开 Beta（`modules/dynamic-workflows/workflow_cli.py`，标准库 + SQLite WAL）提供自包含 DAG 引擎与可插拔 `step_runner` 契约（故障转移与崩溃恢复由测试套件验证）；创始人工作空间已接入 Codex、Antigravity 与 `$0` 本地 Ollama。"
       }
     },
     "community_cta_contributing": "贡献指南 (CONTRIBUTING) →"
@@ -546,12 +553,12 @@
       },
       {
         "id": "founder-horizon",
-        "kicker": "11 · 研究方向 · 尚未构建",
-        "title": "Dynamic Workflow Engine 与组合级动态编排",
-        "status_badge": "概念 / 研究中（尚未上线）",
-        "body": "更长远的方向：根据任务复杂度、模型专长、本地硬件、隐私边界、剩余额度、额度重置窗口和项目优先级进行动态拆解与中途重规划。在出现已验证实现前，明确标注为研究方向。",
-        "sample_bar": "研究方向 — 尚未发布",
-        "sample": "Status: Concept / RFC phase · Track & shape this direction in GitHub Discussions."
+        "kicker": "11 · DYNAMIC WORKFLOWS · 公开 BETA",
+        "title": "Dynamic Workflow Engine 与多模型动态编排",
+        "status_badge": "今天可用 (dynamic-workflow-engine, Beta)",
+        "body": "支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 `0600` SQLite WAL 幂等断点续跑，默认 Shadow Mode + 通过可插拔 Python `step_runner(wf, step)` 回调启用 Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。",
+        "sample_bar": "Diamond DAG 离线 dry-run 演示（公开 Beta）",
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs)."
       }
     ],
     "matrix_h": "公开版 AIWA 与创始人工作空间能力对照表",
@@ -618,9 +625,9 @@
       ],
       [
         "Dynamic Workflow Engine",
-        "概念 / 研究中",
-        "尚未构建",
-        "远期研究方向——明确不宣传为已可用"
+        "今天可用 (Beta)",
+        "运行中 (Shadow + Opt-in)",
+        "公开 Beta (`workflow_cli.py`)：dry-run 演示、可插拔 `step_runner` 契约、并行 DAG、故障切换、独立 Critic 与 0600 SQLite WAL"
       ]
     ]
   }
