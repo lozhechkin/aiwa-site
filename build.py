@@ -186,23 +186,6 @@ def _common_replacements(
         "ui_cc_title": _esc(ui["cc_title"]),
         "locale_code": _esc(code),
         "video_lang_suffix": "" if code == "en" else f".{code}",
-        # Cloudflare R2 (media.aiwa.build/v1/) currently mirrors only the 3 base EN videos.
-        # Omit non-EN / ident R2 fallbacks to avoid dead HTTP 404 <source> entries.
-        "demo_trailer_r2_source": (
-            '\n                <source src="https://media.aiwa.build/v1/01-trailer-16x9.mp4?v=7" type="video/mp4">'
-            if code == "en"
-            else ""
-        ),
-        "demo_quickstart_r2_source": (
-            '\n                <source src="https://media.aiwa.build/v1/02-quickstart-16x9.mp4?v=7" type="video/mp4">'
-            if code == "en"
-            else ""
-        ),
-        "demo_router_r2_source": (
-            '\n                <source src="https://media.aiwa.build/v1/03-llm-router-16x9.mp4?v=7" type="video/mp4">'
-            if code == "en"
-            else ""
-        ),
         "locale_path": _esc(page_url_path(code, "home")),
         "modules_path": _esc(page_url_path(code, "modules")),
         "docs_path": _esc(page_url_path(code, "docs")),
