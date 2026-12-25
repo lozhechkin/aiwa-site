@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playwright E2E checks for aiwa.build (ADR 2026-12-25, Wave QA-2).
+"""Playwright E2E checks for aiwa.build.
 
 Checks key pages (/, /docs/, /manifesto/, /#compare, /faq/, /modules/, /privacy/)
 and interactive controls (theme toggle, mobile menu, hero walkthrough, scenario
@@ -14,10 +14,10 @@ Enforces:
 
 Usage:
   # Build src/ to a temp directory and serve locally:
-  /home/rualloz/.local/share/aiwa-playwright-venv/bin/python tests/e2e_playwright.py
+  python3 tests/e2e_playwright.py
 
   # Or check a live deployment:
-  /home/rualloz/.local/share/aiwa-playwright-venv/bin/python tests/e2e_playwright.py --base-url https://aiwa.build
+  python3 tests/e2e_playwright.py --base-url https://aiwa.build
 """
 from __future__ import annotations
 
