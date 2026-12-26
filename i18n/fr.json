@@ -41,6 +41,7 @@
   },
   "ui": {
     "copy": "Copier",
+    "share_link": "Partager le lien",
     "copied": "Copié",
     "copy_fallback": "Sélectionner le texte",
     "cc_on": "CC : ON",
@@ -440,7 +441,7 @@
     "prompt_bar": "Prompt de prise en main · à coller dans n'importe quel LLM ou IDE",
     "prompt_text": "Lis AGENTS.md et 10 Projects/first-project/PROJECT.md dans mon dossier AIWorkspace. Suis les règles de session (aiwa-start / aiwa-close), puis résume l'objectif actuel, les tâches ouvertes et la prochaine action exacte avant toute modification.",
     "cmd_bar_agent": "À coller dans N'IMPORTE QUEL agent IA (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Installe et configure AIWA 1.0 (https://github.com/lozhechkin/aiw) en suivant https://aiwa.build/llms-full.txt. Pose-moi d'abord 3 courtes questions (dossier AIWorkspace, nom du premier projet, modules Lego optionnels), garde les clones Git hors des dossiers cloud synchronisés, ne supprime aucun fichier existant, installe la CLI sans dépendance et vérifie avec aiwa doctor --root ~/AIWorkspace --hints et aiwa check ~/AIWorkspace.",
+    "agent_prompt_short": "Installe et configure AIWA v1.1.0 (https://github.com/lozhechkin/aiw) en suivant https://aiwa.build/llms-full.txt. Pose-moi d'abord 3 courtes questions (dossier AIWorkspace, nom du premier projet, modules Lego optionnels), garde les clones Git hors des dossiers cloud synchronisés, ne supprime aucun fichier existant, installe la CLI sans dépendance et vérifie avec aiwa doctor --root ~/AIWorkspace --hints et aiwa check ~/AIWorkspace.",
     "agent_builder_link": "Personnaliser le prompt & llms.txt →"
   }
 }

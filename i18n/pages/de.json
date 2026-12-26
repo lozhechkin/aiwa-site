@@ -1,7 +1,7 @@
 {
   "docs": {
     "title": "Dokumentation — AIWA Open-Source AI Workspace",
-    "description": "Architektur-Guide, 60-Sekunden-Installation, anbieterunabhängige LLM-Kompatibilität und alle 6 DIY-Module für AIWA 1.0.",
+    "description": "Architektur-Guide, 60-Sekunden-Installation, anbieterunabhängige LLM-Kompatibilität und alle DIY-Module für AIWA.",
     "brand_tag": "DOKU",
     "eyebrow": "Level-2-Dokumentation · Verifiziert gegen lozhechkin/aiw 1.1.0",
     "h1": "AIWA Architektur- & Modul-Guide",
@@ -95,7 +95,7 @@
     ]
   },
   "modules": {
-    "title": "Module, Stack-Baukasten & Öffentliche Roadmap — AIWA 1.0",
+    "title": "Module, Stack-Baukasten & Öffentliche Roadmap — AIWA",
     "description": "Stecke nur die Module an, die du brauchst: interaktiver DIY-Lego-Baukasten plus der komplette öffentliche 16-Module-Katalog von AIWA.",
     "brand_tag": "MODULE",
     "teaser_kicker": "Modularer DIY-Stack · Arduino-Modell",
@@ -105,7 +105,7 @@
     "teaser_roadmap_cta": "Öffentliche Roadmap"
   },
   "faq": {
-    "title": "FAQ & Ökosystem-Vergleich — AIWA 1.0",
+    "title": "FAQ & Ökosystem-Vergleich — AIWA",
     "description": "Wie sich AIWA von OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor und Obsidian unterscheidet — und wie sie zusammenspielen.",
     "brand_tag": "FAQ",
     "eyebrow": "FAQ & Ökosystem-Guide · Ehrliche Vergleiche & Kombinationen",
@@ -121,7 +121,7 @@
     "description": "Amazon Working Backwards PR/FAQ für AIWA: Warum KI-Speicher in Markdown und Git gehört und Modelle austauschbar sein müssen.",
     "brand_tag": "PR/FAQ",
     "eyebrow": "Working Backwards · Pressemitteilung & FAQ",
-    "h1": "AIWA 1.0: Ein offenes Betriebssystem für KI-Arbeit — dein Speicher, frei austauschbare Modelle",
+    "h1": "AIWA: Ein offenes Betriebssystem für KI-Arbeit — dein Speicher, frei austauschbare Modelle",
     "lead": "Ein kostenloses MIT-DIY-Toolkit verwandelt gewöhnliche Markdown-Dateien, Git-Repositories und deinen bevorzugten Sync-Ordner in einen portablen Workspace für jedes LLM oder Coding-Tool — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, OpenRouter, lokales Ollama / llama.cpp / vLLM und künftige Anbieter.",
     "problem_h": "Das Problem",
     "problem_p": "KI-Assistenten sind zum täglichen Werkzeug für Power-User, Solo-Entwickler, Gründer und Autoren geworden. Doch fast alle Projektentscheidungen, Entwürfe und Erinnerungen stecken in geschlossenen Chat-Silos. Sperrt ein Anbieter ein Konto, drosselt Quotas oder fällt hinter ein anderes Modell zurück, wird der Umzug zu mühsamer Handarbeit.",
@@ -240,8 +240,8 @@
     ]
   },
   "agent": {
-    "title": "Für KI-Agenten & 1-Prompt-Deploy — AIWA 1.0",
-    "description": "Maschinenlesbare llms.txt-Endpunkte und ein universeller 1-Prompt-Workflow, damit jeder KI-Agent AIWA 1.0 sicher für dich installieren kann.",
+    "title": "Für KI-Agenten & 1-Prompt-Deploy — AIWA",
+    "description": "Maschinenlesbare llms.txt-Endpunkte und ein universeller 1-Prompt-Workflow, damit jeder KI-Agent AIWA sicher für dich installieren kann.",
     "brand_tag": "AGENTEN",
     "eyebrow": "Agent-Friendly Spec · llms.txt · Universelles 1-Prompt-Deployment",
     "h1": "Installiere AIWA mit jedem KI-Agenten in einem Prompt.",
@@ -251,7 +251,7 @@
       [
         "01 / DISCOVERY-INDEX",
         "/llms.txt",
-        "Kompakter llms.txt-Index zu AIWA 1.0, den 6 Lego-Modulen, Sicherheitsinvarianten und allen 6 Sprachversionen.",
+        "Kompakter llms.txt-Index zu AIWA, den Lego-Modulen, Sicherheitsinvarianten und allen 6 Sprachversionen.",
         "Öffnen: /llms.txt →"
       ],
       [

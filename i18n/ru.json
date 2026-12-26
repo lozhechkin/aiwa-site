@@ -36,11 +36,12 @@
     "menu_open": "Меню ☰",
     "menu_close": "Закрыть ✕",
     "scenarios": "Сценарии",
-    "roadmap": "Roadmap",
+    "roadmap": "Дорожная карта",
     "founder": "ОС автора"
   },
   "ui": {
     "copy": "Копировать",
+    "share_link": "Ссылка на стек",
     "copied": "Скопировано",
     "copy_fallback": "Выделите текст",
     "cc_on": "CC: ВКЛ",
@@ -440,7 +441,7 @@
     "prompt_bar": "Стартовый промпт для первого чата · вставьте в любую LLM или IDE",
     "prompt_text": "Прочитай AGENTS.md и 10 Projects/first-project/PROJECT.md в моей папке AIWorkspace. Следуй правилам сессии (aiwa-start / aiwa-close), затем кратко перечисли текущую цель, открытые задачи и точный следующий шаг, прежде чем что-то менять.",
     "cmd_bar_agent": "Вставьте в ЛЮБОГО ИИ-агента (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Установи и настрой Айву (AIWA 1.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.",
+    "agent_prompt_short": "Установи и настрой Айву (AIWA v1.1.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.",
     "agent_builder_link": "Конструктор промпта и llms.txt →"
   }
 }

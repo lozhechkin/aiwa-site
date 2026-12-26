@@ -641,6 +641,9 @@ class TestAiwaSiteBuild(unittest.TestCase):
         self.assertIn("overflow-wrap: anywhere;", css)
         self.assertIn("min-height: 40px;", css)
         self.assertIn("min-height: 44px;", css)
+        # Regression (QA-4 Cold-Start UX): [hidden] must override display:flex panels and anchor targets clear sticky header
+        self.assertIn("[hidden] { display: none !important; }", css)
+        self.assertIn("scroll-margin-top:", css)
         # Ensure .term pre wraps globally across /modules/, /docs/, /agent/, and /
         term_pre_match = re.search(r"\.term pre\s*\{[^}]+\}", css)
         self.assertIsNotNone(term_pre_match)
@@ -649,6 +652,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
         self.assertIn("1.1.0", (REPO_ROOT / "PROJECT.md").read_text(encoding="utf-8"))
         self.assertIn("v1.1.0", (REPO_ROOT / "src" / "llms.txt").read_text(encoding="utf-8"))
         self.assertIn("1.1.0", (REPO_ROOT / "src" / "llms-full.txt").read_text(encoding="utf-8"))
+        # Regression (QA-4 Pre-Build #2 & #6): shareable stack URL support & zero stale "AIWA 1.0" in titles/prompts
+        js = (REPO_ROOT / "src" / "assets" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("data-copy-share-link", js)
+        self.assertIn("syncStackUrl", js)
+        for p in sorted((REPO_ROOT / "i18n").rglob("*.json")):
+            self.assertNotIn("AIWA 1.0", p.read_text(encoding="utf-8"), f"Stale 'AIWA 1.0' found in {p}")
 
         scan_roots = (REPO_ROOT / "src", REPO_ROOT / "i18n", REPO_ROOT / "templates", REPO_ROOT / "catalog")
         for root in scan_roots:
