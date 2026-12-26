@@ -1,7 +1,7 @@
 {
   "docs": {
     "title": "Documentación — AIWA Open-Source AI Workspace",
-    "description": "Guía de arquitectura, instalación en 60 segundos, compatibilidad con cualquier proveedor LLM y los 6 módulos DIY de AIWA 1.0.",
+    "description": "Guía de arquitectura, instalación en 60 segundos, compatibilidad con cualquier proveedor LLM y los módulos DIY de AIWA.",
     "brand_tag": "DOCS",
     "eyebrow": "Documentación Nivel 2 · Verificada contra lozhechkin/aiw 1.1.0",
     "h1": "Guía de Arquitectura y Módulos de AIWA",
@@ -95,7 +95,7 @@
     ]
   },
   "modules": {
-    "title": "Módulos, Constructor DIY y Hoja de Ruta — AIWA 1.0",
+    "title": "Módulos, Constructor DIY y Hoja de Ruta — AIWA",
     "description": "Añade solo los módulos que necesitas: constructor interactivo tipo Lego más el catálogo público completo de 16 módulos de AIWA.",
     "brand_tag": "MÓDULOS",
     "teaser_kicker": "Stack DIY modular · Modelo Arduino",
@@ -105,7 +105,7 @@
     "teaser_roadmap_cta": "Ver hoja de ruta"
   },
   "faq": {
-    "title": "FAQ y Comparativa del Ecosistema — AIWA 1.0",
+    "title": "FAQ y Comparativa del Ecosistema — AIWA",
     "description": "En qué se diferencia AIWA de OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor y Obsidian — y cómo combinarlos.",
     "brand_tag": "FAQ",
     "eyebrow": "FAQ y Guía del Ecosistema · Comparativas honestas y combinaciones",
@@ -121,7 +121,7 @@
     "description": "PR/FAQ estilo Amazon Working Backwards de AIWA: por qué tu memoria de IA pertenece a Markdown y Git y los LLM deben ser intercambiables.",
     "brand_tag": "PR/FAQ",
     "eyebrow": "Working Backwards · Nota de prensa y FAQ",
-    "h1": "AIWA 1.0: Un sistema operativo abierto para trabajar con IA donde la memoria es tuya y los modelos se cambian al vuelo",
+    "h1": "AIWA: Un sistema operativo abierto para trabajar con IA donde la memoria es tuya y los modelos se cambian al vuelo",
     "lead": "Un kit DIY gratuito bajo licencia MIT convierte archivos Markdown, repositorios Git y tu carpeta de sincronización favorita en un único espacio portable para cualquier LLM o agente — Claude, ChatGPT/Codex, Gemini/Antigravity, DeepSeek, Mistral, Grok, Qwen, Kimi, Cursor, OpenRouter, Ollama / llama.cpp / vLLM local y cualquier proveedor futuro.",
     "problem_h": "El problema",
     "problem_p": "Los asistentes de IA se han vuelto esenciales para desarrolladores, fundadores y creadores. Pero casi todas las decisiones, borradores e instrucciones quedaron atrapadas en silos de chat cerrados. Si un proveedor suspende tu cuenta o recorta límites, mover tu trabajo se vuelve una operación manual dolorosa.",
@@ -240,8 +240,8 @@
     ]
   },
   "agent": {
-    "title": "Para Agentes IA y despliegue en 1 prompt — AIWA 1.0",
-    "description": "Endpoints legibles por máquina (llms.txt) y un prompt universal para que cualquier agente IA instale y configure AIWA 1.0 de forma segura.",
+    "title": "Para Agentes IA y despliegue en 1 prompt — AIWA",
+    "description": "Endpoints legibles por máquina (llms.txt) y un prompt universal para que cualquier agente IA instale y configure AIWA de forma segura.",
     "brand_tag": "AGENTES",
     "eyebrow": "Especificación Agent-Friendly · llms.txt · Despliegue en 1 prompt",
     "h1": "Despliega AIWA con cualquier agente IA en un solo prompt.",
@@ -251,7 +251,7 @@
       [
         "01 / ÍNDICE DE DESCUBRIMIENTO",
         "/llms.txt",
-        "Índice compacto llms.txt con la arquitectura AIWA 1.0, los 6 módulos Lego, invariantes de seguridad y los 6 idiomas.",
+        "Índice compacto llms.txt con la arquitectura AIWA, los módulos Lego, invariantes de seguridad y los 6 idiomas.",
         "Abrir /llms.txt →"
       ],
       [

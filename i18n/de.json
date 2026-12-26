@@ -41,6 +41,7 @@
   },
   "ui": {
     "copy": "Kopieren",
+    "share_link": "Link teilen",
     "copied": "Kopiert",
     "copy_fallback": "Text markieren",
     "cc_on": "CC: AN",
@@ -440,7 +441,7 @@
     "prompt_bar": "Erster Onboarding-Prompt · in jedes LLM oder jede IDE einfügen",
     "prompt_text": "Lies AGENTS.md und 10 Projects/first-project/PROJECT.md in meinem AIWorkspace-Ordner. Befolge die Sitzungsregeln (aiwa-start / aiwa-close) und fasse Ziel, offene Aufgaben und den nächsten Schritt zusammen, bevor du etwas änderst.",
     "cmd_bar_agent": "In JEDEN KI-Agenten einfügen (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Installiere und richte AIWA 1.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein. Stelle zuerst 3 kurze Fragen (Workspace-Ordner, erstes Projekt, optionale Lego-Module), halte Git-Klone strikt außerhalb synchronisierter Cloud-Ordner, lösche keine Dateien, installiere die CLI ohne Abhängigkeiten und prüfe mit aiwa doctor --root ~/AIWorkspace --hints sowie aiwa check ~/AIWorkspace.",
+    "agent_prompt_short": "Installiere und richte AIWA v1.1.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein. Stelle zuerst 3 kurze Fragen (Workspace-Ordner, erstes Projekt, optionale Lego-Module), halte Git-Klone strikt außerhalb synchronisierter Cloud-Ordner, lösche keine Dateien, installiere die CLI ohne Abhängigkeiten und prüfe mit aiwa doctor --root ~/AIWorkspace --hints sowie aiwa check ~/AIWorkspace.",
     "agent_builder_link": "Prompt anpassen & llms.txt →"
   }
 }

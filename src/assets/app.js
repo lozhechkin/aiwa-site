@@ -64,6 +64,20 @@
     });
   });
 
+  // Shareable URL copy buttons (e.g. Stack Builder ?preset= / ?mods= deep-links)
+  document.querySelectorAll('[data-copy-share-link]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const old = btn.textContent;
+        btn.textContent = copiedLabel;
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      } catch (_) {
+        btn.textContent = copyFallbackLabel;
+      }
+    });
+  });
+
   // Hero 4-Step Interactive Handoff Walkthrough
   const wtTabs = document.querySelectorAll('[data-wt-step]');
   const wtPanes = document.querySelectorAll('[data-wt-pane]');
@@ -568,7 +582,24 @@
     });
   };
 
-  const applyPreset = (presetId) => {
+  const syncStackUrl = () => {
+    if (!window.history || !window.history.replaceState) return;
+    const url = new URL(window.location.href);
+    if (activePresetId && presetsMap[activePresetId]) {
+      url.searchParams.delete('mods');
+      url.searchParams.set('preset', activePresetId);
+    } else {
+      url.searchParams.delete('preset');
+      const selected = Array.from(legoChecks)
+        .filter((el) => el.checked && MODULES[el.value])
+        .map((el) => el.value);
+      url.searchParams.set('mods', selected.length ? selected.join(',') : 'core');
+    }
+    url.hash = '#lego';
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  };
+
+  const applyPreset = (presetId, updateUrl = false) => {
     const preset = presetsMap[presetId];
     if (!preset) return;
     activePresetId = presetId;
@@ -580,6 +611,7 @@
       cb.checked = wanted.has(cb.value);
     });
     renderLego();
+    if (updateUrl) syncStackUrl();
   };
 
   modeTabs.forEach((tab) => {
@@ -590,7 +622,7 @@
 
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyPreset(btn.getAttribute('data-preset-id'));
+      applyPreset(btn.getAttribute('data-preset-id'), true);
     });
   });
 
@@ -599,6 +631,7 @@
       activePresetId = null;
       presetBtns.forEach((b) => b.classList.remove('is-active'));
       renderLego();
+      syncStackUrl();
     });
   });
 
@@ -607,7 +640,7 @@
     btn.addEventListener('click', () => {
       const presetId = btn.getAttribute('data-load-preset');
       switchBuilderMode('scenario');
-      applyPreset(presetId);
+      applyPreset(presetId, true);
       const legoEl = document.getElementById('lego');
       if (legoEl && legoEl.scrollIntoView) {
         legoEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -615,12 +648,28 @@
     });
   });
 
-  // Initialize Builder cleanly from URL ?preset=... or default ("Portable AI Memory")
-  const requestedPreset = new URLSearchParams(window.location.search).get('preset');
-  if (requestedPreset && presetsMap[requestedPreset]) {
-    applyPreset(requestedPreset);
+  // Initialize Builder cleanly from URL ?mods=... or ?preset=... or default ("Portable AI Memory")
+  const initParams = new URLSearchParams(window.location.search);
+  const requestedMods = initParams.get('mods');
+  const requestedPreset = initParams.get('preset');
+  if (requestedMods !== null) {
+    const wantedMods = new Set(
+      requestedMods
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => s && s !== 'core' && Boolean(MODULES[s]))
+    );
+    activePresetId = null;
+    presetBtns.forEach((b) => b.classList.remove('is-active'));
+    legoChecks.forEach((cb) => {
+      cb.checked = wantedMods.has(cb.value);
+    });
+    switchBuilderMode('component');
+    renderLego();
+  } else if (requestedPreset && presetsMap[requestedPreset]) {
+    applyPreset(requestedPreset, false);
   } else if (presetsMap['portable-ai-memory']) {
-    applyPreset('portable-ai-memory');
+    applyPreset('portable-ai-memory', false);
   } else {
     renderLego();
   }

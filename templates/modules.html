@@ -107,7 +107,10 @@
             <div class="term">
               <div class="term-bar">
                 <span>{{lego_commands_bar}}</span>
-                <button class="copy-btn" type="button" data-copy-target="lego-commands">{{ui_copy}}</button>
+                <span style="display:inline-flex; gap:8px; flex-wrap:wrap;">
+                  <button class="copy-btn" type="button" data-copy-share-link>{{ui_share_link}}</button>
+                  <button class="copy-btn" type="button" data-copy-target="lego-commands">{{ui_copy}}</button>
+                </span>
               </div>
               <pre id="lego-commands"></pre>
             </div>

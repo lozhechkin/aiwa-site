@@ -223,6 +223,24 @@ def _check_modules_interactions(page: Any, vp_name: str, errors: list[str]) -> N
         comp_tab.click()
         if comp_tab.get_attribute("aria-selected") != "true":
             errors.append(f"[{vp_name} /modules/] component builder mode did not activate")
+        # Toggle a custom module checkbox and verify ?mods= URL persistence across reload (QA-4 Pre-Build #2)
+        first_cb = page.locator(".lego-toggle").first
+        first_val = first_cb.get_attribute("value") or ""
+        first_cb.click()
+        if "mods=" not in page.url:
+            errors.append(f"[{vp_name} /modules/] toggling custom module did not sync ?mods= to URL ({page.url})")
+        # Reload and confirm component mode + selection persisted
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_load_state("networkidle", timeout=15000)
+        if page.locator('[data-builder-mode="component"]').get_attribute("aria-selected") != "true":
+            errors.append(f"[{vp_name} /modules/] reload lost component mode from ?mods= URL")
+        if not page.locator('[data-builder-panel="component"]').is_visible():
+            errors.append(f"[{vp_name} /modules/] component panel not visible after ?mods= reload")
+        if page.locator('[data-builder-panel="scenario"]').is_visible():
+            errors.append(f"[{vp_name} /modules/] scenario panel stayed visible in component mode")
+        if page.locator("[data-copy-share-link]").count() != 1:
+            errors.append(f"[{vp_name} /modules/] missing [data-copy-share-link] button")
+
         scen_tab = page.locator('[data-builder-mode="scenario"]')
         scen_tab.click()
         if scen_tab.get_attribute("aria-selected") != "true":

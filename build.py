@@ -179,6 +179,7 @@ def _common_replacements(
         "css_ver": css_ver,
         "js_ver": js_ver,
         "ui_copy": _esc(ui["copy"]),
+        "ui_share_link": _esc(ui["share_link"]),
         "ui_copied": _esc(ui["copied"]),
         "ui_copy_fallback": _esc(ui["copy_fallback"]),
         "ui_cc_on": _esc(ui["cc_on"]),

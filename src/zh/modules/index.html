@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>模块库、DIY 拼装器与公开路线图 — AIWA 1.0</title>
+  <title>模块库、DIY 拼装器与公开路线图 — AIWA</title>
   <meta name="description" content="按需拼装所需模块：交互式双模式乐高配置器与完整 16 模块公开目录及路线图。">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/zh/modules/">
@@ -25,7 +25,7 @@
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:title" content="模块库、DIY 拼装器与公开路线图 — AIWA 1.0">
+  <meta property="og:title" content="模块库、DIY 拼装器与公开路线图 — AIWA">
   <meta property="og:description" content="按需拼装所需模块：交互式双模式乐高配置器与完整 16 模块公开目录及路线图。">
   <meta property="og:url" content="https://aiwa.build/zh/modules/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
@@ -33,13 +33,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AIWA Open-Source AI Workspace — 几何金色榅桲标志">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="模块库、DIY 拼装器与公开路线图 — AIWA 1.0">
+  <meta name="twitter:title" content="模块库、DIY 拼装器与公开路线图 — AIWA">
   <meta name="twitter:description" content="按需拼装所需模块：交互式双模式乐高配置器与完整 16 模块公开目录及路线图。">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=622986c6">
+  <link rel="stylesheet" href="/assets/styles.css?v=8617a2ad">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -216,7 +216,10 @@
             <div class="term">
               <div class="term-bar">
                 <span>为你生成的安装命令</span>
-                <button class="copy-btn" type="button" data-copy-target="lego-commands">复制</button>
+                <span style="display:inline-flex; gap:8px; flex-wrap:wrap;">
+                  <button class="copy-btn" type="button" data-copy-share-link>分享链接</button>
+                  <button class="copy-btn" type="button" data-copy-target="lego-commands">复制</button>
+                </span>
               </div>
               <pre id="lego-commands"></pre>
             </div>
@@ -722,6 +725,6 @@
   </footer>
   <script id="aiwa-i18n-lego" type="application/json">{"bp_core": "核心：aiwa-core（必需，零依赖）", "bp_custom": "自定义模块组合", "bp_intro": "请按照 https://aiwa.build/llms-full.txt 和 https://aiwa.build/catalog/modules.json 安装并验证 AIWA（https://github.com/lozhechkin/aiw）。", "bp_kit": "起步组合", "bp_none": "仅 AIWA Core（暂不加装可选模块）", "bp_opt": "需离线验证的可选模块", "bp_r1": "务必将 Git 克隆放在云同步目录（Drive、iCloud、Syncthing、Dropbox）之外。", "bp_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。", "bp_r3": "安装核心（python3 -m pip install --no-deps .），初始化 ~/AIWorkspace（项目 'demo'），并运行 aiwa doctor --root ~/AIWorkspace --hints 与 aiwa check ~/AIWorkspace 验证。", "bp_r4": "仅对所选已可用模块运行离线/dry-run 验证，并汇总已创建的路径与下一步。", "bp_rules": "安全不变量：", "bp_sel": "已选配置：", "bp_up": "规划中的路线图扩展（尚未发布）", "clone_header": "# 1. 克隆 AIWA Core（MIT，纯 Python 3.9+ 标准库，零外部依赖）", "mod_finops_registry": "# 审计带出处的 AI 定价及月度/年度 TCO", "mod_github_mcp_proxy": "# 测试并部署 OAuth 2.1 + PKCE 受限 GitHub MCP 代理（Cloudflare Workers Free）", "mod_llm_router": "# 校验声明式 LLM 资源池（$0 本地 Ollama + 订阅）", "mod_second_brain_wiki": "# 初始化第二大脑 Wiki 并生成 fail-closed 智能体上下文切片", "mod_sync_and_factory": "# 打包并校验可移植的 aiwa-build 软件工厂技能", "mod_telegram_inbox_worker": "# 测试并部署 Telegram 文本/语音采集 Worker（Cloudflare Workers Free）", "tree_agents": "适用于任意 LLM、CLI、IDE 或未来新服务商的共享规则", "tree_archive": "快照与交接历史", "tree_inbox": "文本与语音收件箱", "tree_project": "PROJECT.md, TASKS.md, HANDOFF.md", "tree_system": "ACTIVE_PROJECT 当前项目指针"}</script>
   <script id="aiwa-builder-presets" type="application/json">{"ai-software-factory": {"modules": ["github-mcp-proxy", "sync-and-factory"], "name": "AI 软件工厂 (AI Software Factory)", "status": "partial", "upcoming": ["多 Agent 编排器 (Multi-Agent Orchestrator)", "自治产品负责人 (Autonomous Product Owner)"]}, "ai-subscription-optimizer": {"modules": ["finops-registry", "ai-subscription-manager", "llm-router"], "name": "AI 订阅优化器 (Subscription Optimizer)", "status": "available", "upcoming": []}, "local-private-ai": {"modules": ["llm-router", "vault-and-secrets-guard"], "name": "本地与隐私 AI (Local & Private AI)", "status": "available", "upcoming": []}, "personal-knowledge-workspace": {"modules": ["second-brain-wiki"], "name": "个人知识工作空间 (Knowledge Workspace)", "status": "available", "upcoming": []}, "personal-productivity-assistant": {"modules": ["personal-chief-of-staff", "voice-to-action", "telegram-inbox-worker", "sync-and-factory"], "name": "个人效率助手 (Productivity Assistant)", "status": "available", "upcoming": []}, "portable-ai-memory": {"modules": [], "name": "便携 AI 记忆 (Portable AI Memory)", "status": "available", "upcoming": []}}</script>
-  <script src="/assets/app.js?v=9d909fa6"></script>
+  <script src="/assets/app.js?v=37ec39c0"></script>
 </body>
 </html>
