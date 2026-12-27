@@ -253,8 +253,8 @@
         </div>
 
         <div class="roadmap-filters" role="group" aria-label="Öffentliche Modul-Roadmap · Single Source of Truth (catalog/modules.json)">
-          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">Alle (17)</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Heute verfügbar (14)</button>
+          <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">Alle (21)</button>
+          <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">Heute verfügbar (18)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">Als Nächstes (0)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">Am Horizont (3)</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">Läuft im Workspace des Gründers</button>
@@ -609,6 +609,106 @@
                 <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">Vorschlag / Issue</a>
               </div>
               <span class="roadmap-verified">Geprüft: 2026-12-25</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-mobile-companion">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Heute verfügbar</span>
+              <span class="badge-meta">Reifegrad: Beta</span>
+              <span class="badge-founder">Läuft im Workspace des Gründers</span>
+            </div>
+            <h3>Mobile Companion Bridge</h3>
+            <p class="roadmap-summary">Abhängigkeitsfreier Python-stdlib-Server für AIWA Mobile Protocol v1 (Bring Your Own Server): <code>/capabilities</code>, <code>aiwa://pair</code> QR-Onboarding, idempotenter Inbox-Capture, Offline-Wiki-Snapshots und verifizierte HTML5-Plugins.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problem</dt><dd>Die meisten Open-Source-KI-Workspaces funktionieren nur im Laptop-Terminal und bieten keinen privaten Mobilbegleiter ohne Cloud-Backend.</dd></div>
+              <div><dt>Ergebnis</dt><dd>Erzeuge einen <code>0600</code>-Pairing-Token + <code>aiwa://pair</code>-URI, starte den Protocol-v1-Server lokal und synchronisiere Offline-Wiki-Snapshots ohne <code>access:</code>-Felder.</dd></div>
+              <div><dt>Abhängigkeiten</dt><dd>AIWA Core</dd></div>
+              <div><dt>Laufzeit</dt><dd>Python 3.9+ stdlib only</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Läuft im Founder-Workspace hinter Cloudflare Access mit einer Expo/iOS-App; die öffentliche Beta liefert den portablen Protocol-v1-Server und Offline-Snapshots.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/mobile-companion" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="/de/founder/#founder-mobile-voice">Im Founder OS ansehen →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Abstimmen</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Mobile+Companion" target="_blank" rel="noopener">Vorschlag / Issue</a>
+              </div>
+              <span class="roadmap-verified">Geprüft: 2026-12-27</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="false" id="mod-corp-edition">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Heute verfügbar</span>
+              <span class="badge-meta">Reifegrad: Beta</span>
+              
+            </div>
+            <h3>Corporate Edition (Enterprise-Profil)</h3>
+            <p class="roadmap-summary">Abhängigkeitsfreie Compliance-Schicht für individuelle AIWA-Workspaces im Firmennetz: internes Corporate-LLM-Gateway-Routing (corp/local/BYOK/ToS-geschützt), Fail-closed-Datenklassifizierung, MCP-Klassenhebung, TLS/Proxy-Checks, DLP-Scanner und 1-Seiten-InfoSec-Sheet.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problem</dt><dd>Ein privater KI-Workspace im Firmennetz riskiert Datenabfluss, Lizenzverstöße beim Mischen privater/geschäftlicher Modelle und Ablehnung durch InfoSec.</dd></div>
+              <div><dt>Ergebnis</dt><dd>Starte die Offline-Policy-Probe (<code>corp_edition.py demo --json</code>), initialisiere einen <code>corp-strict</code>-Workspace außerhalb von Cloud-Sync-Ordnern und prüfe Entwürfe per DLP-Scan.</dd></div>
+              <div><dt>Abhängigkeiten</dt><dd>AIWA Core</dd></div>
+              <div><dt>Laufzeit</dt><dd>Python 3.9+ stdlib only</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Entwickelt als eigenständiges, InfoSec-freundliches Profil für Firmennetze mit internem LLM-Gateway, internen MCP-Servern und optionalen lokalen Modellen.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/corp-edition" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="/de/founder/#founder-security">Im Founder OS ansehen →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Abstimmen</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Corporate+Edition" target="_blank" rel="noopener">Vorschlag / Issue</a>
+              </div>
+              <span class="roadmap-verified">Geprüft: 2026-12-27</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-session-hub">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Heute verfügbar</span>
+              <span class="badge-meta">Reifegrad: Beta</span>
+              <span class="badge-founder">Läuft im Workspace des Gründers</span>
+            </div>
+            <h3>Session Hub &amp; Multi-Backend-Chat</h3>
+            <p class="roadmap-summary">Abhängigkeitsfreier SQLite-WAL-Thread-Store, portables Backend-Register (Codex, Claude, Gemini, OpenCode, Ollama, CLI/SSH), Streaming und Stop/Cancel für eigene KI-Chats über Web, Mobile, Desktop und Telegram.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problem</dt><dd>Der Wechsel zwischen KI-Anbietern oder Chat-Clients zerreißt den Gesprächsverlauf und bindet dich an eine Anbieter-Oberfläche.</dd></div>
+              <div><dt>Ergebnis</dt><dd>Starte <code>session_hub.py demo --json</code>, erstelle einen portablen Thread, wechsle mitten im Gespräch das Backend und prüfe den SQLite-Zustand.</dd></div>
+              <div><dt>Abhängigkeiten</dt><dd>AIWA Core</dd></div>
+              <div><dt>Laufzeit</dt><dd>Python 3.9+ stdlib only (SQLite WAL included)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Betreibt AIWA Chat Studio im Founder-Workspace über Mission Control Web, Mobile, Desktop und Telegram mit SSE-Streaming und SSH-Routing.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/session-hub" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="/de/founder/#founder-core">Im Founder OS ansehen →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Abstimmen</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Session+Hub" target="_blank" rel="noopener">Vorschlag / Issue</a>
+              </div>
+              <span class="roadmap-verified">Geprüft: 2026-12-27</span>
+            </div>
+          </article>
+          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-gws-bridge">
+            <div class="roadmap-badges">
+              <span class="status-pill status-available">Heute verfügbar</span>
+              <span class="badge-meta">Reifegrad: Beta</span>
+              <span class="badge-founder">Läuft im Workspace des Gründers</span>
+            </div>
+            <h3>Portabler Google-Workspace-Bridge</h3>
+            <p class="roadmap-summary">Anbieterunabhängige 3-Stufen-CLI-Brücke für Google Drive, Docs, Gmail und Calendar (<code>standalone-oauth</code> -&gt; <code>gog-cli</code> -&gt; IDE-Plugin) mit Secret-Scrubbing ohne Vendor-Lock-in.</p>
+            <dl class="roadmap-dl">
+              <div><dt>Problem</dt><dd>Google-Workspace-Integrationen in einem einzelnen IDE-Plugin brechen sofort beim Assistentenwechsel oder in Headless-Automationen.</dd></div>
+              <div><dt>Ergebnis</dt><dd>Prüfe mit <code>gws_bridge.py status --json</code> oder <code>gws_bridge.py demo --json</code> verfügbare Stufen und führe Drive/Docs/Gmail/Calendar-Befehle aus jeder KI-CLI aus.</dd></div>
+              <div><dt>Abhängigkeiten</dt><dd>AIWA Core</dd></div>
+              <div><dt>Laufzeit</dt><dd>Python 3.9+ stdlib only (optional gog CLI or Google OAuth credentials)</dd></div>
+            </dl>
+            <div class="roadmap-founder-note">Entkoppelt im Founder-Workspace den Zugriff auf Google Drive, Docs, Gmail und Calendar von einzelnen IDE-Anbietern.</div>
+            <div class="roadmap-foot">
+              <div class="roadmap-links">
+                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/gws-bridge" target="_blank" rel="noopener">Code / Spec →</a>
+                <a href="/de/founder/#founder-core">Im Founder OS ansehen →</a>
+                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">Abstimmen</a>
+                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+GWS+Bridge" target="_blank" rel="noopener">Vorschlag / Issue</a>
+              </div>
+              <span class="roadmap-verified">Geprüft: 2026-12-27</span>
             </div>
           </article>
           <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
