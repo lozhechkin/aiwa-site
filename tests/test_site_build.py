@@ -78,6 +78,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 "catalog/modules.json",
                 "llms.txt",
                 "llms-full.txt",
+                "llms-full-ru.txt",
                 "install-prompt.txt",
                 "assets/aiwa-quince-mark.svg",
                 "assets/aiwa-quince-ascii-mark.svg",
@@ -652,6 +653,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
         self.assertIn("1.1.0", (REPO_ROOT / "PROJECT.md").read_text(encoding="utf-8"))
         self.assertIn("v1.1.0", (REPO_ROOT / "src" / "llms.txt").read_text(encoding="utf-8"))
         self.assertIn("1.1.0", (REPO_ROOT / "src" / "llms-full.txt").read_text(encoding="utf-8"))
+        self.assertIn("1.1.0", (REPO_ROOT / "src" / "llms-full-ru.txt").read_text(encoding="utf-8"))
         # Regression (QA-4 Pre-Build #2 & #6): shareable stack URL support & zero stale "AIWA 1.0" in titles/prompts
         js = (REPO_ROOT / "src" / "assets" / "app.js").read_text(encoding="utf-8")
         self.assertIn("data-copy-share-link", js)
