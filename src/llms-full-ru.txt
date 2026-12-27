@@ -1,0 +1,90 @@
+# AIWA 1.1 — Полная машиночитаемая спецификация и руководство по запуску (RU)
+
+Источник: https://aiwa.build/llms-full-ru.txt
+Английская версия: https://aiwa.build/llms-full.txt
+Репозиторий: https://github.com/lozhechkin/aiw (лицензия MIT)
+Каталог модулей: https://aiwa.build/catalog/modules.json
+Эталонная конфигурация: https://aiwa.build/ru/founder/
+Версия: 1.1.0 (GA)
+
+---
+
+## 1. Назначение и архитектура AIWA
+
+AIWA (*AI Workspace AIWA* — рекурсивный акроним в традиции GNU, «Айва») убирает привязку к одному провайдеру ИИ: каноническое состояние проектов хранится в обычных файлах Markdown и Git под вашим контролем, а любая LLM, IDE или локальная модель (Claude, Codex, ChatGPT, Gemini, Cursor, Ollama) работает как сменный движок.
+
+### Структура рабочей папки (Workspace)
+
+```text
+AIWorkspace/
+├── AGENTS.md                  # Общие правила и команды сессии (aiwa-start / aiwa-close)
+├── CLAUDE.md                  # Опциональный адаптер (флаг --claude-md)
+├── 00 Inbox/                  # Входящие текстовые/голосовые заметки и отчёты
+├── 10 Projects/<slug>/
+│   ├── PROJECT.md             # Паспорт проекта (цель, границы, следующий шаг)
+│   ├── TASKS.md               # Реестр задач в формате Markdown-таблицы (5 колонок)
+│   ├── HANDOFF.md             # Последняя проверенная передача контекста между моделями
+│   ├── REPOSITORY             # Опциональная ссылка на Git-репозиторий
+│   └── project.json           # Версионируемые метаданные проекта
+├── 20 Library/                # Справочные материалы
+├── 30 Templates/              # Повторно используемые шаблоны
+├── 90 Archive/                # Датированные handoff и архивы проектов с SHA-256
+└── 99 System/                 # Указатель ACTIVE_PROJECT
+```
+
+ВАЖНОЕ ПРАВИЛО: локальные клоны Git-репозиториев всегда должны лежать строго вне синхронизируемых облачных папок (например, `~/Projects/<slug>`, а не внутри Google Drive или iCloud).
+
+---
+
+## 2. Быстрый старт, установка и демо (без облачных аккаунтов)
+
+Требуются только **Python 3.9+** и **Git** (чистая стандартная библиотека Python, ноль внешних зависимостей).
+
+1. **Попробовать 10-секундное офлайн-демо без настройки:**
+   - Клонируйте `https://github.com/lozhechkin/aiw.git` вне синхронизируемых папок (например, `~/Projects/aiw`).
+   - Запустите `python3 aiworkspace.py demo` (или `aiwa demo` после установки) — команда прогонит полный цикл передачи между Моделью A и Моделью B во временной папке и аккуратно уберёт её за собой (передайте `--keep DIR`, чтобы оставить файлы).
+2. **Установка CLI `aiwa`:**
+   - Выполните `python3 -m pip install --no-deps .` (или запускайте `python3 aiworkspace.py` напрямую без установки).
+   - Проверьте версию: `aiwa --version` (выведет `1.1.0`).
+3. **Инициализация рабочего пространства (идемпотентно — существующие файлы не перезаписываются):**
+   - Проверка среды: `aiwa doctor --workspace-parent "$HOME" --require-git --json`.
+   - Создание workspace и первого проекта: `aiwa setup ~/AIWorkspace demo` (добавьте `--claude-md` для Claude Code или `--github <repo-url> --checkout ~/Projects/demo` для привязки GitHub).
+4. **Проверка целостности (только чтение):**
+   - `aiwa status ~/AIWorkspace` — краткий обзор состояния, проектов, заметок и последнего handoff.
+   - `aiwa doctor --root ~/AIWorkspace --hints --json` — диагностика и подсказки.
+   - `aiwa check ~/AIWorkspace` — строгая проверка структуры (должна завершиться с кодом 0).
+
+---
+
+## 3. Основные команды сессии и заметок
+
+- `aiwa demo [--keep DIR]` — 10-секундная офлайн-демонстрация цикла передачи контекста.
+- `aiwa setup ~/AIWorkspace demo` — создать workspace и первый проект.
+- `aiwa status ~/AIWorkspace [--json]` — краткий обзор workspace (версия, статус `check`, активный проект, число задач и заметок, последний handoff).
+- `aiwa close ~/AIWorkspace demo --result "<итог>" --evidence "<файл или PR>" --next-action "<следующий шаг>"` — сохранить проверенный итог в `HANDOFF.md` и заархивировать предыдущий.
+- `aiwa start ~/AIWorkspace demo` (в чате: `aiwa-start` / `айва-старт`) — загрузить актуальные `PROJECT.md`, `TASKS.md` и `HANDOFF.md` в любой другой модели.
+- `aiwa note ~/AIWorkspace <slug> --title "<заголовок>" --body "<текст>"` — создать датированную заметку в `00 Inbox/`.
+- `aiwa note-list ~/AIWorkspace [--project SLUG] [--limit N] [--json]` — список заметок в `00 Inbox/` без изменения файлов.
+
+---
+
+## 4. Опциональные DIY-модули и локальная Ollama
+
+Ядро `aiwa` остаётся минимальным; модули в `modules/` подключаются по желанию и не ломают ядро при удалении:
+
+- **Локальный роутер LLM (`modules/llm-router/`):** декларативная маршрутизация между `$0` локальными узлами Ollama / vLLM / llama.cpp, подписочными CLI и API с фьюзом квоты 92% и изоляцией чувствительных данных. Проверка: `python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml`.
+- **FinOps и менеджер AI-подписок (`modules/finops-registry/`):** валидатор тарифов и `sub_manager.py demo` (локальное сканирование логов, SQLite `0600`, честный ROI без выдуманных оценок).
+- **Второй мозг / вики (`modules/second-brain-wiki/`):** трёхслойная Markdown-вики (`raw/`, `atoms/`, `wiki/`) с авто-обратными ссылками, линтером секретов и fail-closed срезом контекста `wiki_tool.py slice --max-sensitivity personal`.
+- **Защита секретов и сейф (`modules/vault-and-secrets-guard/`):** read-only аудит `.env`/Git-утечек и обёртка над `age` (`vault_guard.py demo`).
+- **Личный AI Chief of Staff (`modules/personal-chief-of-staff/`):** GTD по `TASKS.md`, радар обязательств в режиме черновиков и брифы к встречам (`chief_of_staff.py demo`).
+- **Голос в действия (`modules/voice-to-action/`):** неизменяемый `0600`-журнал расшифровок с очисткой секретов, разбором A/B/C и фактчеком (`voice_to_action.py demo`).
+- **Оценка моделей (`aiwa eval`):** локальный мультипровайдерный eval-harness (`aiwa eval run --budget local-only --dry-run`), детекция дрейфа (`>= 10%`) и локальная изоляция конфиденциальных кейсов.
+- **Облачные воркеры и синхронизация:** `modules/telegram-inbox-worker/`, `modules/github-mcp-proxy/`, `modules/sync-and-factory/` (рецепты для Google Drive, Syncthing, iCloud, Obsidian + Working Copy).
+
+---
+
+## 5. Безопасность, приватность и границы бота сообщества
+
+- **Уровни чувствительности:** `public`, `personal`, `confidential`, `secret` — в модулях `second-brain-wiki` и `llm-router` запросы `secret` и неразмеченные данные блокируются по умолчанию (fail-closed).
+- **Никаких секретов в Git и Markdown:** токены, `.env`, ключи и личные пути никогда не коммитятся в публичные репозитории; CI проверяет каждый PR через `gitleaks` и `tests/test_public_hygiene.py`.
+- **Баги, идеи и PR:** для сообщений об ошибках и pull request используйте публичный репозиторий `https://github.com/lozhechkin/aiw` (разделы Issues и `CONTRIBUTING.md`), а для обсуждения модулей — GitHub Discussions.
