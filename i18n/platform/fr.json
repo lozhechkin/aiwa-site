@@ -252,8 +252,8 @@
     "kicker": "Feuille de route modulaire publique · Source unique (catalog/modules.json)",
     "heading": "Ce qui existe aujourd'hui, ce qui arrive ensuite et ce qui est à l'horizon.",
     "lead": "Générée directement depuis le catalogue lisible par machine synchronisé avec lozhechkin/aiw. Aucune date inventée — chaque module sépare disponibilité publique, maturité et usage vérifié dans le workspace du fondateur.",
-    "filter_all": "Tous (17)",
-    "filter_available": "Disponible (14)",
+    "filter_all": "Tous (21)",
+    "filter_available": "Disponible (18)",
     "filter_next": "Prochainement (0)",
     "filter_horizon": "À l'horizon (3)",
     "filter_founder": "Actif chez le fondateur",
@@ -403,6 +403,34 @@
         "user_problem": "Les pipelines figés mono-modèle gaspillent des quotas rares, bloquent dès qu'un fournisseur échoue et laissent un modèle s'auto-évaluer.",
         "demonstrable_outcome": "Lancez le dry-run reproductible Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) montrant branches parallèles et Critic inter-modèles en SQLite WAL `0600`, puis branchez votre callback Python `step_runner(wf, step)` pour l'exécution opt-in réelle.",
         "founder_notes": "La Bêta publique (`modules/dynamic-workflows/workflow_cli.py`, stdlib + SQLite WAL) fournit le moteur DAG et le contrat `step_runner` (bascule et reprise vérifiées par les tests). Chez le fondateur, les workflows opt-in tournent sur Codex, Antigravity et Ollama `$0`."
+      },
+      "mobile-companion": {
+        "name": "Pont Mobile (Mobile Companion Bridge)",
+        "summary": "Serveur Python stdlib sans dépendance pour AIWA Mobile Protocol v1 (Bring Your Own Server) : `/capabilities`, appairage QR `aiwa://pair`, capture idempotente dans `00 Inbox`, snapshots wiki hors ligne et plugins HTML5 vérifiés.",
+        "user_problem": "La plupart des workspaces IA open-source ne fonctionnent que dans un terminal et manquent d'un compagnon mobile privé sans coût cloud.",
+        "demonstrable_outcome": "Générez un jeton `0600` + URI `aiwa://pair`, lancez un serveur Protocol v1 local et servez des snapshots wiki hors ligne sans champs `access:`.",
+        "founder_notes": "Tourne dans le workspace du fondateur derrière Cloudflare Access avec une app Expo/iOS ; la Bêta publique fournit le serveur Protocol v1 et les snapshots hors ligne."
+      },
+      "corp-edition": {
+        "name": "Corporate Edition (Mode Entreprise Individuel)",
+        "summary": "Couche de conformité entreprise sans dépendance pour workspaces AIWA individuels : routage Corporate LLM Gateway interne (corp/local/BYOK/perso filtré ToS), pare-feu fail-closed de classification, élévation MCP, checks TLS/proxy, scanner DLP et fiche InfoSec.",
+        "user_problem": "Utiliser un workspace IA personnel en réseau d'entreprise expose aux fuites de données, violations de ToS et refus InfoSec.",
+        "demonstrable_outcome": "Lancez la simulation hors ligne (`corp_edition.py demo --json`), initialisez un workspace `corp-strict` hors synchronisation cloud et scannez vos brouillons en DLP.",
+        "founder_notes": "Profil individuel compatible InfoSec pour réseaux d'entreprise équipés d'un LLM Gateway interne, de serveurs MCP internes et de modèles locaux."
+      },
+      "session-hub": {
+        "name": "Session Hub & Chat Multi-Backend",
+        "summary": "Stockage SQLite WAL sans dépendance, registre portable de backends (Codex, Claude, Gemini, OpenCode, Ollama, CLI/SSH), streaming et contrôle Stop/Cancel pour posséder vos conversations sur Web, Mobile, Desktop et Telegram.",
+        "user_problem": "Changer de fournisseur ou d'interface de chat fragmente l'historique et enferme vos sessions chez un seul éditeur.",
+        "demonstrable_outcome": "Lancez `session_hub.py demo --json` pour créer un fil portable, basculer de backend en plein échange et inspecter l'état SQLite.",
+        "founder_notes": "Alimente AIWA Chat Studio chez le fondateur sur Mission Control Web, Mobile, Desktop et Telegram avec streaming SSE et routage SSH."
+      },
+      "gws-bridge": {
+        "name": "Pont Portable Google Workspace (GWS Bridge)",
+        "summary": "Pont CLI à 3 niveaux indépendant de l'IDE pour Google Drive, Docs, Gmail et Calendar (`standalone-oauth` -> `gog-cli` -> plugin IDE) avec nettoyage des secrets et zéro lock-in.",
+        "user_problem": "Les intégrations Google Workspace liées au plugin d'un seul IDE cassent dès que vous changez d'assistant ou lancez une automatisation headless.",
+        "demonstrable_outcome": "Exécutez `gws_bridge.py status --json` ou `gws_bridge.py demo --json` pour détecter les niveaux actifs et piloter Drive/Docs/Gmail/Calendar depuis n'importe quel CLI.",
+        "founder_notes": "Découple chez le fondateur l'accès Google Drive, Docs, Gmail et Calendar de tout éditeur d'IDE unique."
       }
     },
     "community_cta_contributing": "Guide de contribution →"

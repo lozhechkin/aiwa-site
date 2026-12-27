@@ -112,7 +112,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
             # Verify catalog/modules.json integrity & parity
             catalog = json.loads((dist1 / "catalog/modules.json").read_text(encoding="utf-8"))
             self.assertEqual(catalog["schema"], "aiwa-modules-catalog-v1")
-            self.assertEqual(len(catalog["modules"]), 17)
+            self.assertEqual(len(catalog["modules"]), 21)
             self.assertEqual(len(catalog["presets"]), 6)
             self.assertEqual(len(catalog["scenarios"]), 8)
             founder_anchors = {
@@ -328,8 +328,8 @@ class TestAiwaSiteBuild(unittest.TestCase):
                 )
                 self.assertEqual(
                     len(re.findall(r'class="roadmap-card"', modules_html)),
-                    17,
-                    f"Expected 17 roadmap cards in {modules_rel}",
+                    21,
+                    f"Expected 21 roadmap cards in {modules_rel}",
                 )
                 faq_rel = f"{faq_path.lstrip('/')}index.html"
                 faq_html = (dist1 / faq_rel).read_text(encoding="utf-8")

@@ -252,8 +252,8 @@
     "kicker": "Public Modular Roadmap · Single Source of Truth (catalog/modules.json)",
     "heading": "What ships today, what comes next, and what is on the horizon.",
     "lead": "Rendered directly from the machine-readable public module catalog synced with lozhechkin/aiw. No fabricated release dates — every module separately shows public availability, maturity, and whether a private counterpart is verified as running in the founder's workspace.",
-    "filter_all": "All (17)",
-    "filter_available": "Available today (14)",
+    "filter_all": "All (21)",
+    "filter_available": "Available today (18)",
     "filter_next": "Coming next (0)",
     "filter_horizon": "On the horizon (3)",
     "filter_founder": "Running in founder's workspace",
@@ -403,6 +403,34 @@
         "user_problem": "Static single-model pipelines burn scarce reasoning quotas, stall on provider errors, and let one model grade its own homework.",
         "demonstrable_outcome": "Run a reproducible Diamond DAG dry-run (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) showing parallel branches and cross-model Critic assignment in 0600 SQLite WAL, and plug in a custom Python `step_runner(wf, step)` callback for live opt-in execution.",
         "founder_notes": "Public Beta ships the self-contained stdlib + SQLite WAL DAG engine in `modules/dynamic-workflows/workflow_cli.py` with a pluggable `step_runner` contract (failover & crash-safe resume verified by tests). Founder's workspace runs opt-in workflows across Codex, Antigravity, and $0 local Ollama."
+      },
+      "mobile-companion": {
+        "name": "Mobile Companion Bridge",
+        "summary": "Zero-dependency Python stdlib server for AIWA Mobile Protocol v1 (Bring Your Own Server): `/capabilities` discovery, `aiwa://pair` QR onboarding, idempotent Inbox capture, offline Markdown wiki snapshots, and verified HTML5 workspace plugins.",
+        "user_problem": "Most open-source AI workspaces only work at a laptop CLI and lack a private, zero-cloud-cost mobile companion for offline capture, decisions, and wiki reading.",
+        "demonstrable_outcome": "Generate a `0600` pairing token + `aiwa://pair` URI, run a self-hosted Protocol v1 server, capture notes idempotently into `00 Inbox`, and serve offline Markdown wiki snapshots with `access:` fields stripped.",
+        "founder_notes": "Runs in the founder's workspace behind Cloudflare Access with an Expo/iOS companion app. Public Beta packages the portable Protocol v1 server, QR pairing, offline wiki snapshotter, and plugin manifest API."
+      },
+      "corp-edition": {
+        "name": "Corporate Edition (Individual Enterprise Mode)",
+        "summary": "Zero-dependency corporate compliance layer for individual AIWA workspaces: internal Corporate LLM Gateway routing (corp/local/BYOK/ToS-gated personal), fail-closed Data-Classification firewall, MCP class elevation, TLS/proxy checks, DLP scanner, and InfoSec Security Sheet.",
+        "user_problem": "Using a personal AI workspace inside a corporate network risks silent data exfiltration, provider ToS violations, and InfoSec rejection due to opaque dependencies or external tunnels.",
+        "demonstrable_outcome": "Run a zero-network corporate policy rehearsal (`corp_edition.py demo --json`), scaffold a `corp-strict` workspace outside cloud-sync folders, enforce fail-closed routing with MCP elevation, and run pre-flight DLP scans.",
+        "founder_notes": "Standalone InfoSec-friendly individual enterprise profile for employees working inside corporate networks with an internal LLM Gateway, internal MCP servers, and optional local models."
+      },
+      "session-hub": {
+        "name": "Session Hub & Multi-Backend Chat",
+        "summary": "Zero-dependency SQLite WAL thread store, portable backend registry (Codex, Claude, Gemini, OpenCode, Ollama, custom CLI/SSH), incremental streaming, and Stop/Cancel control for owning your AI chats across Web, Mobile, Desktop, and Telegram.",
+        "user_problem": "Switching between AI providers or chat UIs fractures conversation history and locks you into one vendor's interface and session format.",
+        "demonstrable_outcome": "Run `session_hub.py demo --json` to create a portable thread, switch backends mid-conversation with automatic context handoff, and inspect SQLite-backed thread state without external dependencies.",
+        "founder_notes": "Powers AIWA Chat Studio in the founder's workspace across Mission Control Web, Mobile Companion, Desktop shell, and Telegram topics with SSE streaming and cross-node SSH routing."
+      },
+      "gws-bridge": {
+        "name": "Portable Google Workspace Bridge",
+        "summary": "Provider-independent 3-tier Google Drive, Docs, Gmail, and Calendar CLI bridge (`standalone-oauth` -> `gog-cli` -> IDE plugin fallback) with secret scrubbing and zero vendor lock-in.",
+        "user_problem": "Google Workspace integrations tied to a single AI IDE plugin break the moment you switch assistants or run headless automations.",
+        "demonstrable_outcome": "Run `gws_bridge.py status --json` or `gws_bridge.py demo --json` to probe available tiers and execute portable Drive/Docs/Gmail/Calendar commands across any AI CLI.",
+        "founder_notes": "Runs in the founder's workspace to decouple Google Drive, Docs, Gmail, and Calendar access from any single IDE vendor."
       }
     },
     "community_cta_contributing": "Contributing Guide →"

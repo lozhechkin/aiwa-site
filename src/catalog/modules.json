@@ -1,7 +1,7 @@
 {
   "schema": "aiwa-modules-catalog-v1",
-  "catalog_version": "1.3.0",
-  "last_verified": "2026-12-23",
+  "catalog_version": "1.4.0",
+  "last_verified": "2026-12-27",
   "repository": "https://github.com/lozhechkin/aiw",
   "site_origin": "https://aiwa.build",
   "horizons": [
@@ -37,7 +37,11 @@
       "dependencies": [],
       "runtime_requirements": "Python 3.9+ standard library only, Git",
       "infrastructure_requirements": "Local folder only (optional cloud folder sync and GitHub remote)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "aiworkspace.py",
       "code_url": "https://github.com/lozhechkin/aiw/blob/main/aiworkspace.py",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md",
@@ -63,10 +67,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public module provides the declarative stdlib routing planner (`llm_router.py`). Founder's workspace also runs a live OpenAI-compatible local gateway across multiple local Apple Silicon nodes.",
       "founder_section_anchor": "founder-local-llm",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib (optional Ollama / llama.cpp / vLLM node)",
       "infrastructure_requirements": "Local workstation or LAN machine (optional)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/llm-router",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/llm-router",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/llm-router/README.md",
@@ -90,10 +100,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public module covers verified pricing registries and TCO rollups. Live log-based utilization and ROI recommendations are being extracted next into AI Subscription Manager.",
       "founder_section_anchor": "founder-finops",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib only",
       "infrastructure_requirements": "None (100% offline local files)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/finops-registry",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/finops-registry/README.md",
@@ -117,10 +133,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Runs in the founder's workspace as a git-backed personal knowledge base with automated backlink indexing, lint gates, and privacy-bounded agent slices.",
       "founder_section_anchor": "founder-wiki",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib, Git",
       "infrastructure_requirements": "Local Git repository (optional Obsidian)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/second-brain-wiki",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/second-brain-wiki/README.md",
@@ -145,10 +167,18 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public module deploys on Cloudflare Workers Free with Drive/GitHub writeback. Founder's workspace extends it with a live Telegram bridge and proactive heartbeat checks.",
       "founder_section_anchor": "founder-mobile-voice",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Node.js 22+ (for tests/deploy), Wrangler CLI",
       "infrastructure_requirements": "Cloudflare Workers Free account + Telegram bot token",
-      "supported_platforms": ["Cloudflare Workers", "iOS", "Android", "macOS", "Linux"],
+      "supported_platforms": [
+        "Cloudflare Workers",
+        "iOS",
+        "Android",
+        "macOS",
+        "Linux"
+      ],
       "code_path": "modules/telegram-inbox-worker",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/telegram-inbox-worker/README.md",
@@ -171,10 +201,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Deployed in production behind Cloudflare Workers to give remote AI clients guarded branch/PR access without exposing full PATs.",
       "founder_section_anchor": "founder-software-factory",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Node.js 22.12+, TypeScript, Wrangler CLI",
       "infrastructure_requirements": "Cloudflare Workers Free account + GitHub OAuth / App credentials",
-      "supported_platforms": ["Cloudflare Workers", "macOS", "Linux"],
+      "supported_platforms": [
+        "Cloudflare Workers",
+        "macOS",
+        "Linux"
+      ],
       "code_path": "modules/github-mcp-proxy",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/github-mcp-proxy/README.md",
@@ -197,10 +233,18 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Used daily to sync documents across workstations and phones while building and deploying static sites and services via feature-branch PRs and preview gates.",
       "founder_section_anchor": "founder-software-factory",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib, Markdown",
       "infrastructure_requirements": "User's chosen sync tool (optional)",
-      "supported_platforms": ["macOS", "Linux", "Windows", "iOS", "Android"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "iOS",
+        "Android"
+      ],
       "code_path": "modules/sync-and-factory",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/sync-and-factory/README.md",
@@ -224,10 +268,17 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public v1 ships in `modules/finops-registry/sub_manager.py` with stdlib SQLite WAL, 6 collectors, renewal alerts, and strict Measured/Estimated/Unavailable provenance separation. Founder's workspace runs a 15-minute scheduled telemetry collector.",
       "founder_section_anchor": "founder-finops",
-      "dependencies": ["aiwa-core", "finops-registry"],
+      "dependencies": [
+        "aiwa-core",
+        "finops-registry"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib (SQLite WAL included in stdlib)",
       "infrastructure_requirements": "None (100% local read-only log scanning; optional quota JSON input)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/finops-registry",
       "code_url": "https://github.com/lozhechkin/aiw/blob/main/modules/finops-registry/sub_manager.py",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/finops-registry/README.md",
@@ -251,10 +302,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public v1 (Beta) ships in `modules/personal-chief-of-staff/chief_of_staff.py` using standard `TASKS.md` and pluggable mail/calendar JSON adapters. Founder's workspace runs daily/weekly scheduled briefs.",
       "founder_section_anchor": "founder-chief-of-staff",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib (SQLite WAL included in stdlib)",
       "infrastructure_requirements": "Local files + optional mail/calendar JSON export adapters",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/personal-chief-of-staff",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/personal-chief-of-staff",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/personal-chief-of-staff/README.md",
@@ -277,10 +334,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public v1 (Beta) ships in `modules/voice-to-action/voice_to_action.py` (pure Python 3.9+ stdlib + optional local STT/LLM hooks). Founder's workspace runs the extended Voice-to-PO intake and follow-up pipeline.",
       "founder_section_anchor": "founder-mobile-voice",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib (optional local Whisper STT / LLM hook)",
       "infrastructure_requirements": "Local workstation (model- and voice-client-agnostic)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/voice-to-action",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/voice-to-action",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/voice-to-action/README.md",
@@ -303,10 +366,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public v1 (Beta) ships in `modules/vault-and-secrets-guard/vault_guard.py` (pure Python 3.9+ stdlib + optional `age` binary) with zero dependency on personal infrastructure.",
       "founder_section_anchor": "founder-security",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib (optional age binary for encrypted vault)",
       "infrastructure_requirements": "Local machine only",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/vault-and-secrets-guard",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/vault-and-secrets-guard",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/vault-and-secrets-guard/README.md",
@@ -330,10 +399,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public v1 (Beta) ships as the standalone `aiwa_eval` package (`aiwa eval {prod,run,drift,recommend-router,report}`) with read-only passive mode, `0600` SQLite WAL store, PEM secret redaction, and fail-closed confidential local-only isolation.",
       "founder_section_anchor": "founder-finops",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)",
       "infrastructure_requirements": "Local machine only (0600 SQLite WAL store)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "aiwa_eval",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/aiwa_eval",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/docs/EVAL.md",
@@ -357,10 +432,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public v1 (Beta) ships in `modules/integration-hub/hub_cli.py` (Python 3.9+ stdlib, zero personal config): declarative registry, `AGENTS.md` syncer, and 3-tool read-only MCP metadata server. Founder's workspace extends the same catalog with private mail, calendar, Drive, GitHub, Vault, and local Ollama connectors.",
       "founder_section_anchor": "founder-core",
-      "dependencies": ["aiwa-core"],
+      "dependencies": [
+        "aiwa-core"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib only",
       "infrastructure_requirements": "Local workstation only (zero new OAuth tokens)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/integration-hub",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/integration-hub",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/integration-hub/README.md",
@@ -384,10 +465,17 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Public Beta ships the self-contained stdlib + SQLite WAL DAG engine in `modules/dynamic-workflows/workflow_cli.py` with a pluggable `step_runner` contract (no hardcoded vendor CLI wrappers; failover & crash-safe resume verified by the test suite). Founder's workspace runs opt-in workflows across Codex, Antigravity, and $0 local Ollama nodes.",
       "founder_section_anchor": "founder-horizon",
-      "dependencies": ["aiwa-core", "llm-router"],
+      "dependencies": [
+        "aiwa-core",
+        "llm-router"
+      ],
       "runtime_requirements": "Python 3.9+ stdlib (SQLite WAL included)",
       "infrastructure_requirements": "Local workstation only (pluggable Python `step_runner` callback for live CLI providers)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": "modules/dynamic-workflows",
       "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/dynamic-workflows",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/dynamic-workflows/README.md",
@@ -397,6 +485,138 @@
         "python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo"
       ],
       "last_verified": "2026-12-25"
+    },
+    {
+      "id": "mobile-companion",
+      "name": "Mobile Companion Bridge",
+      "summary": "Zero-dependency Python stdlib server implementing AIWA Mobile Protocol v1 (Bring Your Own Server): dynamic `/capabilities` discovery, `aiwa://pair` QR onboarding, idempotent Inbox capture, offline Markdown wiki snapshots, and verified HTML5 workspace plugin manifests.",
+      "user_problem": "Most open-source AI workspaces only work at a laptop CLI and lack a private, zero-cloud-cost mobile companion for offline capture, decisions, and second-brain wiki reading.",
+      "demonstrable_outcome": "Generate a 0600 pairing token + `aiwa://pair` URI, run a self-hosted Protocol v1 server on localhost, capture notes idempotently into `00 Inbox`, and serve offline Markdown wiki snapshots with `access:` fields stripped.",
+      "horizon": "available_today",
+      "status": "available",
+      "maturity": "beta",
+      "running_in_founder_workspace": true,
+      "founder_notes": "Runs in the founder's workspace behind Cloudflare Access with an Expo/iOS companion app. Public Beta packages the portable Python stdlib Protocol v1 server, QR pairing generator, offline wiki snapshotter, and plugin manifest API.",
+      "founder_section_anchor": "founder-mobile-voice",
+      "dependencies": [
+        "aiwa-core"
+      ],
+      "runtime_requirements": "Python 3.9+ stdlib only",
+      "infrastructure_requirements": "Localhost + user's own Tailscale, Cloudflare Tunnel, or LAN (zero central cloud backend)",
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "iOS"
+      ],
+      "code_path": "modules/mobile-companion",
+      "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/mobile-companion",
+      "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/mobile-companion/README.md",
+      "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
+      "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Mobile+Companion",
+      "install_commands": [
+        "python3 modules/mobile-companion/mobile_server.py demo",
+        "python3 modules/mobile-companion/mobile_server.py pair --url https://your-host.example.com"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "corp-edition",
+      "name": "Corporate Edition (Individual Enterprise Mode)",
+      "summary": "Zero-dependency corporate compliance layer for individual AIWA workspaces: internal Corporate LLM Gateway routing (corp-managed, local-device, BYOK API, and ToS-gated personal subscriptions), fail-closed Data-Classification firewall, read-only MCP class elevation, corporate TLS/proxy checks, pre-flight DLP scanner, and a 1-page InfoSec Security Sheet.",
+      "user_problem": "Using a personal AI workspace inside a corporate network risks silent data exfiltration, provider license/ToS violations when mixing personal and corporate models, and InfoSec rejection due to opaque dependencies or external tunnels.",
+      "demonstrable_outcome": "Run a zero-network corporate policy rehearsal, scaffold a `corp-strict` workspace outside cloud-sync folders, enforce fail-closed routing with automatic MCP data-class elevation and ToS guards, and scan drafts for secrets and custom DLP patterns.",
+      "horizon": "available_today",
+      "status": "available",
+      "maturity": "beta",
+      "running_in_founder_workspace": false,
+      "founder_notes": "Designed as a standalone, InfoSec-friendly individual enterprise profile for employees working inside corporate networks with an internal LLM Gateway, internal MCP servers, and optional local models.",
+      "founder_section_anchor": "founder-security",
+      "dependencies": [
+        "aiwa-core"
+      ],
+      "runtime_requirements": "Python 3.9+ stdlib only",
+      "infrastructure_requirements": "Local corporate workstation + internal Corporate LLM Gateway (HTTPS) and/or loopback Ollama/MLX",
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "code_path": "modules/corp-edition",
+      "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/corp-edition",
+      "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/corp-edition/README.md",
+      "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
+      "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Corporate+Edition",
+      "install_commands": [
+        "python3 modules/corp-edition/corp_edition.py demo --json",
+        "python3 modules/corp-edition/corp_edition.py init ~/work/aiwa-corp"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "session-hub",
+      "name": "Session Hub & Multi-Backend Chat",
+      "summary": "Zero-dependency SQLite WAL thread store, portable backend registry (Codex, Claude, Gemini, OpenCode, Ollama, custom CLI/SSH), incremental streaming, and Stop/Cancel control for owning your AI conversations across Web, Mobile, Desktop, and Telegram.",
+      "user_problem": "Switching between AI providers or chat UIs fractures conversation history and locks you into one vendor's interface and session format.",
+      "demonstrable_outcome": "Run `session_hub.py demo --json` to create a portable thread, switch backends mid-conversation with automatic context handoff, and inspect SQLite-backed thread state without external dependencies.",
+      "horizon": "available_today",
+      "status": "available",
+      "maturity": "beta",
+      "running_in_founder_workspace": true,
+      "founder_notes": "Runs in the founder's workspace powering AIWA Chat Studio across Mission Control Web, Mobile Companion, Desktop shell, and Telegram topics with SSE streaming and cross-node SSH routing.",
+      "founder_section_anchor": "founder-core",
+      "dependencies": [
+        "aiwa-core"
+      ],
+      "runtime_requirements": "Python 3.9+ stdlib only (SQLite WAL included)",
+      "infrastructure_requirements": "Local workstation only (optional SSH to user-owned nodes)",
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "code_path": "modules/session-hub",
+      "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/session-hub",
+      "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/session-hub/README.md",
+      "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
+      "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Session+Hub",
+      "install_commands": [
+        "python3 modules/session-hub/session_hub.py demo --json",
+        "python3 modules/session-hub/session_hub.py backends --json"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "gws-bridge",
+      "name": "Portable Google Workspace Bridge",
+      "summary": "Provider-independent 3-tier Google Drive, Docs, Gmail, and Calendar CLI bridge (`standalone-oauth` -> `gog-cli` -> IDE plugin fallback) with secret scrubbing and zero vendor lock-in.",
+      "user_problem": "Google Workspace integrations tied to a single AI IDE plugin break the moment you switch assistants or run headless automations.",
+      "demonstrable_outcome": "Run `gws_bridge.py status --json` or `gws_bridge.py demo --json` to probe available tiers and execute portable Drive/Docs/Gmail/Calendar commands across any AI CLI.",
+      "horizon": "available_today",
+      "status": "available",
+      "maturity": "beta",
+      "running_in_founder_workspace": true,
+      "founder_notes": "Runs in the founder's workspace to decouple Google Drive, Docs, Gmail, and Calendar access from any single IDE vendor.",
+      "founder_section_anchor": "founder-core",
+      "dependencies": [
+        "aiwa-core"
+      ],
+      "runtime_requirements": "Python 3.9+ stdlib only (optional gog CLI or Google OAuth credentials)",
+      "infrastructure_requirements": "Local workstation only (user-owned OAuth credentials or local CLI)",
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "code_path": "modules/gws-bridge",
+      "code_url": "https://github.com/lozhechkin/aiw/tree/main/modules/gws-bridge",
+      "docs_url": "https://github.com/lozhechkin/aiw/blob/main/modules/gws-bridge/README.md",
+      "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
+      "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+GWS+Bridge",
+      "install_commands": [
+        "python3 modules/gws-bridge/gws_bridge.py demo --json",
+        "python3 modules/gws-bridge/gws_bridge.py status --json"
+      ],
+      "last_verified": "2026-12-27"
     },
     {
       "id": "multi-agent-orchestrator",
@@ -410,10 +630,16 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Private isolated-worktree workers and dispatch orchestration run across multiple agent harnesses in the founder's workspace. Public v1 will start local-first with generic host/harness configs.",
       "founder_section_anchor": "founder-software-factory",
-      "dependencies": ["aiwa-core", "llm-router"],
+      "dependencies": [
+        "aiwa-core",
+        "llm-router"
+      ],
       "runtime_requirements": "Python 3.10+ stdlib, Git, user-installed agent CLIs",
       "infrastructure_requirements": "Local workstation (optional SSH workers later)",
-      "supported_platforms": ["macOS", "Linux"],
+      "supported_platforms": [
+        "macOS",
+        "Linux"
+      ],
       "code_path": null,
       "code_url": "https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#5-multi-agent-orchestrator",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#5-multi-agent-orchestrator",
@@ -434,10 +660,17 @@
       "running_in_founder_workspace": true,
       "founder_notes": "PO Charters and weekly round-robin market scouting run in the founder's workspace. Public release will package the portable contract and provider-neutral PO loop.",
       "founder_section_anchor": "founder-autonomous-po",
-      "dependencies": ["aiwa-core", "multi-agent-orchestrator"],
+      "dependencies": [
+        "aiwa-core",
+        "multi-agent-orchestrator"
+      ],
       "runtime_requirements": "Python 3.10+ stdlib",
       "infrastructure_requirements": "Local workspace + Git repository",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": null,
       "code_url": "https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#6-autonomous-product-owner",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#6-autonomous-product-owner",
@@ -458,10 +691,17 @@
       "running_in_founder_workspace": true,
       "founder_notes": "Founder's workspace runs a full private web Mission Control panel and browser terminal cockpit. The public edition will be a clean, localhost-only modular panel with no cloud VM assumptions.",
       "founder_section_anchor": "founder-mission-control",
-      "dependencies": ["aiwa-core", "ai-subscription-manager"],
+      "dependencies": [
+        "aiwa-core",
+        "ai-subscription-manager"
+      ],
       "runtime_requirements": "Python 3.10+ stdlib HTTP server + static vanilla JS/CSS",
       "infrastructure_requirements": "Localhost only (`127.0.0.1`)",
-      "supported_platforms": ["macOS", "Linux", "Windows"],
+      "supported_platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
       "code_path": null,
       "code_url": "https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#7-mission-control-local-panel",
       "docs_url": "https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#7-mission-control-local-panel",
@@ -478,7 +718,9 @@
       "status": "available",
       "setup_time": "2 min",
       "difficulty": "Beginner",
-      "modules": ["aiwa-core"],
+      "modules": [
+        "aiwa-core"
+      ],
       "upcoming_modules": [],
       "summary": "Start with plain Markdown + Git handoffs (`setup`, `close`, `start`, `check`) across Claude, Codex, Gemini, Cursor, and Ollama."
     },
@@ -488,7 +730,11 @@
       "status": "available",
       "setup_time": "5 min",
       "difficulty": "Intermediate",
-      "modules": ["aiwa-core", "llm-router", "vault-and-secrets-guard"],
+      "modules": [
+        "aiwa-core",
+        "llm-router",
+        "vault-and-secrets-guard"
+      ],
       "upcoming_modules": [],
       "summary": "Route routine and sensitive tasks to $0 local Ollama/vLLM nodes with fail-closed secret gates, read-only .env/Git audits, sanitized search mirrors, and optional age vault."
     },
@@ -498,7 +744,12 @@
       "status": "available",
       "setup_time": "5 min",
       "difficulty": "Beginner",
-      "modules": ["aiwa-core", "finops-registry", "ai-subscription-manager", "llm-router"],
+      "modules": [
+        "aiwa-core",
+        "finops-registry",
+        "ai-subscription-manager",
+        "llm-router"
+      ],
       "upcoming_modules": [],
       "summary": "Scan local CLI logs into a 0600 SQLite WAL DB, review renewal alerts and honest measured-vs-estimated ROI signals, and route routine tasks to $0 local models."
     },
@@ -508,7 +759,10 @@
       "status": "available",
       "setup_time": "5 min",
       "difficulty": "Beginner",
-      "modules": ["aiwa-core", "second-brain-wiki"],
+      "modules": [
+        "aiwa-core",
+        "second-brain-wiki"
+      ],
       "upcoming_modules": [],
       "summary": "Build a Git-backed Markdown wiki (`raw/` + `atoms/` + `wiki/`) with automatic backlinks and privacy-filtered agent slices."
     },
@@ -518,7 +772,13 @@
       "status": "available",
       "setup_time": "10 min",
       "difficulty": "Intermediate",
-      "modules": ["aiwa-core", "personal-chief-of-staff", "voice-to-action", "telegram-inbox-worker", "sync-and-factory"],
+      "modules": [
+        "aiwa-core",
+        "personal-chief-of-staff",
+        "voice-to-action",
+        "telegram-inbox-worker",
+        "sync-and-factory"
+      ],
       "upcoming_modules": [],
       "summary": "Daily GTD morning briefs, Commitments Radar, pre-meeting 1-pagers, Voice to Action fact-checked digests, mobile status cards, and Telegram inbox capture — all available today."
     },
@@ -528,8 +788,15 @@
       "status": "partial",
       "setup_time": "10 min",
       "difficulty": "Advanced",
-      "modules": ["aiwa-core", "github-mcp-proxy", "sync-and-factory"],
-      "upcoming_modules": ["multi-agent-orchestrator", "autonomous-product-owner"],
+      "modules": [
+        "aiwa-core",
+        "github-mcp-proxy",
+        "sync-and-factory"
+      ],
+      "upcoming_modules": [
+        "multi-agent-orchestrator",
+        "autonomous-product-owner"
+      ],
       "summary": "Ship repositories today with Project Constitutions, scoped branch-only MCP access, and preview-before-production gates; Multi-Agent Orchestrator and Autonomous PO are on the horizon."
     }
   ],
@@ -540,7 +807,9 @@
       "status": "available",
       "difficulty": "Beginner",
       "setup_time": "2 min",
-      "modules": ["aiwa-core"],
+      "modules": [
+        "aiwa-core"
+      ],
       "upcoming_modules": [],
       "preset_id": "portable-ai-memory"
     },
@@ -550,7 +819,12 @@
       "status": "available",
       "difficulty": "Beginner",
       "setup_time": "5 min",
-      "modules": ["aiwa-core", "finops-registry", "ai-subscription-manager", "llm-router"],
+      "modules": [
+        "aiwa-core",
+        "finops-registry",
+        "ai-subscription-manager",
+        "llm-router"
+      ],
       "upcoming_modules": [],
       "preset_id": "ai-subscription-optimizer"
     },
@@ -560,7 +834,10 @@
       "status": "available",
       "difficulty": "Beginner",
       "setup_time": "5 min",
-      "modules": ["aiwa-core", "second-brain-wiki"],
+      "modules": [
+        "aiwa-core",
+        "second-brain-wiki"
+      ],
       "upcoming_modules": [],
       "preset_id": "personal-knowledge-workspace"
     },
@@ -570,7 +847,11 @@
       "status": "available",
       "difficulty": "Intermediate",
       "setup_time": "5 min",
-      "modules": ["aiwa-core", "llm-router", "vault-and-secrets-guard"],
+      "modules": [
+        "aiwa-core",
+        "llm-router",
+        "vault-and-secrets-guard"
+      ],
       "upcoming_modules": [],
       "preset_id": "local-private-ai"
     },
@@ -580,8 +861,14 @@
       "status": "available",
       "difficulty": "Intermediate",
       "setup_time": "10 min",
-      "modules": ["aiwa-core", "telegram-inbox-worker", "sync-and-factory"],
-      "upcoming_modules": ["mission-control"],
+      "modules": [
+        "aiwa-core",
+        "telegram-inbox-worker",
+        "sync-and-factory"
+      ],
+      "upcoming_modules": [
+        "mission-control"
+      ],
       "preset_id": "personal-productivity-assistant"
     },
     {
@@ -590,8 +877,15 @@
       "status": "partial",
       "difficulty": "Advanced",
       "setup_time": "10 min",
-      "modules": ["aiwa-core", "github-mcp-proxy", "sync-and-factory"],
-      "upcoming_modules": ["multi-agent-orchestrator", "autonomous-product-owner"],
+      "modules": [
+        "aiwa-core",
+        "github-mcp-proxy",
+        "sync-and-factory"
+      ],
+      "upcoming_modules": [
+        "multi-agent-orchestrator",
+        "autonomous-product-owner"
+      ],
       "preset_id": "ai-software-factory"
     },
     {
@@ -600,7 +894,11 @@
       "status": "available",
       "difficulty": "Intermediate",
       "setup_time": "5 min",
-      "modules": ["aiwa-core", "voice-to-action", "telegram-inbox-worker"],
+      "modules": [
+        "aiwa-core",
+        "voice-to-action",
+        "telegram-inbox-worker"
+      ],
       "upcoming_modules": [],
       "preset_id": "personal-productivity-assistant"
     },
@@ -610,7 +908,10 @@
       "status": "available",
       "difficulty": "Intermediate",
       "setup_time": "5 min",
-      "modules": ["aiwa-core", "personal-chief-of-staff"],
+      "modules": [
+        "aiwa-core",
+        "personal-chief-of-staff"
+      ],
       "upcoming_modules": [],
       "preset_id": "personal-productivity-assistant"
     }

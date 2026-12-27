@@ -252,8 +252,8 @@
     "kicker": "Публичный модульный Roadmap · Единый источник (catalog/modules.json)",
     "heading": "Что доступно сегодня, что выйдет следующим и что на горизонте.",
     "lead": "Рендерится напрямую из машиночитаемого каталога, синхронизированного с lozhechkin/aiw. Никаких выдуманных дат релизов — у каждого модуля отдельно показаны публичная доступность, зрелость и подтверждённая работа аналога в workspace основателя.",
-    "filter_all": "Все (17)",
-    "filter_available": "Доступно сегодня (14)",
+    "filter_all": "Все (21)",
+    "filter_available": "Доступно сегодня (18)",
     "filter_next": "Скоро (0)",
     "filter_horizon": "На горизонте (3)",
     "filter_founder": "Работает у основателя",
@@ -403,6 +403,34 @@
         "user_problem": "Жёсткие одномодельные пайплайны сжигают дорогие квоты, встают при сбое провайдера и заставляют одну модель проверять саму себя.",
         "demonstrable_outcome": "Запустите воспроизводимый dry-run Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) с параллельными ветками и независимым кросс-модельным критиком в `0600` SQLite WAL, а для боевого opt-in подключите свой Python-колбэк `step_runner(wf, step)`.",
         "founder_notes": "Публичная Beta в `modules/dynamic-workflows/workflow_cli.py` (Python 3.9+ stdlib + SQLite WAL) поставляет движок и контракт `step_runner` без привязки к флагам конкретного CLI (failover и crash-resume подтверждены тестами). В workspace основателя работают opt-in пайплайны через Codex, Antigravity и `$0` Ollama."
+      },
+      "mobile-companion": {
+        "name": "Мобильный мост (Mobile Companion Bridge)",
+        "summary": "Сервер без внешних зависимостей (Python stdlib) для AIWA Mobile Protocol v1 (Bring Your Own Server): динамический `/capabilities`, QR-подключение `aiwa://pair`, идемпотентный захват в `00 Inbox`, офлайн-снимки вики и HTML5-плагины.",
+        "user_problem": "Большинство open-source ИИ-воркспейсов живут только в терминале ноутбука и не дают приватного мобильного компаньона без платного облачного бэкенда.",
+        "demonstrable_outcome": "Сгенерируйте `0600` токен и `aiwa://pair` URI, запустите свой сервер Protocol v1, сохраняйте заметки в `00 Inbox` и читайте офлайн-вики с вырезанными полями `access:`.",
+        "founder_notes": "Работает в системе основателя за Cloudflare Access с Expo/iOS-приложением. Публичная Beta включает сервер Protocol v1, QR-паринг, офлайн-снимки вики и API манифестов плагинов."
+      },
+      "corp-edition": {
+        "name": "Корпоративный режим (Corporate Edition)",
+        "summary": "Слой корпоративного комплаенса без внешних зависимостей для личного AIWA-воркспейса на работе: маршрутизация через внутренний Corporate LLM Gateway (corp/local/BYOK/ToS-gated personal), fail-closed firewall классов данных, повышение класса MCP, проверка TLS/прокси, DLP-сканер и 1-page Security Sheet для ИБ.",
+        "user_problem": "Использование личного ИИ-воркспейса в корпоративной сети грозит утечкой данных, нарушением ToS провайдеров и отказом службы ИБ из-за внешних туннелей и непрозрачных зависимостей.",
+        "demonstrable_outcome": "Запустите офлайн-репетицию политик (`corp_edition.py demo --json`), создайте `corp-strict` воркспейс вне облачной синхронизации, проверьте fail-closed маршрутизацию и DLP-сканирование черновиков.",
+        "founder_notes": "Спроектирован как автономный, понятный для ИБ корпоративный профиль для работы внутри сети компании с внутренним LLM Gateway, внутренними MCP и локальными моделями."
+      },
+      "session-hub": {
+        "name": "Session Hub и мультипровайдерный чат",
+        "summary": "SQLite WAL хранилище тредов без внешних зависимостей, реестр бэкендов (Codex, Claude, Gemini, OpenCode, Ollama, CLI/SSH), стриминг и кнопка Стоп — чтобы владеть историей чатов в Web, Mobile, Desktop и Telegram.",
+        "user_problem": "Переход между ИИ-провайдерами и клиентами рвёт историю диалогов и привязывает пользователя к одному интерфейсу.",
+        "demonstrable_outcome": "Запустите `session_hub.py demo --json`: создайте переносимый тред, переключите бэкенд прямо посреди диалога с сохранением привязок и проверьте состояние в SQLite.",
+        "founder_notes": "В системе основателя питает AIWA Chat Studio в Mission Control Web, Mobile, Desktop и топиках Telegram с SSE-стримингом и SSH-маршрутизацией по узлам."
+      },
+      "gws-bridge": {
+        "name": "Портативный мост Google Workspace (GWS Bridge)",
+        "summary": "Независимый от IDE трёхуровневый CLI-мост к Google Drive, Docs, Gmail и Calendar (`standalone-oauth` -> `gog-cli` -> плагин IDE) с очисткой секретов и без vendor lock-in.",
+        "user_problem": "Интеграции с Google Workspace, завязанные на плагин одной IDE, ломаются сразу при смене ассистента или в headless-автоматизациях.",
+        "demonstrable_outcome": "Запустите `gws_bridge.py status --json` или `gws_bridge.py demo --json`, чтобы проверить доступные уровни и вызывать Drive/Docs/Gmail/Calendar из любого ИИ-CLI.",
+        "founder_notes": "Используется в системе основателя для отвязки работы с Google Drive, Docs, Gmail и Calendar от конкретного провайдера IDE."
       }
     },
     "community_cta_contributing": "Гайд контрибьютора →"

@@ -252,8 +252,8 @@
     "kicker": "公开模块化路线图 · 单一数据源 (catalog/modules.json)",
     "heading": "今天可用、即将推出与远景规划一目了然。",
     "lead": "直接由与 lozhechkin/aiw 同步的机器可读模块目录渲染。绝不编造发布日期——每个模块独立标明公开可用性、成熟度，以及是否已核验运行于创始人工作空间。",
-    "filter_all": "全部 (17)",
-    "filter_available": "今天可用 (14)",
+    "filter_all": "全部 (21)",
+    "filter_available": "今天可用 (18)",
     "filter_next": "即将推出 (0)",
     "filter_horizon": "远景规划 (3)",
     "filter_founder": "已在创始人工作空间运行",
@@ -403,6 +403,34 @@
         "user_problem": "静态单模型流水线浪费稀缺额度，单提供商故障即中断，且缺乏独立跨模型核验。",
         "demonstrable_outcome": "离线运行可复现的 Diamond DAG dry-run（`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`），在 `0600` SQLite WAL 中验证并行分支与跨模型 Critic 分配，并可接入自定义 Python `step_runner(wf, step)` 回调执行真实 Opt-in 流程。",
         "founder_notes": "公开 Beta（`modules/dynamic-workflows/workflow_cli.py`，标准库 + SQLite WAL）提供自包含 DAG 引擎与可插拔 `step_runner` 契约（故障转移与崩溃恢复由测试套件验证）；创始人工作空间已接入 Codex、Antigravity 与 `$0` 本地 Ollama。"
+      },
+      "mobile-companion": {
+        "name": "移动伴侣桥接（Mobile Companion Bridge）",
+        "summary": "零外部依赖的 Python 标准库服务器，实现 AIWA Mobile Protocol v1（自带服务器）：动态 `/capabilities`、`aiwa://pair` 二维码配对、幂等 `00 Inbox` 收集、离线 Markdown 维基快照与可验证 HTML5 插件。",
+        "user_problem": "大多数开源 AI 工作空间只能在笔记本终端运行，缺少私有且零云端费用的移动端离线收集与维基阅读体验。",
+        "demonstrable_outcome": "生成 `0600` 配对令牌与 `aiwa://pair` URI，本地运行 Protocol v1 服务，将笔记幂等写入 `00 Inbox` 并提供剔除 `access:` 字段的离线维基快照。",
+        "founder_notes": "在创始人工作空间中运行于 Cloudflare Access 之后并搭配 Expo/iOS 应用；公开 Beta 打包了可移植 Protocol v1 服务器与离线快照器。"
+      },
+      "corp-edition": {
+        "name": "企业合规版（Corporate Edition）",
+        "summary": "面向个人企业内网工作空间的零依赖合规层：内部 Corporate LLM Gateway 路由（企业/本地/BYOK/受 ToS 约束的个人订阅）、fail-closed 数据分级防火墙、MCP 级别提升、TLS/代理检测、DLP 扫描与 1 页 InfoSec 安全说明。",
+        "user_problem": "在企业内网直接使用个人 AI 工作空间存在数据外泄、混用模型违反 ToS 以及因外部隧道被安全团队拒绝的风险。",
+        "demonstrable_outcome": "运行零网络合规演练（`corp_edition.py demo --json`），在云同步目录外创建 `corp-strict` 工作空间，强制 fail-closed 路由并执行 DLP 预检。",
+        "founder_notes": "专为企业内网员工设计的独立 InfoSec 友好配置文件，支持内部 LLM Gateway、内部 MCP 服务器及可选本地模型。"
+      },
+      "session-hub": {
+        "name": "Session Hub 多后端会话中心",
+        "summary": "零依赖 SQLite WAL 会话存储、可移植后端注册表（Codex、Claude、Gemini、OpenCode、Ollama、自定义 CLI/SSH）、流式输出与 Stop/Cancel 控制，让你在 Web、移动端、桌面端与 Telegram 真正拥有聊天记录。",
+        "user_problem": "切换 AI 供应商或聊天界面会割裂对话历史，并把你锁定在单一厂商的界面与会话格式中。",
+        "demonstrable_outcome": "运行 `session_hub.py demo --json` 创建可移植会话，在对话中途切换后端并自动衔接上下文，无外部依赖即可检查 SQLite 状态。",
+        "founder_notes": "在创始人工作空间驱动 Mission Control Web、移动端、桌面壳与 Telegram 话题中的 AIWA Chat Studio，支持 SSE 流式与跨节点 SSH 路由。"
+      },
+      "gws-bridge": {
+        "name": "可移植 Google Workspace 桥接（GWS Bridge）",
+        "summary": "不依赖单一 IDE 插件的三级 Google Drive / Docs / Gmail / Calendar CLI 桥接（`standalone-oauth` -> `gog-cli` -> IDE 插件回退），内置密钥清洗，零厂商锁定。",
+        "user_problem": "绑定在单个 AI IDE 插件上的 Google Workspace 集成会在更换助手或运行无头自动化时立刻失效。",
+        "demonstrable_outcome": "运行 `gws_bridge.py status --json` 或 `gws_bridge.py demo --json` 检测可用层级，并在任意 AI CLI 中执行可移植 Drive/Docs/Gmail/Calendar 命令。",
+        "founder_notes": "在创始人工作空间中用于将 Google Drive、Docs、Gmail 与 Calendar 访问从任何单一 IDE 厂商解耦。"
       }
     },
     "community_cta_contributing": "贡献指南 (CONTRIBUTING) →"
