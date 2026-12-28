@@ -660,6 +660,18 @@ class TestAiwaSiteBuild(unittest.TestCase):
         self.assertIn("syncStackUrl", js)
         for p in sorted((REPO_ROOT / "i18n").rglob("*.json")):
             self.assertNotIn("AIWA 1.0", p.read_text(encoding="utf-8"), f"Stale 'AIWA 1.0' found in {p}")
+        # Regression (Proactive PO v2 §4.6.2): primary header nav must respect <= 5 links complexity budget
+        for tmpl_path in sorted((REPO_ROOT / "templates").glob("*.html")):
+            tmpl = tmpl_path.read_text(encoding="utf-8")
+            nav_m = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', tmpl, re.S)
+            self.assertIsNotNone(nav_m, f"Missing primary nav in {tmpl_path.name}")
+            nav_without_lang = re.sub(r'<span class="lang-switch".*?</span>', "", nav_m.group(1), flags=re.S)
+            top_links = re.findall(r"<a\b", nav_without_lang)
+            self.assertLessEqual(
+                len(top_links),
+                5,
+                f"Primary nav complexity budget exceeded in {tmpl_path.name}: {len(top_links)} > 5",
+            )
 
         scan_roots = (REPO_ROOT / "src", REPO_ROOT / "i18n", REPO_ROOT / "templates", REPO_ROOT / "catalog")
         for root in scan_roots:
