@@ -1,0 +1,14 @@
+# AIWAlanding (`aiwa.build`) — Opportunity Solution Tree & Discovery Ledger
+
+> **Product:** `https://aiwa.build` (`lozhechkin/aiwa-site`, MIT, Zero Telemetry)
+> **Updated:** `2026-12-28`
+> **North Star Outcome:** First-time visitors understand AIWA's Markdown + Git workspace model in `< 60 seconds`, assemble or share a stack configuration, and convert to `lozhechkin/aiw` installs or `@aiwacommunity` discussions without friction.
+
+## Active & Shipped Hypotheses
+
+| ID | Friction / Source | Title | Hypothesis | Target Metric | Success Threshold | Kill Condition | Level | Status |
+|---|---|---|---|---|---|---|---|---|
+| `AS-H01` | Fresh-Eyes UX Audit (2026-12-25): hero & subpage `<pre>` clipped on right edge; mobile inputs/buttons `< 40px` | Global terminal wrap & `>= 40px` mobile touch targets | Wrapping `.term pre` cleanly and enforcing `>= 40px` touch targets eliminates visual clipping across all 8 pages on desktop & mobile | Clipped `<pre>` px & mobile controls `< 40px` | `0px` clip, `0` controls `< 40px` across all 8 pages | Revert if layout height increases `> 30%` above the fold | `A` | `validated` (`#47`, `#48`) |
+| `AS-H02` | Pre-Build Gate #2 (2026-12-26): custom module selections on `/modules/` reset on reload and could not be shared | Shareable `?mods=...#lego` deep-links & `Share link` CTA | Syncing custom checkbox selections to URL query params (`?mods=...`) and adding a localized `Share link` button makes custom stacks persistent and shareable | Playwright reload persistence & Cold-Start UX verdict | `100%` reload parity across EN/RU + Cold-Start UX `PASS` | Remove URL sync if browser history back-navigation breaks | `A` | `validated` (`#49`) |
+| `AS-H03` | Proactive PO v2 §4.6.2 (2026-12-28): top `<nav>` had 6 links (`> 5` budget) including unfamiliar `Founder's OS` label | Trim primary `<nav>` to `<= 5` links (`One In, One Out`) | Moving `Founder's OS` out of top `<nav>` (keeping Home teaser, footer links, and `/founder/` route) lowers cold-start cognitive load while keeping discoverability intact | Primary `<nav>` link count & Cold-Start UX verdict | `<= 5` top links (`Modules · Docs · FAQ · Agents · GitHub`), `0` broken links, Cold-Start `PASS` | Restore if community feedback asks for direct header access | `A` | `active` |
+| `AS-H04` | Launch readiness (2026-12-25): technical/UX backlog is green, traffic bottleneck is initial organic distribution | Public launch wave (RU Telegram/LinkedIn, EN LinkedIn, Show HN, Reddit) | Publishing owner-reviewed drafts (`docs/launch/launch-drafts-2026-12-25.md`) with 60s R2 vertical trailers drives first 50–100 real builders to `aiwa.build` and `@aiwacommunity` | 7-day Cloudflare edge pageviews & Discussions #105 / `@aiwacommunity` replies | `>= 30` genuine developer replies / `>= 5` roadmap votes in 7 days | Pause extra module marketing if `> 50%` of questions ask for simpler Core onboarding | `B` | `proposed` (awaiting owner publish) |
