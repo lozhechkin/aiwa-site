@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=026dfda1">
+  <link rel="stylesheet" href="/assets/styles.css?v=c4ed00d0">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -598,7 +598,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.1 --json
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json
 $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。</pre>
                 </div>
@@ -717,6 +717,118 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
       </div>
     </section>
 
+    <!-- Try AIWA in 2 Minutes (Human & AI Agent Quickstart) -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">2 分钟试用 AIWA</div>
+            <h2>2 分钟上手核心功能，按需再扩展。</h2>
+            <p class="lead" style="margin-bottom:0;">只需 Python 3.9+ 和 Git——零第三方依赖、零云端密钥、零遥测。把一条提示词粘贴给你的 AI Agent，或在本地运行四条命令即可。</p>
+          </div>
+          <a class="btn btn-secondary" href="/zh/docs/">快速开始 →</a>
+        </div>
+
+        <div class="install-tabs" role="tablist" aria-label="安装方式">
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">AI Agent 一键部署 (1 条提示词)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">免 pip 直接运行</button>
+        </div>
+
+        <div class="install-stage">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>粘贴至任意 AI Agent（Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Ollama）</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="/zh/agent/" style="color:var(--quince);">定制部署提示词与 llms.txt →</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">复制</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA v1.5.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --root ~/AIWorkspace --hints 和 aiwa check 完成校验。</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>macOS 与 Linux · 纯 Python 3.9+ 标准库</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">复制</button>
+              </div>
+              <pre id="install-cmd-unix">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
+pipx install .                       # or: python3 -m pip install --no-deps .
+aiwa --version                       # matches 1.5.0
+aiwa setup ~/AIWorkspace first-project
+aiwa start ~/AIWorkspace first-project</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="win" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Windows PowerShell · 纯 Python 3.9+ 标准库</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">复制</button>
+              </div>
+              <pre id="install-cmd-win">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py aiworkspace.py demo
+pipx install .                       # or: py -m pip install --no-deps .
+aiwa --version
+aiwa setup "$HOME\AIWorkspace" first-project
+aiwa start "$HOME\AIWorkspace" first-project</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="noinstall" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>免安装模式 · 克隆后直接运行</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">复制</button>
+              </div>
+              <pre id="install-cmd-noinstall">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo
+python3 aiworkspace.py setup ~/AIWorkspace first-project
+python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer-callout" style="margin-top:16px;"><strong>双层架构 · 可免安装试用：</strong>第 1 层（纯 Markdown 约定）只需放置 <code>AGENTS.md</code>、<code>PROJECT.md</code>、<code>TASKS.md</code> 和 <code>HANDOFF.md</code>，在任意聊天窗口输入 <code>aiwa-start</code> / <code>aiwa-close</code> 即可工作。第 2 层（CLI：5 个日常命令 <code>demo</code>、<code>setup</code>、<code>start</code>、<code>close</code>、<code>handoff-log</code>）提供自动归档、历史检索、原子任务更新和真实文件/提交 <code>--evidence</code> 校验。<br><strong>两条路径：</strong><strong>路径 A（CLI/IDE 代理）</strong>直接运行命令；<strong>路径 B（网页聊天）</strong>通过同步目录、网盘/MCP 或粘贴 <code>HANDOFF.md</code> 衔接。</div>
+
+        <div class="grid-4" style="margin-top:20px;">
+          <article class="card">
+            <div class="card-num">步骤 01 · 30 秒</div>
+            <h3>创建可移植工作区</h3>
+            <p>运行 <code>aiwa setup ~/AIWorkspace first-project</code>（Claude Code 用户可加 <code>--claude-md</code>）。请将 Git 仓库克隆严格放在网盘同步目录之外。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">步骤 02 · 30 秒</div>
+            <h3>连接任意 AI 助手</h3>
+            <p>在 Claude、ChatGPT、Codex、Gemini、Antigravity、Cursor、Windsurf 或本地 Ollama 中打开工作区，并粘贴下方引导提示词。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">步骤 03 · 45 秒</div>
+            <h3>体验跨模型无缝交接</h3>
+            <p>完成一个阶段后执行 <code>aiwa-close</code>（或 <code>aiwa close</code>），再打开另一款模型运行 <code>aiwa-start</code>，直接从已验证状态继续。</p>
+          </article>
+          <article class="card">
+            <div class="card-num">步骤 04 · 15 秒</div>
+            <h3>自检并拼装可选模块</h3>
+            <p>运行 <code>aiwa doctor --root ~/AIWorkspace --hints</code> 与 <code>aiwa check ~/AIWorkspace</code>，随后在<a href="/zh/modules/#lego">技术栈配置器</a>中按需勾选可选模块。</p>
+          </article>
+        </div>
+
+        <div class="term install-prompt" style="margin-top:20px;">
+          <div class="term-bar">
+            <span>首次对话引导提示词 · 粘贴至任意大模型或 IDE</span>
+            <button class="copy-btn" type="button" data-copy-target="install-prompt">复制</button>
+          </div>
+          <pre id="install-prompt" class="install-prompt-pre">请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。</pre>
+        </div>
+      </div>
+    </section>
+
     <!-- Honest Comparison (Direct Memory Alternatives) -->
     <section class="section" id="compare">
       <div class="wrap">
@@ -792,118 +904,6 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
         </div>
         <div class="layer-callout compare-ritual-box"><strong>Agent 如何记得更新记忆（拒绝黑盒魔法）：</strong>AIWA 直接运行在现有 <code>AGENTS.md</code> <em>之上</em>。只需添加两行规则——<em>「开场运行 <code>aiwa start</code>；切换模型或结束前运行 <code>aiwa close --result ... --evidence ... --next-action ...</code>」</em>——任何 CLI 或 IDE 都会生成一致、可 <code>git diff</code> 的检查点。</div>
         <div class="layer-callout compare-ritual-box compare-ecosystem-box"><strong>「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」</strong>不是——它们分别是编程 Agent、终端多路复用器、常驻机器人运行时或商业 IDE。AIWA 是位于它们<em>之下</em>的便携 Markdown + Git 记忆、隐私与 FinOps 层（并与你现有的工具直接配合）。 <a href="/zh/faq/#vs-ecosystem">查看完整生态对比与搭配指南 FAQ →</a></div>
-      </div>
-    </section>
-
-    <!-- Try AIWA in 2 Minutes (Human & AI Agent Quickstart) -->
-    <section id="install" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">2 分钟试用 AIWA</div>
-            <h2>2 分钟上手核心功能，按需再扩展。</h2>
-            <p class="lead" style="margin-bottom:0;">只需 Python 3.9+ 和 Git——零第三方依赖、零云端密钥、零遥测。把一条提示词粘贴给你的 AI Agent，或在本地运行四条命令即可。</p>
-          </div>
-          <a class="btn btn-secondary" href="/zh/docs/">快速开始 →</a>
-        </div>
-
-        <div class="install-tabs" role="tablist" aria-label="安装方式">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">AI Agent 一键部署 (1 条提示词)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">免 pip 直接运行</button>
-        </div>
-
-        <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="agent">
-            <div class="term">
-              <div class="term-bar">
-                <span>粘贴至任意 AI Agent（Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Ollama）</span>
-                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <a href="/zh/agent/" style="color:var(--quince);">定制部署提示词与 llms.txt →</a>
-                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">复制</button>
-                </div>
-              </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA v1.4.1（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --root ~/AIWorkspace --hints 和 aiwa check 完成校验。</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="unix" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>macOS 与 Linux · 纯 Python 3.9+ 标准库</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">复制</button>
-              </div>
-              <pre id="install-cmd-unix">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
-pipx install .                       # or: python3 -m pip install --no-deps .
-aiwa --version                       # matches 1.4.1
-aiwa setup ~/AIWorkspace first-project
-aiwa start ~/AIWorkspace first-project</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="win" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>Windows PowerShell · 纯 Python 3.9+ 标准库</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">复制</button>
-              </div>
-              <pre id="install-cmd-win">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
-py aiworkspace.py demo
-pipx install .                       # or: py -m pip install --no-deps .
-aiwa --version
-aiwa setup "$HOME\AIWorkspace" first-project
-aiwa start "$HOME\AIWorkspace" first-project</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="noinstall" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>免安装模式 · 克隆后直接运行</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">复制</button>
-              </div>
-              <pre id="install-cmd-noinstall">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py demo
-python3 aiworkspace.py setup ~/AIWorkspace first-project
-python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="layer-callout" style="margin-top:16px;"><strong>双层架构 · 可免安装试用：</strong>第 1 层（纯 Markdown 约定）只需放置 <code>AGENTS.md</code>、<code>PROJECT.md</code>、<code>TASKS.md</code> 和 <code>HANDOFF.md</code>，在任意聊天窗口输入 <code>aiwa-start</code> / <code>aiwa-close</code> 即可工作。第 2 层（CLI：5 个日常命令 <code>demo</code>、<code>setup</code>、<code>start</code>、<code>close</code>、<code>handoff-log</code>）提供自动归档、历史检索、原子任务更新和真实文件/提交 <code>--evidence</code> 校验。<br><strong>两条路径：</strong><strong>路径 A（CLI/IDE 代理）</strong>直接运行命令；<strong>路径 B（网页聊天）</strong>通过同步目录、网盘/MCP 或粘贴 <code>HANDOFF.md</code> 衔接。</div>
-
-        <div class="grid-4" style="margin-top:20px;">
-          <article class="card">
-            <div class="card-num">步骤 01 · 30 秒</div>
-            <h3>创建可移植工作区</h3>
-            <p>运行 <code>aiwa setup ~/AIWorkspace first-project</code>（Claude Code 用户可加 <code>--claude-md</code>）。请将 Git 仓库克隆严格放在网盘同步目录之外。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">步骤 02 · 30 秒</div>
-            <h3>连接任意 AI 助手</h3>
-            <p>在 Claude、ChatGPT、Codex、Gemini、Antigravity、Cursor、Windsurf 或本地 Ollama 中打开工作区，并粘贴下方引导提示词。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">步骤 03 · 45 秒</div>
-            <h3>体验跨模型无缝交接</h3>
-            <p>完成一个阶段后执行 <code>aiwa-close</code>（或 <code>aiwa close</code>），再打开另一款模型运行 <code>aiwa-start</code>，直接从已验证状态继续。</p>
-          </article>
-          <article class="card">
-            <div class="card-num">步骤 04 · 15 秒</div>
-            <h3>自检并拼装可选模块</h3>
-            <p>运行 <code>aiwa doctor --root ~/AIWorkspace --hints</code> 与 <code>aiwa check ~/AIWorkspace</code>，随后在<a href="/zh/modules/#lego">技术栈配置器</a>中按需勾选可选模块。</p>
-          </article>
-        </div>
-
-        <div class="term install-prompt" style="margin-top:20px;">
-          <div class="term-bar">
-            <span>首次对话引导提示词 · 粘贴至任意大模型或 IDE</span>
-            <button class="copy-btn" type="button" data-copy-target="install-prompt">复制</button>
-          </div>
-          <pre id="install-prompt" class="install-prompt-pre">请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。</pre>
-        </div>
       </div>
     </section>
 

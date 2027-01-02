@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "Когда несколько ИИ-агентов пишут код параллельно, без дисциплины начинаются прямые пуши в main, пропущенные тесты и хаотичные правки.",
         "outcome": "Доступно сегодня: Конституция проекта (`aiwa-build`), ограниченный `github-mcp-proxy` (только feature-ветки и PR, без пушей в `main` и удалений) и preview-перед-продом (`aiwa deploy-preview`). На горизонте: `Multi-Agent Orchestrator` и `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE прокси: ветки и PR разрешены, пуши в main и удаления заблокированы.",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE прокси: ветки и PR разрешены, пуши в main и удаления заблокированы.",
         "prereqs": "Python 3.9+, Git, репозиторий GitHub (плюс Node.js 22.12+ и Cloudflare Workers Free для MCP-прокси).",
         "prompt": "Установи ядро Айвы, modules/sync-and-factory и проверь офлайн modules/github-mcp-proxy из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Подготовь Конституцию проекта для моего репозитория и настрой работу строго через feature-ветки и PR."
       },
@@ -494,7 +494,7 @@
         "id": "day-in-the-life",
         "kicker": "Три горизонта в одном дне · Память → Инфраструктура → Личная AI OS",
         "title": "Обычный рабочий день инженера с Айвой (без чужих облаков)",
-        "status_badge": "ВСЕ КОМАНДЫ В v1.4.1",
+        "status_badge": "ВСЕ КОМАНДЫ В v1.5.0",
         "body": "Как три горизонта складываются в один день: Горизонт 1 (Переносимая память) сохраняет состояние и долговечные решения `ARCH-01` между моделями; Горизонт 2 (Личная AI-инфраструктура) отправляет черновики на локальную Ollama за `$0` и считает окупаемость подписок; Горизонт 3 (Личная AI OS) превращает утренний бриф и голосовые заметки в проверяемые задачи.",
         "sample_bar": "08:30 Утро → 13:15 Лимит Claude → 13:17 Продолжение в Codex → 18:40 Вечерний итог",
         "sample": "# 08:30 — Утренний старт (подгружаются цель и постоянные ограничения)\n$ aiwa start ~/AIWorkspace ledger-app\nProject: ledger-app [active]\nGoal: Мультивалютный учёт подписок с точной десятичной арифметикой.\nActive constraint: 2027-01-02: ARCH-01: Хранить суммы в целых центах.\nNext action: Починить тест на дубликаты в cost.py\n\n# 13:15 — В Claude Code кончилась квота -> закрываем и фиксируем решение навсегда\n$ aiwa close ~/AIWorkspace ledger-app \\\n  --result \"Воспроизведён баг дублей (119 вместо 20 USD); написан падающий тест\" \\\n  --evidence \"tests/test_cost.py\" --task \"Fix duplicates\" --task-status \"In progress\" \\\n  --decision \"ARCH-02: При дубле оставлять первую запись\" --persist-decision \\\n  --next-action \"Поправить цикл дедупликации в cost.py, не меняя тесты\" --strict-evidence\n\n# 13:17 — Открываем чистый Codex CLI или Cursor (без пересказа истории)\n$ aiwa start ~/AIWorkspace ledger-app   # сразу видит ARCH-01, ARCH-02 и путь к тесту\n\n# 18:40 — Локальный отчёт окупаемости подписок (без телеметрии)\n$ python3 modules/finops-registry/sub_manager.py demo"

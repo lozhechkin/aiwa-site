@@ -1318,3 +1318,31 @@ video.cc-off::cue {
   .wt-pane .term pre { min-height: 0; }
   .roadmap-links a, .page-toc a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; }
 }
+
+/* v1.5.0 compact roadmap accordions */
+.roadmap-accordion { padding: 0; }
+.roadmap-summary-row {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.roadmap-summary-row::-webkit-details-marker { display: none; }
+.roadmap-summary-row::after {
+  content: '▸';
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 0.15s ease;
+}
+.roadmap-accordion[open] > .roadmap-summary-row::after { transform: rotate(90deg); color: var(--quince-deep); }
+.roadmap-summary-main { min-width: 0; flex: 1; }
+.roadmap-summary-main h3 { margin: 6px 0 4px; font-size: 1.02rem; }
+.roadmap-summary-main .roadmap-summary { margin: 0; font-size: 0.88rem; }
+.roadmap-details-body { padding: 0 16px 16px; border-top: 1px dashed var(--border); padding-top: 12px; }

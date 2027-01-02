@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=026dfda1">
+  <link rel="stylesheet" href="/assets/styles.css?v=c4ed00d0">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -84,10 +84,10 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.4.1</div>
+        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.5.0</div>
         <h1>Архитектура Айвы и гид по модулям</h1>
         <p class="lead">
-          Ядро Айвы — один CLI на стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 5 ежедневных команд (<code>demo</code>, <code>setup</code>, <code>status</code>, <code>start</code>, <code>close</code> + <code>handoff-log</code>) и 53 команды всего, без внешних зависимостей. 16 опциональных модулей (в 15 каталогах) лежат в <code>modules/</code> репозитория <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
+          Ядро Айвы — один CLI на стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 5 ежедневных команд (<code>demo</code>, <code>setup</code>, <code>status</code>, <code>start</code>, <code>close</code> + <code>handoff-log</code>) и 54 команды всего, без внешних зависимостей. 16 опциональных модулей (в 15 каталогах) лежат в <code>modules/</code> репозитория <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
         </p>
 
         <nav class="page-toc" aria-label="On this page">
@@ -155,7 +155,7 @@
             <span>Установка без зависимостей (или развёртывание в 1 промпт на /ru/agent/)</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">Копировать</button>
           </div>
-          <pre id="doc-install">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+          <pre id="doc-install">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
 python3 aiworkspace.py demo            # 10-секундное офлайн-демо (без постоянных файлов)
 pipx install .                         # или: python3 -m pip install --no-deps . внутри venv
@@ -164,7 +164,7 @@ aiwa setup ~/AIWorkspace demo          # добавьте --github &lt;url&gt; -
 aiwa doctor --root ~/AIWorkspace --hints
 aiwa check ~/AIWorkspace</pre>
         </div>
-        <p>Полный список 53 команд: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Проверка контрольных сумм и релизов: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href="/ru/agent/">Для агентов и llms.txt</a>.</p>
+        <p>Полный список 54 команд: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Проверка контрольных сумм и релизов: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href="/ru/agent/">Для агентов и llms.txt</a>.</p>
 
         <h2 id="providers">3. Работает с любым провайдером LLM (сегодня и завтра)</h2>
         <p>Айва принципиально независима от вендоров — в ядре нет привязки ни к одной модели. Поскольку память хранится в Markdown и Git, вы свободно комбинируете сегодняшние инструменты и подключаете любые будущие модели без правки ядра:</p>
@@ -256,7 +256,7 @@ aiwa check ~/AIWorkspace</pre>
               <tr>
                 <td data-label="Возможность"><strong>Проверка evidence</strong></td>
                 <td data-label="Чем обеспечивается">Ядро CLI</td>
-                <td data-label="Что гарантировано"><code>aiwa close</code> проверяет пути в workspace и коммиты в привязанном Git-клоне, записывает <code>[checked: ...]</code> / <code>[unverified: ...]</code> в <code>HANDOFF.md</code>; <code>--strict-evidence</code> блокирует несуществующие пути.</td>
+                <td data-label="Что гарантировано">Без флага <code>--verify-cmd</code> проверяется наличие файла/коммита (<code>[checked: file exists]</code>). С <code>--verify-cmd</code> CLI запускает команду и пишет <code>[verified: cmd exit=0 sha256=...]</code>; при <code>--strict-evidence</code> ненулевой exit code блокирует закрытие.</td>
                 <td data-label="Честные ограничения">Доказывает наличие файла или коммита (<em>Артефакт существует</em>), но <strong>не</strong> проверяет семантику: не запускает тесты и не доказывает отсутствие багов.</td>
               </tr>
               <tr>
@@ -331,20 +331,20 @@ aiwa check ~/AIWorkspace</pre>
             <span>Безопасное подключение существующего Git-репозитория (ноль лишних файлов внутри кода)</span>
             <button class="copy-btn" type="button" data-copy-target="doc-migration">Копировать</button>
           </div>
-          <pre id="doc-migration">aiwa setup ~/AIWorkspace legacy-service \
-  --github https://github.com/you/legacy-service \
-  --checkout ~/Projects/legacy-service
+          <pre id="doc-migration"># 1. Предпросмотр (ничего не создаёт и не меняет в кодовом репозитории):
+aiwa adopt ~/Projects/legacy-service --dry-run
 
-# Зафиксируйте ключевые архитектурные правила, чтобы каждая следующая модель видела их при старте:
+# 2. Подключить внешний workspace, импортировать TODO.md и привязать Git-клон:
+aiwa adopt ~/Projects/legacy-service --workspace ~/AIWorkspace
+
+# 3. Закрытие сессии с исполняемой проверкой тестов (пишет exit code и sha256):
 aiwa close ~/AIWorkspace legacy-service \
-  --result &quot;Подключён существующий репозиторий без изменения его файлов&quot; \
-  --evidence &quot;README.md&quot; \
-  --decision &quot;Правила репозиторного AGENTS.md остаются главными для правок кода&quot; \
-  --persist-decision \
-  --next-action &quot;Перенести 3 главные задачи из TODO.md в TASKS.md&quot; --strict-evidence</pre>
+  --result &quot;Тесты прошли&quot; --evidence &quot;tests/&quot; \
+  --verify-cmd &quot;python3 -m unittest&quot; --strict-evidence \
+  --next-action &quot;Открыть PR&quot;</pre>
         </div>
         <ul>
-          <li><strong>Встроенная защита от порчи репозитория (<code>v1.4.1</code>):</strong> команда <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> откажется создавать папки workspace внутри кодового Git-репозитория без явного флага <code>--allow-in-git</code>.</li>
+          <li><strong>Встроенная защита от порчи репозитория (<code>v1.5.0</code>):</strong> команда <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> откажется создавать папки workspace внутри кодового Git-репозитория без явного флага <code>--allow-in-git</code>.</li>
           <li><strong>Ваш <code>AGENTS.md</code> / <code>CLAUDE.md</code> не трогается:</strong> Айва никогда не перезаписывает правила внутри кодового репозитория.</li>
           <li><strong>Долговечная память решений:</strong> флаг <code>--persist-decision</code> в <code>aiwa close</code> записывает решения (например, <code>ARCH-01</code>) в <code>PROJECT.md</code>, и каждый следующий <code>aiwa start</code> автоматически выводит их даже после сессий без новых решений.</li>
           <li><strong>Умные предупреждения без шума:</strong> <code>aiwa start</code> игнорирует служебный кэш (<code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>node_modules/</code>) и предупреждает только о реальных правках кода.</li>

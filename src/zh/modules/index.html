@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=026dfda1">
+  <link rel="stylesheet" href="/assets/styles.css?v=c4ed00d0">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -260,531 +260,657 @@
         </div>
 
         <div class="roadmap-grid">
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-aiwa-core">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：GA</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>AIWA Core 核心</h3>
-            <p class="roadmap-summary">零依赖 Python 标准库 CLI 与纯 Markdown + Git 协议，管理项目记忆、任务与跨模型交接。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>项目上下文、决策和下一步被困在单一厂商聊天框里，换模型或限流即断链。</dd></div>
-              <div><dt>可验证成果</dt><dd>2 分钟初始化工作空间，用 <code>aiwa close</code> 保存已验证的 HANDOFF.md，用 <code>aiwa start</code> 在任意模型继续。</dd></div>
-              <div><dt>依赖项</dt><dd>无（独立运行）</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ standard library only, Git</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">核心目录、TASKS.md、HANDOFF.md 和会话命令每日运行于创始人的所有活跃项目中。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/aiworkspace.py" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Core" target="_blank" rel="noopener">提议 / Issue</a>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-aiwa-core">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：GA</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>AIWA Core 核心</h3>
+                <p class="roadmap-summary">零依赖 Python 标准库 CLI 与纯 Markdown + Git 协议，管理项目记忆、任务与跨模型交接。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-llm-router">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：GA</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>动态与本地 LLM 路由器</h3>
-            <p class="roadmap-summary">声明式多模型路由，将 $0 本地 Ollama/vLLM 节点与云端 API/CLI 结合，内置隐私门禁与 92% 额度熔断。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>简单日常和隐私任务白白消耗昂贵旗舰额度，而本地硬件闲置或切换繁琐。</dd></div>
-              <div><dt>可验证成果</dt><dd>校验开放 YAML 模型池，生成确定性路由计划：本地 $0 优先、跳过暂停笔记本、阻断 secret。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional Ollama / llama.cpp / vLLM node)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">公开版提供声明式规划器（<code>llm_router.py</code>）；创始人工作空间还运行了本地 OpenAI 兼容网关。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-local-llm">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+LLM+Router" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>项目上下文、决策和下一步被困在单一厂商聊天框里，换模型或限流即断链。</dd></div>
+                <div><dt>可验证成果</dt><dd>2 分钟初始化工作空间，用 <code>aiwa close</code> 保存已验证的 HANDOFF.md，用 <code>aiwa start</code> 在任意模型继续。</dd></div>
+                <div><dt>依赖项</dt><dd>无（独立运行）</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ standard library only, Git</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">核心目录、TASKS.md、HANDOFF.md 和会话命令每日运行于创始人的所有活跃项目中。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/blob/main/aiworkspace.py" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Core" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-finops-registry">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：GA</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>FinOps 与定价注册表</h3>
-            <p class="roadmap-summary">带来源链接的 AI 价格/额度 YAML 校验器与精确月度/年度 TCO 计算器，绝不杜撰数字。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>AI 订阅和工具支出悄悄膨胀，而模型定价变化远快于手工表格。</dd></div>
-              <div><dt>可验证成果</dt><dd>核验每条价格的 HTTPS 来源，并输出精确的月度与年度 TCO（Markdown 或 JSON）。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">公开版已覆盖定价校验与 TCO；基于真实日志的使用率与 ROI 将在 AI Subscription Manager 中推出。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-finops">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+FinOps+Registry" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-llm-router">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：GA</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>动态与本地 LLM 路由器</h3>
+                <p class="roadmap-summary">声明式多模型路由，将 $0 本地 Ollama/vLLM 节点与云端 API/CLI 结合，内置隐私门禁与 92% 额度熔断。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-second-brain-wiki">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：GA</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>第二大脑维基 (Second Brain Wiki)</h3>
-            <p class="roadmap-summary">三层 Markdown 知识库（<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>），支持确定性反向链接、密钥检查与隐私过滤切片。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>笔记与调研分散在多个应用和聊天中，AI 助手无法安全共享同一份可信知识。</dd></div>
-              <div><dt>可验证成果</dt><dd>初始化维基、自动重建反向链接和 <code>index.md</code>、检查断链和密钥，并导出安全上下文切片。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib, Git</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">已在创始人工作空间作为 Git 个人知识库日常运行。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-wiki">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Second+Brain+Wiki" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>简单日常和隐私任务白白消耗昂贵旗舰额度，而本地硬件闲置或切换繁琐。</dd></div>
+                <div><dt>可验证成果</dt><dd>校验开放 YAML 模型池，生成确定性路由计划：本地 $0 优先、跳过暂停笔记本、阻断 secret。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional Ollama / llama.cpp / vLLM node)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">公开版提供声明式规划器（<code>llm_router.py</code>）；创始人工作空间还运行了本地 OpenAI 兼容网关。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-local-llm">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+LLM+Router" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-telegram-inbox-worker">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>Telegram 收件箱 Worker</h3>
-            <p class="roadmap-summary">基于 Cloudflare Workers 的私人机器人，支持文本、可选 Whisper 语音与任务转发脱敏写入 <code>00 Inbox</code>。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>手机上的灵感和待办埋没在聊天记录里，无法进入项目工作空间。</dd></div>
-              <div><dt>可验证成果</dt><dd>给私人机器人发文字或语音，即可在 <code>00 Inbox</code> 收到已脱敏的 Markdown 笔记。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Node.js 22+ (for tests/deploy), Wrangler CLI</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">公开版运行在 Cloudflare Workers Free；创始人系统还扩展了实时桥接和心跳检查。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-mobile-voice">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Telegram+Inbox+Worker" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-finops-registry">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：GA</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>FinOps 与定价注册表</h3>
+                <p class="roadmap-summary">带来源链接的 AI 价格/额度 YAML 校验器与精确月度/年度 TCO 计算器，绝不杜撰数字。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-github-mcp-proxy">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>GitHub MCP 代理</h3>
-            <p class="roadmap-summary">OAuth 2.1 + PKCE Cloudflare Worker，只授予 Agent 特性分支与 PR 权限，严格禁止直推 <code>main</code>、合并和删除。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>把完整 GitHub 令牌交给云端或移动端 Agent 存在误改主分支或删库风险。</dd></div>
-              <div><dt>可验证成果</dt><dd>运行离线策略测试并部署受限代理，强制特性分支与 PR 工作流。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Node.js 22.12+, TypeScript, Wrangler CLI</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">已在 Cloudflare Workers 生产运行，为远程 AI 客户端提供安全受限的仓库访问。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-software-factory">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+GitHub+MCP+Proxy" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>AI 订阅和工具支出悄悄膨胀，而模型定价变化远快于手工表格。</dd></div>
+                <div><dt>可验证成果</dt><dd>核验每条价格的 HTTPS 来源，并输出精确的月度与年度 TCO（Markdown 或 JSON）。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">公开版已覆盖定价校验与 TCO；基于真实日志的使用率与 ROI 将在 AI Subscription Manager 中推出。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-finops">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+FinOps+Registry" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-sync-and-factory">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：GA</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>多端同步方案与软件工厂</h3>
-            <p class="roadmap-summary">多设备安全同步配方（Drive、Syncthing、iCloud、Obsidian + Working Copy）及便携项目宪法技能 <code>aiwa-build</code>。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>跨设备同步容易损坏 <code>.git</code> 目录，而随意提示词开发容易产生难以维护的一次性原型。</dd></div>
-              <div><dt>可验证成果</dt><dd>将 Git 克隆安全隔离在同步目录之外，并以 SHA-256 打包校验 <code>aiwa-build</code> 技能。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib, Markdown</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">每日用于多端同步，并通过 PR 与预览门禁构建和发布网站与服务。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-software-factory">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Sync+and+Factory" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-second-brain-wiki">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：GA</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>第二大脑维基 (Second Brain Wiki)</h3>
+                <p class="roadmap-summary">三层 Markdown 知识库（<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>），支持确定性反向链接、密钥检查与隐私过滤切片。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-ai-subscription-manager">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>AI 订阅管理器 (AI Subscription Manager)</h3>
-            <p class="roadmap-summary">优先级 #1（FinOps 扩展）：本地 CLI 日志扫描、SQLite 时间序列遥测、续费提醒、API 等效对比与套餐建议。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>同时付费 3–6 个 AI 订阅却不清楚实际利用率、续费日期以及相比 API 或本地模型是否划算。</dd></div>
-              <div><dt>可验证成果</dt><dd>扫描本地日志（Codex、Claude/ccusage、OpenCode、Kimi、Ollama）写入 0600 SQLite，区分实测与估算并给出续费/降级信号。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心, FinOps 与定价注册表</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">已从创始人私有本地遥测与 TCO 收集器（每 15 分钟定时运行）完成抽取审计。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/modules/finops-registry/sub_manager.py" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-finops">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AI+Subscription+Manager" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>笔记与调研分散在多个应用和聊天中，AI 助手无法安全共享同一份可信知识。</dd></div>
+                <div><dt>可验证成果</dt><dd>初始化维基、自动重建反向链接和 <code>index.md</code>、检查断链和密钥，并导出安全上下文切片。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib, Git</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">已在创始人工作空间作为 Git 个人知识库日常运行。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-wiki">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Second+Brain+Wiki" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-personal-chief-of-staff">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>个人 AI 幕僚长 (Personal AI Chief of Staff)</h3>
-            <p class="roadmap-summary">便携个人 GTD、承诺雷达（未回复消息与承诺追踪）与会前简报，支持草稿优先适配器与离线合成演示。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>邮件承诺、待跟进回复与会前准备散落在邮件、日历与文档中。</dd></div>
-              <div><dt>可验证成果</dt><dd>今天可用 (Beta)：<code>modules/personal-chief-of-staff/chief_of_staff.py</code> 将 <code>TASKS.md</code> 同步到 private local SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（<code>Commitments Radar</code>），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（<code>draft_only: true</code>）。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — 公开 v1 基于标准 TASKS.md、private local SQLite WAL 与可插拔邮件/日历 JSON 适配器</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/personal-chief-of-staff" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-chief-of-staff">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-telegram-inbox-worker">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>Telegram 收件箱 Worker</h3>
+                <p class="roadmap-summary">基于 Cloudflare Workers 的私人机器人，支持文本、可选 Whisper 语音与任务转发脱敏写入 <code>00 Inbox</code>。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-voice-to-action">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>语音转行动 (Voice to Action)</h3>
-            <p class="roadmap-summary">升级 <code>voice-handoff</code>：不可变转写账本、可插拔本地 STT、A/B/C 决策分级、只读事实核查与闭环摘要。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>长段语音想法往往沦为含幻觉的杂乱纪要，无法变成可追踪任务。</dd></div>
-              <div><dt>可验证成果</dt><dd>今天可用 (Beta)：<code>modules/voice-to-action/voice_to_action.py</code> 在写入 <code>0600</code> 不可变账本前自动脱敏密钥，将任务与决策按 A/B/C 分级，只读核验本地文件（<code>verified | mismatch | conflict | unverified</code>），仅幂等写入 Level-A 到 <code>TASKS.md</code> 与 <code>HANDOFF.md</code>（支持本地 Whisper <code>--stt-cmd</code>）。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional local Whisper STT / LLM hook)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">v1 (Beta): modules/voice-to-action/voice_to_action.py — 公开 v1 提供 0600 脱敏账本、A/B/C 分级、只读核验与本地 STT/LLM 钩子</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/voice-to-action" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-mobile-voice">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Voice+to+Action" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>手机上的灵感和待办埋没在聊天记录里，无法进入项目工作空间。</dd></div>
+                <div><dt>可验证成果</dt><dd>给私人机器人发文字或语音，即可在 <code>00 Inbox</code> 收到已脱敏的 Markdown 笔记。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Node.js 22+ (for tests/deploy), Wrangler CLI</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">公开版运行在 Cloudflare Workers Free；创始人系统还扩展了实时桥接和心跳检查。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-mobile-voice">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Telegram+Inbox+Worker" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-vault-and-secrets-guard">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>密钥保险箱与卫生守卫 (Vault &amp; Secrets Guard)</h3>
-            <p class="roadmap-summary">审计额外候选：<code>age</code> 加密保险箱与无密钥元索引、主机 <code>.env</code> 权限/重复审计器、本地搜索脱敏镜像。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>多 CLI Agent 并行增加了 <code>.env</code> 泄漏、宽松密钥权限或隐私笔记进入本地搜索索引的风险。</dd></div>
-              <div><dt>可验证成果</dt><dd>只读审计权限与 Git 泄漏、在 Git 外从 <code>age</code> 渲染 <code>.env</code>，并生成无密钥 Markdown 搜索镜像。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional age binary for encrypted vault)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">经审计 100% 通用（标准库 + <code>age</code>），零私有基础设施依赖。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/vault-and-secrets-guard" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-security">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Vault+%26+Secrets+Guard" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-github-mcp-proxy">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>GitHub MCP 代理</h3>
+                <p class="roadmap-summary">OAuth 2.1 + PKCE Cloudflare Worker，只授予 Agent 特性分支与 PR 权限，严格禁止直推 <code>main</code>、合并和删除。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-aiwa-eval">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>AIWA Meta-Eval</h3>
-            <p class="roadmap-summary">独立零依赖本地优先评测框架（<code>aiwa eval</code>）：被动 Prod-Eval、内置 15 例 Golden Suite、No-PAYG FinOps 闸门、<code>confidential</code> 纯本地隔离、防偏盲评成对 Judge 与漂移检测（<code>&gt;= 10%</code>）。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>同时使用多个 AI 订阅与本地模型时，难以判断哪个模型在具体任务上更强、是否出现静默退化，以及哪些付费套餐值得续订。</dd></div>
-              <div><dt>可验证成果</dt><dd>运行 <code>aiwa eval run --budget local-only --dry-run</code>（或 <code>$0</code> Ollama 实测），通过 <code>aiwa eval drift --drop-threshold 0.10</code> 检查退化，并生成只读建议 <code>KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL</code>。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">公开 v1（Beta）随 <code>aiwa_eval</code>（<code>aiwa eval {prod,run,drift,recommend-router,report}</code>）发布，支持只读被动模式、private local SQLite WAL 与 PEM 密钥脱敏。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/aiwa_eval" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-finops">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Meta-Eval" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>把完整 GitHub 令牌交给云端或移动端 Agent 存在误改主分支或删库风险。</dd></div>
+                <div><dt>可验证成果</dt><dd>运行离线策略测试并部署受限代理，强制特性分支与 PR 工作流。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Node.js 22.12+, TypeScript, Wrangler CLI</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">已在 Cloudflare Workers 生产运行，为远程 AI 客户端提供安全受限的仓库访问。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-software-factory">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+GitHub+MCP+Proxy" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-integration-hub">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>便携集成中心 (Portable Integration Hub)</h3>
-            <p class="roadmap-summary">无密钥声明式连接器目录（<code>integrations.example.yaml</code>），提供离线与可选 <code>--live</code> CLI 诊断（<code>status</code>）、确定性 <code>AGENTS.md</code>/<code>CLAUDE.md</code> 同步、fail-closed 密钥拦截及轻量只读 MCP stdio 元数据服务。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>切换不同 AI 客户端时，每个助手只认识自家内置插件，看不到本机已安装的 CLI 工具。</dd></div>
-              <div><dt>可验证成果</dt><dd>运行 <code>hub_cli.py validate</code>、<code>hub_cli.py status</code> 与 <code>hub_cli.py sync-agents</code>（或 <code>hub_cli.py mcp</code>），检查本机 CLI 就绪度、同步 <code>AGENTS.md</code>、阻断 YAML 内联密钥并通过 MCP stdio 提供只读连接器元数据。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">公开 v1（Beta）位于 <code>modules/integration-hub/hub_cli.py</code>（纯标准库，零个人配置），包含目录校验、<code>AGENTS.md</code> 同步与 3 工具只读 MCP 元数据服务；创始人工作空间在此目录上扩展了私有邮件、日历、云盘、GitHub、保险箱与本地 Ollama 连接器。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/integration-hub" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Portable+Integration+Hub" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-sync-and-factory">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：GA</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>多端同步方案与软件工厂</h3>
+                <p class="roadmap-summary">多设备安全同步配方（Drive、Syncthing、iCloud、Obsidian + Working Copy）及便携项目宪法技能 <code>aiwa-build</code>。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-dynamic-workflow-engine">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>动态工作流引擎 (Dynamic Workflow Engine)</h3>
-            <p class="roadmap-summary">便携多模型 DAG 编排器（<code>workflow_cli.py</code>，公开 Beta）：默认 Shadow Mode + 通过可插拔 Python <code>step_runner</code> 回调启用 Opt-in Mode、并行分支执行、跨模型独立 Critic、自动故障转移与重规划、private local SQLite WAL 幂等续跑及 fail-closed No-PAYG 保护。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>静态单模型流水线浪费稀缺额度，单提供商故障即中断，且缺乏独立跨模型核验。</dd></div>
-              <div><dt>可验证成果</dt><dd>离线运行可复现的 Diamond DAG dry-run（<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>），在 private local SQLite WAL 中验证并行分支与跨模型 Critic 分配，并可接入自定义 Python <code>step_runner(wf, step)</code> 回调执行真实 Opt-in 流程。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心, 动态与本地 LLM 路由器</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">公开 Beta（<code>modules/dynamic-workflows/workflow_cli.py</code>，标准库 + SQLite WAL）提供自包含 DAG 引擎与可插拔 <code>step_runner</code> 契约（故障转移与崩溃恢复由测试套件验证）；创始人工作空间已接入 Codex、Antigravity 与 <code>$0</code> 本地 Ollama。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/dynamic-workflows" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-horizon">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>跨设备同步容易损坏 <code>.git</code> 目录，而随意提示词开发容易产生难以维护的一次性原型。</dd></div>
+                <div><dt>可验证成果</dt><dd>将 Git 克隆安全隔离在同步目录之外，并以 SHA-256 打包校验 <code>aiwa-build</code> 技能。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib, Markdown</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">每日用于多端同步，并通过 PR 与预览门禁构建和发布网站与服务。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-software-factory">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/categories/ideas" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Sync+and+Factory" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-mobile-companion">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>移动伴侣桥接（Mobile Companion Bridge）</h3>
-            <p class="roadmap-summary">零外部依赖的 Python 标准库服务器，实现 AIWA Mobile Protocol v1（自带服务器）：动态 <code>/capabilities</code>、<code>aiwa://pair</code> 二维码配对、幂等 <code>00 Inbox</code> 收集、离线 Markdown 维基快照与可验证 HTML5 插件。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>大多数开源 AI 工作空间只能在笔记本终端运行，缺少私有且零云端费用的移动端离线收集与维基阅读体验。</dd></div>
-              <div><dt>可验证成果</dt><dd>生成 <code>0600</code> 配对令牌与 <code>aiwa://pair</code> URI，本地运行 Protocol v1 服务，将笔记幂等写入 <code>00 Inbox</code> 并提供剔除 <code>access:</code> 字段的离线维基快照。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">在创始人工作空间中运行于 Cloudflare Access 之后并搭配 Expo/iOS 应用；公开 Beta 打包了可移植 Protocol v1 服务器与离线快照器。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/mobile-companion" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-mobile-voice">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Mobile+Companion" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-ai-subscription-manager">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>AI 订阅管理器 (AI Subscription Manager)</h3>
+                <p class="roadmap-summary">优先级 #1（FinOps 扩展）：本地 CLI 日志扫描、SQLite 时间序列遥测、续费提醒、API 等效对比与套餐建议。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="false" id="mod-corp-edition">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              
-            </div>
-            <h3>企业合规版（Corporate Edition）</h3>
-            <p class="roadmap-summary">面向个人企业内网工作空间的零依赖合规层：内部 Corporate LLM Gateway 路由（企业/本地/BYOK/受 ToS 约束的个人订阅）、fail-closed 数据分级防火墙、MCP 级别提升、TLS/代理检测、DLP 扫描与 1 页 InfoSec 安全说明。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>在企业内网直接使用个人 AI 工作空间存在数据外泄、混用模型违反 ToS 以及因外部隧道被安全团队拒绝的风险。</dd></div>
-              <div><dt>可验证成果</dt><dd>运行零网络合规演练（<code>corp_edition.py demo --json</code>），在云同步目录外创建 <code>corp-strict</code> 工作空间，强制 fail-closed 路由并执行 DLP 预检。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">专为企业内网员工设计的独立 InfoSec 友好配置文件，支持内部 LLM Gateway、内部 MCP 服务器及可选本地模型。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/corp-edition" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-security">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Corporate+Edition" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>同时付费 3–6 个 AI 订阅却不清楚实际利用率、续费日期以及相比 API 或本地模型是否划算。</dd></div>
+                <div><dt>可验证成果</dt><dd>扫描本地日志（Codex、Claude/ccusage、OpenCode、Kimi、Ollama）写入 0600 SQLite，区分实测与估算并给出续费/降级信号。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心, FinOps 与定价注册表</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">已从创始人私有本地遥测与 TCO 收集器（每 15 分钟定时运行）完成抽取审计。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/blob/main/modules/finops-registry/sub_manager.py" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-finops">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AI+Subscription+Manager" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-session-hub">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>Session Hub 多后端会话中心</h3>
-            <p class="roadmap-summary">零依赖 SQLite WAL 会话存储、可移植后端注册表（Codex、Claude、Gemini、OpenCode、Ollama、自定义 CLI/SSH）、流式输出与 Stop/Cancel 控制，让你在 Web、移动端、桌面端与 Telegram 真正拥有聊天记录。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>切换 AI 供应商或聊天界面会割裂对话历史，并把你锁定在单一厂商的界面与会话格式中。</dd></div>
-              <div><dt>可验证成果</dt><dd>运行 <code>session_hub.py demo --json</code> 创建可移植会话，在对话中途切换后端并自动衔接上下文，无外部依赖即可检查 SQLite 状态。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only (SQLite WAL included)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">在创始人工作空间驱动 Mission Control Web、移动端、桌面壳与 Telegram 话题中的 AIWA Chat Studio，支持 SSE 流式与跨节点 SSH 路由。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/session-hub" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Session+Hub" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-personal-chief-of-staff">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>个人 AI 幕僚长 (Personal AI Chief of Staff)</h3>
+                <p class="roadmap-summary">便携个人 GTD、承诺雷达（未回复消息与承诺追踪）与会前简报，支持草稿优先适配器与离线合成演示。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="available_today" data-founder="true" id="mod-gws-bridge">
-            <div class="roadmap-badges">
-              <span class="status-pill status-available">今天可用</span>
-              <span class="badge-meta">成熟度：Beta</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>可移植 Google Workspace 桥接（GWS Bridge）</h3>
-            <p class="roadmap-summary">不依赖单一 IDE 插件的三级 Google Drive / Docs / Gmail / Calendar CLI 桥接（<code>standalone-oauth</code> -&gt; <code>gog-cli</code> -&gt; IDE 插件回退），内置密钥清洗，零厂商锁定。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>绑定在单个 AI IDE 插件上的 Google Workspace 集成会在更换助手或运行无头自动化时立刻失效。</dd></div>
-              <div><dt>可验证成果</dt><dd>运行 <code>gws_bridge.py status --json</code> 或 <code>gws_bridge.py demo --json</code> 检测可用层级，并在任意 AI CLI 中执行可移植 Drive/Docs/Gmail/Calendar 命令。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only (optional gog CLI or Google OAuth credentials)</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">在创始人工作空间中用于将 Google Drive、Docs、Gmail 与 Calendar 访问从任何单一 IDE 厂商解耦。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/tree/main/modules/gws-bridge" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+GWS+Bridge" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>邮件承诺、待跟进回复与会前准备散落在邮件、日历与文档中。</dd></div>
+                <div><dt>可验证成果</dt><dd>今天可用 (Beta)：<code>modules/personal-chief-of-staff/chief_of_staff.py</code> 将 <code>TASKS.md</code> 同步到 private local SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（<code>Commitments Radar</code>），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（<code>draft_only: true</code>）。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — 公开 v1 基于标准 TASKS.md、private local SQLite WAL 与可插拔邮件/日历 JSON 适配器</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/personal-chief-of-staff" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-chief-of-staff">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Personal+AI+Chief+of+Staff" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
-            <div class="roadmap-badges">
-              <span class="status-pill status-planned_horizon">远景规划</span>
-              <span class="badge-meta">成熟度：已界定</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>多 Agent 编排器 (Multi-Agent Orchestrator)</h3>
-            <p class="roadmap-summary">在隔离的 Git worktree 中并行管理本地与远程编程 Agent，支持可切换 CLI、任务队列与额度熔断。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>并行运行多个编程 Agent 容易引发分支冲突、任务失控与额度悄悄耗尽。</dd></div>
-              <div><dt>可验证成果</dt><dd>跨 Codex、Claude、Gemini、OpenCode 与 Ollama 启动隔离 worktree 工作器，追踪状态并校验 PR。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心, 动态与本地 LLM 路由器</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.10+ stdlib, Git, user-installed agent CLIs</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">私有隔离 worktree 工作器与调度器 已在创始人系统运行；公开 v1 将以本地优先起步。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#5-multi-agent-orchestrator" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-software-factory">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Multi-Agent+Orchestrator" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-voice-to-action">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>语音转行动 (Voice to Action)</h3>
+                <p class="roadmap-summary">升级 <code>voice-handoff</code>：不可变转写账本、可插拔本地 STT、A/B/C 决策分级、只读事实核查与闭环摘要。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
-            </div>
-          </article>
-          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-autonomous-product-owner">
-            <div class="roadmap-badges">
-              <span class="status-pill status-planned_horizon">远景规划</span>
-              <span class="badge-meta">成熟度：已界定</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>自治产品负责人 (Autonomous Product Owner)</h3>
-            <p class="roadmap-summary">每个项目拥有独立持久的 PO 宪章、指标、待办池、定期市场调研与 A/B/C 决策分叉，换模型不失忆。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>独立开发者同时推进多个项目时，很难保持产品连续性、竞品追踪与待办纪律。</dd></div>
-              <div><dt>可验证成果</dt><dd>为项目挂载便携 <code>po-contract.yaml</code> 与持久 PO 记忆，任何模型都能无缝接任 PO。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心, 多 Agent 编排器 (Multi-Agent Orchestrator)</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.10+ stdlib</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">PO 宪章与每周市场巡检已在创始人工作空间运行。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#6-autonomous-product-owner" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-autonomous-po">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Autonomous+Product+Owner" target="_blank" rel="noopener">提议 / Issue</a>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>长段语音想法往往沦为含幻觉的杂乱纪要，无法变成可追踪任务。</dd></div>
+                <div><dt>可验证成果</dt><dd>今天可用 (Beta)：<code>modules/voice-to-action/voice_to_action.py</code> 在写入 <code>0600</code> 不可变账本前自动脱敏密钥，将任务与决策按 A/B/C 分级，只读核验本地文件（<code>verified | mismatch | conflict | unverified</code>），仅幂等写入 Level-A 到 <code>TASKS.md</code> 与 <code>HANDOFF.md</code>（支持本地 Whisper <code>--stt-cmd</code>）。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional local Whisper STT / LLM hook)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">v1 (Beta): modules/voice-to-action/voice_to_action.py — 公开 v1 提供 0600 脱敏账本、A/B/C 分级、只读核验与本地 STT/LLM 钩子</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/voice-to-action" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-mobile-voice">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Voice+to+Action" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
             </div>
-          </article>
-          <article class="roadmap-card" data-horizon="on_the_horizon" data-founder="true" id="mod-mission-control">
-            <div class="roadmap-badges">
-              <span class="status-pill status-planned_horizon">远景规划</span>
-              <span class="badge-meta">成熟度：已界定</span>
-              <span class="badge-founder">已在创始人工作空间运行</span>
-            </div>
-            <h3>Mission Control（本地控制面板）</h3>
-            <p class="roadmap-summary">轻量级 localhost 网页控制台，集中展示已启用模块、项目、任务、订阅、额度与 Agent 运行状态。</p>
-            <dl class="roadmap-dl">
-              <div><dt>解决的问题</dt><dd>当项目、订阅与本地节点增多后，纯终端表格难以一眼看清全局。</dd></div>
-              <div><dt>可验证成果</dt><dd>零云端依赖的 <code>127.0.0.1</code> 网页控制台，随你启用的模块自动扩展卡片。</dd></div>
-              <div><dt>依赖项</dt><dd>AIWA Core 核心, AI 订阅管理器 (AI Subscription Manager)</dd></div>
-              <div><dt>运行环境</dt><dd>Python 3.10+ stdlib HTTP server + static vanilla JS/CSS</dd></div>
-            </dl>
-            <div class="roadmap-founder-note">创始人系统运行完整私有 Mission Control；公开版定位轻量本地优先。</div>
-            <div class="roadmap-foot">
-              <div class="roadmap-links">
-                <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#7-mission-control-local-panel" target="_blank" rel="noopener">代码 / 规范 →</a>
-                <a href="/zh/founder/#founder-mission-control">查看创始人系统 →</a>
-                <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
-                <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Mission+Control" target="_blank" rel="noopener">提议 / Issue</a>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-vault-and-secrets-guard">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>密钥保险箱与卫生守卫 (Vault &amp; Secrets Guard)</h3>
+                <p class="roadmap-summary">审计额外候选：<code>age</code> 加密保险箱与无密钥元索引、主机 <code>.env</code> 权限/重复审计器、本地搜索脱敏镜像。</p>
               </div>
-              <span class="roadmap-verified">最近核验: 2027-01-02</span>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>多 CLI Agent 并行增加了 <code>.env</code> 泄漏、宽松密钥权限或隐私笔记进入本地搜索索引的风险。</dd></div>
+                <div><dt>可验证成果</dt><dd>只读审计权限与 Git 泄漏、在 Git 外从 <code>age</code> 渲染 <code>.env</code>，并生成无密钥 Markdown 搜索镜像。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional age binary for encrypted vault)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">经审计 100% 通用（标准库 + <code>age</code>），零私有基础设施依赖。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/vault-and-secrets-guard" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-security">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Vault+%26+Secrets+Guard" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
             </div>
-          </article>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-aiwa-eval">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>AIWA Meta-Eval</h3>
+                <p class="roadmap-summary">独立零依赖本地优先评测框架（<code>aiwa eval</code>）：被动 Prod-Eval、内置 15 例 Golden Suite、No-PAYG FinOps 闸门、<code>confidential</code> 纯本地隔离、防偏盲评成对 Judge 与漂移检测（<code>&gt;= 10%</code>）。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>同时使用多个 AI 订阅与本地模型时，难以判断哪个模型在具体任务上更强、是否出现静默退化，以及哪些付费套餐值得续订。</dd></div>
+                <div><dt>可验证成果</dt><dd>运行 <code>aiwa eval run --budget local-only --dry-run</code>（或 <code>$0</code> Ollama 实测），通过 <code>aiwa eval drift --drop-threshold 0.10</code> 检查退化，并生成只读建议 <code>KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL</code>。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">公开 v1（Beta）随 <code>aiwa_eval</code>（<code>aiwa eval {prod,run,drift,recommend-router,report}</code>）发布，支持只读被动模式、private local SQLite WAL 与 PEM 密钥脱敏。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/aiwa_eval" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-finops">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+AIWA+Meta-Eval" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-integration-hub">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>便携集成中心 (Portable Integration Hub)</h3>
+                <p class="roadmap-summary">无密钥声明式连接器目录（<code>integrations.example.yaml</code>），提供离线与可选 <code>--live</code> CLI 诊断（<code>status</code>）、确定性 <code>AGENTS.md</code>/<code>CLAUDE.md</code> 同步、fail-closed 密钥拦截及轻量只读 MCP stdio 元数据服务。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>切换不同 AI 客户端时，每个助手只认识自家内置插件，看不到本机已安装的 CLI 工具。</dd></div>
+                <div><dt>可验证成果</dt><dd>运行 <code>hub_cli.py validate</code>、<code>hub_cli.py status</code> 与 <code>hub_cli.py sync-agents</code>（或 <code>hub_cli.py mcp</code>），检查本机 CLI 就绪度、同步 <code>AGENTS.md</code>、阻断 YAML 内联密钥并通过 MCP stdio 提供只读连接器元数据。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">公开 v1（Beta）位于 <code>modules/integration-hub/hub_cli.py</code>（纯标准库，零个人配置），包含目录校验、<code>AGENTS.md</code> 同步与 3 工具只读 MCP 元数据服务；创始人工作空间在此目录上扩展了私有邮件、日历、云盘、GitHub、保险箱与本地 Ollama 连接器。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/integration-hub" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Portable+Integration+Hub" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-dynamic-workflow-engine">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>动态工作流引擎 (Dynamic Workflow Engine)</h3>
+                <p class="roadmap-summary">便携多模型 DAG 编排器（<code>workflow_cli.py</code>，公开 Beta）：默认 Shadow Mode + 通过可插拔 Python <code>step_runner</code> 回调启用 Opt-in Mode、并行分支执行、跨模型独立 Critic、自动故障转移与重规划、private local SQLite WAL 幂等续跑及 fail-closed No-PAYG 保护。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>静态单模型流水线浪费稀缺额度，单提供商故障即中断，且缺乏独立跨模型核验。</dd></div>
+                <div><dt>可验证成果</dt><dd>离线运行可复现的 Diamond DAG dry-run（<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>），在 private local SQLite WAL 中验证并行分支与跨模型 Critic 分配，并可接入自定义 Python <code>step_runner(wf, step)</code> 回调执行真实 Opt-in 流程。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心, 动态与本地 LLM 路由器</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib (SQLite WAL included)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">公开 Beta（<code>modules/dynamic-workflows/workflow_cli.py</code>，标准库 + SQLite WAL）提供自包含 DAG 引擎与可插拔 <code>step_runner</code> 契约（故障转移与崩溃恢复由测试套件验证）；创始人工作空间已接入 Codex、Antigravity 与 <code>$0</code> 本地 Ollama。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/dynamic-workflows" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-horizon">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Dynamic+Workflow+Engine" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-mobile-companion">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>移动伴侣桥接（Mobile Companion Bridge）</h3>
+                <p class="roadmap-summary">零外部依赖的 Python 标准库服务器，实现 AIWA Mobile Protocol v1（自带服务器）：动态 <code>/capabilities</code>、<code>aiwa://pair</code> 二维码配对、幂等 <code>00 Inbox</code> 收集、离线 Markdown 维基快照与可验证 HTML5 插件。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>大多数开源 AI 工作空间只能在笔记本终端运行，缺少私有且零云端费用的移动端离线收集与维基阅读体验。</dd></div>
+                <div><dt>可验证成果</dt><dd>生成 <code>0600</code> 配对令牌与 <code>aiwa://pair</code> URI，本地运行 Protocol v1 服务，将笔记幂等写入 <code>00 Inbox</code> 并提供剔除 <code>access:</code> 字段的离线维基快照。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">在创始人工作空间中运行于 Cloudflare Access 之后并搭配 Expo/iOS 应用；公开 Beta 打包了可移植 Protocol v1 服务器与离线快照器。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/mobile-companion" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-mobile-voice">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Mobile+Companion" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="false" id="mod-corp-edition">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  
+                </div>
+                <h3>企业合规版（Corporate Edition）</h3>
+                <p class="roadmap-summary">面向个人企业内网工作空间的零依赖合规层：内部 Corporate LLM Gateway 路由（企业/本地/BYOK/受 ToS 约束的个人订阅）、fail-closed 数据分级防火墙、MCP 级别提升、TLS/代理检测、DLP 扫描与 1 页 InfoSec 安全说明。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>在企业内网直接使用个人 AI 工作空间存在数据外泄、混用模型违反 ToS 以及因外部隧道被安全团队拒绝的风险。</dd></div>
+                <div><dt>可验证成果</dt><dd>运行零网络合规演练（<code>corp_edition.py demo --json</code>），在云同步目录外创建 <code>corp-strict</code> 工作空间，强制 fail-closed 路由并执行 DLP 预检。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">专为企业内网员工设计的独立 InfoSec 友好配置文件，支持内部 LLM Gateway、内部 MCP 服务器及可选本地模型。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/corp-edition" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-security">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Corporate+Edition" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-session-hub">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>Session Hub 多后端会话中心</h3>
+                <p class="roadmap-summary">零依赖 SQLite WAL 会话存储、可移植后端注册表（Codex、Claude、Gemini、OpenCode、Ollama、自定义 CLI/SSH）、流式输出与 Stop/Cancel 控制，让你在 Web、移动端、桌面端与 Telegram 真正拥有聊天记录。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>切换 AI 供应商或聊天界面会割裂对话历史，并把你锁定在单一厂商的界面与会话格式中。</dd></div>
+                <div><dt>可验证成果</dt><dd>运行 <code>session_hub.py demo --json</code> 创建可移植会话，在对话中途切换后端并自动衔接上下文，无外部依赖即可检查 SQLite 状态。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only (SQLite WAL included)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">在创始人工作空间驱动 Mission Control Web、移动端、桌面壳与 Telegram 话题中的 AIWA Chat Studio，支持 SSE 流式与跨节点 SSH 路由。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/session-hub" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+Session+Hub" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="available_today" data-founder="true" id="mod-gws-bridge">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-available">今天可用</span>
+                  <span class="badge-meta">成熟度：Beta</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>可移植 Google Workspace 桥接（GWS Bridge）</h3>
+                <p class="roadmap-summary">不依赖单一 IDE 插件的三级 Google Drive / Docs / Gmail / Calendar CLI 桥接（<code>standalone-oauth</code> -&gt; <code>gog-cli</code> -&gt; IDE 插件回退），内置密钥清洗，零厂商锁定。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>绑定在单个 AI IDE 插件上的 Google Workspace 集成会在更换助手或运行无头自动化时立刻失效。</dd></div>
+                <div><dt>可验证成果</dt><dd>运行 <code>gws_bridge.py status --json</code> 或 <code>gws_bridge.py demo --json</code> 检测可用层级，并在任意 AI CLI 中执行可移植 Drive/Docs/Gmail/Calendar 命令。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.9+ stdlib only (optional gog CLI or Google OAuth credentials)</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">在创始人工作空间中用于将 Google Drive、Docs、Gmail 与 Calendar 访问从任何单一 IDE 厂商解耦。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/tree/main/modules/gws-bridge" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-core">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BModule%5D+GWS+Bridge" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="on_the_horizon" data-founder="true" id="mod-multi-agent-orchestrator">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-planned_horizon">远景规划</span>
+                  <span class="badge-meta">成熟度：已界定</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>多 Agent 编排器 (Multi-Agent Orchestrator)</h3>
+                <p class="roadmap-summary">在隔离的 Git worktree 中并行管理本地与远程编程 Agent，支持可切换 CLI、任务队列与额度熔断。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>并行运行多个编程 Agent 容易引发分支冲突、任务失控与额度悄悄耗尽。</dd></div>
+                <div><dt>可验证成果</dt><dd>跨 Codex、Claude、Gemini、OpenCode 与 Ollama 启动隔离 worktree 工作器，追踪状态并校验 PR。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心, 动态与本地 LLM 路由器</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.10+ stdlib, Git, user-installed agent CLIs</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">私有隔离 worktree 工作器与调度器 已在创始人系统运行；公开 v1 将以本地优先起步。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#5-multi-agent-orchestrator" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-software-factory">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Multi-Agent+Orchestrator" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="on_the_horizon" data-founder="true" id="mod-autonomous-product-owner">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-planned_horizon">远景规划</span>
+                  <span class="badge-meta">成熟度：已界定</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>自治产品负责人 (Autonomous Product Owner)</h3>
+                <p class="roadmap-summary">每个项目拥有独立持久的 PO 宪章、指标、待办池、定期市场调研与 A/B/C 决策分叉，换模型不失忆。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>独立开发者同时推进多个项目时，很难保持产品连续性、竞品追踪与待办纪律。</dd></div>
+                <div><dt>可验证成果</dt><dd>为项目挂载便携 <code>po-contract.yaml</code> 与持久 PO 记忆，任何模型都能无缝接任 PO。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心, 多 Agent 编排器 (Multi-Agent Orchestrator)</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.10+ stdlib</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">PO 宪章与每周市场巡检已在创始人工作空间运行。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#6-autonomous-product-owner" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-autonomous-po">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Autonomous+Product+Owner" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
+          <details class="roadmap-card roadmap-accordion" data-horizon="on_the_horizon" data-founder="true" id="mod-mission-control">
+            <summary class="roadmap-summary-row">
+              <div class="roadmap-summary-main">
+                <div class="roadmap-badges">
+                  <span class="status-pill status-planned_horizon">远景规划</span>
+                  <span class="badge-meta">成熟度：已界定</span>
+                  <span class="badge-founder">已在创始人工作空间运行</span>
+                </div>
+                <h3>Mission Control（本地控制面板）</h3>
+                <p class="roadmap-summary">轻量级 localhost 网页控制台，集中展示已启用模块、项目、任务、订阅、额度与 Agent 运行状态。</p>
+              </div>
+            </summary>
+            <div class="roadmap-details-body">
+              <dl class="roadmap-dl">
+                <div><dt>解决的问题</dt><dd>当项目、订阅与本地节点增多后，纯终端表格难以一眼看清全局。</dd></div>
+                <div><dt>可验证成果</dt><dd>零云端依赖的 <code>127.0.0.1</code> 网页控制台，随你启用的模块自动扩展卡片。</dd></div>
+                <div><dt>依赖项</dt><dd>AIWA Core 核心, AI 订阅管理器 (AI Subscription Manager)</dd></div>
+                <div><dt>运行环境</dt><dd>Python 3.10+ stdlib HTTP server + static vanilla JS/CSS</dd></div>
+              </dl>
+              <div class="roadmap-founder-note">创始人系统运行完整私有 Mission Control；公开版定位轻量本地优先。</div>
+              <div class="roadmap-foot">
+                <div class="roadmap-links">
+                  <a href="https://github.com/lozhechkin/aiw/blob/main/docs/ROADMAP-MODULES.md#7-mission-control-local-panel" target="_blank" rel="noopener">代码 / 规范 →</a>
+                  <a href="/zh/founder/#founder-mission-control">查看创始人系统 →</a>
+                  <a href="https://github.com/lozhechkin/aiw/discussions/105" target="_blank" rel="noopener">投票 / 讨论</a>
+                  <a href="https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&amp;title=%5BRoadmap%5D+Mission+Control" target="_blank" rel="noopener">提议 / Issue</a>
+                </div>
+                <span class="roadmap-verified">最近核验: 2027-01-02</span>
+              </div>
+            </div>
+          </details>
         </div>
 
         <div class="roadmap-community-box">
