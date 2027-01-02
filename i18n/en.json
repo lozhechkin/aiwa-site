@@ -59,7 +59,7 @@
     "meta_strip": [
       "Python 3.9+ stdlib · Zero deps",
       "Plain Markdown + Git",
-      "MIT · Zero telemetry"
+      "MIT · Zero Core telemetry"
     ],
     "term_aria": "60-second quick start terminal",
     "term_bar": "4 core commands · plain Markdown + Git",

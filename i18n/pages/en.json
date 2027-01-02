@@ -191,7 +191,7 @@
     "description": "Snap on only the modules you need: interactive two-mode modular stack configurator plus the full 16-module public catalog and roadmap for AIWA.",
     "brand_tag": "MODULES",
     "teaser_kicker": "Modular Stack · 16 Optional Modules",
-    "teaser_heading": "{module_count} optional modules available today — snap on only what you need.",
+    "teaser_heading": "{module_count} optional modules available today (18 total incl. Core & Eval) — snap on only what you need.",
     "teaser_body": "Start with plain Markdown + Git Core, then combine local $0 Ollama routing, Second Brain Wiki, AI Subscription Manager, Vault & Secrets Guard, Voice to Action, Chief of Staff, and AIWA Meta-Eval in the interactive Stack Builder.",
     "teaser_cta": "Open Stack Builder & Modules →",
     "teaser_roadmap_cta": "View Public Roadmap"
