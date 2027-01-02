@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=7bc8f973">
+  <link rel="stylesheet" href="/assets/styles.css?v=1f908e59">
 </head>
 <body data-locale="fr" data-copied-label="Copié" data-copy-fallback-label="Sélectionner le texte" data-cc-on="CC : ON" data-cc-off="CC : OFF">
   <header class="site-header">
@@ -96,6 +96,14 @@
             <a class="btn btn-primary" href="#install">Essayer AIWA</a>
             <a class="btn btn-secondary" href="#scenarios">Voir ce que vous pouvez bâtir ↓</a>
           </div>
+          <div class="hero-quickstart" aria-label="Install AIWA v1.5.0">
+            <div class="hero-qs-head">
+              <span class="hero-qs-label">Quickstart · v1.5.0 (repo: lozhechkin/aiw)</span>
+              <button class="copy-btn" type="button" data-copy-target="hero-qs-cmd">Copy</button>
+            </div>
+            <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw
+python3 aiworkspace.py demo  # 10s offline preview · or: pipx install . &amp;&amp; aiwa --version  # 1.5.0</pre>
+          </div>
           <div class="meta-strip">
             <span>Python 3.9+ stdlib · Zéro dépendance</span>
             <span>Markdown brut + Git</span>
@@ -149,13 +157,15 @@
                 </div>
                 <pre id="hero-wt-code-1">aiwa setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
 aiwa close ~/AIWorkspace demo \
-  --result &quot;API spec drafted in TASKS.md&quot; \
+  --result &quot;API spec drafted (recorded summary)&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
+  --verify-cmd &quot;python3 -m unittest&quot; \
   --decision &quot;ARCH-01: Keep core CLI zero-dependency&quot; \
   --persist-decision \
   --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
   --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
-# -&gt; Session closed (demo): .../HANDOFF.md [evidence: checked: file exists] (add --verify-cmd to run tests)</pre>
+# -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]
+# With --strict-evidence, a missing path or non-zero --verify-cmd exit blocks close (exit 1).</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -167,9 +177,9 @@ aiwa close ~/AIWorkspace demo \
                 </div>
                 <pre id="hero-wt-code-2"># Latest handoff
 
-- Date: 2027-01-02
-- Last verified result: API spec drafted in TASKS.md
-- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
+- Date: 2026-12-28
+- Last verified result: API spec drafted (recorded summary)
+- Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 - Decisions: ARCH-01: Keep core CLI zero-dependency
 - Open questions or blockers: None.
 - Next action: Implement unit tests in Codex or local Ollama</pre>
@@ -184,9 +194,9 @@ aiwa close ~/AIWorkspace demo \
                 </div>
                 <pre id="hero-wt-code-3">Project: demo
 Goal: Cross-model API spec &amp; schema verification.
-Last verified result: API spec drafted in TASKS.md
-Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
-Active constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.
+Last verified result: API spec drafted (recorded summary)
+Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
+Active constraint: 2026-12-28: ARCH-01: Keep core CLI zero-dependency.
 Blockers: None.
 Next action: Implement unit tests in Codex or local Ollama
 Tasks: open=0 in_progress=1 in_review=0 done=0
@@ -222,7 +232,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
                   <span class="card-num">01</span>
                   <span class="status-pill status-available">Disponible aujourd&#x27;hui</span>
                 </div>
-                <div class="scenario-card-title">Changer de modèle IA sans perdre le contexte</div>
+                <div class="scenario-card-title">Changer de modèle IA sans perdre l&#x27;état du projet</div>
                 <div class="scenario-card-short">Handoffs Markdown portables entre Claude, Codex, Gemini et Ollama</div>
               </button>
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
@@ -300,10 +310,10 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
               <div>
                 <div class="scenario-badges">
                   <span class="status-pill status-available">Disponible aujourd&#x27;hui</span>
-                  <span class="badge-founder">Actif dans le workspace du fondateur</span>
+                  <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
                   <span class="badge-meta">Débutant · 2 min</span>
                 </div>
-                <h3>01. Changer de modèle IA sans perdre le contexte</h3>
+                <h3>01. Changer de modèle IA sans perdre l&#x27;état du projet</h3>
               </div>
               <div class="scenario-head-actions">
                 <a class="btn btn-primary" href="/fr/modules/?preset=portable-ai-memory#lego">Charger dans le Configurateur ↓</a>
@@ -351,7 +361,7 @@ aiwa start ~/AIWorkspace demo
               <div>
                 <div class="scenario-badges">
                   <span class="status-pill status-beta">Beta · Opt-in</span>
-                  <span class="badge-founder">Actif dans le workspace du fondateur</span>
+                  <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
                   <span class="badge-meta">Débutant · 5 min</span>
                 </div>
                 <h3>02. Tirer davantage de valeur de mes abonnements IA</h3>
@@ -404,7 +414,7 @@ python3 modules/finops-registry/sub_manager.py demo
               <div>
                 <div class="scenario-badges">
                   <span class="status-pill status-available">Disponible aujourd&#x27;hui</span>
-                  <span class="badge-founder">Actif dans le workspace du fondateur</span>
+                  <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
                   <span class="badge-meta">Débutant · 5 min</span>
                 </div>
                 <h3>03. Bâtir une base de connaissances personnelle pour tous mes assistants</h3>
@@ -455,7 +465,7 @@ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivi
               <div>
                 <div class="scenario-badges">
                   <span class="status-pill status-available">Disponible aujourd&#x27;hui</span>
-                  <span class="badge-founder">Actif dans le workspace du fondateur</span>
+                  <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
                   <span class="badge-meta">Intermédiaire · 5 min</span>
                 </div>
                 <h3>04. Utiliser l&#x27;IA locale pour le travail privé et routinier</h3>
@@ -507,7 +517,7 @@ Profile=aiwa-auto ok=False (secret_blocked across all backends)</pre>
               <div>
                 <div class="scenario-badges">
                   <span class="status-pill status-beta">Beta · Opt-in</span>
-                  <span class="badge-founder">Actif dans le workspace du fondateur</span>
+                  <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
                   <span class="badge-meta">Intermédiaire · 10 min</span>
                 </div>
                 <h3>05. Piloter mes projets depuis mon téléphone</h3>
@@ -562,7 +572,7 @@ aiwa status-index ~/AIWorkspace --project demo
               <div>
                 <div class="scenario-badges">
                   <span class="status-pill status-partial_horizon">Partial · Extending</span>
-                  <span class="badge-founder">Actif dans le workspace du fondateur</span>
+                  <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
                   <span class="badge-meta">Avancé · 10 min</span>
                 </div>
                 <h3>06. Développer un logiciel avec une équipe d&#x27;agents IA</h3>
@@ -617,7 +627,7 @@ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm te
               <div>
                 <div class="scenario-badges">
                   <span class="status-pill status-beta">Beta · Opt-in</span>
-                  <span class="badge-founder">Actif dans le workspace du fondateur</span>
+                  <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
                   <span class="badge-meta">Intermédiaire · 5 min</span>
                 </div>
                 <h3>07. Transformer des notes vocales en tâches actionnables</h3>
@@ -668,7 +678,7 @@ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm te
               <div>
                 <div class="scenario-badges">
                   <span class="status-pill status-beta">Beta · Opt-in</span>
-                  <span class="badge-founder">Actif dans le workspace du fondateur</span>
+                  <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
                   <span class="badge-meta">Intermédiaire · 5 min</span>
                 </div>
                 <h3>08. Maîtriser réunions, engagements et relances</h3>
