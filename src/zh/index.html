@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=86cf8d6e">
+  <link rel="stylesheet" href="/assets/styles.css?v=7bc8f973">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -149,13 +149,13 @@
                 </div>
                 <pre id="hero-wt-code-1">aiwa setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
 aiwa close ~/AIWorkspace demo \
-  --result &quot;API spec drafted and reviewed&quot; \
+  --result &quot;API spec drafted in TASKS.md&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
   --decision &quot;ARCH-01: Keep core CLI zero-dependency&quot; \
   --persist-decision \
   --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
   --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
-# -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file] [decision persisted to PROJECT.md]</pre>
+# -&gt; Session closed (demo): .../HANDOFF.md [evidence: checked: file exists] (add --verify-cmd to run tests)</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -168,8 +168,8 @@ aiwa close ~/AIWorkspace demo \
                 <pre id="hero-wt-code-2"># Latest handoff
 
 - Date: 2027-01-02
-- Last verified result: API spec drafted and reviewed
-- Evidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]
+- Last verified result: API spec drafted in TASKS.md
+- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
 - Decisions: ARCH-01: Keep core CLI zero-dependency
 - Open questions or blockers: None.
 - Next action: Implement unit tests in Codex or local Ollama</pre>
@@ -184,8 +184,8 @@ aiwa close ~/AIWorkspace demo \
                 </div>
                 <pre id="hero-wt-code-3">Project: demo
 Goal: Cross-model API spec &amp; schema verification.
-Last verified result: API spec drafted and reviewed
-Evidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]
+Last verified result: API spec drafted in TASKS.md
+Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
 Active constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.
 Blockers: None.
 Next action: Implement unit tests in Codex or local Ollama
@@ -332,8 +332,8 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ aiwa close ~/AIWorkspace demo --result &quot;Auth flow verified&quot; --evidence &quot;10 Projects/demo/TASKS.md&quot; --next-action &quot;Add rate limit tests in Codex&quot;
-$ aiwa start ~/AIWorkspace demo
+                  <pre>aiwa close ~/AIWorkspace demo --result &quot;Auth flow verified&quot; --evidence &quot;10 Projects/demo/TASKS.md&quot; --next-action &quot;Add rate limit tests in Codex&quot;
+aiwa start ~/AIWorkspace demo
 -&gt; 已加载已验证结果、证据路径与明确下一步。</pre>
                 </div>
                 <div class="term">
@@ -384,7 +384,7 @@ $ aiwa start ~/AIWorkspace demo
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
                   <pre># 运行 100% 离线合成演示（今天可用）：
-$ python3 modules/finops-registry/sub_manager.py demo
+python3 modules/finops-registry/sub_manager.py demo
 | Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |
 | Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |
 | Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |</pre>
@@ -436,9 +436,9 @@ $ python3 modules/finops-registry/sub_manager.py demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki
-$ python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki &amp;&amp; python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki
-$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal</pre>
+                  <pre>python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki
+python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki &amp;&amp; python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki
+python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
@@ -487,9 +487,9 @@ $ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensiti
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast
+                  <pre>python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast
 1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local
-$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret
+python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret
 Profile=aiwa-auto ok=False (secret_blocked across all backends)</pre>
                 </div>
                 <div class="term">
@@ -543,8 +543,8 @@ Profile=aiwa-auto ok=False (secret_blocked across all backends)</pre>
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ aiwa status-card ~/AIWorkspace demo
-$ aiwa status-index ~/AIWorkspace --project demo
+                  <pre>aiwa status-card ~/AIWorkspace demo
+aiwa status-index ~/AIWorkspace --project demo
 # 可选 Cloudflare Workers Free Telegram 机器人，脱敏后直接写入 00 Inbox/</pre>
                 </div>
                 <div class="term">
@@ -598,8 +598,8 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json
-$ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
+                  <pre>aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json
+cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。</pre>
                 </div>
                 <div class="term">
@@ -649,7 +649,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ python3 modules/voice-to-action/voice_to_action.py demo
+                  <pre>python3 modules/voice-to-action/voice_to_action.py demo
 # 核查结果: verified=2, unverified=3, mismatch=1, conflict=1
 # 写入 Level-A -&gt; TASKS.md &amp; HANDOFF.md | 拦截 mismatch 与 Level-B/C 决策分叉</pre>
                 </div>
@@ -700,7 +700,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo
+                  <pre>python3 modules/personal-chief-of-staff/chief_of_staff.py demo
 # 一屏晨报：GTD 聚焦 + 承诺雷达（仅草稿）+ 会前 1 页简报</pre>
                 </div>
                 <div class="term">

@@ -30,7 +30,7 @@
         "title": "Guarda con aiwa close",
         "badge": "Checkpoint verificado",
         "caption": "Un comando CLI real valida el workspace, actualiza TASKS.md, archiva el handoff anterior y escribe un nuevo HANDOFF.md.",
-        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [decision persisted to PROJECT.md]",
+        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted in TASKS.md\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: checked: file exists] (add --verify-cmd to run tests)",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "Revisa HANDOFF.md",
         "badge": "Texto plano · git diff",
         "caption": "Sin bases vectoriales opacas. Cada decisión, evidencia y siguiente paso queda en Markdown legible y versionado en Git.",
-        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted in TASKS.md\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Continúa en Modelo B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Abre otro asistente y ejecuta aiwa start + aiwa check. El Modelo B retoma exactamente el estado verificado en segundos.",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted in TASKS.md\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
         "copyable": false
       }
     ]
@@ -85,7 +85,7 @@
         "founder_running": true,
         "problem": "Empiezas en Claude, llegas al límite de cuota o quieres otra opinión en Codex, Gemini u Ollama local — y pierdes 15 minutos copiando y pegando chats.",
         "outcome": "Una carpeta portable (PROJECT.md, TASKS.md, HANDOFF.md) donde `aiwa close` guarda el avance verificado y `aiwa start` retoma al instante en cualquier otro modelo.",
-        "example": "$ aiwa close ~/AIWorkspace demo --result \"Auth flow verified\" --evidence \"10 Projects/demo/TASKS.md\" --next-action \"Add rate limit tests in Codex\"\n$ aiwa start ~/AIWorkspace demo\n-> Resultado verificado, evidencia y próximo paso cargados.",
+        "example": "aiwa close ~/AIWorkspace demo --result \"Auth flow verified\" --evidence \"10 Projects/demo/TASKS.md\" --next-action \"Add rate limit tests in Codex\"\naiwa start ~/AIWorkspace demo\n-> Resultado verificado, evidencia y próximo paso cargados.",
         "prereqs": "Python 3.9+ y Git en macOS, Linux o Windows. Sin cuentas en la nube.",
         "prompt": "Install AIWA Core (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace with project 'demo', run aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace, and demonstrate a verified aiwa close -> aiwa start handoff."
       },
@@ -100,7 +100,7 @@
         "founder_running": true,
         "problem": "Pagas 3–5 suscripciones de IA al mes sin saber cuáles realmente rentabilizas, mientras gastas cuotas premium en borradores simples.",
         "outcome": "Disponible hoy: validación de tarifas/TCO (`finops-registry`) + `AI Subscription Manager` (`sub_manager.py`, Beta) con escaneo de logs (Codex, Claude/ccusage, OpenCode, Kimi, Ollama), separación Medido/Estimado/No disponible y `llm-router`.",
-        "example": "# Demo 100% offline con logs sintéticos (disponible hoy):\n$ python3 modules/finops-registry/sub_manager.py demo\n| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |\n| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |\n| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |",
+        "example": "# Demo 100% offline con logs sintéticos (disponible hoy):\npython3 modules/finops-registry/sub_manager.py demo\n| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |\n| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |\n| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |",
         "prereqs": "Python 3.9+ stdlib. No requiere credenciales de facturación.",
         "prompt": "Install AIWA Core plus modules/finops-registry and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate the example TCO and pricing registries offline, then help me create my own tco-registry.yaml with source-cited URLs."
       },
@@ -115,7 +115,7 @@
         "founder_running": true,
         "problem": "Tus notas, investigaciones y decisiones viven dispersas entre apps y chats cerrados — ningún asistente comparte una memoria auditable.",
         "outcome": "Una wiki Markdown de tres capas (`raw/` + `atoms/` + `wiki/`) con backlinks deterministas, linter de secretos y cortes de contexto seguros para cualquier LLM.",
-        "example": "$ python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki\n$ python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki\n$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal",
+        "example": "python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki\npython3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki\npython3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal",
         "prereqs": "Python 3.9+ y Git. Compatible con Obsidian o cualquier editor Markdown.",
         "prompt": "Install AIWA Core and modules/second-brain-wiki from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Initialize ~/aiwa-wiki, run build/check/slice offline, and show me how to ingest my first note into raw/ and atoms/."
       },
@@ -130,7 +130,7 @@
         "founder_running": true,
         "problem": "Quieres procesar resúmenes, clasificación y documentos sensibles en local por $0 sin enviar secretos a APIs en la nube.",
         "outcome": "Disponible hoy: planificador declarativo YAML y motor de políticas (`modules/llm-router`) con salida JSON/CLI para scripts y agentes: prioriza nodos locales `$0` (Ollama/vLLM), omite portátiles pausados, fusible 92% y bloqueo `secret`. (Una pasarela local en vivo corre adicionalmente en el workspace del fundador.)",
-        "example": "$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast\n1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local\n$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret\nProfile=aiwa-auto ok=False (secret_blocked across all backends)",
+        "example": "python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast\n1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local\npython3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret\nProfile=aiwa-auto ok=False (secret_blocked across all backends)",
         "prereqs": "Python 3.9+ stdlib. Opcional Ollama, llama.cpp, LM Studio o vLLM local.",
         "prompt": "Install AIWA Core and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate llm-pool.example.yaml, run offline routing plans for aiwa-fast and --sensitivity secret, then help me register my local Ollama models."
       },
@@ -145,7 +145,7 @@
         "founder_running": true,
         "problem": "Las ideas surgen lejos del escritorio, pero la sincronización móvil suele corromper `.git` o perderse en chats.",
         "outcome": "Tarjetas de estado para móvil (`aiwa status-card`), recetas seguras (Obsidian + Working Copy, Drive, Syncthing, iCloud) y bot opcional de Telegram hacia `00 Inbox`.",
-        "example": "$ aiwa status-card ~/AIWorkspace demo\n$ aiwa status-index ~/AIWorkspace --project demo\n# Más bot opcional en Cloudflare Workers Free que limpia secretos antes de guardar en 00 Inbox/",
+        "example": "aiwa status-card ~/AIWorkspace demo\naiwa status-index ~/AIWorkspace --project demo\n# Más bot opcional en Cloudflare Workers Free que limpia secretos antes de guardar en 00 Inbox/",
         "prereqs": "Python 3.9+ (opcional Cloudflare Workers Free + token de bot de Telegram).",
         "prompt": "Install AIWA Core and inspect modules/sync-and-factory/sync-recipes.md (plus modules/telegram-inbox-worker if I want Telegram capture) from https://github.com/lozhechkin/aiw. Generate my first mobile status-card and walk me through safe phone sync with Git clones kept outside synced folders."
       },
@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "Dejar varios agentes tocando el mismo repositorio sin barreras provoca accidentes en `main`, tests omitidos y prototipos frágiles.",
         "outcome": "Disponible hoy: Constitución de proyecto (`aiwa-build`), `github-mcp-proxy` solo en feature-branches y puertas preview SHA-256. En el horizonte: `Multi-Agent Orchestrator` y `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Proxy OAuth 2.1 + PKCE: permite ramas feature y PRs; bloquea pushes a main y borrados.",
+        "example": "aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json\ncd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Proxy OAuth 2.1 + PKCE: permite ramas feature y PRs; bloquea pushes a main y borrados.",
         "prereqs": "Python 3.9+, Git, repo GitHub (opcional Node.js 22.12+ y Cloudflare Workers Free para MCP Proxy).",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
@@ -175,7 +175,7 @@
         "founder_running": true,
         "problem": "Las notas de voz al caminar acaban como transcripciones caóticas que nunca se convierten en tareas ni decisiones verificadas.",
         "outcome": "Disponible hoy (Beta): `modules/voice-to-action/voice_to_action.py` limpia secretos antes de guardar en un registro inmutable `0600`, clasifica decisiones/tareas en niveles A/B/C, verifica archivos en solo lectura (`verified | mismatch | conflict | unverified`) y actualiza `TASKS.md` y `HANDOFF.md` de forma idempotente.",
-        "example": "$ python3 modules/voice-to-action/voice_to_action.py demo\n# Veredictos: verified=2, unverified=3, mismatch=1, conflict=1\n# Aplicado Level-A -> TASKS.md & HANDOFF.md | Bloqueados mismatch y forks B/C",
+        "example": "python3 modules/voice-to-action/voice_to_action.py demo\n# Veredictos: verified=2, unverified=3, mismatch=1, conflict=1\n# Aplicado Level-A -> TASKS.md & HANDOFF.md | Bloqueados mismatch y forks B/C",
         "prereqs": "Python 3.9+ stdlib (cero dependencias; Whisper local opcional mediante `--stt-cmd`).",
         "prompt": "Install AIWA Core and modules/voice-to-action from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/voice-to-action/voice_to_action.py demo` offline and dry-run pipeline."
       },
@@ -190,7 +190,7 @@
         "founder_running": true,
         "problem": "Las promesas en correos, hilos sin respuesta y preparación de reuniones quedan enterradas entre calendarios, bandejas y documentos.",
         "outcome": "Disponible hoy (Beta): `modules/personal-chief-of-staff/chief_of_staff.py` sincroniza `TASKS.md` en приватный локальный SQLite WAL, detecta promesas e hilos sin responder (`Commitments Radar`), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (`draft_only: true`, sin autoenvío).",
-        "example": "$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# Resumen matutino: Foco GTD + Commitments Radar (solo borrador) + Briefs previos a reuniones",
+        "example": "python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# Resumen matutino: Foco GTD + Commitments Radar (solo borrador) + Briefs previos a reuniones",
         "prereqs": "Python 3.9+ stdlib (SQLite WAL integrado; adaptadores JSON opcionales para correo/calendario).",
         "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md."
       }

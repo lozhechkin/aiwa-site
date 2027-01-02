@@ -30,7 +30,7 @@
         "title": "用 aiwa close 保存",
         "badge": "已验证检查点",
         "caption": "一条真实 CLI 命令会校验工作空间、更新 TASKS.md、归档旧交接记录，并生成全新的 HANDOFF.md。",
-        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [decision persisted to PROJECT.md]",
+        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted in TASKS.md\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: checked: file exists] (add --verify-cmd to run tests)",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "检查 HANDOFF.md",
         "badge": "纯文本 · git diff",
         "caption": "没有黑盒向量数据库。每条决策、证据路径和下一步都以纯 Markdown 保存，随时可读、可 diff、可版本控制。",
-        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted in TASKS.md\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "在模型 B 中继续",
         "badge": "Codex / Gemini / Ollama",
         "caption": "打开任意另一个助手，运行 aiwa start 和 aiwa check，模型 B 几秒钟即可接续已验证的准确状态。",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted in TASKS.md\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
         "copyable": false
       }
     ]
@@ -85,7 +85,7 @@
         "founder_running": true,
         "problem": "你在 Claude 中推进深度任务，突然遇到额度上限，或想换 Codex、Gemini、本地 Ollama 检查，却要花 15 分钟来回复制粘贴聊天记录。",
         "outcome": "一个便携项目目录（PROJECT.md、TASKS.md、HANDOFF.md）：`aiwa close` 记录已验证进度，`aiwa start` 在任意其他模型无缝续接。",
-        "example": "$ aiwa close ~/AIWorkspace demo --result \"Auth flow verified\" --evidence \"10 Projects/demo/TASKS.md\" --next-action \"Add rate limit tests in Codex\"\n$ aiwa start ~/AIWorkspace demo\n-> 已加载已验证结果、证据路径与明确下一步。",
+        "example": "aiwa close ~/AIWorkspace demo --result \"Auth flow verified\" --evidence \"10 Projects/demo/TASKS.md\" --next-action \"Add rate limit tests in Codex\"\naiwa start ~/AIWorkspace demo\n-> 已加载已验证结果、证据路径与明确下一步。",
         "prereqs": "macOS、Linux 或 Windows 上的 Python 3.9+ 和 Git，无需任何云账号。",
         "prompt": "Install AIWA Core (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace with project 'demo', run aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace, and demonstrate a verified aiwa close -> aiwa start handoff."
       },
@@ -100,7 +100,7 @@
         "founder_running": true,
         "problem": "你每月同时付费 3–5 个 AI 订阅，却不知道哪些真正值回票价，还经常把顶级额度浪费在简单草稿上。",
         "outcome": "今天可用：定价/TCO 校验（`finops-registry`）+ `AI Subscription Manager`（`sub_manager.py`，Beta），扫描 Codex、Claude/ccusage、OpenCode、Kimi 与 Ollama 本地日志并严格区分实测/估算/不可用数据，搭配 `llm-router`。",
-        "example": "# 运行 100% 离线合成演示（今天可用）：\n$ python3 modules/finops-registry/sub_manager.py demo\n| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |\n| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |\n| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |",
+        "example": "# 运行 100% 离线合成演示（今天可用）：\npython3 modules/finops-registry/sub_manager.py demo\n| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |\n| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |\n| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |",
         "prereqs": "Python 3.9+ 标准库，无需任何账单凭证。",
         "prompt": "Install AIWA Core plus modules/finops-registry and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate the example TCO and pricing registries offline, then help me create my own tco-registry.yaml with source-cited URLs."
       },
@@ -115,7 +115,7 @@
         "founder_running": true,
         "problem": "你的笔记、调研与决策散落在不同笔记软件和封闭聊天里，没有哪个 AI 助手能安全、可靠地共享同一份记忆。",
         "outcome": "三层 Markdown 维基（`raw/` + `atoms/` + `wiki/`），具备确定性反向链接、断链/密钥检查及按隐私级别过滤的上下文切片。",
-        "example": "$ python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki\n$ python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki\n$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal",
+        "example": "python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki\npython3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki\npython3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal",
         "prereqs": "Python 3.9+ 和 Git，天然兼容 Obsidian 或任意 Markdown 编辑器。",
         "prompt": "Install AIWA Core and modules/second-brain-wiki from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Initialize ~/aiwa-wiki, run build/check/slice offline, and show me how to ingest my first note into raw/ and atoms/."
       },
@@ -130,7 +130,7 @@
         "founder_running": true,
         "problem": "你想用本地模型以 $0 成本完成摘要、分类和敏感个人文档处理，又不想把机密传给云端 API 或手动来回切换端点。",
         "outcome": "今天可用：声明式 YAML 路由规划器与策略引擎（`modules/llm-router`），输出确定性 JSON/CLI 路由计划供脚本和 Agent 调用——优先 `$0` 本地 Ollama/vLLM 节点、跳过暂停笔记本、92% 云额度熔断并强制阻断 `secret`。（实时本地网关另在创始人工作空间运行。）",
-        "example": "$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast\n1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local\n$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret\nProfile=aiwa-auto ok=False (secret_blocked across all backends)",
+        "example": "python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast\n1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local\npython3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret\nProfile=aiwa-auto ok=False (secret_blocked across all backends)",
         "prereqs": "Python 3.9+ 标准库；可选本地 Ollama、llama.cpp、LM Studio 或 vLLM。",
         "prompt": "Install AIWA Core and modules/llm-router from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Validate llm-pool.example.yaml, run offline routing plans for aiwa-fast and --sensitivity secret, then help me register my local Ollama models."
       },
@@ -145,7 +145,7 @@
         "founder_running": true,
         "problem": "灵感和跟进常常出现在离开电脑时，但直接云同步很容易破坏 `.git` 仓库或让笔记埋没在聊天里。",
         "outcome": "适配手机的 Markdown 状态卡（`aiwa status-card`）、安全多设备同步方案（Obsidian + Working Copy、Drive、Syncthing、iCloud）及可选 Telegram 收集机器人直达 `00 Inbox`。",
-        "example": "$ aiwa status-card ~/AIWorkspace demo\n$ aiwa status-index ~/AIWorkspace --project demo\n# 可选 Cloudflare Workers Free Telegram 机器人，脱敏后直接写入 00 Inbox/",
+        "example": "aiwa status-card ~/AIWorkspace demo\naiwa status-index ~/AIWorkspace --project demo\n# 可选 Cloudflare Workers Free Telegram 机器人，脱敏后直接写入 00 Inbox/",
         "prereqs": "Python 3.9+（可选 Cloudflare Workers Free 与 Telegram 机器人令牌）。",
         "prompt": "Install AIWA Core and inspect modules/sync-and-factory/sync-recipes.md (plus modules/telegram-inbox-worker if I want Telegram capture) from https://github.com/lozhechkin/aiw. Generate my first mobile status-card and walk me through safe phone sync with Git clones kept outside synced folders."
       },
@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "让多个编程 Agent 同时修改仓库容易造成误推 `main`、跳过测试以及原型代码失控。",
         "outcome": "今天可用：项目宪法技能（`aiwa-build`）、仅限特性分支的 `github-mcp-proxy`（禁止直推 `main` 与删除）和 SHA-256 预览门禁。远景规划：`Multi-Agent Orchestrator` 与 `Autonomous Product Owner`。",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
+        "example": "aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json\ncd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
         "prereqs": "Python 3.9+、Git、GitHub 仓库（MCP Proxy 需 Node.js 22.12+ 与 Cloudflare Workers Free）。",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
@@ -175,7 +175,7 @@
         "founder_running": true,
         "problem": "散步时的语音灵感和口头讨论往往变成杂乱的转写稿，从未真正沉淀为经过核验的任务和决策。",
         "outcome": "今天可用 (Beta)：`modules/voice-to-action/voice_to_action.py` 在写入 `0600` 不可变账本前自动脱敏密钥，将任务与决策按 A/B/C 分级，只读核验本地文件（`verified | mismatch | conflict | unverified`），仅幂等写入 Level-A 到 `TASKS.md` 与 `HANDOFF.md`（支持本地 Whisper `--stt-cmd`）。",
-        "example": "$ python3 modules/voice-to-action/voice_to_action.py demo\n# 核查结果: verified=2, unverified=3, mismatch=1, conflict=1\n# 写入 Level-A -> TASKS.md & HANDOFF.md | 拦截 mismatch 与 Level-B/C 决策分叉",
+        "example": "python3 modules/voice-to-action/voice_to_action.py demo\n# 核查结果: verified=2, unverified=3, mismatch=1, conflict=1\n# 写入 Level-A -> TASKS.md & HANDOFF.md | 拦截 mismatch 与 Level-B/C 决策分叉",
         "prereqs": "Python 3.9+ 标准库（零第三方依赖；可选本地 Whisper CLI `--stt-cmd`）。",
         "prompt": "Install AIWA Core and modules/voice-to-action from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/voice-to-action/voice_to_action.py demo` offline and verify dry-run pipeline."
       },
@@ -190,7 +190,7 @@
         "founder_running": true,
         "problem": "邮件中的承诺、久未回复的对话以及会前背景材料散落在日历、收件箱和项目文档中，极易遗漏。",
         "outcome": "今天可用 (Beta)：`modules/personal-chief-of-staff/chief_of_staff.py` 将 `TASKS.md` 同步到 private local SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（`Commitments Radar`），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（`draft_only: true`）。",
-        "example": "$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# 一屏晨报：GTD 聚焦 + 承诺雷达（仅草稿）+ 会前 1 页简报",
+        "example": "python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# 一屏晨报：GTD 聚焦 + 承诺雷达（仅草稿）+ 会前 1 页简报",
         "prereqs": "Python 3.9+ 标准库（内置 SQLite WAL；可选邮件/日历 JSON 适配器）。",
         "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md."
       }
