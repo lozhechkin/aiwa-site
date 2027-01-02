@@ -81,6 +81,14 @@
             <a class="btn btn-primary" href="#install">{{hero_cta_try}}</a>
             <a class="btn btn-secondary" href="#scenarios">{{hero_cta_explore}} ↓</a>
           </div>
+          <div class="hero-quickstart" aria-label="Install AIWA v1.5.0">
+            <div class="hero-qs-head">
+              <span class="hero-qs-label">Quickstart · v1.5.0 (repo: lozhechkin/aiw)</span>
+              <button class="copy-btn" type="button" data-copy-target="hero-qs-cmd">Copy</button>
+            </div>
+            <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw
+python3 aiworkspace.py demo  # 10s offline preview · or: pipx install . &amp;&amp; aiwa --version  # 1.5.0</pre>
+          </div>
           <div class="meta-strip">
 {{hero_meta_strip}}
           </div>

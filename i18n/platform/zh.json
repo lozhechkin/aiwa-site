@@ -30,7 +30,7 @@
         "title": "用 aiwa close 保存",
         "badge": "已验证检查点",
         "caption": "一条真实 CLI 命令会校验工作空间、更新 TASKS.md、归档旧交接记录，并生成全新的 HANDOFF.md。",
-        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted in TASKS.md\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: checked: file exists] (add --verify-cmd to run tests)",
+        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted (recorded summary)\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --verify-cmd \"python3 -m unittest\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]\n# With --strict-evidence, a missing path or non-zero --verify-cmd exit blocks close (exit 1).",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "检查 HANDOFF.md",
         "badge": "纯文本 · git diff",
         "caption": "没有黑盒向量数据库。每条决策、证据路径和下一步都以纯 Markdown 保存，随时可读、可 diff、可版本控制。",
-        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted in TASKS.md\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2026-12-28\n- Last verified result: API spec drafted (recorded summary)\n- Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "在模型 B 中继续",
         "badge": "Codex / Gemini / Ollama",
         "caption": "打开任意另一个助手，运行 aiwa start 和 aiwa check，模型 B 几秒钟即可接续已验证的准确状态。",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted in TASKS.md\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted (recorded summary)\nEvidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\nActive constraint: 2026-12-28: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
         "copyable": false
       }
     ]
@@ -72,12 +72,12 @@
       "partial_horizon": "Partial · Extending",
       "beta": "Beta · Opt-in"
     },
-    "founder_badge": "已在创始人工作空间运行",
+    "founder_badge": "创始人日常使用",
     "items": [
       {
         "id": "switch-models",
         "num": "01",
-        "title": "切换 AI 模型而不丢失上下文",
+        "title": "切换 AI 模型而不丢失项目状态",
         "short": "在 Claude、Codex、Gemini 和 Ollama 之间进行便携 Markdown 交接",
         "status": "available",
         "difficulty": "入门",

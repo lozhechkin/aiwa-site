@@ -8,6 +8,19 @@ Version: 1.5.0 (GA)
 
 ---
 
+## 0. Reproducible Quick Install (v1.5.0)
+
+```bash
+# macOS / Linux (outside cloud-synced folders; Windows: use `py -3` instead of `python3`)
+git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+cd ~/Projects/aiw
+python3 aiworkspace.py demo            # 10s offline walkthrough, zero persistent files
+pipx install . && aiwa --version       # prints: 1.5.0 (or skip install and run python3 aiworkspace.py)
+```
+Note: always quote workspace paths containing spaces (e.g. `"10 Projects/demo/TASKS.md"`).
+
+---
+
 ## 1. Purpose & Core Architecture
 
 AIWA (AI Workspace AIWA — a recursive acronym in the GNU tradition) reverses vendor lock-in by storing canonical project state in plain Markdown and Git under the user's control, while treating every LLM, coding IDE, or local model as a replaceable engine.
@@ -40,9 +53,9 @@ AIWorkspace/
 ```markdown
 # Latest handoff
 
-- Date: 2027-01-02
+- Date: 2026-12-28
 - Last verified result: API spec drafted and reviewed
-- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
+- Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 - Decisions: Keep core zero-dependency
 - Open questions or blockers: None.
 - Next action: Implement tests in Codex, Gemini, or local Ollama

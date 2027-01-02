@@ -30,7 +30,7 @@
         "title": "Сохранение (aiwa close)",
         "badge": "Проверенный чекпоинт",
         "caption": "Одна реальная команда CLI проверяет структуру, обновляет TASKS.md, архивирует прошлый handoff и записывает свежий HANDOFF.md.",
-        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted in TASKS.md\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: checked: file exists] (add --verify-cmd to run tests)",
+        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted (recorded summary)\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --verify-cmd \"python3 -m unittest\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]\n# With --strict-evidence, a missing path or non-zero --verify-cmd exit blocks close (exit 1).",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "Прозрачный HANDOFF.md",
         "badge": "Обычный текст · git diff",
         "caption": "Никаких чёрных ящиков и векторных БД. Каждое решение, подтверждение и следующий шаг — чистый Markdown, который видно в git diff.",
-        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted in TASKS.md\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2026-12-28\n- Last verified result: API spec drafted (recorded summary)\n- Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Продолжение в Модели B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Откройте любого другого ассистента и выполните aiwa start ~/AIWorkspace demo. Модель B за секунду получает зафиксированный итог, статус проверки evidence и счётчики задач.",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted in TASKS.md\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted (recorded summary)\nEvidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\nActive constraint: 2026-12-28: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
         "copyable": false
       }
     ]
@@ -72,12 +72,12 @@
       "partial_horizon": "Частично · В развитии",
       "beta": "Бета · Опционально"
     },
-    "founder_badge": "Работает в workspace основателя",
+    "founder_badge": "В ежедневной работе автора",
     "items": [
       {
         "id": "switch-models",
         "num": "01",
-        "title": "Переключать ИИ-модели без потери контекста",
+        "title": "Переключайте ИИ-модели без потери состояния проекта",
         "short": "Переносимые Markdown-handoff между Claude, Codex, Gemini и Ollama",
         "status": "available",
         "difficulty": "Начальный",
