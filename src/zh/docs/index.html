@@ -84,7 +84,7 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">二级架构文档 · 已针对 lozhechkin/aiw 1.3.2 校验</div>
+        <div class="eyebrow">二级架构文档 · 已针对 lozhechkin/aiw 1.3.3 校验</div>
         <h1>AIWA 架构与模块指南</h1>
         <p class="lead">
           AIWA 核心是一个纯 Python 3.9+ 标准库 CLI（<code>aiworkspace.py</code> / 安装为 <code>aiwa</code>），内置 49 条命令且零第三方依赖。全部六个可选模块均位于 <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a> 的 <code>modules/</code> 目录下。
@@ -144,11 +144,12 @@
             <span>零依赖安装（也可前往 /zh/agent/ 用一条提示词让任意 Agent 自动部署）</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">复制</button>
           </div>
-          <pre id="doc-install">git clone https://github.com/lozhechkin/aiw.git
-cd aiw
-python3 -m pip install --no-deps .
+          <pre id="doc-install">git clone --branch v1.3.3 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+cd ~/Projects/aiw
+python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)
+pipx install .                         # or: python3 -m pip install --no-deps . inside a venv
 
-aiwa setup ~/AIWorkspace demo --github https://github.com/you/demo --checkout ~/Projects/demo
+aiwa setup ~/AIWorkspace demo          # add --github &lt;url&gt; --checkout ~/Projects/demo for an existing repo
 aiwa doctor --root ~/AIWorkspace --hints
 aiwa check ~/AIWorkspace</pre>
         </div>
@@ -215,6 +216,102 @@ aiwa check ~/AIWorkspace</pre>
           <li><strong>自治等级 A / B / C：</strong><strong>A 级</strong>（特性分支自主开发、测试、文档与 PR）、<strong>B 级</strong>（涉及费用、外部集成与安全/CI 规则先征询）、<strong>C 级</strong>（仅限所有者：域名购买、计费、OAuth 授权与生产密钥）。</li>
           <li><strong>上线前预览门控：</strong>静态站点发布需先通过 <code>aiwa deploy-preview</code> 校验 SHA-256 构建摘要，再由 <code>aiwa deploy-promote</code> 切入生产。</li>
         </ul>
+
+        <h2 id="guarantees">6. 保证与边界（CLI vs 可选模块 vs 约定）</h2>
+        <p>工程工具应当明确区分代码强制保证的内容与依赖 Agent 约定的内容。我们区分四个证明级别：<strong>已声明</strong>（Agent 文本）&lt; <strong>证据存在</strong>（CLI 在磁盘验证文件或提交存在）&lt; <strong>已验证</strong>（测试/CI 通过）&lt; <strong>独立复核</strong>（由第二模型或人工确认）。</p>
+        <div class="table-wrap" style="margin:20px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>能力</th>
+                <th>保障层</th>
+                <th>明确保证</th>
+                <th>诚实边界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>原子写入与交接历史</strong></td>
+                <td>核心 CLI</td>
+                <td>每次写入均经临时文件 + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + 回读校验；旧 <code>HANDOFF.md</code> 自动归档到 <code>90 Archive/</code>。</td>
+                <td>保证单文件原子性（非多文件数据库事务）。</td>
+              </tr>
+              <tr>
+                <td><strong>Git 迁移可移植性</strong></td>
+                <td>核心 CLI</td>
+                <td><code>init</code> 在 6 个标准目录写入 <code>.gitkeep</code>；<code>setup</code> 可在 Git 归档恢复后安全重建缺失的标准目录而不覆盖已有文件。</td>
+                <td><code>aiwa setup</code> 不自动执行 <code>git init</code>，由你决定使用 Git 或 Drive/Syncthing/iCloud。</td>
+              </tr>
+              <tr>
+                <td><strong>证据核验</strong></td>
+                <td>核心 CLI</td>
+                <td><code>aiwa close</code> 核验工作区路径及关联 Git 仓库提交，并将 <code>[checked: ...]</code> / <code>[unverified: ...]</code> 写入 <code>HANDOFF.md</code>；<code>--strict-evidence</code> 拒绝缺失路径。</td>
+                <td>仅证明文件或提交存在，不会自动运行测试或证明代码无缺陷。</td>
+              </tr>
+              <tr>
+                <td><strong>中断会话过期告警</strong></td>
+                <td>核心 CLI</td>
+                <td><code>aiwa start</code> 检测 <code>HANDOFF.md</code> 之后被修改的项目文件或未提交的 Git 变更，并输出明确 <code>WARNING:</code>。</td>
+                <td>核心不含后台自动保存守护进程，仍需在结束时执行 <code>aiwa close</code>。</td>
+              </tr>
+              <tr>
+                <td><strong>多 Agent 并发</strong></td>
+                <td>核心 CLI + Git</td>
+                <td>原子写入防止文件撕裂；Git 分支与 PR 隔离并行代码修改。</td>
+                <td>核心不会自动合并两个 Agent 同时修改同一个 <code>HANDOFF.md</code>。</td>
+              </tr>
+              <tr>
+                <td><strong>机密与敏感度隔离</strong></td>
+                <td>可选模块</td>
+                <td><code>second-brain-wiki</code>、<code>llm-router</code> 与 <code>vault-guard</code> 强制顶层 <code>sensitivity</code> 失败关闭过滤并剥离 <code>access:</code> 块。</td>
+                <td>核心纯 Markdown 不含加密，切勿在 Markdown 中存放明文密钥。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="compatibility">7. 客户端兼容性、迁移与无锁定退出</h2>
+        <p>AIWA 采用双层设计：零安装的 4 文件 Markdown 约定（适用于任何对话）与标准库 CLI（提供校验、归档与历史检索）。</p>
+        <div class="table-wrap" style="margin:20px 0 24px;">
+          <table>
+            <thead>
+              <tr>
+                <th>客户端 / 环境</th>
+                <th>路径</th>
+                <th>接入方式</th>
+                <th>支持能力</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude Code、Codex CLI、Cursor、OpenCode、Antigravity、Gemini CLI</strong></td>
+                <td>Track A（原生）</td>
+                <td>读取 <code>AGENTS.md</code> 并在终端直接调用 <code>aiwa start</code> / <code>aiwa close</code>。</td>
+                <td>自动交接、证据核验、过期告警、Git 关联与可选模块。</td>
+              </tr>
+              <tr>
+                <td><strong>ChatGPT Web、Claude Web、Gemini Web</strong></td>
+                <td>Track B（网页聊天）</td>
+                <td>通过同步文件夹 / 桌面连接器接入，或直接粘贴精简 <code>HANDOFF.md</code>。</td>
+                <td>跨模型记忆与 <code>aiwa-start</code> / <code>aiwa-close</code> 约定。</td>
+              </tr>
+              <tr>
+                <td><strong>iOS / Android 与 Obsidian</strong></td>
+                <td>Track B（移动 / PKM）</td>
+                <td>直接以 Obsidian 库打开工作区或 Wiki（iCloud / Working Copy / Drive），或启用 Mobile Companion。</td>
+                <td>无云端锁定的移动笔记、任务与知识库访问。</td>
+              </tr>
+              <tr>
+                <td><strong>本地 Ollama / llama.cpp / vLLM</strong></td>
+                <td>Track A（$0 本地）</td>
+                <td>通过 <code>modules/llm-router</code> 或 loopback <code>aiwa eval --budget local-only</code> 接入。</td>
+                <td>零成本本地草拟、摘要与失败关闭机密路由。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>如何零损失退出 AIWA（Zero Lock-In）</h3>
+        <p>只需一条命令：执行 <code>pipx uninstall aiwa</code> 并按需删除 <code>AGENTS.md</code>。所有 <code>PROJECT.md</code>、<code>TASKS.md</code>、<code>90 Archive/</code>、<code>00 Inbox/</code> 和 Git 仓库都保持为标准 Markdown 与普通 Git。</p>
       </div>
     </section>
   </main>

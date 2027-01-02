@@ -84,10 +84,10 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">Documentación Nivel 2 · Verificada contra lozhechkin/aiw 1.3.2</div>
+        <div class="eyebrow">Documentación Nivel 2 · Verificada contra lozhechkin/aiw 1.3.3</div>
         <h1>Guía de Arquitectura y Módulos de AIWA</h1>
         <p class="lead">
-          AIWA Core es una CLI en biblioteca estándar de Python 3.9+ (<code>aiworkspace.py</code> / instalada como <code>aiwa</code>) con 49 comandos y cero dependencias externas. Los seis módulos opcionales viven en <code>modules/</code> dentro de <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
+          AIWA Core es una CLI en biblioteca estándar de Python 3.9+ (<code>aiworkspace.py</code> / instalada como <code>aiwa</code>) con 53 comandos y cero dependencias externas. Los seis módulos opcionales viven en <code>modules/</code> dentro de <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
         </p>
 
         <h2>1. Estructura del espacio de trabajo</h2>
@@ -144,15 +144,16 @@
             <span>Instalación sin dependencias (o despliega en 1 prompt desde /es/agent/)</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">Copiar</button>
           </div>
-          <pre id="doc-install">git clone https://github.com/lozhechkin/aiw.git
-cd aiw
-python3 -m pip install --no-deps .
+          <pre id="doc-install">git clone --branch v1.3.3 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+cd ~/Projects/aiw
+python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)
+pipx install .                         # or: python3 -m pip install --no-deps . inside a venv
 
-aiwa setup ~/AIWorkspace demo --github https://github.com/you/demo --checkout ~/Projects/demo
+aiwa setup ~/AIWorkspace demo          # add --github &lt;url&gt; --checkout ~/Projects/demo for an existing repo
 aiwa doctor --root ~/AIWorkspace --hints
 aiwa check ~/AIWorkspace</pre>
         </div>
-        <p>Inventario completo de 49 comandos: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Esquemas v1: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Verificación firmada: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Despliegue por agente: <a href="/es/agent/">Para Agentes y llms.txt</a>.</p>
+        <p>Inventario completo de 53 comandos: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Esquemas v1: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Verificación firmada: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Despliegue por agente: <a href="/es/agent/">Para Agentes y llms.txt</a>.</p>
 
         <h2>3. Funciona con cualquier proveedor LLM (presente o futuro)</h2>
         <p>AIWA es estrictamente agnóstica al proveedor: nada en el núcleo está atado a un vendedor. Como tu memoria vive en Markdown y Git, puedes combinar asistentes actuales y sumar modelos futuros sin tocar el código base:</p>
@@ -215,6 +216,102 @@ aiwa check ~/AIWorkspace</pre>
           <li><strong>Autonomía A / B / C:</strong> Nivel <strong>A</strong> (autónomo en ramas), Nivel <strong>B</strong> (consultar antes: costes, integraciones externas, reglas de seguridad/CI), Nivel <strong>C</strong> (solo propietario: dominios, facturación, OAuth, secretos de producción).</li>
           <li><strong>Preview antes de producción:</strong> Los sitios estáticos verifican el hash SHA-256 mediante <code>aiwa deploy-preview</code> antes de <code>aiwa deploy-promote</code>.</li>
         </ul>
+
+        <h2 id="guarantees">6. Garantías y límites (CLI vs. módulo vs. convención)</h2>
+        <p>Una herramienta de ingeniería debe aclarar qué exige el código y qué depende de la disciplina del agente. Distinguimos cuatro niveles: <strong>Reportado</strong> (texto del agente) &lt; <strong>Evidencia existente</strong> (archivo o commit verificado por el CLI) &lt; <strong>Validado</strong> (tests/CI aprobados) &lt; <strong>Verificado independientemente</strong> (revisado por otro modelo o persona).</p>
+        <div class="table-wrap" style="margin:20px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Capacidad</th>
+                <th>Aplicado por</th>
+                <th>Qué está garantizado</th>
+                <th>Límites honestos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Escrituras atómicas e historial</strong></td>
+                <td>Core CLI</td>
+                <td>Cada archivo usa archivo temporal + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + relectura; el <code>HANDOFF.md</code> anterior se archiva en <code>90 Archive/</code>.</td>
+                <td>Atomicidad por archivo (no es una transacción multi-archivo de base de datos).</td>
+              </tr>
+              <tr>
+                <td><strong>Portabilidad con Git</strong></td>
+                <td>Core CLI</td>
+                <td><code>init</code> crea <code>.gitkeep</code> en las 6 carpetas canónicas; <code>setup</code> recrea carpetas faltantes tras restaurar un archivo Git sin sobrescribir datos.</td>
+                <td><code>aiwa setup</code> no ejecuta <code>git init</code> automáticamente; tú eliges Git o Drive/Syncthing/iCloud.</td>
+              </tr>
+              <tr>
+                <td><strong>Comprobación de evidencia</strong></td>
+                <td>Core CLI</td>
+                <td><code>aiwa close</code> verifica rutas y commits del checkout Git y escribe <code>[checked: ...]</code> / <code>[unverified: ...]</code> en <code>HANDOFF.md</code>; <code>--strict-evidence</code> bloquea rutas inexistentes.</td>
+                <td>Demuestra que el archivo o commit existe, no que las pruebas pasaron ni que no haya errores.</td>
+              </tr>
+              <tr>
+                <td><strong>Detección de sesión interrumpida</strong></td>
+                <td>Core CLI</td>
+                <td><code>aiwa start</code> detecta archivos modificados o cambios sin commit posteriores a <code>HANDOFF.md</code> y muestra un <code>WARNING:</code> explícito.</td>
+                <td>No hay demonio de autoguardado continuo; el cierre sigue siendo con <code>aiwa close</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Concurrencia multiagente</strong></td>
+                <td>Core CLI + Git</td>
+                <td>Escrituras atómicas evitan archivos corruptos; ramas y PRs de Git aíslan cambios de código en paralelo.</td>
+                <td>Core no fusiona ediciones simultáneas del mismo <code>HANDOFF.md</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Confidencialidad y secretos</strong></td>
+                <td>Módulos opcionales</td>
+                <td><code>second-brain-wiki</code>, <code>llm-router</code> y <code>vault-guard</code> filtran <code>sensitivity</code> de nivel superior (fail-closed) y eliminan bloques <code>access:</code>.</td>
+                <td>El Markdown del núcleo no cifra archivos: nunca guardes claves en Markdown.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="compatibility">7. Compatibilidad de clientes, migración y salida sin ataduras</h2>
+        <p>AIWA funciona en dos capas: la convención de 4 archivos Markdown sin instalación (cualquier chat) y el CLI stdlib (validación, archivo e historial).</p>
+        <div class="table-wrap" style="margin:20px 0 24px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente / entorno</th>
+                <th>Vía</th>
+                <th>Cómo se conecta a AIWA</th>
+                <th>Qué funciona</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude Code, Codex CLI, Cursor, OpenCode, Antigravity, Gemini CLI</strong></td>
+                <td>Track A (Nativo)</td>
+                <td>Lee <code>AGENTS.md</code> y ejecuta <code>aiwa start</code> / <code>aiwa close</code> en terminal.</td>
+                <td>Handoffs automáticos, verificación de evidencia, avisos de desfase y módulos.</td>
+              </tr>
+              <tr>
+                <td><strong>ChatGPT Web, Claude Web, Gemini Web</strong></td>
+                <td>Track B (Chat web)</td>
+                <td>Carpeta sincronizada vía Drive/Desktop o pegar el bloque <code>HANDOFF.md</code>.</td>
+                <td>Memoria portable y convención <code>aiwa-start</code> / <code>aiwa-close</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>iOS / Android y Obsidian</strong></td>
+                <td>Track B (Móvil / PKM)</td>
+                <td>Abre el workspace o wiki como bóveda de Obsidian (iCloud / Working Copy / Drive) o usa Mobile Companion.</td>
+                <td>Notas, tareas y wiki en móvil sin encierro en la nube.</td>
+              </tr>
+              <tr>
+                <td><strong>Ollama / llama.cpp / vLLM local</strong></td>
+                <td>Track A ($0 Local)</td>
+                <td>Conecta vía <code>modules/llm-router</code> o <code>aiwa eval --budget local-only</code> en loopback.</td>
+                <td>Borradores locales gratuitos y enrutado confidencial fail-closed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Cómo dejar AIWA sin perder nada (Zero Lock-In)</h3>
+        <p>Basta un comando: ejecuta <code>pipx uninstall aiwa</code> y borra <code>AGENTS.md</code> si lo deseas. Tus <code>PROJECT.md</code>, <code>TASKS.md</code>, <code>90 Archive/</code>, <code>00 Inbox/</code> y repos Git siguen siendo Markdown legible y Git estándar.</p>
       </div>
     </section>
   </main>

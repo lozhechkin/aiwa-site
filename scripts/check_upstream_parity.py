@@ -69,7 +69,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
         root / "src" / "install-prompt.txt",
         *sorted((root / "i18n").rglob("*.json")),
     ]
-    stale_ver_re = re.compile(r"\bv?1\.(?:0|1|2|3)\.[01]\b")
+    stale_ver_re = re.compile(r"\bv?1\.(?:0|1|2|3)\.[012]\b")
     for path in scan_paths:
         if not path.is_file():
             continue
@@ -90,7 +90,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             if val == "1.0.0" and ('"sub":' in line or '"caption_html":' in line or "--revision v1.0.0" in line):
                 continue
             ctx = text[max(0, match.start() - 30) : match.end() + 20]
-            if val in ("1.1.0", "1.2.0", "1.3.0", "1.3.1") or "aiwa " in ctx.lower() or "aiwa@" in ctx.lower():
+            if val in ("1.1.0", "1.2.0", "1.3.0", "1.3.1", "1.3.2") or "aiwa " in ctx.lower() or "aiwa@" in ctx.lower():
                 errors.append(f"{rel}: stale version '{match.group(0)}' (expected {target_version})")
 
     # 2. Validate src/llms-full.txt declares target_version, target_tag, and 6-field HANDOFF.md
@@ -199,6 +199,13 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
                 expected_url = f"https://aiwa.build/{prefix}{kind}"
                 if expected_url not in sm_text:
                     errors.append(f"src/sitemap.xml: missing URL {expected_url}")
+
+    # 5. Global duplicate-word typo sweep across ALL rendered HTML pages (e.g. /agent/)
+    for html_file in sorted((root / 'src').rglob('index.html')):
+        low = html_file.read_text(encoding='utf-8').lower()
+        for dup in ('optional optional', 'опциональные опциональные', 'optionale optionale'):
+            if dup in low:
+                errors.append(f"{html_file.relative_to(root)}: duplicate-word typo '{dup}'")
 
     return errors
 

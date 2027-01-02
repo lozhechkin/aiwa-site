@@ -101,13 +101,7 @@
             <span>{{docs_s2_bar}}</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">{{ui_copy}}</button>
           </div>
-          <pre id="doc-install">git clone https://github.com/lozhechkin/aiw.git
-cd aiw
-python3 -m pip install --no-deps .
-
-aiwa setup ~/AIWorkspace demo --github https://github.com/you/demo --checkout ~/Projects/demo
-aiwa doctor --root ~/AIWorkspace --hints
-aiwa check ~/AIWorkspace</pre>
+          <pre id="doc-install">{{docs_s2_code}}</pre>
         </div>
         <p>{{docs_s2_links_html}}</p>
 
@@ -135,6 +129,38 @@ aiwa check ~/AIWorkspace</pre>
         <ul>
 {{docs_s5_items_html}}
         </ul>
+
+        <h2 id="guarantees">{{docs_s6_title}}</h2>
+        <p>{{docs_s6_intro_html}}</p>
+        <div class="table-wrap" style="margin:20px 0 28px;">
+          <table>
+            <thead>
+              <tr>
+{{docs_s6_headers_html}}
+              </tr>
+            </thead>
+            <tbody>
+{{docs_s6_rows_html}}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="compatibility">{{docs_s7_title}}</h2>
+        <p>{{docs_s7_intro_html}}</p>
+        <div class="table-wrap" style="margin:20px 0 24px;">
+          <table>
+            <thead>
+              <tr>
+{{docs_s7_headers_html}}
+              </tr>
+            </thead>
+            <tbody>
+{{docs_s7_rows_html}}
+            </tbody>
+          </table>
+        </div>
+        <h3>{{docs_s7_exit_title}}</h3>
+        <p>{{docs_s7_exit_html}}</p>
       </div>
     </section>
   </main>

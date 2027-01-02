@@ -3,7 +3,7 @@
     "title": "文档 — AIWA 开源 AI 工作区",
     "description": "AIWA 架构指南、60 秒安装、全模型兼容说明及乐高 DIY 模块文档。",
     "brand_tag": "文档",
-    "eyebrow": "二级架构文档 · 已针对 lozhechkin/aiw 1.3.2 校验",
+    "eyebrow": "二级架构文档 · 已针对 lozhechkin/aiw 1.3.3 校验",
     "h1": "AIWA 架构与模块指南",
     "lead_html": "AIWA 核心是一个纯 Python 3.9+ 标准库 CLI（<code>aiworkspace.py</code> / 安装为 <code>aiwa</code>），内置 49 条命令且零第三方依赖。全部六个可选模块均位于 <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a> 的 <code>modules/</code> 目录下。",
     "s1_title": "1. 工作区目录结构",
@@ -92,7 +92,89 @@
       "<strong>隐私分层（仅可选模块）：</strong>AIWA Core 保持纯 Markdown，无需强制隐私标签。可选 <code>second-brain-wiki</code> 使用 <code>public</code>、<code>personal</code>、<code>confidential</code> 与 <code>secret</code>（Agent 切片仅接受 <code>--max-sensitivity public|personal</code>），<code>llm-router</code> 另支持 <code>synthetic</code> 与 <code>workspace-private</code>——遇到 <code>secret</code> 或未知级别始终 fail-closed 拦截。",
       "<strong>自治等级 A / B / C：</strong><strong>A 级</strong>（特性分支自主开发、测试、文档与 PR）、<strong>B 级</strong>（涉及费用、外部集成与安全/CI 规则先征询）、<strong>C 级</strong>（仅限所有者：域名购买、计费、OAuth 授权与生产密钥）。",
       "<strong>上线前预览门控：</strong>静态站点发布需先通过 <code>aiwa deploy-preview</code> 校验 SHA-256 构建摘要，再由 <code>aiwa deploy-promote</code> 切入生产。"
-    ]
+    ],
+    "s6_title": "6. 保证与边界（CLI vs 可选模块 vs 约定）",
+    "s6_intro_html": "工程工具应当明确区分代码强制保证的内容与依赖 Agent 约定的内容。我们区分四个证明级别：<strong>已声明</strong>（Agent 文本）&lt; <strong>证据存在</strong>（CLI 在磁盘验证文件或提交存在）&lt; <strong>已验证</strong>（测试/CI 通过）&lt; <strong>独立复核</strong>（由第二模型或人工确认）。",
+    "s6_headers": [
+      "能力",
+      "保障层",
+      "明确保证",
+      "诚实边界"
+    ],
+    "s6_rows": [
+      [
+        "原子写入与交接历史",
+        "核心 CLI",
+        "每次写入均经临时文件 + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + 回读校验；旧 <code>HANDOFF.md</code> 自动归档到 <code>90 Archive/</code>。",
+        "保证单文件原子性（非多文件数据库事务）。"
+      ],
+      [
+        "Git 迁移可移植性",
+        "核心 CLI",
+        "<code>init</code> 在 6 个标准目录写入 <code>.gitkeep</code>；<code>setup</code> 可在 Git 归档恢复后安全重建缺失的标准目录而不覆盖已有文件。",
+        "<code>aiwa setup</code> 不自动执行 <code>git init</code>，由你决定使用 Git 或 Drive/Syncthing/iCloud。"
+      ],
+      [
+        "证据核验",
+        "核心 CLI",
+        "<code>aiwa close</code> 核验工作区路径及关联 Git 仓库提交，并将 <code>[checked: ...]</code> / <code>[unverified: ...]</code> 写入 <code>HANDOFF.md</code>；<code>--strict-evidence</code> 拒绝缺失路径。",
+        "仅证明文件或提交存在，不会自动运行测试或证明代码无缺陷。"
+      ],
+      [
+        "中断会话过期告警",
+        "核心 CLI",
+        "<code>aiwa start</code> 检测 <code>HANDOFF.md</code> 之后被修改的项目文件或未提交的 Git 变更，并输出明确 <code>WARNING:</code>。",
+        "核心不含后台自动保存守护进程，仍需在结束时执行 <code>aiwa close</code>。"
+      ],
+      [
+        "多 Agent 并发",
+        "核心 CLI + Git",
+        "原子写入防止文件撕裂；Git 分支与 PR 隔离并行代码修改。",
+        "核心不会自动合并两个 Agent 同时修改同一个 <code>HANDOFF.md</code>。"
+      ],
+      [
+        "机密与敏感度隔离",
+        "可选模块",
+        "<code>second-brain-wiki</code>、<code>llm-router</code> 与 <code>vault-guard</code> 强制顶层 <code>sensitivity</code> 失败关闭过滤并剥离 <code>access:</code> 块。",
+        "核心纯 Markdown 不含加密，切勿在 Markdown 中存放明文密钥。"
+      ]
+    ],
+    "s7_title": "7. 客户端兼容性、迁移与无锁定退出",
+    "s7_intro_html": "AIWA 采用双层设计：零安装的 4 文件 Markdown 约定（适用于任何对话）与标准库 CLI（提供校验、归档与历史检索）。",
+    "s7_headers": [
+      "客户端 / 环境",
+      "路径",
+      "接入方式",
+      "支持能力"
+    ],
+    "s7_rows": [
+      [
+        "Claude Code、Codex CLI、Cursor、OpenCode、Antigravity、Gemini CLI",
+        "Track A（原生）",
+        "读取 <code>AGENTS.md</code> 并在终端直接调用 <code>aiwa start</code> / <code>aiwa close</code>。",
+        "自动交接、证据核验、过期告警、Git 关联与可选模块。"
+      ],
+      [
+        "ChatGPT Web、Claude Web、Gemini Web",
+        "Track B（网页聊天）",
+        "通过同步文件夹 / 桌面连接器接入，或直接粘贴精简 <code>HANDOFF.md</code>。",
+        "跨模型记忆与 <code>aiwa-start</code> / <code>aiwa-close</code> 约定。"
+      ],
+      [
+        "iOS / Android 与 Obsidian",
+        "Track B（移动 / PKM）",
+        "直接以 Obsidian 库打开工作区或 Wiki（iCloud / Working Copy / Drive），或启用 Mobile Companion。",
+        "无云端锁定的移动笔记、任务与知识库访问。"
+      ],
+      [
+        "本地 Ollama / llama.cpp / vLLM",
+        "Track A（$0 本地）",
+        "通过 <code>modules/llm-router</code> 或 loopback <code>aiwa eval --budget local-only</code> 接入。",
+        "零成本本地草拟、摘要与失败关闭机密路由。"
+      ]
+    ],
+    "s7_exit_title": "如何零损失退出 AIWA（Zero Lock-In）",
+    "s7_exit_html": "只需一条命令：执行 <code>pipx uninstall aiwa</code> 并按需删除 <code>AGENTS.md</code>。所有 <code>PROJECT.md</code>、<code>TASKS.md</code>、<code>90 Archive/</code>、<code>00 Inbox/</code> 和 Git 仓库都保持为标准 Markdown 与普通 Git。"
   },
   "modules": {
     "title": "模块库、DIY 拼装器与公开路线图 — AIWA",
@@ -239,7 +321,7 @@
       ],
       [
         "14. Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?",
-        "AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and <code>aiwa project-archive</code> creates checksum-verified snapshots. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync."
+        "AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and when a project is finished, <code>aiwa project-archive</code> retires it into a checksum-verified snapshot in <code>90 Archive/</code> and clears active/checkout pointers. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync."
       ],
       [
         "15. What happens if two AI agents close a session for the same project at the same time?",
@@ -281,7 +363,7 @@
     ],
     "quick_h": "2. 通用一键部署提示词（复制粘贴给任意 Agent）",
     "quick_bar": "通用部署提示词 · 适用于任何具备终端能力的 CLI、IDE 或对话 Agent",
-    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA v1.3.2（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 初始化，并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
+    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA v1.3.3（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 初始化，并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
     "builder_h": "3. 定制你的 Agent 部署提示词",
     "builder_lead": "预填目标目录、同步方式与需要的可选模块，让你的 Agent 一次执行到位、减少反复确认。",
     "lbl_ws": "工作区目录",
@@ -340,7 +422,7 @@
     ],
     "js": {
       "mods_none": "仅核心 CLI（暂不启用可选模块）",
-      "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA v1.3.2（https://github.com/lozhechkin/aiw）。",
+      "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA v1.3.3（https://github.com/lozhechkin/aiw）。",
       "p_params": "目标配置：",
       "p_ws": "工作区目录",
       "p_proj": "首个项目标识",

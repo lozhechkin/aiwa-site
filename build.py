@@ -859,11 +859,14 @@ def render_docs_html(
     code: str,
     catalogs: dict[str, dict[str, Any]],
     page_catalogs: dict[str, dict[str, Any]],
+    modules_catalog: dict[str, Any],
     template: str,
     css_ver: str = "0",
     js_ver: str = "0",
 ) -> str:
     d = page_catalogs[code]["docs"]
+    d_en = page_catalogs["en"]["docs"]
+    cli_tag = modules_catalog.get("cli_tag", "v1.3.3")
     replacements = _common_replacements(
         code,
         "docs",
@@ -898,6 +901,32 @@ def render_docs_html(
             f"              </tr>"
         )
     s5_items = "\n".join(f"          <li>{item}</li>" for item in d["s5_items_html"])
+    s2_code = (
+        f"git clone --branch {cli_tag} --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw\n"
+        "cd ~/Projects/aiw\n"
+        "python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)\n"
+        "pipx install .                         # or: python3 -m pip install --no-deps . inside a venv\n\n"
+        "aiwa setup ~/AIWorkspace demo          # add --github <url> --checkout ~/Projects/demo for an existing repo\n"
+        "aiwa doctor --root ~/AIWorkspace --hints\n"
+        "aiwa check ~/AIWorkspace"
+    )
+    s6_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d.get("s6_headers", d_en["s6_headers"]))
+    s6_rows: list[str] = []
+    for row in d.get("s6_rows", d_en["s6_rows"]):
+        cells = "\n".join(
+            f"                <td><strong>{_esc(cell)}</strong></td>" if idx == 0 else f"                <td>{cell}</td>"
+            for idx, cell in enumerate(row)
+        )
+        s6_rows.append(f"              <tr>\n{cells}\n              </tr>")
+
+    s7_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d.get("s7_headers", d_en["s7_headers"]))
+    s7_rows: list[str] = []
+    for row in d.get("s7_rows", d_en["s7_rows"]):
+        cells = "\n".join(
+            f"                <td><strong>{_esc(cell)}</strong></td>" if idx == 0 else f"                <td>{cell}</td>"
+            for idx, cell in enumerate(row)
+        )
+        s7_rows.append(f"              <tr>\n{cells}\n              </tr>")
 
     replacements.update({
         "docs_eyebrow": _esc(d["eyebrow"]),
@@ -911,6 +940,7 @@ def render_docs_html(
         "docs_s1_roles_rows_html": "\n".join(s1_roles_rows),
         "docs_s2_title": _esc(d["s2_title"]),
         "docs_s2_bar": _esc(d["s2_bar"]),
+        "docs_s2_code": _esc(s2_code),
         "docs_s2_links_html": d["s2_links_html"],
         "docs_s3_title": _esc(d["s3_title"]),
         "docs_s3_intro": _esc(d["s3_intro"]),
@@ -920,6 +950,16 @@ def render_docs_html(
         "docs_s4_rows_html": "\n".join(s4_rows),
         "docs_s5_title": _esc(d["s5_title"]),
         "docs_s5_items_html": s5_items,
+        "docs_s6_title": _esc(d.get("s6_title", d_en["s6_title"])),
+        "docs_s6_intro_html": d.get("s6_intro_html", d_en["s6_intro_html"]),
+        "docs_s6_headers_html": s6_headers,
+        "docs_s6_rows_html": "\n".join(s6_rows),
+        "docs_s7_title": _esc(d.get("s7_title", d_en["s7_title"])),
+        "docs_s7_intro_html": d.get("s7_intro_html", d_en["s7_intro_html"]),
+        "docs_s7_headers_html": s7_headers,
+        "docs_s7_rows_html": "\n".join(s7_rows),
+        "docs_s7_exit_title": _esc(d.get("s7_exit_title", d_en["s7_exit_title"])),
+        "docs_s7_exit_html": d.get("s7_exit_html", d_en["s7_exit_html"]),
     })
     return _apply_template(template, replacements, f"docs:{code}")
 
@@ -1222,7 +1262,7 @@ def render_generated_files(
             js_ver=js_ver,
         ).encode("utf-8")
         generated[page_rel_file(code, "docs")] = render_docs_html(
-            code, catalogs, page_catalogs, templates["docs"], css_ver=css_ver, js_ver=js_ver
+            code, catalogs, page_catalogs, modules_catalog, templates["docs"], css_ver=css_ver, js_ver=js_ver
         ).encode("utf-8")
         generated[page_rel_file(code, "faq")] = render_faq_html(
             code, catalogs, page_catalogs, templates["faq"], css_ver=css_ver, js_ver=js_ver

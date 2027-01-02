@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAQ и сравнение с экосистемой — Айва (AIWA)</title>
-  <meta name="description" content="Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 12 честных ответов.">
+  <meta name="description" content="Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 16 честных ответов.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/ru/faq/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/faq/">
@@ -26,7 +26,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="FAQ и сравнение с экосистемой — Айва (AIWA)">
-  <meta property="og:description" content="Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 12 честных ответов.">
+  <meta property="og:description" content="Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 16 честных ответов.">
   <meta property="og:url" content="https://aiwa.build/ru/faq/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="AIWA Open-Source AI Workspace — геометрический логотип золотой айвы">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FAQ и сравнение с экосистемой — Айва (AIWA)">
-  <meta name="twitter:description" content="Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 12 честных ответов.">
+  <meta name="twitter:description" content="Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 16 честных ответов.">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,7 +198,7 @@
         <p>Нет. AIWA (Айва) — это рекурсивный акроним <em>AI Workspace AIWA</em> (в традиции GNU), а символ плода взят от русского слова <em>айва / Cydonia</em>. Это независимый некоммерческий open-source проект под лицензией MIT.</p>
 
         <h3>14. Кто и когда коммитит HANDOFF.md, если workspace лежит в синхронизируемой папке (Drive / iCloud / Syncthing), а не в Git?</h3>
-        <p>AIWA намеренно разделяет два слоя. Рабочие <strong>кодовые репозитории</strong> живут в Git строго вне облачных папок (чтобы синхронизация не ломала индекс <code>.git</code>). А <strong>документный слой workspace</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) может жить прямо в синхронизируемой папке без Git-коммитов: <code>aiwa close</code> сам архивирует прошлые handoff в <code>90 Archive/&lt;slug&gt;/</code> с датами, а <code>aiwa project-archive</code> делает снимки с контрольной суммой. Если нужна ещё и Git-история самого workspace, ведите её на одном основном узле либо храните workspace в Git вместо облачного диска.</p>
+        <p>AIWA намеренно разделяет два слоя. Рабочие <strong>кодовые репозитории</strong> живут в Git строго вне облачных папок (чтобы синхронизация не ломала индекс <code>.git</code>). А <strong>документный слой workspace</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) может жить прямо в синхронизируемой папке без Git-коммитов: <code>aiwa close</code> сам архивирует прошлые handoff в <code>90 Archive/&lt;slug&gt;/</code> с датами, а когда проект завершён, <code>aiwa project-archive</code> переносит его в архивный снимок с контрольной суммой в <code>90 Archive/</code> и очищает активные указатели. Если нужна ещё и Git-история самого workspace, ведите её на одном основном узле либо храните workspace в Git вместо облачного диска.</p>
 
         <h3>15. Что происходит, если два ИИ-агента одновременно закрывают сессию одного проекта?</h3>
         <p><code>aiwa close</code> записывает каждый файл атомарно через временный файл + <code>fsync</code> + <code>os.replace()</code> с последующей перечиткой и архивирует прошлый handoff в <code>90 Archive/&lt;slug&gt;/</code>. Однако межфайловой блокировки на время одновременной записи двух агентов нет — для надёжности держите <strong>одного активного писателя на один slug проекта</strong> (или разносите параллельных агентов по отдельным веткам/подпроектам).</p>

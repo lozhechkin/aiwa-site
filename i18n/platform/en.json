@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "Letting multiple AI coding agents touch your repo leads to main-branch accidents, skipped tests, and unmaintainable prototype sprawl.",
         "outcome": "Available today: Project Constitution (`aiwa-build`), scoped branch-only `github-mcp-proxy` (blocks pushes to `main` and deletions), and SHA-256 preview-before-production static deploy gates (`aiwa deploy-preview`). On the horizon: `Multi-Agent Orchestrator` and `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.2 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE proxy: feature branches & PRs allowed, main pushes & deletes blocked.",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.3 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE proxy: feature branches & PRs allowed, main pushes & deletes blocked.",
         "prereqs": "Python 3.9+, Git, GitHub repo (plus Node.js 22.12+ and Cloudflare Workers Free for github-mcp-proxy).",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },

@@ -3,9 +3,9 @@
     "title": "Dokumentation — AIWA Open-Source AI Workspace",
     "description": "Architektur-Guide, 60-Sekunden-Installation, anbieterunabhängige LLM-Kompatibilität und alle DIY-Module für AIWA.",
     "brand_tag": "DOKU",
-    "eyebrow": "Level-2-Dokumentation · Verifiziert gegen lozhechkin/aiw 1.3.2",
+    "eyebrow": "Level-2-Dokumentation · Verifiziert gegen lozhechkin/aiw 1.3.3",
     "h1": "AIWA Architektur- & Modul-Guide",
-    "lead_html": "AIWA Core ist eine reine Python-3.9+-Standardbibliothek-CLI (<code>aiworkspace.py</code> / installiert als <code>aiwa</code>) mit 49 Befehlen und null externen Abhängigkeiten. Alle sechs optionalen Module liegen unter <code>modules/</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
+    "lead_html": "AIWA Core ist eine reine Python-3.9+-Standardbibliothek-CLI (<code>aiworkspace.py</code> / installiert als <code>aiwa</code>) mit 53 Befehlen und null externen Abhängigkeiten. Alle sechs optionalen Module liegen unter <code>modules/</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Workspace-Struktur",
     "s1_bar": "Portabler Dokumentbaum (Git-Klone liegen strikt außerhalb)",
     "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Portable Regeln & Sitzungsbefehle (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Eingehende Notizen, Clips und Statusberichte\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Referenzmaterial\n├── 30 Templates/          # Projektvorlagen\n├── 90 Archive/            # Datierte Handoffs und Projekt-Snapshots\n└── 99 System/             # ACTIVE_PROJECT-Zeiger",
@@ -39,7 +39,7 @@
     ],
     "s2_title": "2. Installation & Kernbefehle",
     "s2_bar": "Installation ohne Abhängigkeiten (oder 1-Prompt-Deploy unter /de/agent/)",
-    "s2_links_html": "Alle 49 Befehle: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Feste v1-Schemas: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Signierte Releases: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Agent-Deploy: <a href=\"/de/agent/\">Für Agenten &amp; llms.txt</a>.",
+    "s2_links_html": "Alle 53 Befehle: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Feste v1-Schemas: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Signierte Releases: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Agent-Deploy: <a href=\"/de/agent/\">Für Agenten &amp; llms.txt</a>.",
     "s3_title": "3. Funktioniert mit jedem LLM-Anbieter (heute und morgen)",
     "s3_intro": "AIWA ist strikt anbieterunabhängig — nichts im Core ist an einen Hersteller gebunden. Da der Speicher in Markdown und Git lebt, kombinierst du heutige Assistenten und künftige Modelle ohne Core-Änderungen:",
     "s3_items_html": [
@@ -92,7 +92,89 @@
       "<strong>Datenschutzstufen (nur optionale Module):</strong> AIWA Core bleibt schlichtes Markdown ohne Pflicht-Tags. Optionales <code>second-brain-wiki</code> nutzt <code>public</code>, <code>personal</code>, <code>confidential</code> und <code>secret</code> (Agent-Slices akzeptieren <code>--max-sensitivity public|personal</code>), und <code>llm-router</code> ergänzt <code>synthetic</code> sowie <code>workspace-private</code> — bei <code>secret</code> oder unbekannten Werten stets fail-closed.",
       "<strong>Autonomie A / B / C:</strong> Stufe <strong>A</strong> (autonom auf Feature-Branches), Stufe <strong>B</strong> (vorab fragen: Kosten, externe Integrationen, Sicherheits-/CI-Regeln), Stufe <strong>C</strong> (nur Eigentümer: Domains, Billing, OAuth, Produktions-Secrets).",
       "<strong>Preview vor Produktion:</strong> Statische Websites prüfen exakte SHA-256-Build-Digests per <code>aiwa deploy-preview</code> vor <code>aiwa deploy-promote</code>."
-    ]
+    ],
+    "s6_title": "6. Garantien und Grenzen (CLI vs. Modul vs. Konvention)",
+    "s6_intro_html": "Ein Engineering-Tool sollte klar trennen, was Code erzwingt und was auf Agenten-Konventionen beruht. Wir unterscheiden vier Nachweisstufen: <strong>Gemeldet</strong> (Agententext) &lt; <strong>Nachweis vorhanden</strong> (Datei oder Commit vom CLI auf Disk geprüft) &lt; <strong>Validiert</strong> (Tests/CI bestanden) &lt; <strong>Unabhängig geprüft</strong> (durch ein zweites Modell oder einen Menschen bestätigt).",
+    "s6_headers": [
+      "Fähigkeit",
+      "Erzwungen durch",
+      "Garantiert",
+      "Ehrliche Grenzen"
+    ],
+    "s6_rows": [
+      [
+        "Atomare Schreibvorgänge &amp; Handoff-Historie",
+        "Core CLI",
+        "Jede Datei wird über Temp-Datei + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + Readback geschrieben; vorherige <code>HANDOFF.md</code> wird in <code>90 Archive/</code> archiviert.",
+        "Atomarität gilt pro Datei (keine dateiübergreifende DB-Transaktion)."
+      ],
+      [
+        "Git-Portabilität",
+        "Core CLI",
+        "<code>init</code> legt <code>.gitkeep</code> in allen 6 Standardordnern an; <code>setup</code> stellt fehlende Ordner nach einem Git-Archiv-Restore sicher wieder her.",
+        "<code>aiwa setup</code> führt kein <code>git init</code> automatisch aus — Sie wählen Git oder Drive/Syncthing/iCloud."
+      ],
+      [
+        "Nachweisprüfung (Evidence)",
+        "Core CLI",
+        "<code>aiwa close</code> prüft Workspace-Pfade &amp; Git-Checkout-Commits und schreibt <code>[checked: ...]</code> / <code>[unverified: ...]</code> in <code>HANDOFF.md</code>; <code>--strict-evidence</code> blockiert fehlende Pfade.",
+        "Belegt die Existenz der Datei/des Commits, führt aber keine Tests aus und beweist keine Fehlerfreiheit."
+      ],
+      [
+        "Erkennung abgebrochener Sitzungen",
+        "Core CLI",
+        "<code>aiwa start</code> vergleicht <code>HANDOFF.md</code> mit geänderten Projektdateien und Git-Checkouts und gibt ein klares <code>WARNING:</code> aus.",
+        "Kein Hintergrund-Daemon für Zwischenspeicherungen; Abschluss weiterhin via <code>aiwa close</code>."
+      ],
+      [
+        "Parallele Agenten",
+        "Core CLI + Git",
+        "Atomare Writes verhindern korrupte Dateien; Git-Feature-Branches + PRs isolieren parallele Code-Änderungen.",
+        "Core führt gleichzeitige Edits derselben <code>HANDOFF.md</code> nicht automatisch zusammen."
+      ],
+      [
+        "Vertraulichkeit &amp; Secrets-Schutz",
+        "Optionale Module",
+        "<code>second-brain-wiki</code>, <code>llm-router</code> und <code>vault-guard</code> erzwingen Fail-Closed Top-Level-<code>sensitivity</code>-Filter und entfernen <code>access:</code>-Blöcke.",
+        "Reines Core-Markdown hat keine eingebaute Verschlüsselung — keine rohen API-Keys in Markdown ablegen."
+      ]
+    ],
+    "s7_title": "7. Client-Kompatibilität, Migration &amp; Ausstieg ohne Lock-in",
+    "s7_intro_html": "AIWA arbeitet in zwei Schichten: der 4-Datei-Markdown-Konvention ohne Installation (funktioniert in jedem Chat) und dem Stdlib-CLI (Prüfungen, Archive, Verlaufssuche).",
+    "s7_headers": [
+      "Client / Umgebung",
+      "Pfad",
+      "Anbindung an AIWA",
+      "Funktionen"
+    ],
+    "s7_rows": [
+      [
+        "Claude Code, Codex CLI, Cursor, OpenCode, Antigravity, Gemini CLI",
+        "Track A (Nativ)",
+        "Liest <code>AGENTS.md</code> und führt <code>aiwa start</code> / <code>aiwa close</code> direkt im Terminal aus.",
+        "Volle Handoffs, Evidence-Checks, Staleness-Warnungen, Git-Links und Module."
+      ],
+      [
+        "ChatGPT Web, Claude Web, Gemini Web",
+        "Track B (Web-Chat)",
+        "Synchronisierter Ordner via Drive/Desktop-Connector oder kompaktes <code>HANDOFF.md</code> einfügen.",
+        "Portabler Kontext &amp; <code>aiwa-start</code> / <code>aiwa-close</code> (fertiges Markdown ohne Shell)."
+      ],
+      [
+        "iOS / Android &amp; Obsidian",
+        "Track B (Mobil / PKM)",
+        "Workspace oder Wiki direkt als Obsidian-Vault öffnen (iCloud / Working Copy / Drive) oder Mobile Companion nutzen.",
+        "Notizen, Aufgaben und Wiki mobil ohne Cloud-Lock-in."
+      ],
+      [
+        "Lokales Ollama / llama.cpp / vLLM",
+        "Track A ($0 Lokal)",
+        "Über <code>modules/llm-router</code> oder <code>aiwa eval --budget local-only</code> auf Loopback.",
+        "Kostenlose lokale Entwürfe und vertrauliches Routing mit Fail-Closed-Grenzen."
+      ]
+    ],
+    "s7_exit_title": "So verlassen Sie AIWA (Zero Lock-In)",
+    "s7_exit_html": "Der Ausstieg dauert einen Befehl und verliert null Daten: <code>pipx uninstall aiwa</code> ausführen und optional <code>AGENTS.md</code> entfernen. Alle <code>PROJECT.md</code>, <code>TASKS.md</code>, <code>90 Archive/</code>, <code>00 Inbox/</code> und Git-Repos bleiben gewöhnliches Markdown und Standard-Git."
   },
   "modules": {
     "title": "Module, Stack-Baukasten & Öffentliche Roadmap — AIWA",
@@ -239,7 +321,7 @@
       ],
       [
         "14. Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?",
-        "AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and <code>aiwa project-archive</code> creates checksum-verified snapshots. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync."
+        "AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and when a project is finished, <code>aiwa project-archive</code> retires it into a checksum-verified snapshot in <code>90 Archive/</code> and clears active/checkout pointers. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync."
       ],
       [
         "15. What happens if two AI agents close a session for the same project at the same time?",
@@ -281,7 +363,7 @@
     ],
     "quick_h": "2. Universeller 1-Prompt-Install (in jeden Agenten kopieren)",
     "quick_bar": "Universeller Deploy-Prompt · funktioniert in jeder CLI, IDE oder jedem Agenten mit Shell-Zugriff",
-    "quick_prompt": "Installiere und richte AIWA v1.3.2 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein.\n\nRegeln:\n1. Stelle mir zuerst 3 kurze Fragen (Workspace-Ordner, erster Projekt-Slug, optionale Module).\n2. Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).\n3. Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor) und lösche niemals bestehende Dateien.\n4. Installiere die CLI ohne Abhängigkeiten (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialisiere mit aiwa setup und verifiziere mit aiwa doctor --root <workspace> --hints und aiwa check.\n5. Prüfe gewählte Zusatzmodule im Dry-Run/Offline-Test und fasse erstellte Pfade sowie aiwa-start / aiwa-close kurz zusammen.",
+    "quick_prompt": "Installiere und richte AIWA v1.3.3 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein.\n\nRegeln:\n1. Stelle mir zuerst 3 kurze Fragen (Workspace-Ordner, erster Projekt-Slug, optionale Module).\n2. Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).\n3. Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor) und lösche niemals bestehende Dateien.\n4. Installiere die CLI ohne Abhängigkeiten (pipx install . — or python3 -m pip install --no-deps . in a venv), initialisiere mit aiwa setup und verifiziere mit aiwa doctor --root <workspace> --hints und aiwa check.\n5. Prüfe gewählte Zusatzmodule im Dry-Run/Offline-Test und fasse erstellte Pfade sowie aiwa-start / aiwa-close kurz zusammen.",
     "builder_h": "3. Individueller Agent-Deploy-Prompt-Builder",
     "builder_lead": "Lege Zielordner, Sync-Backend und gewünschte optionale Module fest, damit dein Agent ohne Rückfragen loslegen kann.",
     "lbl_ws": "Workspace-Ordner",
@@ -309,7 +391,7 @@
         "Obsidian + Working Copy"
       ]
     ],
-    "lbl_mods": "Optionale optionale Module zum Prüfen & Aktivieren",
+    "lbl_mods": "Optionale Module zum Prüfen & Aktivieren",
     "builder_bar": "Dein angepasster Agent-Deploy-Prompt",
     "contract_h": "4. Sicherheitsvertrag für Agenten",
     "contract_headers": [
@@ -340,16 +422,16 @@
     ],
     "js": {
       "mods_none": "nur Basis-CLI (noch keine optionalen Module)",
-      "p_intro": "Installiere und konfiguriere AIWA v1.3.2 (https://github.com/lozhechkin/aiw) gemäß https://aiwa.build/llms-full.txt.",
+      "p_intro": "Installiere und konfiguriere AIWA v1.3.3 (https://github.com/lozhechkin/aiw) gemäß https://aiwa.build/llms-full.txt.",
       "p_params": "Zielkonfiguration:",
       "p_ws": "Workspace-Ordner",
       "p_proj": "Erster Projekt-Slug",
       "p_sync": "Sync-Backend",
-      "p_mods": "Optionale optionale Module",
+      "p_mods": "Optionale Module",
       "p_rules": "Verbindliche Sicherheitsregeln:",
       "p_r1": "Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).",
       "p_r2": "Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor). Lösche oder überschreibe niemals bestehende Dateien.",
-      "p_r3": "Installiere die CLI ohne Abhängigkeiten (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialisiere mit aiwa setup und prüfe mit aiwa doctor --root <workspace> --hints sowie aiwa check.",
+      "p_r3": "Installiere die CLI ohne Abhängigkeiten (pipx install . — or python3 -m pip install --no-deps . in a venv), initialisiere mit aiwa setup und prüfe mit aiwa doctor --root <workspace> --hints sowie aiwa check.",
       "p_r4": "Validiere gewählte Zusatzmodule zuerst per Dry-Run/Offline-Test und berichte erstellte Pfade und nächste Schritte."
     }
   },

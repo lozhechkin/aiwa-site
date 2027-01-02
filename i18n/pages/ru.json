@@ -1,11 +1,11 @@
 {
   "docs": {
     "title": "Документация — AIWA (Айва) Open-Source AI Workspace",
-    "description": "Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы.",
+    "description": "Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и опциональные модули Айвы.",
     "brand_tag": "ДОКИ",
-    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.2",
+    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.3",
     "h1": "Архитектура Айвы и гид по модулям",
-    "lead_html": "Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 49 команд и ноль внешних зависимостей. Все шесть опциональных модулей лежат в <code>modules/</code> репозитория <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
+    "lead_html": "Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 53 команды и ноль внешних зависимостей. 16 опциональных модулей (в 15 каталогах) лежат в <code>modules/</code> репозитория <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Структура рабочего пространства",
     "s1_bar": "Переносимое дерево документов (Git-клоны лежат строго снаружи)",
     "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Переносимые правила и команды сессии (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Входящие заметки, вырезки и отчёты\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Справочные материалы\n├── 30 Templates/          # Шаблоны проектов\n├── 90 Archive/            # Датированные handoff и снимки проектов\n└── 99 System/             # Указатель ACTIVE_PROJECT",
@@ -39,7 +39,7 @@
     ],
     "s2_title": "2. Установка и базовые команды",
     "s2_bar": "Установка без зависимостей (или развёртывание в 1 промпт на /ru/agent/)",
-    "s2_links_html": "Полный список 49 команд: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Проверка подписанных релизов: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href=\"/ru/agent/\">Для агентов и llms.txt</a>.",
+    "s2_links_html": "Полный список 53 команды: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Проверка подписанных релизов: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href=\"/ru/agent/\">Для агентов и llms.txt</a>.",
     "s3_title": "3. Работает с любым провайдером LLM (сегодня и завтра)",
     "s3_intro": "Айва принципиально независима от вендоров — в ядре нет привязки ни к одной модели. Поскольку память хранится в Markdown и Git, вы свободно комбинируете сегодняшние инструменты и подключаете любые будущие модели без правки ядра:",
     "s3_items_html": [
@@ -49,7 +49,7 @@
       "<strong>Локальные и self-hosted за $0:</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX.",
       "<strong>Подключение нового провайдера:</strong> любой инструмент, умеющий читать Markdown/Git, работает сразу через <code>AGENTS.md</code>; любой OpenAI-совместимый API, локальный сервер или CLI добавляется в <code>modules/llm-router/llm-pool.yaml</code> за ~5 строк YAML без правки ядра."
     ],
-    "s4_title": "4. Опциональные модули",
+    "s4_title": "4. Ключевые опциональные модули (6 из 16)",
     "s4_headers": [
       "Модуль",
       "Назначение",
@@ -92,7 +92,89 @@
       "<strong>Классы приватности (только в опциональных модулях):</strong> ядро Айвы остаётся обычным Markdown без обязательных тегов приватности. Опциональный <code>second-brain-wiki</code> использует <code>public</code>, <code>personal</code>, <code>confidential</code> и <code>secret</code> (срезы для агентов принимают <code>--max-sensitivity public|personal</code>), а <code>llm-router</code> добавляет <code>synthetic</code> и <code>workspace-private</code> — с жёсткой блокировкой (fail-closed) для <code>secret</code> и неизвестных значений.",
       "<strong>Уровни автономности A / B / C:</strong> Уровень <strong>A</strong> (автономно в ветках: код, тесты, документация, PR), Уровень <strong>B</strong> (спросить владельца: деньги, внешние интеграции, правила безопасности/CI), Уровень <strong>C</strong> (только владелец: покупка доменов, биллинг, OAuth-согласия, прод-секреты).",
       "<strong>Preview перед продом:</strong> Статические сайты сверяют SHA-256 дайджест сборки через <code>aiwa deploy-preview</code>, прежде чем <code>aiwa deploy-promote</code> откроет продакшен."
-    ]
+    ],
+    "s6_title": "6. Гарантии и ограничения (CLI, модули и соглашения)",
+    "s6_intro_html": "Инженерный инструмент должен честно разделять то, что гарантирует код, и то, что зависит от дисциплины агента. Мы различаем четыре уровня подтверждения: <strong>Заявлено</strong> (текст агента) &lt; <strong>Артефакт существует</strong> (файл или коммит проверен CLI на диске) &lt; <strong>Провалидировано</strong> (прошли автотесты/CI) &lt; <strong>Независимо проверено</strong> (подтверждено второй моделью или человеком).",
+    "s6_headers": [
+      "Возможность",
+      "Чем обеспечивается",
+      "Что гарантировано",
+      "Честные ограничения"
+    ],
+    "s6_rows": [
+      [
+        "Атомарная запись и архив handoff",
+        "Ядро CLI",
+        "Каждая запись идёт через временный файл + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + перечитывание; прошлый <code>HANDOFF.md</code> уходит в <code>90 Archive/</code>.",
+        "Атомарность действует на уровне отдельного файла (это не многофайловая БД-транзакция)."
+      ],
+      [
+        "Переносимость через Git",
+        "Ядро CLI",
+        "<code>init</code> кладёт <code>.gitkeep</code> во все 6 канонических папок; <code>setup</code> безопасно восстанавливает недостающие папки после распаковки архива без перезаписи данных.",
+        "<code>aiwa setup</code> не запускает <code>git init</code> сам — вы решаете, версионировать ли workspace через Git или синхронизировать через Drive/Syncthing/iCloud."
+      ],
+      [
+        "Проверка evidence",
+        "Ядро CLI",
+        "<code>aiwa close</code> проверяет пути в workspace и коммиты в привязанном Git-клоне, записывает <code>[checked: ...]</code> / <code>[unverified: ...]</code> в <code>HANDOFF.md</code>; <code>--strict-evidence</code> блокирует несуществующие пути.",
+        "Доказывает наличие файла или коммита (<em>Артефакт существует</em>), но <strong>не</strong> проверяет семантику: не запускает тесты и не доказывает отсутствие багов."
+      ],
+      [
+        "Обрыв незакрытой сессии",
+        "Ядро CLI",
+        "<code>aiwa start</code> сверяет <code>HANDOFF.md</code> с изменёнными файлами проекта и незакоммиченными правками/новыми коммитами в Git-клоне, выдавая явный <code>WARNING:</code>.",
+        "Фонового демона автосохранения посреди сессии в ядре нет — закрытие по-прежнему делает <code>aiwa close</code> или чекпоинт агента."
+      ],
+      [
+        "Несколько агентов одновременно",
+        "Ядро CLI + Git",
+        "Атомарные записи защищают от битых файлов; feature-ветки и PR в Git изолируют параллельные правки кода.",
+        "Ядро не склеивает одновременные правки одного <code>HANDOFF.md</code> — держите одного писателя на проект или разные ветки."
+      ],
+      [
+        "Конфиденциальность и секреты",
+        "Опциональные модули",
+        "<code>second-brain-wiki</code>, <code>llm-router</code> и <code>vault-guard</code> фильтруют top-level <code>sensitivity</code> в режиме fail-closed и вырезают блоки <code>access:</code>.",
+        "В обычном Markdown ядра нет встроенного шифрования — никогда не храните сырые ключи и пароли в Markdown."
+      ]
+    ],
+    "s7_title": "7. Совместимость клиентов, миграция и выход из Айвы",
+    "s7_intro_html": "Айва работает в два слоя: соглашение из 4 файлов Markdown без установки (работает в любом чате) и stdlib CLI (добавляет проверки, архивы и поиск по истории).",
+    "s7_headers": [
+      "Клиент / среда",
+      "Дорожка",
+      "Как подключается к Айве",
+      "Что доступно"
+    ],
+    "s7_rows": [
+      [
+        "Claude Code, Codex CLI, Cursor, OpenCode, Antigravity, Gemini CLI",
+        "Track A (Нативно)",
+        "Читает <code>AGENTS.md</code> и вызывает <code>aiwa start</code> / <code>aiwa close</code> прямо в терминале.",
+        "Полный цикл handoff, проверка evidence, предупреждения об устаревшем состоянии, привязка Git и модули."
+      ],
+      [
+        "ChatGPT Web, Claude Web, Gemini Web",
+        "Track B (Веб-чат)",
+        "Через синхронизируемую папку Drive / Desktop-коннектор или копипасту компактного <code>HANDOFF.md</code>.",
+        "Переносимая память и ритуал <code>aiwa-start</code> / <code>aiwa-close</code> (без терминала агент отдаёт готовый Markdown)."
+      ],
+      [
+        "iOS / Android и Obsidian",
+        "Track B (Мобильный / PKM)",
+        "Откройте workspace или Second Brain Wiki как хранилище Obsidian (iCloud / Working Copy / Drive) либо поднимите Mobile Companion.",
+        "Чтение и захват заметок, задачи и вики с телефона без привязки к чужому облаку."
+      ],
+      [
+        "Локальные Ollama / llama.cpp / vLLM",
+        "Track A ($0 локально)",
+        "Подключаются через <code>modules/llm-router</code> или <code>aiwa eval --budget local-only</code> по loopback.",
+        "Бесплатная локальная вычитка, черновики и приватная маршрутизация с fail-closed барьерами."
+      ]
+    ],
+    "s7_exit_title": "Как уйти из Айвы без потерь (Zero Lock-In)",
+    "s7_exit_html": "Выход занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code> или ваш venv) и при желании уберите <code>AGENTS.md</code>. Все паспорта проектов (<code>PROJECT.md</code>), таблицы задач (<code>TASKS.md</code>), архивы передач (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным человекочитаемым Markdown и стандартным Git на вашем диске."
   },
   "modules": {
     "title": "Модули, конструктор стека и дорожная карта — Айва (AIWA)",
@@ -106,14 +188,14 @@
   },
   "faq": {
     "title": "FAQ и сравнение с экосистемой — Айва (AIWA)",
-    "description": "Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 12 честных ответов.",
+    "description": "Чем Айва отличается от OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Cursor и Obsidian, как использовать их вместе и 16 честных ответов.",
     "brand_tag": "FAQ",
     "eyebrow": "FAQ и карта экосистемы · Честные сравнения и рабочие связки",
     "h1": "Частые вопросы и сравнение с экосистемой",
     "lead": "Первый вопрос, который задают разработчики: «Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?» Ниже — точная карта слоёв, список инструментов, которыми мы пользуемся каждый день, рецепты совместной работы и 16 прямых ответов.",
     "manifesto_note": "Нужен исходный пресс-релиз Working Backwards и архитектурный тезис Айвы?",
     "manifesto_link_label": "Читать манифест (PR)",
-    "faq_cta_note": "Ищете подробное сравнение с OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian и 12 прямых ответов FAQ?",
+    "faq_cta_note": "Ищете подробное сравнение с OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian и 16 прямых ответов FAQ?",
     "faq_cta_link_label": "Открыть FAQ и сравнение с экосистемой"
   },
   "manifesto": {
@@ -239,7 +321,7 @@
       ],
       [
         "14. Кто и когда коммитит HANDOFF.md, если workspace лежит в синхронизируемой папке (Drive / iCloud / Syncthing), а не в Git?",
-        "AIWA намеренно разделяет два слоя. Рабочие <strong>кодовые репозитории</strong> живут в Git строго вне облачных папок (чтобы синхронизация не ломала индекс <code>.git</code>). А <strong>документный слой workspace</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) может жить прямо в синхронизируемой папке без Git-коммитов: <code>aiwa close</code> сам архивирует прошлые handoff в <code>90 Archive/&lt;slug&gt;/</code> с датами, а <code>aiwa project-archive</code> делает снимки с контрольной суммой. Если нужна ещё и Git-история самого workspace, ведите её на одном основном узле либо храните workspace в Git вместо облачного диска."
+        "AIWA намеренно разделяет два слоя. Рабочие <strong>кодовые репозитории</strong> живут в Git строго вне облачных папок (чтобы синхронизация не ломала индекс <code>.git</code>). А <strong>документный слой workspace</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) может жить прямо в синхронизируемой папке без Git-коммитов: <code>aiwa close</code> сам архивирует прошлые handoff в <code>90 Archive/&lt;slug&gt;/</code> с датами, а когда проект завершён, <code>aiwa project-archive</code> переносит его в архивный снимок с контрольной суммой в <code>90 Archive/</code> и очищает активные указатели. Если нужна ещё и Git-история самого workspace, ведите её на одном основном узле либо храните workspace в Git вместо облачного диска."
       ],
       [
         "15. Что происходит, если два ИИ-агента одновременно закрывают сессию одного проекта?",
@@ -281,7 +363,7 @@
     ],
     "quick_h": "2. Универсальный промпт установки (скопируйте в любого агента)",
     "quick_bar": "Универсальный промпт развёртывания · работает в любом CLI, IDE или чат-агенте с доступом к терминалу",
-    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.2, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули подключить).\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.\n5. Проверь выбранные опциональные модули в dry-run/офлайн-тестах и выдай короткую сводку: что создано и как пользоваться aiwa-start / aiwa-close.",
+    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.3, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули подключить).\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . — or python3 -m pip install --no-deps . in a venv), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.\n5. Проверь выбранные опциональные модули в dry-run/офлайн-тестах и выдай короткую сводку: что создано и как пользоваться aiwa-start / aiwa-close.",
     "builder_h": "3. Конструктор промпта развёртывания под вашу конфигурацию",
     "builder_lead": "Задайте папку, способ синхронизации и нужные опциональные модули — агент выполнит установку чисто, без лишних уточнений.",
     "lbl_ws": "Папка рабочего пространства",
@@ -340,7 +422,7 @@
     ],
     "js": {
       "mods_none": "только базовый CLI (без опциональных модулей)",
-      "p_intro": "Установи и настрой Айву (AIWA v1.3.2, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
+      "p_intro": "Установи и настрой Айву (AIWA v1.3.3, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
       "p_params": "Целевая конфигурация:",
       "p_ws": "Папка рабочего пространства",
       "p_proj": "Slug первого проекта",
@@ -349,7 +431,7 @@
       "p_rules": "Обязательные правила безопасности:",
       "p_r1": "Держи все Git-клоны строго ВНЕ папок облачной синхронизации (Drive, iCloud, Syncthing, Dropbox).",
       "p_r2": "Сначала выполни read-only проверки (python3 >= 3.9, git, aiworkspace.py doctor). Никогда не удаляй и не перезаписывай существующие файлы.",
-      "p_r3": "Установи CLI без зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.",
+      "p_r3": "Установи CLI без зависимостей (pipx install . — or python3 -m pip install --no-deps . in a venv), инициализируй через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.",
       "p_r4": "Проверь выбранные опциональные модули через dry-run/офлайн-тесты и сообщи созданные пути и следующие шаги."
     }
   },
