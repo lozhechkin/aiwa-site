@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
+  <link rel="stylesheet" href="/assets/styles.css?v=1d777ccc">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -84,14 +84,25 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">二级架构文档 · 已针对 lozhechkin/aiw 1.4.0 校验</div>
+        <div class="eyebrow">二级架构文档 · 已针对 lozhechkin/aiw 1.4.1 校验</div>
         <h1>AIWA 架构与模块指南</h1>
         <p class="lead">
           AIWA 核心是一个纯 Python 3.9+ 标准库 CLI（<code>aiworkspace.py</code> / 安装为 <code>aiwa</code>），内置 49 条命令且零第三方依赖。全部六个可选模块均位于 <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a> 的 <code>modules/</code> 目录下。
         </p>
 
-        <h2>1. 工作区目录结构</h2>
-        <div class="term" style="margin-bottom:24px;">
+        <nav class="page-toc" aria-label="On this page">
+          <a href="#layout">1. Layout</a>
+          <a href="#install">2. Install</a>
+          <a href="#providers">3. Providers</a>
+          <a href="#modules">4. Modules</a>
+          <a href="#security">5. Security</a>
+          <a href="#guarantees">6. Guarantees</a>
+          <a href="#compatibility">7. Clients &amp; Exit</a>
+          <a href="#migration">8. Existing Repo</a>
+        </nav>
+
+        <h2 id="layout">1. 工作区目录结构</h2>
+        <div class="term term-tree" style="margin-bottom:24px;">
           <div class="term-bar"><span>可移植文档树（Git 克隆严格放在同步目录之外）</span></div>
           <pre>AIWorkspace/
 ├── AGENTS.md              # 可移植规则与会话命令（aiwa-start / aiwa-close）
@@ -138,13 +149,13 @@
           </table>
         </div>
 
-        <h2>2. 安装与核心命令</h2>
+        <h2 id="install">2. 安装与核心命令</h2>
         <div class="term" style="margin-bottom:24px;">
           <div class="term-bar">
             <span>零依赖安装（也可前往 /zh/agent/ 用一条提示词让任意 Agent 自动部署）</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">复制</button>
           </div>
-          <pre id="doc-install">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+          <pre id="doc-install">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
 python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)
 pipx install .                         # or: python3 -m pip install --no-deps . inside a venv
@@ -155,7 +166,7 @@ aiwa check ~/AIWorkspace</pre>
         </div>
         <p>全部 49 条命令清单：<a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · 冻结 v1 Schema：<a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · 签名发布校验：<a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Agent 自动部署：<a href="/zh/agent/">面向 Agent 与 llms.txt</a>。</p>
 
-        <h2>3. 兼容任意 LLM 服务商（现在与未来）</h2>
+        <h2 id="providers">3. 兼容任意 LLM 服务商（现在与未来）</h2>
         <p>AIWA 彻底解耦模型厂商——核心 CLI 不写死任何供应商。由于记忆存储在纯 Markdown 与 Git 中，你可以自由组合当前所有助手，并在不改动核心代码的前提下接入未来任意新模型：</p>
         <ul>
           <li><strong>前沿云端模型：</strong>Claude / Claude Code、ChatGPT / Codex CLI、Gemini / Antigravity、Grok、Perplexity。</li>
@@ -165,7 +176,7 @@ aiwa check ~/AIWorkspace</pre>
           <li><strong>接入新服务商：</strong>任何支持读写 Markdown/Git 的工具均可通过 <code>AGENTS.md</code> 即插即用；任何 OpenAI 兼容 API、本地端点或 CLI 只需 5 行 YAML 写入 <code>modules/llm-router/llm-pool.yaml</code>。</li>
         </ul>
 
-        <h2>4. 六大 DIY 可选模块</h2>
+        <h2 id="modules">4. 六大 DIY 可选模块</h2>
         <div class="table-wrap" style="margin:20px 0 28px;">
           <table>
             <thead>
@@ -210,7 +221,7 @@ aiwa check ~/AIWorkspace</pre>
           </table>
         </div>
 
-        <h2>5. 安全边界、数据密级与自治等级</h2>
+        <h2 id="security">5. 安全边界、数据密级与自治等级</h2>
         <ul>
           <li><strong>隐私分层（仅可选模块）：</strong>AIWA Core 保持纯 Markdown，无需强制隐私标签。可选 <code>second-brain-wiki</code> 使用 <code>public</code>、<code>personal</code>、<code>confidential</code> 与 <code>secret</code>（Agent 切片仅接受 <code>--max-sensitivity public|personal</code>），<code>llm-router</code> 另支持 <code>synthetic</code> 与 <code>workspace-private</code>——遇到 <code>secret</code> 或未知级别始终 fail-closed 拦截。</li>
           <li><strong>自治等级 A / B / C：</strong><strong>A 级</strong>（特性分支自主开发、测试、文档与 PR）、<strong>B 级</strong>（涉及费用、外部集成与安全/CI 规则先征询）、<strong>C 级</strong>（仅限所有者：域名购买、计费、OAuth 授权与生产密钥）。</li>
@@ -333,7 +344,7 @@ aiwa close ~/AIWorkspace legacy-service \
   --next-action &quot;Import top 3 items from TODO.md into TASKS.md&quot; --strict-evidence</pre>
         </div>
         <ul>
-          <li><strong>Built-in repo safety guard (<code>v1.4.0</code>):</strong> running <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> refuses to drop workspace directories inside your code repo unless you explicitly pass <code>--allow-in-git</code>.</li>
+          <li><strong>Built-in repo safety guard (<code>v1.4.1</code>):</strong> running <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> refuses to drop workspace directories inside your code repo unless you explicitly pass <code>--allow-in-git</code>.</li>
           <li><strong>Your existing <code>AGENTS.md</code> / <code>CLAUDE.md</code> stay intact:</strong> AIWA never overwrites repo-local agent rules; add a 2-line pointer or let the CLI read both.</li>
           <li><strong>Durable decision recall:</strong> pass <code>--persist-decision</code> on <code>aiwa close</code> so constraints (e.g. <code>ARCH-01</code>) are written to <code>PROJECT.md</code> and surfaced automatically on every subsequent <code>aiwa start</code>, even after sessions that close without new decisions.</li>
           <li><strong>Zero-noise staleness checks:</strong> <code>aiwa start</code> ignores generated cache folders (<code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>node_modules/</code>) while warning on real tracked source edits.</li>

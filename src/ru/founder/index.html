@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
+  <link rel="stylesheet" href="/assets/styles.css?v=1d777ccc">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -90,11 +90,18 @@
           <p class="lead">Начните с одной 2-минутной задачи — переносимой памяти между моделями — и расширяйте систему в своём темпе. Эта страница показывает, как далеко можно развить то же самое ядро на Markdown и Git, честно разделяя то, что уже доступно в open source сегодня, и то, что готовится к выделению.</p>
         </div>
 
+        <nav class="page-toc" aria-label="On this page">
+          <a href="#day-in-the-life">Day-in-the-Life</a>
+          <a href="#founder-arch">Architecture</a>
+          <a href="#founder-matrix">Availability Matrix</a>
+          <a href="/ru/modules/">Модули →</a>
+        </nav>
+
         <div class="layer-callout" style="max-width:920px; margin-top:20px;">
           <strong>Границы прозрачности и приватности:</strong> все схемы и выводы ниже построены на <strong>синтетических демонстрационных данных</strong>. Здесь нет внутренних адресов, хостов, персональных данных, закрытых проектов и секретов. В каждом разделе честно указано, что уже <strong>доступно сегодня в lozhechkin/aiw</strong>, а что пока работает только в приватной системе основателя.
         </div>
 
-        <h2 style="margin-top:38px; margin-bottom:18px;">Как слои соединяются в единую систему (без обязательной установки всего сразу)</h2>
+        <h2 id="founder-arch" style="margin-top:38px; margin-bottom:18px;">Как слои соединяются в единую систему (без обязательной установки всего сразу)</h2>
         <div class="grid-2 founder-arch-grid">
           <article class="card">
             <div class="card-num">СЛОЙ 01 · ЯДРО (ДОСТУПНО СЕГОДНЯ)</div>
@@ -141,7 +148,7 @@
                 <div class="section-kicker">Три горизонта в одном дне · Память → Инфраструктура → Личная AI OS</div>
                 <h3>Обычный рабочий день инженера с Айвой (без чужих облаков)</h3>
               </div>
-              <span class="badge-founder">ВСЕ КОМАНДЫ В v1.4.0</span>
+              <span class="badge-founder">ВСЕ КОМАНДЫ В v1.4.1</span>
             </div>
             <p>Как три горизонта складываются в один день: **Горизонт 1 (Переносимая память)** сохраняет состояние и долговечные решения <code>ARCH-01</code> между моделями; **Горизонт 2 (Личная AI-инфраструктура)** отправляет черновики на локальную Ollama за <code>$0</code> и считает окупаемость подписок; **Горизонт 3 (Личная AI OS)** превращает утренний бриф и голосовые заметки в проверяемые задачи.</p>
             <div class="term">

@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
+  <link rel="stylesheet" href="/assets/styles.css?v=1d777ccc">
 </head>
 <body data-locale="de" data-copied-label="Kopiert" data-copy-fallback-label="Text markieren" data-cc-on="CC: AN" data-cc-off="CC: AUS">
   <header class="site-header">
@@ -84,14 +84,25 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">Level-2-Dokumentation · Verifiziert gegen lozhechkin/aiw 1.4.0</div>
+        <div class="eyebrow">Level-2-Dokumentation · Verifiziert gegen lozhechkin/aiw 1.4.1</div>
         <h1>AIWA Architektur- &amp; Modul-Guide</h1>
         <p class="lead">
           AIWA Core ist eine reine Python-3.9+-Standardbibliothek-CLI (<code>aiworkspace.py</code> / installiert als <code>aiwa</code>) mit 53 Befehlen und null externen Abhängigkeiten. Alle sechs optionalen Module liegen unter <code>modules/</code> in <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
         </p>
 
-        <h2>1. Workspace-Struktur</h2>
-        <div class="term" style="margin-bottom:24px;">
+        <nav class="page-toc" aria-label="On this page">
+          <a href="#layout">1. Layout</a>
+          <a href="#install">2. Install</a>
+          <a href="#providers">3. Providers</a>
+          <a href="#modules">4. Modules</a>
+          <a href="#security">5. Security</a>
+          <a href="#guarantees">6. Guarantees</a>
+          <a href="#compatibility">7. Clients &amp; Exit</a>
+          <a href="#migration">8. Existing Repo</a>
+        </nav>
+
+        <h2 id="layout">1. Workspace-Struktur</h2>
+        <div class="term term-tree" style="margin-bottom:24px;">
           <div class="term-bar"><span>Portabler Dokumentbaum (Git-Klone liegen strikt außerhalb)</span></div>
           <pre>AIWorkspace/
 ├── AGENTS.md              # Portable Regeln &amp; Sitzungsbefehle (aiwa-start / aiwa-close)
@@ -138,13 +149,13 @@
           </table>
         </div>
 
-        <h2>2. Installation &amp; Kernbefehle</h2>
+        <h2 id="install">2. Installation &amp; Kernbefehle</h2>
         <div class="term" style="margin-bottom:24px;">
           <div class="term-bar">
             <span>Installation ohne Abhängigkeiten (oder 1-Prompt-Deploy unter /de/agent/)</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">Kopieren</button>
           </div>
-          <pre id="doc-install">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+          <pre id="doc-install">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
 python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)
 pipx install .                         # or: python3 -m pip install --no-deps . inside a venv
@@ -155,7 +166,7 @@ aiwa check ~/AIWorkspace</pre>
         </div>
         <p>Alle 53 Befehle: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Feste v1-Schemas: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Signierte Releases: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Agent-Deploy: <a href="/de/agent/">Für Agenten &amp; llms.txt</a>.</p>
 
-        <h2>3. Funktioniert mit jedem LLM-Anbieter (heute und morgen)</h2>
+        <h2 id="providers">3. Funktioniert mit jedem LLM-Anbieter (heute und morgen)</h2>
         <p>AIWA ist strikt anbieterunabhängig — nichts im Core ist an einen Hersteller gebunden. Da der Speicher in Markdown und Git lebt, kombinierst du heutige Assistenten und künftige Modelle ohne Core-Änderungen:</p>
         <ul>
           <li><strong>Frontier &amp; Cloud:</strong> Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Grok, Perplexity.</li>
@@ -165,7 +176,7 @@ aiwa check ~/AIWorkspace</pre>
           <li><strong>Neuen Anbieter ergänzen:</strong> Jedes Tool mit Markdown/Git-Zugriff läuft sofort über <code>AGENTS.md</code>; jede OpenAI-kompatible API, lokale Engine oder CLI lässt sich in ~5 Zeilen in <code>modules/llm-router/llm-pool.yaml</code> eintragen.</li>
         </ul>
 
-        <h2>4. Alle sechs DIY-Module</h2>
+        <h2 id="modules">4. Alle sechs DIY-Module</h2>
         <div class="table-wrap" style="margin:20px 0 28px;">
           <table>
             <thead>
@@ -210,7 +221,7 @@ aiwa check ~/AIWorkspace</pre>
           </table>
         </div>
 
-        <h2>5. Sicherheit, Datenklassen &amp; Autonomiestufen</h2>
+        <h2 id="security">5. Sicherheit, Datenklassen &amp; Autonomiestufen</h2>
         <ul>
           <li><strong>Datenschutzstufen (nur optionale Module):</strong> AIWA Core bleibt schlichtes Markdown ohne Pflicht-Tags. Optionales <code>second-brain-wiki</code> nutzt <code>public</code>, <code>personal</code>, <code>confidential</code> und <code>secret</code> (Agent-Slices akzeptieren <code>--max-sensitivity public|personal</code>), und <code>llm-router</code> ergänzt <code>synthetic</code> sowie <code>workspace-private</code> — bei <code>secret</code> oder unbekannten Werten stets fail-closed.</li>
           <li><strong>Autonomie A / B / C:</strong> Stufe <strong>A</strong> (autonom auf Feature-Branches), Stufe <strong>B</strong> (vorab fragen: Kosten, externe Integrationen, Sicherheits-/CI-Regeln), Stufe <strong>C</strong> (nur Eigentümer: Domains, Billing, OAuth, Produktions-Secrets).</li>
@@ -333,7 +344,7 @@ aiwa close ~/AIWorkspace legacy-service \
   --next-action &quot;Import top 3 items from TODO.md into TASKS.md&quot; --strict-evidence</pre>
         </div>
         <ul>
-          <li><strong>Built-in repo safety guard (<code>v1.4.0</code>):</strong> running <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> refuses to drop workspace directories inside your code repo unless you explicitly pass <code>--allow-in-git</code>.</li>
+          <li><strong>Built-in repo safety guard (<code>v1.4.1</code>):</strong> running <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> refuses to drop workspace directories inside your code repo unless you explicitly pass <code>--allow-in-git</code>.</li>
           <li><strong>Your existing <code>AGENTS.md</code> / <code>CLAUDE.md</code> stay intact:</strong> AIWA never overwrites repo-local agent rules; add a 2-line pointer or let the CLI read both.</li>
           <li><strong>Durable decision recall:</strong> pass <code>--persist-decision</code> on <code>aiwa close</code> so constraints (e.g. <code>ARCH-01</code>) are written to <code>PROJECT.md</code> and surfaced automatically on every subsequent <code>aiwa start</code>, even after sessions that close without new decisions.</li>
           <li><strong>Zero-noise staleness checks:</strong> <code>aiwa start</code> ignores generated cache folders (<code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>node_modules/</code>) while warning on real tracked source edits.</li>

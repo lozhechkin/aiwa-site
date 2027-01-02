@@ -30,7 +30,7 @@
         "title": "用 aiwa close 保存",
         "badge": "已验证检查点",
         "caption": "一条真实 CLI 命令会校验工作空间、更新 TASKS.md、归档旧交接记录，并生成全新的 HANDOFF.md。",
-        "code": "aiwa setup ~/AIWorkspace demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
+        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/PROJECT.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [decision persisted to PROJECT.md]",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "检查 HANDOFF.md",
         "badge": "纯文本 · git diff",
         "caption": "没有黑盒向量数据库。每条决策、证据路径和下一步都以纯 Markdown 保存，随时可读、可 diff、可版本控制。",
-        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/PROJECT.md [checked: file exists]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "在模型 B 中继续",
         "badge": "Codex / Gemini / Ollama",
         "caption": "打开任意另一个助手，运行 aiwa start 和 aiwa check，模型 B 几秒钟即可接续已验证的准确状态。",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/PROJECT.md [checked: file exists]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
         "copyable": false
       }
     ]
@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "让多个编程 Agent 同时修改仓库容易造成误推 `main`、跳过测试以及原型代码失控。",
         "outcome": "今天可用：项目宪法技能（`aiwa-build`）、仅限特性分支的 `github-mcp-proxy`（禁止直推 `main` 与删除）和 SHA-256 预览门禁。远景规划：`Multi-Agent Orchestrator` 与 `Autonomous Product Owner`。",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
         "prereqs": "Python 3.9+、Git、GitHub 仓库（MCP Proxy 需 Node.js 22.12+ 与 Cloudflare Workers Free）。",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
@@ -494,7 +494,7 @@
         "id": "day-in-the-life",
         "kicker": "3-Horizon Walkthrough · Portable Memory → Infrastructure → Personal AI OS",
         "title": "A realistic Day-in-the-Life (any engineer, zero proprietary cloud)",
-        "status_badge": "ALL COMMANDS SHIPPED IN v1.4.0",
+        "status_badge": "ALL COMMANDS SHIPPED IN v1.4.1",
         "body": "How the three horizons connect in one ordinary workday: **Horizon 1 (Portable Memory)** saves your place and durable `ARCH-01` constraints across models; **Horizon 2 (Personal AI Infrastructure)** routes drafts to `$0` local Ollama and tracks subscription ROI; **Horizon 3 (Personal AI OS)** turns morning briefs and voice capture into verifiable tasks.",
         "sample_bar": "08:30 Morning → 13:15 Claude Limit → 13:17 Codex Resume → 18:40 Evening Review",
         "sample": "# 08:30 — Morning briefing (Chief of Staff + durable constraints)\n$ aiwa start ~/AIWorkspace ledger-app\nProject: ledger-app [active]\nGoal: Multi-currency subscription ledger with exact decimal math.\nActive constraint: 2027-01-02: ARCH-01: Store amounts in integer cents.\nNext action: Fix duplicate-entry test in cost.py\n\n# 13:15 — Claude Code hits 5h session limit mid-bugfix -> close & persist\n$ aiwa close ~/AIWorkspace ledger-app \\\n  --result \"Reproduced duplicate bug (119 vs 20 USD); wrote failing test\" \\\n  --evidence \"tests/test_cost.py\" --task \"Fix duplicates\" --task-status \"In progress\" \\\n  --decision \"ARCH-02: Keep first occurrence on duplicate invoice IDs\" --persist-decision \\\n  --next-action \"Fix dedupe loop in cost.py without modifying tests\" --strict-evidence\n\n# 13:17 — Open fresh Codex CLI or Cursor (zero chat history pasted)\n$ aiwa start ~/AIWorkspace ledger-app   # recalls ARCH-01 + ARCH-02 + failing test path\n\n# 18:40 — Check monthly AI subscription ROI locally ($0 telemetry)\n$ python3 modules/finops-registry/sub_manager.py demo"
