@@ -83,11 +83,11 @@
           </div>
           <div class="hero-quickstart" aria-label="Install AIWA v1.5.0">
             <div class="hero-qs-head">
-              <span class="hero-qs-label">Quickstart · v1.5.0 (repo: lozhechkin/aiw)</span>
+              <span class="hero-qs-label">Quickstart · v1.5.0 (local non-synced folder · repo: lozhechkin/aiw)</span>
               <button class="copy-btn" type="button" data-copy-target="hero-qs-cmd">Copy</button>
             </div>
-            <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw
-python3 aiworkspace.py demo  # 10s offline preview · or: pipx install . &amp;&amp; aiwa --version  # 1.5.0</pre>
+            <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw &amp;&amp; python3 aiworkspace.py demo</pre>
+            <div class="hero-qs-note">Zero install: run <code>python3 aiworkspace.py --version</code> (<code>1.5.0</code>) directly (PowerShell: replace <code>&amp;&amp;</code> with <code>;</code> and <code>python3</code> with <code>py -3</code>). Optional PATH command <code>aiwa</code>: use a venv (<code>python3 -m pip install --no-deps .</code>) or <code>pipx install .</code> (requires <code>pipx</code>). Never place Git clones inside cloud-synced folders.</div>
           </div>
           <div class="meta-strip">
 {{hero_meta_strip}}
