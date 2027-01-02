@@ -102,7 +102,7 @@
               <button class="copy-btn" type="button" data-copy-target="hero-qs-cmd">Copy</button>
             </div>
             <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw &amp;&amp; python3 aiworkspace.py demo</pre>
-            <div class="hero-qs-note">Zero install: run <code>python3 aiworkspace.py --version</code> (<code>1.5.0</code>) directly (PowerShell: replace <code>&amp;&amp;</code> with <code>;</code> and <code>python3</code> with <code>py -3</code>). Optional PATH command <code>aiwa</code>: use a venv (<code>python3 -m pip install --no-deps .</code>) or <code>pipx install .</code> (requires <code>pipx</code>). Never place Git clones inside cloud-synced folders.</div>
+            <div class="hero-qs-note">No pip install needed — requires Git + Python 3.9+ (check <code>python3 --version</code> first; run <code>python3 aiworkspace.py --version</code> → <code>1.5.0</code>). Code lives in <code>~/Projects/aiw</code>; your project data lives separately in <code>~/AIWorkspace</code>. Windows PowerShell: use the PowerShell tab below (checks <code>$LASTEXITCODE</code>). Optional <code>aiwa</code> in PATH: <code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install --no-deps . &amp;&amp; .venv/bin/aiwa --version</code> (or <code>pipx install .</code> if <code>pipx</code> is installed). Never clone Git repos into cloud-synced folders.</div>
           </div>
           <div class="meta-strip">
             <span>Python 3.9+ stdlib · Zéro dépendance</span>
@@ -142,10 +142,10 @@
                   <span>01 · Travail dans Claude — Modèle A · Quota atteint</span>
                   
                 </div>
-                <pre id="hero-wt-code-0"># Session active dans Claude (Modèle A)
-# Objectif : Rédiger la spec API &amp; noter les tâches dans 10 Projects/demo
-✓ Spec rédigée dans 10 Projects/demo/TASKS.md
-! Quota Claude atteint — prêt pour un handoff propre.</pre>
+                <pre id="hero-wt-code-0"># Active session in Claude (Model A)
+# Goal: Initialize project workspace and record task plan in 10 Projects/demo/TASKS.md
+✓ Workspace initialized &amp; task plan recorded in 10 Projects/demo/TASKS.md
+! Claude session quota reached — time to hand off cleanly.</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="1" hidden>
@@ -155,9 +155,9 @@
                   <span>02 · Sauvegarde via aiwa close — Checkpoint vérifié</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">Copier</button>
                 </div>
-                <pre id="hero-wt-code-1">python3 aiworkspace.py setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
+                <pre id="hero-wt-code-1">python3 aiworkspace.py setup ~/AIWorkspace demo --goal &quot;Cross-model workspace handoff&quot;
 python3 aiworkspace.py close ~/AIWorkspace demo \
-  --result &quot;API spec drafted in TASKS.md (agent-recorded summary)&quot; \
+  --result &quot;Workspace initialized and task plan recorded (agent-written summary)&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
   --verify-cmd &quot;python3 aiworkspace.py check ~/AIWorkspace&quot; \
   --decision &quot;ARCH-01: Keep core CLI zero-dependency&quot; \
@@ -165,8 +165,8 @@ python3 aiworkspace.py close ~/AIWorkspace demo \
   --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
   --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
 # -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]
-# --verify-cmd runs opt-in as your user in the linked checkout (or workspace root), 60s timeout — only run trusted commands.
-# The 12-hex SHA-256 hashes stdout+stderr and proves exit=0 (not semantic spec quality); --strict-evidence blocks close on non-zero exit.</pre>
+# CLI records the exit code and a 12-hex stdout+stderr SHA-256 fingerprint separately (exit=0 only — not semantic quality).
+# --verify-cmd is opt-in (runs as your user, 60s timeout — only run trusted commands); --strict-evidence blocks close on non-zero exit.</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -178,8 +178,8 @@ python3 aiworkspace.py close ~/AIWorkspace demo \
                 </div>
                 <pre id="hero-wt-code-2"># Latest handoff
 
-- Date: 2026-12-28
-- Last verified result: API spec drafted in TASKS.md (agent-recorded summary)
+- Date: 2025-12-01 (example)
+- Last verified result: Workspace initialized and task plan recorded (agent-written summary)
 - Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 - Decisions: ARCH-01: Keep core CLI zero-dependency
 - Open questions or blockers: None.
@@ -194,14 +194,14 @@ python3 aiworkspace.py close ~/AIWorkspace demo \
                   
                 </div>
                 <pre id="hero-wt-code-3">Project: demo
-Goal: Cross-model API spec &amp; schema verification.
-Last verified result: API spec drafted in TASKS.md (agent-recorded summary)
+Goal: Cross-model workspace handoff.
+Last verified result: Workspace initialized and task plan recorded (agent-written summary)
 Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
-Active constraint: 2026-12-28: ARCH-01: Keep core CLI zero-dependency.
+Active constraint: 2025-12-01: ARCH-01: Keep core CLI zero-dependency.
 Blockers: None.
 Next action: Implement unit tests in Codex or local Ollama
 Tasks: open=0 in_progress=1 in_review=0 done=0
-# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo if installed in PATH)</pre>
+# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo after venv/pipx install)</pre>
               </div>
             </div>
           </div>
@@ -312,7 +312,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
                 <div class="scenario-badges">
                   <span class="status-pill status-available">Disponible aujourd&#x27;hui</span>
                   <span class="badge-founder">Utilisé quotidiennement par le fondateur</span>
-                  <span class="badge-meta">Débutant · 2 min</span>
+                  <span class="badge-meta">Débutant · ~5 min</span>
                 </div>
                 <h3>01. Changer de modèle IA sans perdre l&#x27;état du projet</h3>
               </div>

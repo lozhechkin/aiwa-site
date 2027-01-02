@@ -7,12 +7,12 @@
     "og_locale": "en_US",
     "path": "/",
     "title": "AIWA — Build Your Own AI Workspace. Start With One Problem Today.",
-    "description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
+    "description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in ~5 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
     "og_title": "AIWA — Build Your Own AI Workspace. Start With One Problem Today.",
-    "og_description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
+    "og_description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in ~5 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
     "og_image_alt": "AIWA Open-Source AI Workspace — geometric golden quince logo",
     "twitter_title": "AIWA — Build Your Own AI Workspace. Start With One Problem Today.",
-    "twitter_description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
+    "twitter_description": "Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in ~5 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.",
     "brand_aria": "AIWA — Open-Source AI Workspace",
     "brand_sr": "AIWA",
     "brand_tag": "MIT · DIY",
@@ -400,8 +400,8 @@
     "privacy": "Privacy"
   },
   "install": {
-    "kicker": "Try AIWA in 2 Minutes",
-    "heading": "Start with Core in 2 minutes. Expand only when needed.",
+    "kicker": "Try AIWA in ~5 Minutes",
+    "heading": "Start with Core in ~5 minutes. Expand only when needed.",
     "lead": "Only Python 3.9+ and Git are required — zero third-party packages, zero cloud keys, zero telemetry. Paste one prompt into your AI agent or run the commands locally.",
     "tablist_aria": "Installation methods",
     "tabs": [
