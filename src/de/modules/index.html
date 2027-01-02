@@ -96,7 +96,7 @@
 
         <div class="builder-mode-tabs" role="tablist" aria-label="Modularer Stack-Baukasten (Arduino-Modell)">
           <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-builder-mode="scenario">Nach Szenario (6 Starter-Kits)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-builder-mode="component">Nach Komponenten (Custom Lego)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-builder-mode="component">Nach Komponenten (Custom Modules)</button>
         </div>
 
         <div class="lego-grid">
@@ -474,7 +474,7 @@
               <div><dt>Abhängigkeiten</dt><dd>AIWA Core</dd></div>
               <div><dt>Laufzeit</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
             </dl>
-            <div class="roadmap-founder-note">v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — Öffentliche v1 nutzt Standard-TASKS.md, 0600 SQLite WAL &amp; JSON-Adapter</div>
+            <div class="roadmap-founder-note">v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — Öffentliche v1 nutzt Standard-TASKS.md, private local SQLite WAL &amp; JSON-Adapter</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/tree/main/modules/personal-chief-of-staff" target="_blank" rel="noopener">Code / Spec →</a>
@@ -595,7 +595,7 @@
             <p class="roadmap-summary">Portabler Multi-Provider-DAG-Orchestrator (<code>workflow_cli.py</code>, Public Beta): Shadow Mode als Standard + Opt-in Mode über steckbaren Python-<code>step_runner</code>, Parallelisierung, unabhängiger Cross-Model-Critic, Failover/Umplanung, idempotenter <code>0600</code>-SQLite-WAL-Resume und Fail-Closed-No-PAYG-Schutz.</p>
             <dl class="roadmap-dl">
               <div><dt>Problem</dt><dd>Statische Ein-Modell-Pipelines verbrennen knappe Quoten, stocken bei Anbieter-Fehlern und lassen ein Modell seine eigene Arbeit prüfen.</dd></div>
-              <div><dt>Ergebnis</dt><dd>Reproduzierbaren Diamond-DAG-Dry-Run (<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>) mit parallelen Zweigen und Cross-Model-Critic in <code>0600</code> SQLite WAL ausführen und für echte Opt-in-Läufe einen Python-<code>step_runner(wf, step)</code>-Callback einhängen.</dd></div>
+              <div><dt>Ergebnis</dt><dd>Reproduzierbaren Diamond-DAG-Dry-Run (<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>) mit parallelen Zweigen und Cross-Model-Critic in private local SQLite WAL ausführen und für echte Opt-in-Läufe einen Python-<code>step_runner(wf, step)</code>-Callback einhängen.</dd></div>
               <div><dt>Abhängigkeiten</dt><dd>AIWA Core, Dynamic &amp; Local LLM Router</dd></div>
               <div><dt>Laufzeit</dt><dd>Python 3.9+ stdlib (SQLite WAL included)</dd></div>
             </dl>

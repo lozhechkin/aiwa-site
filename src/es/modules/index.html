@@ -470,7 +470,7 @@
             <p class="roadmap-summary">GTD personal portable, Commitments Radar (respuestas pendientes y promesas) y Meeting Briefs con adaptadores draft-first.</p>
             <dl class="roadmap-dl">
               <div><dt>Problema</dt><dd>Compromisos, respuestas pendientes y preparación de reuniones se pierden entre correo, calendario y docs.</dd></div>
-              <div><dt>Resultado</dt><dd>Disponible hoy (Beta): <code>modules/personal-chief-of-staff/chief_of_staff.py</code> sincroniza <code>TASKS.md</code> en SQLite WAL (<code>0600</code>), detecta promesas e hilos sin responder (<code>Commitments Radar</code>), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (<code>draft_only: true</code>, sin autoenvío).</dd></div>
+              <div><dt>Resultado</dt><dd>Disponible hoy (Beta): <code>modules/personal-chief-of-staff/chief_of_staff.py</code> sincroniza <code>TASKS.md</code> en приватный локальный SQLite WAL, detecta promesas e hilos sin responder (<code>Commitments Radar</code>), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (<code>draft_only: true</code>, sin autoenvío).</dd></div>
               <div><dt>Dependencias</dt><dd>AIWA Core</dd></div>
               <div><dt>Entorno</dt><dd>Python 3.9+ stdlib (SQLite WAL included in stdlib)</dd></div>
             </dl>
@@ -549,7 +549,7 @@
               <div><dt>Dependencias</dt><dd>AIWA Core</dd></div>
               <div><dt>Entorno</dt><dd>Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)</dd></div>
             </dl>
-            <div class="roadmap-founder-note">La v1 pública (Beta) se publica en <code>aiwa_eval</code> (<code>aiwa eval {prod,run,drift,recommend-router,report}</code>) con modo solo lectura, SQLite WAL <code>0600</code> y redacción de claves PEM.</div>
+            <div class="roadmap-founder-note">La v1 pública (Beta) se publica en <code>aiwa_eval</code> (<code>aiwa eval {prod,run,drift,recommend-router,report}</code>) con modo solo lectura, приватный локальный SQLite WAL y redacción de claves PEM.</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/tree/main/aiwa_eval" target="_blank" rel="noopener">Código / Spec →</a>
@@ -592,10 +592,10 @@
               <span class="badge-founder">En uso en el workspace del fundador</span>
             </div>
             <h3>Dynamic Workflow Engine</h3>
-            <p class="roadmap-summary">Orquestador DAG multiproveedor portable (<code>workflow_cli.py</code>, Beta pública): Shadow Mode por defecto + Opt-in Mode mediante callback Python <code>step_runner</code>, ejecución paralela, Critic independiente entre modelos, failover/replanificación automática, reanudación idempotente SQLite WAL <code>0600</code> y barrera No-PAYG fail-closed.</p>
+            <p class="roadmap-summary">Orquestador DAG multiproveedor portable (<code>workflow_cli.py</code>, Beta pública): Shadow Mode por defecto + Opt-in Mode mediante callback Python <code>step_runner</code>, ejecución paralela, Critic independiente entre modelos, failover/replanificación automática, reanudación idempotente приватный локальный SQLite WAL y barrera No-PAYG fail-closed.</p>
             <dl class="roadmap-dl">
               <div><dt>Problema</dt><dd>Los pipelines rígidos de un solo modelo queman cuotas escasas, se detienen ante fallos de proveedor y dejan que un modelo evalúe su propio trabajo.</dd></div>
-              <div><dt>Resultado</dt><dd>Ejecuta un dry-run reproducible de Diamond DAG (<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>) con ramas paralelas y asignación de Critic entre modelos en SQLite WAL <code>0600</code>, y conecta tu callback Python <code>step_runner(wf, step)</code> para ejecución real opt-in.</dd></div>
+              <div><dt>Resultado</dt><dd>Ejecuta un dry-run reproducible de Diamond DAG (<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>) con ramas paralelas y asignación de Critic entre modelos en приватный локальный SQLite WAL, y conecta tu callback Python <code>step_runner(wf, step)</code> para ejecución real opt-in.</dd></div>
               <div><dt>Dependencias</dt><dd>AIWA Core, Dynamic &amp; Local LLM Router</dd></div>
               <div><dt>Entorno</dt><dd>Python 3.9+ stdlib (SQLite WAL included)</dd></div>
             </dl>

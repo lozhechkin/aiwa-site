@@ -146,11 +146,13 @@
             <p>Every project — code, books, research, websites — has the exact same four-file contract (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, <code>AGENTS.md</code>). Switching from Claude to Codex, Gemini, Cursor, or local Ollama takes one command (<code>aiwa start</code>) because the model is never the database.</p>
             <div class="term">
               <div class="term-bar"><span>Synthetic HANDOFF.md checkpoint (works identically in public AIWA Core)</span></div>
-              <pre># HANDOFF — example-project
-- Date: 2026-12-21
-- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)
-- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py
+              <pre># Latest handoff
+
+- Date: 2027-01-02
+- Last verified result: Static bundle verified (checksum matched, tests green)
+- Evidence: 9c928e5 [checked: git commit exists]
 - Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures
+- Open questions or blockers: None.
 - Next action: Open second model and implement Subscription Manager pricing.py</pre>
             </div>
           </article>
@@ -319,11 +321,11 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </div>
               <span class="badge-founder">Available today (dynamic-workflow-engine, Beta)</span>
             </div>
-            <p>Dynamic task decomposition, parallel DAG execution, independent cross-model Critic enforcement, automatic failover/replanning, and idempotent <code>0600</code> SQLite WAL resume — with Shadow Mode default, Opt-in Mode via a pluggable Python <code>step_runner(wf, step)</code> callback, and fail-closed No-PAYG &amp; privacy gates.</p>
+            <p>Dynamic task decomposition, parallel DAG execution, independent cross-model Critic enforcement, automatic failover/replanning, and idempotent private local SQLite WAL resume — with Shadow Mode default, Opt-in Mode via a pluggable Python <code>step_runner(wf, step)</code> callback, and fail-closed No-PAYG &amp; privacy gates.</p>
             <div class="term">
               <div class="term-bar"><span>Offline Diamond DAG dry-run demo (Public Beta)</span></div>
               <pre>$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo
--&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs).</pre>
+-&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in private local SQLite WAL (plug in step_runner for live opt-in runs).</pre>
             </div>
           </article>
         </div>
@@ -368,7 +370,7 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
                 <td><strong>Personal AI Chief of Staff</strong></td>
                 <td>Available today (Beta)</td>
                 <td>Running daily/weekly</td>
-                <td>Public v1 uses standard TASKS.md, 0600 SQLite WAL &amp; pluggable mail/calendar JSON adapters</td>
+                <td>Public v1 uses standard TASKS.md, private local SQLite WAL &amp; pluggable mail/calendar JSON adapters</td>
               </tr>
               <tr>
                 <td><strong>Voice to Action</strong></td>

@@ -146,11 +146,13 @@
             <p>无论代码、写作、调研还是网站，每个项目都遵循相同的四文件契约（<code>PROJECT.md</code>、<code>TASKS.md</code>、<code>HANDOFF.md</code>、<code>AGENTS.md</code>）。从 Claude 切到 Codex、Gemini、Cursor 或本地 Ollama 只需一条 <code>aiwa start</code>，因为模型不再充当数据库。</p>
             <div class="term">
               <div class="term-bar"><span>合成 HANDOFF.md 检查点（与公开版 AIWA Core 完全一致）</span></div>
-              <pre># HANDOFF — example-project
-- Date: 2026-12-21
-- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)
-- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py
+              <pre># Latest handoff
+
+- Date: 2027-01-02
+- Last verified result: Static bundle verified (checksum matched, tests green)
+- Evidence: 9c928e5 [checked: git commit exists]
 - Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures
+- Open questions or blockers: None.
 - Next action: Open second model and implement Subscription Manager pricing.py</pre>
             </div>
           </article>
@@ -319,11 +321,11 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </div>
               <span class="badge-founder">今天可用 (dynamic-workflow-engine, Beta)</span>
             </div>
-            <p>支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 <code>0600</code> SQLite WAL 幂等断点续跑，默认 Shadow Mode + 通过可插拔 Python <code>step_runner(wf, step)</code> 回调启用 Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。</p>
+            <p>支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 private local SQLite WAL 幂等断点续跑，默认 Shadow Mode + 通过可插拔 Python <code>step_runner(wf, step)</code> 回调启用 Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。</p>
             <div class="term">
               <div class="term-bar"><span>Diamond DAG 离线 dry-run 演示（公开 Beta）</span></div>
               <pre>$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo
--&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs).</pre>
+-&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in private local SQLite WAL (plug in step_runner for live opt-in runs).</pre>
             </div>
           </article>
         </div>
@@ -368,7 +370,7 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
                 <td><strong>Personal AI Chief of Staff</strong></td>
                 <td>今天可用 (Beta)</td>
                 <td>每日/每周运行</td>
-                <td>公开 v1 基于标准 TASKS.md、0600 SQLite WAL 与可插拔邮件/日历 JSON 适配器</td>
+                <td>公开 v1 基于标准 TASKS.md、private local SQLite WAL 与可插拔邮件/日历 JSON 适配器</td>
               </tr>
               <tr>
                 <td><strong>Voice to Action</strong></td>
@@ -398,7 +400,7 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
                 <td><strong>Dynamic Workflow Engine</strong></td>
                 <td>今天可用 (Beta)</td>
                 <td>运行中 (Shadow + Opt-in)</td>
-                <td>公开 Beta (<code>workflow_cli.py</code>)：dry-run 演示、可插拔 <code>step_runner</code> 契约、并行 DAG、故障切换、独立 Critic 与 0600 SQLite WAL</td>
+                <td>公开 Beta (<code>workflow_cli.py</code>)：dry-run 演示、可插拔 <code>step_runner</code> 契约、并行 DAG、故障切换、独立 Critic 与 private local SQLite WAL</td>
               </tr>
             </tbody>
           </table>

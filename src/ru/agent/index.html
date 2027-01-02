@@ -95,7 +95,7 @@
           <article class="card">
             <div class="card-num">01 / ИНДЕКС ДЛЯ АГЕНТОВ</div>
             <h3><code>/llms.txt</code></h3>
-            <p>Компактный индекс llms.txt с архитектурой Айвы 1.0, 6 модулями Lego, правилами безопасности и ссылками на все 6 языков.</p>
+            <p>Компактный индекс llms.txt с архитектурой Айвы, 16 опциональными модулями, правилами безопасности и ссылками на все 6 языков.</p>
             <div class="community-card-foot">
               <a href="/llms.txt">Открыть /llms.txt →</a>
             </div>
@@ -124,10 +124,10 @@
             <span>Универсальный промпт развёртывания · работает в любом CLI, IDE или чат-агенте с доступом к терминалу</span>
             <button class="copy-btn" type="button" data-copy-target="agent-quick-prompt">Копировать</button>
           </div>
-          <pre id="agent-quick-prompt" class="install-prompt-pre">Установи и настрой Айву (AIWA v1.3.1, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.
+          <pre id="agent-quick-prompt" class="install-prompt-pre">Установи и настрой Айву (AIWA v1.3.2, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.
 
 Обязательные правила:
-1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули Lego подключить).
+1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули подключить).
 2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).
 3. Сначала выполни read-only диагностику (python3 &gt;= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.
 4. Установи CLI без внешних зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root &lt;workspace&gt; --hints и aiwa check.
@@ -135,7 +135,7 @@
         </div>
 
         <h2 id="agent-builder" style="margin-top:42px; margin-bottom:10px;">3. Конструктор промпта развёртывания под вашу конфигурацию</h2>
-        <p class="lead" style="margin-bottom:20px;">Задайте папку, способ синхронизации и нужные кубики Lego — агент выполнит установку чисто, без лишних уточнений.</p>
+        <p class="lead" style="margin-bottom:20px;">Задайте папку, способ синхронизации и нужные опциональные модули — агент выполнит установку чисто, без лишних уточнений.</p>
         <div class="agent-builder-grid">
           <div class="feedback-box" style="margin-top:0;">
             <div class="feedback-field" style="margin-bottom:12px;">
@@ -157,7 +157,7 @@
               </select>
             </div>
             <div class="feedback-field">
-              <label>Опциональные модули Lego для проверки и подключения</label>
+              <label>Опциональные модули для проверки и подключения</label>
               <div class="agent-check-grid">
                 <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/llm-router" checked><span>llm-router</span></label>
                 <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/finops-registry"><span>finops-registry</span></label>
@@ -235,7 +235,7 @@
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "только базовый CLI (без опциональных модулей)", "p_intro": "Установи и настрой Айву (AIWA v1.3.1, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.", "p_mods": "Опциональные модули Lego", "p_params": "Целевая конфигурация:", "p_proj": "Slug первого проекта", "p_r1": "Держи все Git-клоны строго ВНЕ папок облачной синхронизации (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Сначала выполни read-only проверки (python3 >= 3.9, git, aiworkspace.py doctor). Никогда не удаляй и не перезаписывай существующие файлы.", "p_r3": "Установи CLI без зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.", "p_r4": "Проверь выбранные опциональные модули через dry-run/офлайн-тесты и сообщи созданные пути и следующие шаги.", "p_rules": "Обязательные правила безопасности:", "p_sync": "Синхронизация", "p_ws": "Папка рабочего пространства"}</script>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "только базовый CLI (без опциональных модулей)", "p_intro": "Установи и настрой Айву (AIWA v1.3.2, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.", "p_mods": "Опциональные модули", "p_params": "Целевая конфигурация:", "p_proj": "Slug первого проекта", "p_r1": "Держи все Git-клоны строго ВНЕ папок облачной синхронизации (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Сначала выполни read-only проверки (python3 >= 3.9, git, aiworkspace.py doctor). Никогда не удаляй и не перезаписывай существующие файлы.", "p_r3": "Установи CLI без зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.", "p_r4": "Проверь выбранные опциональные модули через dry-run/офлайн-тесты и сообщи созданные пути и следующие шаги.", "p_rules": "Обязательные правила безопасности:", "p_sync": "Синхронизация", "p_ws": "Папка рабочего пространства"}</script>
   <script src="/assets/app.js?v=37ec39c0"></script>
 </body>
 </html>

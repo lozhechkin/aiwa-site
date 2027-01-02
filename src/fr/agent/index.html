@@ -95,7 +95,7 @@
           <article class="card">
             <div class="card-num">01 / INDEX DE DÉCOUVERTE</div>
             <h3><code>/llms.txt</code></h3>
-            <p>Index llms.txt concis couvrant l&#x27;architecture AIWA, les modules Lego, les règles de sécurité et les 6 langues.</p>
+            <p>Index llms.txt concis couvrant l&#x27;architecture AIWA, les modules optionnels, les règles de sécurité et les 6 langues.</p>
             <div class="community-card-foot">
               <a href="/llms.txt">Ouvrir /llms.txt →</a>
             </div>
@@ -124,10 +124,10 @@
             <span>Prompt universel · fonctionne dans tout CLI, IDE ou agent disposant d&#x27;un terminal</span>
             <button class="copy-btn" type="button" data-copy-target="agent-quick-prompt">Copier</button>
           </div>
-          <pre id="agent-quick-prompt" class="install-prompt-pre">Installe et configure AIWA v1.3.1 (https://github.com/lozhechkin/aiw) sur ma machine en suivant https://aiwa.build/llms-full.txt.
+          <pre id="agent-quick-prompt" class="install-prompt-pre">Installe et configure AIWA v1.3.2 (https://github.com/lozhechkin/aiw) sur ma machine en suivant https://aiwa.build/llms-full.txt.
 
 Règles :
-1. Pose-moi d&#x27;abord 3 courtes questions (dossier AIWorkspace, slug du premier projet, modules Lego optionnels).
+1. Pose-moi d&#x27;abord 3 courtes questions (dossier AIWorkspace, slug du premier projet, modules optionnels).
 2. Garde tous les clones Git strictement HORS des dossiers cloud synchronisés (Drive, iCloud, Syncthing, Dropbox).
 3. Exécute d&#x27;abord des vérifications en lecture seule (python3 &gt;= 3.9, git, aiworkspace.py doctor) et ne supprime aucun fichier existant.
 4. Installe la CLI sans dépendance (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialise avec aiwa setup et vérifie avec aiwa doctor --root &lt;workspace&gt; --hints et aiwa check.
@@ -135,7 +135,7 @@ Règles :
         </div>
 
         <h2 id="agent-builder" style="margin-top:42px; margin-bottom:10px;">3. Générateur de prompt de déploiement sur mesure</h2>
-        <p class="lead" style="margin-bottom:20px;">Pré-remplissez votre dossier, votre synchronisation et vos modules Lego pour que l&#x27;agent déploie tout sans aller-retour.</p>
+        <p class="lead" style="margin-bottom:20px;">Pré-remplissez votre dossier, votre synchronisation et vos modules optionnels pour que l&#x27;agent déploie tout sans aller-retour.</p>
         <div class="agent-builder-grid">
           <div class="feedback-box" style="margin-top:0;">
             <div class="feedback-field" style="margin-bottom:12px;">
@@ -235,7 +235,7 @@ Règles :
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "CLI de base uniquement (aucun module optionnel pour l'instant)", "p_intro": "Installe et configure AIWA v1.3.1 (https://github.com/lozhechkin/aiw) selon https://aiwa.build/llms-full.txt.", "p_mods": "Modules Lego optionnels", "p_params": "Configuration cible :", "p_proj": "Slug du premier projet", "p_r1": "Garde tous les clones Git strictement HORS des dossiers synchronisés (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Exécute d'abord les contrôles en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor). Ne supprime ni n'écrase jamais de fichiers.", "p_r3": "Installe la CLI sans dépendance (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialise avec aiwa setup et vérifie avec aiwa doctor --root <workspace> --hints et aiwa check.", "p_r4": "Valide les modules sélectionnés via dry-run/tests hors ligne puis récapitule les chemins créés et les prochaines étapes.", "p_rules": "Règles de sécurité obligatoires :", "p_sync": "Synchronisation", "p_ws": "Dossier du workspace"}</script>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "CLI de base uniquement (aucun module optionnel pour l'instant)", "p_intro": "Installe et configure AIWA v1.3.2 (https://github.com/lozhechkin/aiw) selon https://aiwa.build/llms-full.txt.", "p_mods": "Modules Lego optionnels", "p_params": "Configuration cible :", "p_proj": "Slug du premier projet", "p_r1": "Garde tous les clones Git strictement HORS des dossiers synchronisés (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Exécute d'abord les contrôles en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor). Ne supprime ni n'écrase jamais de fichiers.", "p_r3": "Installe la CLI sans dépendance (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialise avec aiwa setup et vérifie avec aiwa doctor --root <workspace> --hints et aiwa check.", "p_r4": "Valide les modules sélectionnés via dry-run/tests hors ligne puis récapitule les chemins créés et les prochaines étapes.", "p_rules": "Règles de sécurité obligatoires :", "p_sync": "Synchronisation", "p_ws": "Dossier du workspace"}</script>
   <script src="/assets/app.js?v=37ec39c0"></script>
 </body>
 </html>

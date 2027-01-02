@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "Dejar varios agentes tocando el mismo repositorio sin barreras provoca accidentes en `main`, tests omitidos y prototipos frágiles.",
         "outcome": "Disponible hoy: Constitución de proyecto (`aiwa-build`), `github-mcp-proxy` solo en feature-branches y puertas preview SHA-256. En el horizonte: `Multi-Agent Orchestrator` y `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Proxy OAuth 2.1 + PKCE: permite ramas feature y PRs; bloquea pushes a main y borrados.",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.2 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Proxy OAuth 2.1 + PKCE: permite ramas feature y PRs; bloquea pushes a main y borrados.",
         "prereqs": "Python 3.9+, Git, repo GitHub (opcional Node.js 22.12+ y Cloudflare Workers Free para MCP Proxy).",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
@@ -189,7 +189,7 @@
         "setup_time": "5 min",
         "founder_running": true,
         "problem": "Las promesas en correos, hilos sin respuesta y preparación de reuniones quedan enterradas entre calendarios, bandejas y documentos.",
-        "outcome": "Disponible hoy (Beta): `modules/personal-chief-of-staff/chief_of_staff.py` sincroniza `TASKS.md` en SQLite WAL (`0600`), detecta promesas e hilos sin responder (`Commitments Radar`), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (`draft_only: true`, sin autoenvío).",
+        "outcome": "Disponible hoy (Beta): `modules/personal-chief-of-staff/chief_of_staff.py` sincroniza `TASKS.md` en приватный локальный SQLite WAL, detecta promesas e hilos sin responder (`Commitments Radar`), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (`draft_only: true`, sin autoenvío).",
         "example": "$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# Resumen matutino: Foco GTD + Commitments Radar (solo borrador) + Briefs previos a reuniones",
         "prereqs": "Python 3.9+ stdlib (SQLite WAL integrado; adaptadores JSON opcionales para correo/calendario).",
         "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md."
@@ -346,7 +346,7 @@
         "name": "Personal AI Chief of Staff",
         "summary": "GTD personal portable, Commitments Radar (respuestas pendientes y promesas) y Meeting Briefs con adaptadores draft-first.",
         "user_problem": "Compromisos, respuestas pendientes y preparación de reuniones se pierden entre correo, calendario y docs.",
-        "demonstrable_outcome": "Disponible hoy (Beta): `modules/personal-chief-of-staff/chief_of_staff.py` sincroniza `TASKS.md` en SQLite WAL (`0600`), detecta promesas e hilos sin responder (`Commitments Radar`), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (`draft_only: true`, sin autoenvío).",
+        "demonstrable_outcome": "Disponible hoy (Beta): `modules/personal-chief-of-staff/chief_of_staff.py` sincroniza `TASKS.md` en приватный локальный SQLite WAL, detecta promesas e hilos sin responder (`Commitments Radar`), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (`draft_only: true`, sin autoenvío).",
         "founder_notes": "v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — v1 pública usa TASKS.md estándar, SQLite WAL 0600 y adaptadores JSON draft-first"
       },
       "voice-to-action": {
@@ -368,7 +368,7 @@
         "summary": "Harness local-first de evaluación sin dependencias (`aiwa eval`): Prod-Eval pasivo, Golden Suite de 15 casos, barrera FinOps No-PAYG, aislamiento local `confidential`, juez por pares ciego y detector de deriva (`>= 10%`).",
         "user_problem": "Con varias suscripciones de IA y modelos locales es difícil saber qué proveedor rinde mejor por tarea, si un modelo se degrada en silencio o qué plan vale la pena renovar.",
         "demonstrable_outcome": "Ejecuta `aiwa eval run --budget local-only --dry-run` (o evals `$0` en Ollama), detecta caídas con `aiwa eval drift --drop-threshold 0.10` y genera recomendaciones no mutantes `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`.",
-        "founder_notes": "La v1 pública (Beta) se publica en `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) con modo solo lectura, SQLite WAL `0600` y redacción de claves PEM."
+        "founder_notes": "La v1 pública (Beta) se publica en `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) con modo solo lectura, приватный локальный SQLite WAL y redacción de claves PEM."
       },
       "integration-hub": {
         "name": "Portable Integration Hub",
@@ -400,9 +400,9 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Orquestador DAG multiproveedor portable (`workflow_cli.py`, Beta pública): Shadow Mode por defecto + Opt-in Mode mediante callback Python `step_runner`, ejecución paralela, Critic independiente entre modelos, failover/replanificación automática, reanudación idempotente SQLite WAL `0600` y barrera No-PAYG fail-closed.",
+        "summary": "Orquestador DAG multiproveedor portable (`workflow_cli.py`, Beta pública): Shadow Mode por defecto + Opt-in Mode mediante callback Python `step_runner`, ejecución paralela, Critic independiente entre modelos, failover/replanificación automática, reanudación idempotente приватный локальный SQLite WAL y barrera No-PAYG fail-closed.",
         "user_problem": "Los pipelines rígidos de un solo modelo queman cuotas escasas, se detienen ante fallos de proveedor y dejan que un modelo evalúe su propio trabajo.",
-        "demonstrable_outcome": "Ejecuta un dry-run reproducible de Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) con ramas paralelas y asignación de Critic entre modelos en SQLite WAL `0600`, y conecta tu callback Python `step_runner(wf, step)` para ejecución real opt-in.",
+        "demonstrable_outcome": "Ejecuta un dry-run reproducible de Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) con ramas paralelas y asignación de Critic entre modelos en приватный локальный SQLite WAL, y conecta tu callback Python `step_runner(wf, step)` para ejecución real opt-in.",
         "founder_notes": "La Beta pública (`modules/dynamic-workflows/workflow_cli.py`, stdlib + SQLite WAL) entrega el motor DAG y el contrato `step_runner` (failover y recuperación verificados por tests). En el workspace del fundador corre en opt-in sobre Codex, Antigravity y Ollama `$0`."
       },
       "mobile-companion": {
@@ -497,7 +497,7 @@
         "status_badge": "Disponible hoy (AIWA Core)",
         "body": "Cada proyecto — código, libro, investigación, web — comparte el mismo contrato de cuatro archivos (`PROJECT.md`, `TASKS.md`, `HANDOFF.md`, `AGENTS.md`). Saltar de Claude a Codex, Gemini, Cursor u Ollama local cuesta un comando (`aiwa start`), porque el modelo ya no es la base de datos.",
         "sample_bar": "Checkpoint HANDOFF.md sintético (idéntico en AIWA Core público)",
-        "sample": "# HANDOFF — example-project\n- Date: 2026-12-21\n- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)\n- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py\n- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures\n- Next action: Open second model and implement Subscription Manager pricing.py"
+        "sample": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: Static bundle verified (checksum matched, tests green)\n- Evidence: 9c928e5 [checked: git commit exists]\n- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures\n- Open questions or blockers: None.\n- Next action: Open second model and implement Subscription Manager pricing.py"
       },
       {
         "id": "founder-local-llm",
@@ -585,9 +585,9 @@
         "kicker": "11 · DYNAMIC WORKFLOWS · BETA PÚBLICA",
         "title": "Dynamic Workflow Engine y orquestación multiproveedor",
         "status_badge": "Disponible hoy (dynamic-workflow-engine, Beta)",
-        "body": "Descomposición dinámica, ejecución DAG en paralelo, Critic independiente entre modelos, failover/replanificación automática y reanudación idempotente en SQLite WAL `0600` — con Shadow Mode por defecto, Opt-in Mode vía callback Python `step_runner(wf, step)` y barreras No-PAYG fail-closed.",
+        "body": "Descomposición dinámica, ejecución DAG en paralelo, Critic independiente entre modelos, failover/replanificación automática y reanudación idempotente en приватный локальный SQLite WAL — con Shadow Mode por defecto, Opt-in Mode vía callback Python `step_runner(wf, step)` y barreras No-PAYG fail-closed.",
         "sample_bar": "Demo dry-run offline de Diamond DAG (Beta pública)",
-        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs)."
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in private local SQLite WAL (plug in step_runner for live opt-in runs)."
       }
     ],
     "matrix_h": "Matriz de disponibilidad: AIWA Público vs. Workspace del Fundador",
