@@ -6,7 +6,7 @@ Catches EVERY drift class flagged by external engineering reviews:
 2. Blocks stale version pins (1.1.0, 1.2.0 once on 1.3.0) across llms*, install-prompt, i18n/, PROJECT.md.
 3. Blocks deprecated acronym ("Artificial Intelligence Workspace Assistant") & contradictory module status.
 4. Verifies RENDERED dist/index.html (not just llms-full.txt!):
-   - All 6 canonical HANDOFF.md fields + `# Latest handoff` + `[checked: file exists]`
+   - All 6 canonical HANDOFF.md fields + `# Latest handoff` + `[path exists; use --verify-cmd to run tests]`
    - Real `aiwa start` summary output in Step 04 (`Project: demo`, `Tasks: open=`)
    - `python3 aiworkspace.py demo`, `pipx install .`, `--branch <cli_tag>`
    - Zero `# HANDOFF — demo`, zero `12 modules`, zero Arduino/Lego clash on Home
@@ -116,7 +116,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             if field not in htext:
                 errors.append(f"{rel}: rendered Home demo missing canonical HANDOFF.md field '{field}'")
         for must_have in (
-            "[checked: file exists]",
+            "[path exists; use --verify-cmd to run tests]",
             "Project: demo",
             "Tasks: open=",
             "python3 aiworkspace.py demo",

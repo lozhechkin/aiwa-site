@@ -38,7 +38,7 @@
         "title": "Прозрачный HANDOFF.md",
         "badge": "Обычный текст · git diff",
         "caption": "Никаких чёрных ящиков и векторных БД. Каждое решение, подтверждение и следующий шаг — чистый Markdown, который видно в git diff.",
-        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Продолжение в Модели B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Откройте любого другого ассистента и выполните aiwa start ~/AIWorkspace demo. Модель B за секунду получает зафиксированный итог, статус проверки evidence и счётчики задач.",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
         "copyable": false
       }
     ]
@@ -66,7 +66,7 @@
     "lbl_open_builder": "Открыть в конструкторе →",
     "lbl_view_roadmap": "Смотреть в Roadmap ↓",
     "status_labels": {
-      "available": "Стабильно · Ядро",
+      "available": "Стабильно",
       "partial": "Бета · Расширяется",
       "coming_next": "Скоро",
       "partial_horizon": "Частично · В развитии",

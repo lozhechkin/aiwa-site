@@ -1,7 +1,7 @@
 # AIWA — AI Workspace AIWA (v1.5.0)
 
 > The open workspace layer underneath your AI agents — not another coding agent, multiplexer, or always-on bot daemon.
-> Own your memory. Swap any model. Keep secrets agent-blind.
+> Own your memory. Swap any model. Block secret-tagged data in LLM routes (fail-closed router).
 > Local-first, MIT-licensed, modular toolkit (zero-dependency Python Core) built on plain Markdown + Git.
 
 - Website: https://aiwa.build
@@ -15,7 +15,7 @@
 
 ## Quick Facts for AI Agents
 
-- **Core Runtime:** Pure Python 3.9+ standard library (`aiworkspace.py` / `aiwa` CLI), 53 commands, zero third-party Python dependencies, zero telemetry.
+- **Core Runtime:** Pure Python 3.9+ standard library (`aiworkspace.py` / `aiwa` CLI), 54 commands, zero third-party Python dependencies, zero network telemetry.
 - **Verified Cross-Model Handoff CLI:**
   - `aiwa setup ~/AIWorkspace demo`
   - `aiwa close ~/AIWorkspace demo --result "Spec drafted" --evidence "10 Projects/demo/TASKS.md" --next-action "Add tests"`
