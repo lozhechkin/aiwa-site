@@ -30,7 +30,7 @@
         "title": "Speichern per aiwa close",
         "badge": "Geprüfter Checkpoint",
         "caption": "Ein echter CLI-Befehl prüft den Workspace, aktualisiert TASKS.md, archiviert den vorherigen Stand und schreibt ein frisches HANDOFF.md.",
-        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/PROJECT.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [decision persisted to PROJECT.md]",
+        "code": "aiwa setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [decision persisted to PROJECT.md]",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "HANDOFF.md prüfen",
         "badge": "Klartext · git diff",
         "caption": "Keine Blackbox-Vektordatenbank. Jede Entscheidung, jeder Nachweis und der nächste Schritt liegen als lesbares, versionierbares Markdown vor.",
-        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/PROJECT.md [checked: file exists]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Weiter in Modell B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Öffne einen anderen Assistenten und starte aiwa start + aiwa check. Modell B übernimmt den verifizierten Stand in Sekunden.",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/PROJECT.md [checked: file exists]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nActive constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
         "copyable": false
       }
     ]
