@@ -10,14 +10,27 @@ Version: 1.5.0 (GA)
 
 ## 0. Reproducible Quick Install (v1.5.0)
 
+CRITICAL: Clone into a local directory strictly **outside** cloud-synced folders (Google Drive, iCloud, OneDrive, Dropbox, Syncthing).
+
 ```bash
-# macOS / Linux (outside cloud-synced folders; Windows: use `py -3` instead of `python3`)
+# macOS / Linux (zero-install; works with only Python 3.9+ and Git)
 git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
+python3 aiworkspace.py --version       # prints: 1.5.0
 python3 aiworkspace.py demo            # 10s offline walkthrough, zero persistent files
-pipx install . && aiwa --version       # prints: 1.5.0 (or skip install and run python3 aiworkspace.py)
+# Optional `aiwa` command in PATH (requires venv+pip or separately installed `pipx`):
+# python3 -m venv .venv && .venv/bin/pip install --no-deps . && .venv/bin/aiwa --version
+# or: pipx install . && aiwa --version
 ```
-Note: always quote workspace paths containing spaces (e.g. `"10 Projects/demo/TASKS.md"`).
+
+```powershell
+# Windows PowerShell 5.1+ (no `&&` or `\` line continuations)
+git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git "$HOME\Projects\aiw"
+Set-Location "$HOME\Projects\aiw"
+py -3 aiworkspace.py --version
+py -3 aiworkspace.py demo
+```
+Note: always quote workspace paths containing spaces (e.g. `"10 Projects/demo/TASKS.md"`). Manual paste of `HANDOFF.md` into cloud web chats bypasses `modules/llm-router` — review contents before pasting.
 
 ---
 

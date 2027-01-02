@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=1f908e59">
+  <link rel="stylesheet" href="/assets/styles.css?v=986da3a8">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -98,11 +98,11 @@
           </div>
           <div class="hero-quickstart" aria-label="Install AIWA v1.5.0">
             <div class="hero-qs-head">
-              <span class="hero-qs-label">Quickstart · v1.5.0 (repo: lozhechkin/aiw)</span>
+              <span class="hero-qs-label">Quickstart · v1.5.0 (local non-synced folder · repo: lozhechkin/aiw)</span>
               <button class="copy-btn" type="button" data-copy-target="hero-qs-cmd">Copy</button>
             </div>
-            <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw
-python3 aiworkspace.py demo  # 10s offline preview · or: pipx install . &amp;&amp; aiwa --version  # 1.5.0</pre>
+            <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw &amp;&amp; python3 aiworkspace.py demo</pre>
+            <div class="hero-qs-note">Zero install: run <code>python3 aiworkspace.py --version</code> (<code>1.5.0</code>) directly (PowerShell: replace <code>&amp;&amp;</code> with <code>;</code> and <code>python3</code> with <code>py -3</code>). Optional PATH command <code>aiwa</code>: use a venv (<code>python3 -m pip install --no-deps .</code>) or <code>pipx install .</code> (requires <code>pipx</code>). Never place Git clones inside cloud-synced folders.</div>
           </div>
           <div class="meta-strip">
             <span>Python 3.9+ 标准库 · 零依赖</span>
@@ -155,17 +155,18 @@ python3 aiworkspace.py demo  # 10s offline preview · or: pipx install . &amp;&a
                   <span>02 · 用 aiwa close 保存 — 已验证检查点</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">复制</button>
                 </div>
-                <pre id="hero-wt-code-1">aiwa setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
-aiwa close ~/AIWorkspace demo \
-  --result &quot;API spec drafted (recorded summary)&quot; \
+                <pre id="hero-wt-code-1">python3 aiworkspace.py setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
+python3 aiworkspace.py close ~/AIWorkspace demo \
+  --result &quot;API spec drafted in TASKS.md (agent-recorded summary)&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
-  --verify-cmd &quot;python3 -m unittest&quot; \
+  --verify-cmd &quot;python3 aiworkspace.py check ~/AIWorkspace&quot; \
   --decision &quot;ARCH-01: Keep core CLI zero-dependency&quot; \
   --persist-decision \
   --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
   --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
 # -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]
-# With --strict-evidence, a missing path or non-zero --verify-cmd exit blocks close (exit 1).</pre>
+# --verify-cmd runs opt-in as your user in the linked checkout (or workspace root), 60s timeout — only run trusted commands.
+# The 12-hex SHA-256 hashes stdout+stderr and proves exit=0 (not semantic spec quality); --strict-evidence blocks close on non-zero exit.</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -178,7 +179,7 @@ aiwa close ~/AIWorkspace demo \
                 <pre id="hero-wt-code-2"># Latest handoff
 
 - Date: 2026-12-28
-- Last verified result: API spec drafted (recorded summary)
+- Last verified result: API spec drafted in TASKS.md (agent-recorded summary)
 - Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 - Decisions: ARCH-01: Keep core CLI zero-dependency
 - Open questions or blockers: None.
@@ -194,13 +195,13 @@ aiwa close ~/AIWorkspace demo \
                 </div>
                 <pre id="hero-wt-code-3">Project: demo
 Goal: Cross-model API spec &amp; schema verification.
-Last verified result: API spec drafted (recorded summary)
+Last verified result: API spec drafted in TASKS.md (agent-recorded summary)
 Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 Active constraint: 2026-12-28: ARCH-01: Keep core CLI zero-dependency.
 Blockers: None.
 Next action: Implement unit tests in Codex or local Ollama
 Tasks: open=0 in_progress=1 in_review=0 done=0
-# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)</pre>
+# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo if installed in PATH)</pre>
               </div>
             </div>
           </div>
@@ -264,7 +265,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
 
           <div class="scenario-group scenario-group-ext">
             <div class="scenario-group-head">
-              <span class="scenario-group-badge is-ext">可选扩展 · Beta (05–08)</span>
+              <span class="scenario-group-badge is-ext">可选扩展 · Beta 与部分实现 (05–08)</span>
               <span class="scenario-group-sub">熟悉核心后按需插装：手机与 Telegram 速记、多智能体软件工厂、语音转任务与个人 Chief of Staff。</span>
             </div>
             <div class="scenario-grid">
