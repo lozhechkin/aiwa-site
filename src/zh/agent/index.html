@@ -95,7 +95,7 @@
           <article class="card">
             <div class="card-num">01 / 发现索引</div>
             <h3><code>/llms.txt</code></h3>
-            <p>精简的 llms.txt 索引，涵盖 AIWA 架构、乐高模块、安全红线及全部 6 语种页面地址。</p>
+            <p>精简的 llms.txt 索引，涵盖 AIWA 架构、可选模块、安全红线及全部 6 语种页面地址。</p>
             <div class="community-card-foot">
               <a href="/llms.txt">打开 /llms.txt →</a>
             </div>
@@ -124,10 +124,10 @@
             <span>通用部署提示词 · 适用于任何具备终端能力的 CLI、IDE 或对话 Agent</span>
             <button class="copy-btn" type="button" data-copy-target="agent-quick-prompt">复制</button>
           </div>
-          <pre id="agent-quick-prompt" class="install-prompt-pre">请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA v1.3.1（https://github.com/lozhechkin/aiw）。
+          <pre id="agent-quick-prompt" class="install-prompt-pre">请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA v1.3.2（https://github.com/lozhechkin/aiw）。
 
 必须遵守以下规则：
-1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选乐高模块）。
+1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选模块）。
 2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。
 3. 先执行只读预检（python3 &gt;= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。
 4. 安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 初始化，并用 aiwa doctor --root &lt;workspace&gt; --hints 和 aiwa check 校验通过。
@@ -135,7 +135,7 @@
         </div>
 
         <h2 id="agent-builder" style="margin-top:42px; margin-bottom:10px;">3. 定制你的 Agent 部署提示词</h2>
-        <p class="lead" style="margin-bottom:20px;">预填目标目录、同步方式与需要的乐高模块，让你的 Agent 一次执行到位、减少反复确认。</p>
+        <p class="lead" style="margin-bottom:20px;">预填目标目录、同步方式与需要的可选模块，让你的 Agent 一次执行到位、减少反复确认。</p>
         <div class="agent-builder-grid">
           <div class="feedback-box" style="margin-top:0;">
             <div class="feedback-field" style="margin-bottom:12px;">
@@ -157,7 +157,7 @@
               </select>
             </div>
             <div class="feedback-field">
-              <label>需要校验并启用的可选乐高模块</label>
+              <label>需要校验并启用的可选模块</label>
               <div class="agent-check-grid">
                 <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/llm-router" checked><span>llm-router</span></label>
                 <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/finops-registry"><span>finops-registry</span></label>
@@ -235,7 +235,7 @@
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "仅核心 CLI（暂不启用可选模块）", "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA v1.3.1（https://github.com/lozhechkin/aiw）。", "p_mods": "可选乐高模块", "p_params": "目标配置：", "p_proj": "首个项目标识", "p_r1": "严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。", "p_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor）。绝不删除或覆盖已有文件。", "p_r3": "安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验。", "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。", "p_rules": "强制安全规则：", "p_sync": "同步方式", "p_ws": "工作区目录"}</script>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "仅核心 CLI（暂不启用可选模块）", "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA v1.3.2（https://github.com/lozhechkin/aiw）。", "p_mods": "可选模块", "p_params": "目标配置：", "p_proj": "首个项目标识", "p_r1": "严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。", "p_r2": "先运行只读预检（python3 >= 3.9、git、aiworkspace.py doctor）。绝不删除或覆盖已有文件。", "p_r3": "安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验。", "p_r4": "先通过 dry-run/离线测试验证选定模块，最后汇报已创建路径与下一步指引。", "p_rules": "强制安全规则：", "p_sync": "同步方式", "p_ws": "工作区目录"}</script>
   <script src="/assets/app.js?v=37ec39c0"></script>
 </body>
 </html>

@@ -95,7 +95,7 @@
           <article class="card">
             <div class="card-num">01 / DISCOVERY-INDEX</div>
             <h3><code>/llms.txt</code></h3>
-            <p>Kompakter llms.txt-Index zu AIWA, den Lego-Modulen, Sicherheitsinvarianten und allen 6 Sprachversionen.</p>
+            <p>Kompakter llms.txt-Index zu AIWA, den optionale Modulen, Sicherheitsinvarianten und allen 6 Sprachversionen.</p>
             <div class="community-card-foot">
               <a href="/llms.txt">Öffnen: /llms.txt →</a>
             </div>
@@ -124,10 +124,10 @@
             <span>Universeller Deploy-Prompt · funktioniert in jeder CLI, IDE oder jedem Agenten mit Shell-Zugriff</span>
             <button class="copy-btn" type="button" data-copy-target="agent-quick-prompt">Kopieren</button>
           </div>
-          <pre id="agent-quick-prompt" class="install-prompt-pre">Installiere und richte AIWA v1.3.1 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein.
+          <pre id="agent-quick-prompt" class="install-prompt-pre">Installiere und richte AIWA v1.3.2 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein.
 
 Regeln:
-1. Stelle mir zuerst 3 kurze Fragen (Workspace-Ordner, erster Projekt-Slug, optionale Lego-Module).
+1. Stelle mir zuerst 3 kurze Fragen (Workspace-Ordner, erster Projekt-Slug, optionale Module).
 2. Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).
 3. Führe zuerst Read-only-Checks aus (python3 &gt;= 3.9, git, aiworkspace.py doctor) und lösche niemals bestehende Dateien.
 4. Installiere die CLI ohne Abhängigkeiten (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialisiere mit aiwa setup und verifiziere mit aiwa doctor --root &lt;workspace&gt; --hints und aiwa check.
@@ -135,7 +135,7 @@ Regeln:
         </div>
 
         <h2 id="agent-builder" style="margin-top:42px; margin-bottom:10px;">3. Individueller Agent-Deploy-Prompt-Builder</h2>
-        <p class="lead" style="margin-bottom:20px;">Lege Zielordner, Sync-Backend und gewünschte Lego-Module fest, damit dein Agent ohne Rückfragen loslegen kann.</p>
+        <p class="lead" style="margin-bottom:20px;">Lege Zielordner, Sync-Backend und gewünschte optionale Module fest, damit dein Agent ohne Rückfragen loslegen kann.</p>
         <div class="agent-builder-grid">
           <div class="feedback-box" style="margin-top:0;">
             <div class="feedback-field" style="margin-bottom:12px;">
@@ -157,7 +157,7 @@ Regeln:
               </select>
             </div>
             <div class="feedback-field">
-              <label>Optionale Lego-Module zum Prüfen &amp; Aktivieren</label>
+              <label>Optionale optionale Module zum Prüfen &amp; Aktivieren</label>
               <div class="agent-check-grid">
                 <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/llm-router" checked><span>llm-router</span></label>
                 <label class="agent-check"><input class="agent-mod-toggle" type="checkbox" value="modules/finops-registry"><span>finops-registry</span></label>
@@ -235,7 +235,7 @@ Regeln:
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "nur Basis-CLI (noch keine optionalen Module)", "p_intro": "Installiere und konfiguriere AIWA v1.3.1 (https://github.com/lozhechkin/aiw) gemäß https://aiwa.build/llms-full.txt.", "p_mods": "Optionale Lego-Module", "p_params": "Zielkonfiguration:", "p_proj": "Erster Projekt-Slug", "p_r1": "Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor). Lösche oder überschreibe niemals bestehende Dateien.", "p_r3": "Installiere die CLI ohne Abhängigkeiten (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialisiere mit aiwa setup und prüfe mit aiwa doctor --root <workspace> --hints sowie aiwa check.", "p_r4": "Validiere gewählte Zusatzmodule zuerst per Dry-Run/Offline-Test und berichte erstellte Pfade und nächste Schritte.", "p_rules": "Verbindliche Sicherheitsregeln:", "p_sync": "Sync-Backend", "p_ws": "Workspace-Ordner"}</script>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "nur Basis-CLI (noch keine optionalen Module)", "p_intro": "Installiere und konfiguriere AIWA v1.3.2 (https://github.com/lozhechkin/aiw) gemäß https://aiwa.build/llms-full.txt.", "p_mods": "Optionale optionale Module", "p_params": "Zielkonfiguration:", "p_proj": "Erster Projekt-Slug", "p_r1": "Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor). Lösche oder überschreibe niemals bestehende Dateien.", "p_r3": "Installiere die CLI ohne Abhängigkeiten (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialisiere mit aiwa setup und prüfe mit aiwa doctor --root <workspace> --hints sowie aiwa check.", "p_r4": "Validiere gewählte Zusatzmodule zuerst per Dry-Run/Offline-Test und berichte erstellte Pfade und nächste Schritte.", "p_rules": "Verbindliche Sicherheitsregeln:", "p_sync": "Sync-Backend", "p_ws": "Workspace-Ordner"}</script>
   <script src="/assets/app.js?v=37ec39c0"></script>
 </body>
 </html>

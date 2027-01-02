@@ -106,7 +106,7 @@
             </ul>
           </article>
           <article class="card">
-            <div class="card-num">СЛОЙ 02 · МОДЕЛИ И ФИНАНСЫ (ДОСТУПНО + №1 ДАЛЕЕ)</div>
+            <div class="card-num">СЛОЙ 02 · МОДЕЛИ И ФИНАНСЫ (ДОСТУПНО + BETA)</div>
             <h3>Мультипровайдерный роутинг, локальные LLM и телеметрия подписок</h3>
             <ul class="arch-list">
               <li>Облачные CLI/API + локальные узлы Ollama в домашней сети за $0</li>
@@ -115,7 +115,7 @@
             </ul>
           </article>
           <article class="card">
-            <div class="card-num">СЛОЙ 03 · ЗНАНИЯ И ОПЕРАЦИОНКА (ДОСТУПНО + СКОРО)</div>
+            <div class="card-num">СЛОЙ 03 · ЗНАНИЯ И ОПЕРАЦИОНКА (ДОСТУПНО + BETA)</div>
             <h3>Вики «Второй мозг», Chief of Staff и Voice-to-Action</h3>
             <ul class="arch-list">
               <li>Трёхслойная Markdown-вики (<code>raw/</code> + <code>atoms/</code> + <code>wiki/</code>) с безопасными срезами</li>
@@ -146,11 +146,13 @@
             <p>Каждый проект — код, книга, исследование, сайт — живёт по одному контракту из четырёх файлов (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>, <code>AGENTS.md</code>). Переход из Claude в Codex, Gemini, Cursor или локальный Ollama занимает одну команду (<code>aiwa start</code>), потому что модель больше не является базой данных.</p>
             <div class="term">
               <div class="term-bar"><span>Синтетический чекпоинт HANDOFF.md (работает 1-в-1 в публичном ядре)</span></div>
-              <pre># HANDOFF — example-project
-- Date: 2026-12-21
-- Last verified result: Сборка проверена (SHA-256 совпал, 42/42 тестов зелёные)
-- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py
+              <pre># Latest handoff
+
+- Date: 2027-01-02
+- Last verified result: Сборка проверена (контрольная сумма совпала, тесты зелёные)
+- Evidence: 9c928e5 [checked: git commit exists]
 - Decisions: Сохранить ядро без зависимостей; выделять модули с синтетическими примерами
+- Open questions or blockers: None.
 - Next action: Открыть вторую модель и реализовать pricing.py для Subscription Manager</pre>
             </div>
           </article>
@@ -178,10 +180,10 @@ Rejected: local-large=node_paused, sub-cli-frontier=no_oauth_proxy, payg-vision-
           <article class="founder-block" id="founder-finops">
             <div class="founder-block-head">
               <div>
-                <div class="section-kicker">03 · FINOPS · РЕЕСТР СЕГОДНЯ + ПРИОРИТЕТ №1 (AI SUBSCRIPTION MANAGER)</div>
+                <div class="section-kicker">03 · FINOPS · РЕЕСТР СЕГОДНЯ + ДОСТУПНО В BETA (AI SUBSCRIPTION MANAGER)</div>
                 <h3>Учёт ИИ-подписок, квот и реальной утилизации</h3>
               </div>
-              <span class="badge-founder">Работает у основателя · Приоритет №1 на выделение</span>
+              <span class="badge-founder">Работает у основателя · Доступно сегодня (Beta)</span>
             </div>
             <p>Оплата нескольких ИИ-подписок без телеметрии превращается в скрытые траты. В системе основателя 15-минутный сборщик в SQLite WAL читает локальные логи CLI (только счётчики токенов, ноль текстов чатов) и сравнивает подписки с верифицированными API-тарифами — строго разделяя измеренные факты, API-оценки и недоступные квоты.</p>
             <div class="term">
@@ -232,7 +234,7 @@ Pre-Meeting 1-Pager: 10:00 Design Sync -&gt; linked TASKS.md + safe wiki notes (
           <article class="founder-block" id="founder-mobile-voice">
             <div class="founder-block-head">
               <div>
-                <div class="section-kicker">06 · МОБИЛЬНЫЙ И ГОЛОС · ЧАСТИЧНО СЕГОДНЯ + VOICE TO ACTION СКОРО</div>
+                <div class="section-kicker">06 · МОБИЛЬНЫЙ И ГОЛОС · ДОСТУПНО В BETA (VOICE TO ACTION)</div>
                 <h3>Захват идей с телефона и превращение голоса в задачи</h3>
               </div>
               <span class="badge-founder">Доступно сегодня (voice-to-action, Beta)</span>
@@ -297,7 +299,7 @@ autonomy:
           <article class="founder-block" id="founder-security">
             <div class="founder-block-head">
               <div>
-                <div class="section-kicker">10 · БЕЗОПАСНОСТЬ И ГИГИЕНА · СКОРО (БОНУС-КАНДИДАТ)</div>
+                <div class="section-kicker">10 · БЕЗОПАСНОСТЬ И ГИГИЕНА · ДОСТУПНО В BETA (VAULT &amp; SECRETS GUARD)</div>
                 <h3>Шифрованный сейф, аудит секретов и безопасное зеркало поиска</h3>
               </div>
               <span class="badge-founder">Доступно сегодня (vault-and-secrets-guard, Beta)</span>
@@ -319,11 +321,11 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
               </div>
               <span class="badge-founder">Доступно сегодня (dynamic-workflow-engine, Beta)</span>
             </div>
-            <p>Динамическая декомпозиция задач, параллельное исполнение DAG, независимый cross-model Critic, автоматический failover/перепланирование и идемпотентный resume в <code>0600</code> SQLite WAL — с Shadow Mode по умолчанию, Opt-in Mode через подключаемый Python-колбэк <code>step_runner(wf, step)</code> и fail-closed защитой No-PAYG и приватности.</p>
+            <p>Динамическая декомпозиция задач, параллельное исполнение DAG, независимый cross-model Critic, автоматический failover/перепланирование и идемпотентный resume в private local SQLite WAL — с Shadow Mode по умолчанию, Opt-in Mode через подключаемый Python-колбэк <code>step_runner(wf, step)</code> и fail-closed защитой No-PAYG и приватности.</p>
             <div class="term">
               <div class="term-bar"><span>Офлайн dry-run демо Diamond DAG (публичная Beta)</span></div>
               <pre>$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo
--&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs).</pre>
+-&gt; Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in private local SQLite WAL (plug in step_runner for live opt-in runs).</pre>
             </div>
           </article>
         </div>
@@ -368,7 +370,7 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
                 <td><strong>Personal AI Chief of Staff</strong></td>
                 <td>Доступно сегодня (Beta)</td>
                 <td>Работает ежедневно/еженедельно</td>
-                <td>Публичная v1: TASKS.md, 0600 SQLite WAL, Commitments Radar (draft-only) и брифы встреч</td>
+                <td>Публичная v1: TASKS.md, private local SQLite WAL, Commitments Radar (draft-only) и брифы встреч</td>
               </tr>
               <tr>
                 <td><strong>Voice to Action</strong></td>

@@ -596,7 +596,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Ejemplo / Vista previa</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.2 --json
 $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # Proxy OAuth 2.1 + PKCE: permite ramas feature y PRs; bloquea pushes a main y borrados.</pre>
                 </div>
@@ -684,7 +684,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Resultado esperado</span>
-                  <p>Disponible hoy (Beta): <code>modules/personal-chief-of-staff/chief_of_staff.py</code> sincroniza <code>TASKS.md</code> en SQLite WAL (<code>0600</code>), detecta promesas e hilos sin responder (<code>Commitments Radar</code>), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (<code>draft_only: true</code>, sin autoenvío).</p>
+                  <p>Disponible hoy (Beta): <code>modules/personal-chief-of-staff/chief_of_staff.py</code> sincroniza <code>TASKS.md</code> en приватный локальный SQLite WAL, detecta promesas e hilos sin responder (<code>Commitments Radar</code>), genera briefs de 1 página con contexto wiki fail-closed y borradores de respuesta (<code>draft_only: true</code>, sin autoenvío).</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Módulos necesarios</span>
@@ -815,7 +815,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copiar</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Instala y configura AIWA v1.3.1 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Instala y configura AIWA v1.3.2 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.</pre>
             </div>
           </div>
 
@@ -825,10 +825,10 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <span>macOS y Linux · biblioteca estándar Python 3.9+</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copiar</button>
               </div>
-              <pre id="install-cmd-unix">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-unix">git clone --branch v1.3.2 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
 pipx install .                       # or: python3 -m pip install --no-deps .
-aiwa --version                       # matches 1.3.1
+aiwa --version                       # matches 1.3.2
 aiwa setup ~/AIWorkspace first-project
 aiwa start ~/AIWorkspace first-project</pre>
             </div>
@@ -840,7 +840,7 @@ aiwa start ~/AIWorkspace first-project</pre>
                 <span>Windows PowerShell · biblioteca estándar Python 3.9+</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copiar</button>
               </div>
-              <pre id="install-cmd-win">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+              <pre id="install-cmd-win">git clone --branch v1.3.2 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
 py aiworkspace.py demo
 pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
@@ -855,7 +855,7 @@ aiwa start "$HOME\AIWorkspace" first-project</pre>
                 <span>Sin instalar · ejecuta directo desde el clon</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copiar</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-noinstall">git clone --branch v1.3.2 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
 python3 aiworkspace.py start ~/AIWorkspace first-project</pre>

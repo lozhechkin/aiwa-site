@@ -3,7 +3,7 @@
     "title": "Documentation — AIWA Open-Source AI Workspace",
     "description": "Architecture guide, 60-second install, provider-agnostic LLM compatibility, and all DIY modules for AIWA.",
     "brand_tag": "DOCS",
-    "eyebrow": "Level 2 Documentation · Verified against lozhechkin/aiw 1.3.1",
+    "eyebrow": "Level 2 Documentation · Verified against lozhechkin/aiw 1.3.2",
     "h1": "AIWA Architecture & Module Guide",
     "lead_html": "AIWA Core is a single pure-Python 3.9+ standard-library CLI (<code>aiworkspace.py</code> / installed as <code>aiwa</code>) with 5 daily commands (demo, setup, status, start, close (plus handoff-log)) plus modular subcommands and zero third-party dependencies. Optional modules live under <code>modules/</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Workspace Layout",
@@ -144,7 +144,7 @@
           "tools": "OpenCode · Pi · OMP (oh-my-pi) · Claude Code · Codex CLI · Gemini CLI · Antigravity",
           "what_it_is": "The execution engine inside a coding session: edits files, runs shell/tests, LSP/DAP, and tool loops.",
           "why_not_html": "AIWA does not edit code or replace your terminal agent. It owns canonical state <em>between</em> sessions, across multiple CLIs, and beyond code (docs, books, research, voice).",
-          "pairing_html": "<strong>We use daily:</strong> Claude Code, Codex CLI, Gemini CLI / Antigravity, OpenCode, and <code>$0</code> local Ollama (<code>sub_manager.py</code> has collectors for Codex, Claude/ccusage, OpenCode, Kimi, Ollama &amp; generic JSONL; <code>aiwa eval</code> benchmarks installed CLI/local providers). Plug in <strong>Pi</strong> or <strong>OMP</strong> the exact same way via a 2-line <code>AGENTS.md</code> ritual."
+          "pairing_html": "<strong>We use daily:</strong> Claude Code, Codex CLI, Gemini CLI / Antigravity, OpenCode, and <code>$0</code> local Ollama (<code>sub_manager.py</code> has collectors for Codex, Claude/ccusage, OpenCode, Kimi, Ollama &amp; generic JSONL; <code>aiwa eval</code> benchmarks detected Ollama, Codex, Antigravity, Claude &amp; Gemini lanes). Plug in <strong>Pi</strong> or <strong>OMP</strong> the exact same way via a 2-line <code>AGENTS.md</code> ritual."
         },
         {
           "category": "Terminal Agent Multiplexers",
@@ -203,7 +203,7 @@
       ],
       [
         "5. How is AIWA different from self-hosted personal agents like Hermes Agent or OpenClaw?",
-        "<strong>Hermes Agent</strong> (NousResearch) and <strong>OpenClaw</strong> (ex-Clawdbot) are always-on self-hosted agent runtimes with internal memory/skills and Telegram/Discord/Slack/WhatsApp gateways — you move your workflow inside one persistent daemon. AIWA takes the opposite stance: <strong>zero daemon in the core</strong>, plain Git-diffable files, works with standard web chats (ChatGPT, Claude, Gemini) without API keys, and enforces structural guardrails (non-destructive setup, read-only doctor/check, and explicit --dry-run previews (`aiwa close --dry-run`, `aiwa upgrade --dry-run`, `corp_edition.py init`), A/B/C autonomy boundaries, fail-closed <code>secret</code> blocking, and No-PAYG <code>aiwa eval</code>). Instead of one monolith with broad OS rights, optional modules snap on modularly — and if you still run Hermes or OpenClaw, point them at AIWA's <code>00 Inbox/</code> and <code>vault-guard</code> sanitized mirrors."
+        "<strong>Hermes Agent</strong> (NousResearch) and <strong>OpenClaw</strong> (ex-Clawdbot) are always-on self-hosted agent runtimes with internal memory/skills and Telegram/Discord/Slack/WhatsApp gateways — you move your workflow inside one persistent daemon. AIWA takes the opposite stance: <strong>zero daemon in the core</strong>, plain Git-diffable files, works with standard web chats (ChatGPT, Claude, Gemini) without API keys, and enforces structural guardrails (non-destructive setup, read-only doctor/check, and explicit <code>--dry-run</code> previews (<code>aiwa close --dry-run</code>, <code>aiwa upgrade --dry-run</code>, <code>corp_edition.py init</code>), A/B/C autonomy boundaries, fail-closed <code>secret</code> blocking, and No-PAYG <code>aiwa eval</code>). Instead of one monolith with broad OS rights, optional modules snap on modularly — and if you still run Hermes or OpenClaw, point them at AIWA's <code>00 Inbox/</code> and <code>vault-guard</code> sanitized mirrors."
       ],
       [
         "6. What about paid Agentic IDEs like JetBrains Air, Cursor, Windsurf, or Lovable/Bolt?",
@@ -263,7 +263,7 @@
       [
         "01 / DISCOVERY INDEX",
         "/llms.txt",
-        "Concise llms.txt index of AIWA architecture, Lego modules, safety invariants, and all 6-language URLs.",
+        "Concise llms.txt index of AIWA architecture, optional modules, safety invariants, and all 6-language URLs.",
         "Open /llms.txt →"
       ],
       [
@@ -281,9 +281,9 @@
     ],
     "quick_h": "2. Universal 1-Prompt Install (Copy & Paste into Any Agent)",
     "quick_bar": "Universal deployment prompt · works in any CLI, IDE, or chat agent with shell access",
-    "quick_prompt": "Install and onboard AIWA v1.3.1 (https://github.com/lozhechkin/aiw) on my machine by following https://aiwa.build/llms-full.txt.\n\nRules:\n1. Ask me 3 short questions first (workspace path, first project slug, optional Lego modules).\n2. Keep Git clones strictly OUTSIDE cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).\n3. Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor) and never delete existing files.\n4. Install zero-dependency CLI (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check.\n5. Validate selected optional modules via dry-run/offline tests and summarize created paths and aiwa-start / aiwa-close usage.",
+    "quick_prompt": "Install and onboard AIWA v1.3.2 (https://github.com/lozhechkin/aiw) on my machine by following https://aiwa.build/llms-full.txt.\n\nRules:\n1. Ask me 3 short questions first (workspace path, first project slug, optional modules).\n2. Keep Git clones strictly OUTSIDE cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).\n3. Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor) and never delete existing files.\n4. Install zero-dependency CLI (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check.\n5. Validate selected optional modules via dry-run/offline tests and summarize created paths and aiwa-start / aiwa-close usage.",
     "builder_h": "3. Custom Agent Deployment Prompt Builder",
-    "builder_lead": "Pre-fill your target folder, sync method, and Lego modules so your agent can execute cleanly without extra back-and-forth.",
+    "builder_lead": "Pre-fill your target folder, sync method, and optional modules so your agent can execute cleanly without extra back-and-forth.",
     "lbl_ws": "Workspace folder",
     "lbl_slug": "First project slug",
     "lbl_sync": "Sync backend",
@@ -309,7 +309,7 @@
         "Obsidian + Working Copy"
       ]
     ],
-    "lbl_mods": "Optional Lego modules to validate & enable",
+    "lbl_mods": "Optional optional modules to validate & enable",
     "builder_bar": "Your customized agent deployment prompt",
     "contract_h": "4. Agent Safety Contract",
     "contract_headers": [
@@ -340,12 +340,12 @@
     ],
     "js": {
       "mods_none": "core CLI only (no optional modules yet)",
-      "p_intro": "Install and configure AIWA v1.3.1 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.",
+      "p_intro": "Install and configure AIWA v1.3.2 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.",
       "p_params": "Target configuration:",
       "p_ws": "Workspace folder",
       "p_proj": "First project slug",
       "p_sync": "Sync backend",
-      "p_mods": "Optional Lego modules",
+      "p_mods": "Optional optional modules",
       "p_rules": "Mandatory safety rules:",
       "p_r1": "Keep Git clones strictly OUTSIDE any cloud-synced folder (Drive, iCloud, Syncthing, Dropbox).",
       "p_r2": "Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.",

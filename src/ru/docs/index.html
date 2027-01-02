@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Документация — AIWA (Айва) Open-Source AI Workspace</title>
-  <meta name="description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.">
+  <meta name="description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/ru/docs/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/docs/">
@@ -26,7 +26,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="Документация — AIWA (Айва) Open-Source AI Workspace">
-  <meta property="og:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.">
+  <meta property="og:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы.">
   <meta property="og:url" content="https://aiwa.build/ru/docs/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="AIWA Open-Source AI Workspace — геометрический логотип золотой айвы">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Документация — AIWA (Айва) Open-Source AI Workspace">
-  <meta name="twitter:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.">
+  <meta name="twitter:description" content="Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы.">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,7 +84,7 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.1</div>
+        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.2</div>
         <h1>Архитектура Айвы и гид по модулям</h1>
         <p class="lead">
           Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 49 команд и ноль внешних зависимостей. Все шесть опциональных модулей лежат в <code>modules/</code> репозитория <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
@@ -164,7 +164,7 @@ aiwa check ~/AIWorkspace</pre>
           <li><strong>Подключение нового провайдера:</strong> любой инструмент, умеющий читать Markdown/Git, работает сразу через <code>AGENTS.md</code>; любой OpenAI-совместимый API, локальный сервер или CLI добавляется в <code>modules/llm-router/llm-pool.yaml</code> за ~5 строк YAML без правки ядра.</li>
         </ul>
 
-        <h2>4. Все шесть DIY-модулей (Lego)</h2>
+        <h2>4. Опциональные модули</h2>
         <div class="table-wrap" style="margin:20px 0 28px;">
           <table>
             <thead>

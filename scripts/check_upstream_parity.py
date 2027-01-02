@@ -69,7 +69,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
         root / "src" / "install-prompt.txt",
         *sorted((root / "i18n").rglob("*.json")),
     ]
-    stale_ver_re = re.compile(r"\bv?1\.(?:0|1|2|3)\.0\b")
+    stale_ver_re = re.compile(r"\bv?1\.(?:0|1|2|3)\.[01]\b")
     for path in scan_paths:
         if not path.is_file():
             continue
@@ -90,7 +90,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             if val == "1.0.0" and ('"sub":' in line or '"caption_html":' in line or "--revision v1.0.0" in line):
                 continue
             ctx = text[max(0, match.start() - 30) : match.end() + 20]
-            if val in ("1.1.0", "1.2.0", "1.3.0") or "aiwa " in ctx.lower() or "aiwa@" in ctx.lower():
+            if val in ("1.1.0", "1.2.0", "1.3.0", "1.3.1") or "aiwa " in ctx.lower() or "aiwa@" in ctx.lower():
                 errors.append(f"{rel}: stale version '{match.group(0)}' (expected {target_version})")
 
     # 2. Validate src/llms-full.txt declares target_version, target_tag, and 6-field HANDOFF.md
@@ -136,25 +136,33 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             "Lego-конструкторе",
             "optional optional modules",
             "опциональные опциональные модули",
+            "a open-source toolkit",
             "Artificial Intelligence Workspace Assistant",
         ):
             if must_not_have in htext:
                 errors.append(f"{rel}: rendered Home still contains stale snippet '{must_not_have}'")
 
-    # 3b. Validate RU Home, /founder/, /faq/, llms.txt, and mobile footer CSS wrap
+    # 3b. Validate RU Home, /founder/, /ru/founder/, /faq/, /ru/faq/, /agent/, llms.txt, and mobile footer CSS wrap
     ru_home = root / "src" / "ru" / "index.html"
     if ru_home.is_file():
         ru_text = ru_home.read_text(encoding="utf-8")
-        for bad in ("Модель Arduino", "По принципу Arduino", "Lego-конструкторе", "опциональные опциональные", "Журнал 0600"):
+        for bad in ("Модель Arduino", "По принципу Arduino", "Lego-конструкторе", "опциональные опциональные", "Журнал 0600", "четыре команды локально"):
             if bad in ru_text:
                 errors.append(f"src/ru/index.html: contains stale snippet '{bad}'")
 
     founder_html = root / "src" / "founder" / "index.html"
     if founder_html.is_file():
         ft = founder_html.read_text(encoding="utf-8")
-        for bad in ("COMING NEXT #1", "COMING NEXT (PERSONAL AI CHIEF OF STAFF)", "COMING NEXT (VOICE TO ACTION)", "COMING NEXT (BONUS EXTRACTION)", "Priority #1 public extraction", "AVAILABLE + #1 NEXT"):
+        for bad in ("COMING NEXT #1", "COMING NEXT (PERSONAL AI CHIEF OF STAFF)", "COMING NEXT (VOICE TO ACTION)", "COMING NEXT (BONUS EXTRACTION)", "Priority #1 public extraction", "AVAILABLE + #1 NEXT", "# HANDOFF — example-project"):
             if bad in ft:
-                errors.append(f"src/founder/index.html: contains stale shipped-module status '{bad}'")
+                errors.append(f"src/founder/index.html: contains stale snippet '{bad}'")
+
+    ru_founder_html = root / "src" / "ru" / "founder" / "index.html"
+    if ru_founder_html.is_file():
+        rft = ru_founder_html.read_text(encoding="utf-8")
+        for bad in ("ПРИОРИТЕТ №1", "№1 ДАЛЕЕ", "VOICE TO ACTION СКОРО", "БОНУС-КАНДИДАТ", "# HANDOFF — example-project"):
+            if bad in rft:
+                errors.append(f"src/ru/founder/index.html: contains stale snippet '{bad}'")
 
     faq_html = root / "src" / "faq" / "index.html"
     if faq_html.is_file():
@@ -163,6 +171,15 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             errors.append("src/faq/index.html: stale FAQ count '13 direct answers' (expected 16)")
         if "<h3>16. " not in fqt:
             errors.append("src/faq/index.html: missing numbered question '16.'")
+        if "(`aiwa close --dry-run`" in fqt:
+            errors.append("src/faq/index.html: raw unparsed Markdown backticks in HTML")
+
+    ru_faq_html = root / "src" / "ru" / "faq" / "index.html"
+    if ru_faq_html.is_file():
+        rfqt = ru_faq_html.read_text(encoding="utf-8")
+        for bad in ("как LEGO", "dry-run по умолчанию", "13 прямых ответов"):
+            if bad in rfqt:
+                errors.append(f"src/ru/faq/index.html: contains stale snippet '{bad}'")
 
     llms_txt = root / "src" / "llms.txt"
     if llms_txt.is_file() and "49 commands" in llms_txt.read_text(encoding="utf-8"):
@@ -269,6 +286,7 @@ def verify_cli_tag(root: Path, cli_dir: Path | None = None) -> List[str]:
                 ("session-hub", ["modules/session-hub/session_hub.py", "backends"]),
                 ("gws-bridge", ["modules/gws-bridge/gws_bridge.py", "status"]),
                 ("vault-and-secrets-guard", ["modules/vault-and-secrets-guard/vault_guard.py", "demo"]),
+                ("corp-edition", ["modules/corp-edition/corp_edition.py", "hybrid-check", "--help"]),
             ):
                 mp = subprocess.run([sys.executable, str(target_dir / cmd[0]), *cmd[1:]], capture_output=True, text=True, cwd=str(target_dir), check=False)
                 if mod_id == "gws-bridge":

@@ -1,9 +1,9 @@
 {
   "docs": {
     "title": "Документация — AIWA (Айва) Open-Source AI Workspace",
-    "description": "Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.",
+    "description": "Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы.",
     "brand_tag": "ДОКИ",
-    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.1",
+    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.2",
     "h1": "Архитектура Айвы и гид по модулям",
     "lead_html": "Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 49 команд и ноль внешних зависимостей. Все шесть опциональных модулей лежат в <code>modules/</code> репозитория <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Структура рабочего пространства",
@@ -49,7 +49,7 @@
       "<strong>Локальные и self-hosted за $0:</strong> Ollama, llama.cpp, LM Studio, vLLM, MLX.",
       "<strong>Подключение нового провайдера:</strong> любой инструмент, умеющий читать Markdown/Git, работает сразу через <code>AGENTS.md</code>; любой OpenAI-совместимый API, локальный сервер или CLI добавляется в <code>modules/llm-router/llm-pool.yaml</code> за ~5 строк YAML без правки ядра."
     ],
-    "s4_title": "4. Все шесть DIY-модулей (Lego)",
+    "s4_title": "4. Опциональные модули",
     "s4_headers": [
       "Модуль",
       "Назначение",
@@ -203,7 +203,7 @@
       ],
       [
         "5. Чем Айва отличается от self-hosted бот-рантаймов вроде Hermes Agent или OpenClaw?",
-        "<strong>Hermes Agent</strong> (NousResearch) и <strong>OpenClaw</strong> (ex-Clawdbot) — это постоянно работающие self-hosted демоны со встроенной памятью/навыками и шлюзами в Telegram/Discord/Slack/WhatsApp: вы фактически переезжаете жить внутрь одного агентского рантайма. У Айвы обратный принцип: <strong>ноль демонов в ядре</strong>, открытые файлы под <code>git diff</code>, совместимость даже с обычными веб-чатами (ChatGPT, Claude, Gemini) без API-ключей и жёсткие архитектурные барьеры (dry-run по умолчанию, уровни автономии A/B/C, fail-closed блокировка <code>secret</code> и No-PAYG режим в <code>aiwa eval</code>). Вместо монолитного бота с широкими правами модули подключаются как LEGO — а если вы всё же запускаете Hermes или OpenClaw, направляйте их в <code>00 Inbox/</code> и очищенные зеркала <code>vault-guard</code>."
+        "<strong>Hermes Agent</strong> (NousResearch) и <strong>OpenClaw</strong> (ex-Clawdbot) — это постоянно работающие self-hosted демоны со встроенной памятью/навыками и шлюзами в Telegram/Discord/Slack/WhatsApp: вы фактически переезжаете жить внутрь одного агентского рантайма. У Айвы обратный принцип: <strong>ноль демонов в ядре</strong>, открытые файлы под <code>git diff</code>, совместимость даже с обычными веб-чатами (ChatGPT, Claude, Gemini) без API-ключей и жёсткие архитектурные барьеры (неразрушающий <code>setup</code>, read-only <code>doctor</code>/<code>check</code>, явные превью <code>--dry-run</code> (<code>aiwa close --dry-run</code>, <code>aiwa upgrade --dry-run</code>, <code>corp_edition.py init</code>), уровни автономии A/B/C, fail-closed блокировка <code>secret</code> и No-PAYG режим в <code>aiwa eval</code>). Вместо монолитного бота с широкими правами модули подключаются модульно — а если вы всё же запускаете Hermes или OpenClaw, направляйте их в <code>00 Inbox/</code> и очищенные зеркала <code>vault-guard</code>."
       ],
       [
         "6. А как насчёт платных агентских IDE вроде JetBrains Air, Cursor, Windsurf или Lovable/Bolt?",
@@ -263,7 +263,7 @@
       [
         "01 / ИНДЕКС ДЛЯ АГЕНТОВ",
         "/llms.txt",
-        "Компактный индекс llms.txt с архитектурой Айвы 1.0, 6 модулями Lego, правилами безопасности и ссылками на все 6 языков.",
+        "Компактный индекс llms.txt с архитектурой Айвы, 16 опциональными модулями, правилами безопасности и ссылками на все 6 языков.",
         "Открыть /llms.txt →"
       ],
       [
@@ -281,9 +281,9 @@
     ],
     "quick_h": "2. Универсальный промпт установки (скопируйте в любого агента)",
     "quick_bar": "Универсальный промпт развёртывания · работает в любом CLI, IDE или чат-агенте с доступом к терминалу",
-    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.1, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули Lego подключить).\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.\n5. Проверь выбранные опциональные модули в dry-run/офлайн-тестах и выдай короткую сводку: что создано и как пользоваться aiwa-start / aiwa-close.",
+    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.2, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули подключить).\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.\n5. Проверь выбранные опциональные модули в dry-run/офлайн-тестах и выдай короткую сводку: что создано и как пользоваться aiwa-start / aiwa-close.",
     "builder_h": "3. Конструктор промпта развёртывания под вашу конфигурацию",
-    "builder_lead": "Задайте папку, способ синхронизации и нужные кубики Lego — агент выполнит установку чисто, без лишних уточнений.",
+    "builder_lead": "Задайте папку, способ синхронизации и нужные опциональные модули — агент выполнит установку чисто, без лишних уточнений.",
     "lbl_ws": "Папка рабочего пространства",
     "lbl_slug": "Slug первого проекта",
     "lbl_sync": "Способ синхронизации",
@@ -309,7 +309,7 @@
         "Obsidian + Working Copy"
       ]
     ],
-    "lbl_mods": "Опциональные модули Lego для проверки и подключения",
+    "lbl_mods": "Опциональные модули для проверки и подключения",
     "builder_bar": "Ваш персональный промпт развёртывания для ИИ-агента",
     "contract_h": "4. Контракт безопасности агента при установке",
     "contract_headers": [
@@ -340,12 +340,12 @@
     ],
     "js": {
       "mods_none": "только базовый CLI (без опциональных модулей)",
-      "p_intro": "Установи и настрой Айву (AIWA v1.3.1, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
+      "p_intro": "Установи и настрой Айву (AIWA v1.3.2, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
       "p_params": "Целевая конфигурация:",
       "p_ws": "Папка рабочего пространства",
       "p_proj": "Slug первого проекта",
       "p_sync": "Синхронизация",
-      "p_mods": "Опциональные модули Lego",
+      "p_mods": "Опциональные модули",
       "p_rules": "Обязательные правила безопасности:",
       "p_r1": "Держи все Git-клоны строго ВНЕ папок облачной синхронизации (Drive, iCloud, Syncthing, Dropbox).",
       "p_r2": "Сначала выполни read-only проверки (python3 >= 3.9, git, aiworkspace.py doctor). Никогда не удаляй и не перезаписывай существующие файлы.",

@@ -96,7 +96,7 @@
 
         <div class="builder-mode-tabs" role="tablist" aria-label="Modular Stack Builder (Modular Stack)">
           <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-builder-mode="scenario">By Scenario (6 Starter Kits)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-builder-mode="component">By Component (Custom Lego)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-builder-mode="component">By Component (Custom Modules)</button>
         </div>
 
         <div class="lego-grid">
@@ -442,7 +442,7 @@
               <span class="badge-founder">Running in the founder&#x27;s workspace</span>
             </div>
             <h3>AI Subscription Manager</h3>
-            <p class="roadmap-summary">Extends FinOps Registry with read-only local CLI log scanning, 0600 SQLite WAL telemetry, renewal alerts, pluggable quota snapshots, and honest Measured/Estimated/Unavailable ROI signals.</p>
+            <p class="roadmap-summary">Extends FinOps Registry with read-only local CLI log scanning, private local SQLite WAL telemetry, renewal alerts, pluggable quota snapshots, and honest Measured/Estimated/Unavailable ROI signals.</p>
             <dl class="roadmap-dl">
               <div><dt>Problem</dt><dd>Power users paying for 3-6 AI subscriptions have no clear view of actual utilization, renewal dates, or whether a plan is underused versus API or local models.</dd></div>
               <div><dt>Outcome</dt><dd>Run <code>sub_manager.py demo</code> (or scan your real Codex, Claude/ccusage, OpenCode, Kimi, and Ollama logs) into a 0600 SQLite DB for a 30-day measured-vs-estimated ROI report with renew/downgrade/cancel signals.</dd></div>
@@ -467,7 +467,7 @@
               <span class="badge-founder">Running in the founder&#x27;s workspace</span>
             </div>
             <h3>Personal AI Chief of Staff</h3>
-            <p class="roadmap-summary">Portable Personal GTD over AIWA <code>TASKS.md</code> (0600 SQLite WAL), bilingual Commitments Radar (draft-first), and Pre-Meeting 1-Pagers with fail-closed wiki context and synthetic offline demo.</p>
+            <p class="roadmap-summary">Portable Personal GTD over AIWA <code>TASKS.md</code> (private local SQLite WAL), bilingual Commitments Radar (draft-first), and Pre-Meeting 1-Pagers with fail-closed wiki context and synthetic offline demo.</p>
             <dl class="roadmap-dl">
               <div><dt>Problem</dt><dd>Commitments, expected replies, and meeting preparation get buried across email, calendars, and project docs.</dd></div>
               <div><dt>Outcome</dt><dd>Run <code>chief_of_staff.py demo</code> (or feed normalized mail/calendar JSON + your AIWA workspace) for a 1-screen morning brief and pre-meeting 1-pager with draft-only reply suggestions.</dd></div>
@@ -549,7 +549,7 @@
               <div><dt>Dependencies</dt><dd>AIWA Core</dd></div>
               <div><dt>Runtime</dt><dd>Python 3.9+ stdlib (optional Ollama or installed subscription CLIs)</dd></div>
             </dl>
-            <div class="roadmap-founder-note">Public v1 (Beta) ships as <code>aiwa_eval</code> (<code>aiwa eval {prod,run,drift,recommend-router,report}</code>) with read-only passive mode, <code>0600</code> SQLite WAL store, PEM secret redaction, and fail-closed confidential isolation.</div>
+            <div class="roadmap-founder-note">Public v1 (Beta) ships as <code>aiwa_eval</code> (<code>aiwa eval {prod,run,drift,recommend-router,report}</code>) with read-only passive mode, private local SQLite WAL store, PEM secret redaction, and fail-closed confidential isolation.</div>
             <div class="roadmap-foot">
               <div class="roadmap-links">
                 <a href="https://github.com/lozhechkin/aiw/tree/main/aiwa_eval" target="_blank" rel="noopener">Code / Spec →</a>
@@ -592,10 +592,10 @@
               <span class="badge-founder">Running in the founder&#x27;s workspace</span>
             </div>
             <h3>Dynamic Workflow Engine</h3>
-            <p class="roadmap-summary">Portable multi-provider DAG orchestrator (<code>workflow_cli.py</code>, Public Beta): Shadow Mode default + Opt-in Mode via pluggable Python <code>step_runner</code>, parallel execution, independent cross-model Critic, automatic failover/replanning, idempotent 0600 SQLite WAL resume, and fail-closed No-PAYG &amp; privacy gates.</p>
+            <p class="roadmap-summary">Portable multi-provider DAG orchestrator (<code>workflow_cli.py</code>, Public Beta): Shadow Mode default + Opt-in Mode via pluggable Python <code>step_runner</code>, parallel execution, independent cross-model Critic, automatic failover/replanning, idempotent private local SQLite WAL resume, and fail-closed No-PAYG &amp; privacy gates.</p>
             <dl class="roadmap-dl">
               <div><dt>Problem</dt><dd>Static single-model pipelines burn scarce reasoning quotas, stall on provider errors, and let one model grade its own homework.</dd></div>
-              <div><dt>Outcome</dt><dd>Run a reproducible Diamond DAG dry-run (<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>) showing parallel branches and cross-model Critic assignment in 0600 SQLite WAL, and plug in a custom Python <code>step_runner(wf, step)</code> callback for live opt-in execution.</dd></div>
+              <div><dt>Outcome</dt><dd>Run a reproducible Diamond DAG dry-run (<code>workflow_cli.py --db /tmp/aiwa-wf-demo.db demo</code>) showing parallel branches and cross-model Critic assignment in private local SQLite WAL, and plug in a custom Python <code>step_runner(wf, step)</code> callback for live opt-in execution.</dd></div>
               <div><dt>Dependencies</dt><dd>AIWA Core, Dynamic &amp; Local LLM Router</dd></div>
               <div><dt>Runtime</dt><dd>Python 3.9+ stdlib (SQLite WAL included)</dd></div>
             </dl>

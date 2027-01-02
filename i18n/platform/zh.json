@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "让多个编程 Agent 同时修改仓库容易造成误推 `main`、跳过测试以及原型代码失控。",
         "outcome": "今天可用：项目宪法技能（`aiwa-build`）、仅限特性分支的 `github-mcp-proxy`（禁止直推 `main` 与删除）和 SHA-256 预览门禁。远景规划：`Multi-Agent Orchestrator` 与 `Autonomous Product Owner`。",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.2 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
         "prereqs": "Python 3.9+、Git、GitHub 仓库（MCP Proxy 需 Node.js 22.12+ 与 Cloudflare Workers Free）。",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
@@ -189,7 +189,7 @@
         "setup_time": "5 分钟",
         "founder_running": true,
         "problem": "邮件中的承诺、久未回复的对话以及会前背景材料散落在日历、收件箱和项目文档中，极易遗漏。",
-        "outcome": "今天可用 (Beta)：`modules/personal-chief-of-staff/chief_of_staff.py` 将 `TASKS.md` 同步到 `0600` SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（`Commitments Radar`），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（`draft_only: true`）。",
+        "outcome": "今天可用 (Beta)：`modules/personal-chief-of-staff/chief_of_staff.py` 将 `TASKS.md` 同步到 private local SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（`Commitments Radar`），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（`draft_only: true`）。",
         "example": "$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# 一屏晨报：GTD 聚焦 + 承诺雷达（仅草稿）+ 会前 1 页简报",
         "prereqs": "Python 3.9+ 标准库（内置 SQLite WAL；可选邮件/日历 JSON 适配器）。",
         "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md."
@@ -346,8 +346,8 @@
         "name": "个人 AI 幕僚长 (Personal AI Chief of Staff)",
         "summary": "便携个人 GTD、承诺雷达（未回复消息与承诺追踪）与会前简报，支持草稿优先适配器与离线合成演示。",
         "user_problem": "邮件承诺、待跟进回复与会前准备散落在邮件、日历与文档中。",
-        "demonstrable_outcome": "今天可用 (Beta)：`modules/personal-chief-of-staff/chief_of_staff.py` 将 `TASKS.md` 同步到 `0600` SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（`Commitments Radar`），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（`draft_only: true`）。",
-        "founder_notes": "v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — 公开 v1 基于标准 TASKS.md、0600 SQLite WAL 与可插拔邮件/日历 JSON 适配器"
+        "demonstrable_outcome": "今天可用 (Beta)：`modules/personal-chief-of-staff/chief_of_staff.py` 将 `TASKS.md` 同步到 private local SQLite WAL，扫描标准邮件/聊天 JSON 识别待回复与承诺（`Commitments Radar`），生成带 fail-closed 维基上下文的会前 1 页简报，且所有外部回复默认仅生成草稿（`draft_only: true`）。",
+        "founder_notes": "v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — 公开 v1 基于标准 TASKS.md、private local SQLite WAL 与可插拔邮件/日历 JSON 适配器"
       },
       "voice-to-action": {
         "name": "语音转行动 (Voice to Action)",
@@ -368,7 +368,7 @@
         "summary": "独立零依赖本地优先评测框架（`aiwa eval`）：被动 Prod-Eval、内置 15 例 Golden Suite、No-PAYG FinOps 闸门、`confidential` 纯本地隔离、防偏盲评成对 Judge 与漂移检测（`>= 10%`）。",
         "user_problem": "同时使用多个 AI 订阅与本地模型时，难以判断哪个模型在具体任务上更强、是否出现静默退化，以及哪些付费套餐值得续订。",
         "demonstrable_outcome": "运行 `aiwa eval run --budget local-only --dry-run`（或 `$0` Ollama 实测），通过 `aiwa eval drift --drop-threshold 0.10` 检查退化，并生成只读建议 `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`。",
-        "founder_notes": "公开 v1（Beta）随 `aiwa_eval`（`aiwa eval {prod,run,drift,recommend-router,report}`）发布，支持只读被动模式、`0600` SQLite WAL 与 PEM 密钥脱敏。"
+        "founder_notes": "公开 v1（Beta）随 `aiwa_eval`（`aiwa eval {prod,run,drift,recommend-router,report}`）发布，支持只读被动模式、private local SQLite WAL 与 PEM 密钥脱敏。"
       },
       "integration-hub": {
         "name": "便携集成中心 (Portable Integration Hub)",
@@ -400,9 +400,9 @@
       },
       "dynamic-workflow-engine": {
         "name": "动态工作流引擎 (Dynamic Workflow Engine)",
-        "summary": "便携多模型 DAG 编排器（`workflow_cli.py`，公开 Beta）：默认 Shadow Mode + 通过可插拔 Python `step_runner` 回调启用 Opt-in Mode、并行分支执行、跨模型独立 Critic、自动故障转移与重规划、`0600` SQLite WAL 幂等续跑及 fail-closed No-PAYG 保护。",
+        "summary": "便携多模型 DAG 编排器（`workflow_cli.py`，公开 Beta）：默认 Shadow Mode + 通过可插拔 Python `step_runner` 回调启用 Opt-in Mode、并行分支执行、跨模型独立 Critic、自动故障转移与重规划、private local SQLite WAL 幂等续跑及 fail-closed No-PAYG 保护。",
         "user_problem": "静态单模型流水线浪费稀缺额度，单提供商故障即中断，且缺乏独立跨模型核验。",
-        "demonstrable_outcome": "离线运行可复现的 Diamond DAG dry-run（`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`），在 `0600` SQLite WAL 中验证并行分支与跨模型 Critic 分配，并可接入自定义 Python `step_runner(wf, step)` 回调执行真实 Opt-in 流程。",
+        "demonstrable_outcome": "离线运行可复现的 Diamond DAG dry-run（`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`），在 private local SQLite WAL 中验证并行分支与跨模型 Critic 分配，并可接入自定义 Python `step_runner(wf, step)` 回调执行真实 Opt-in 流程。",
         "founder_notes": "公开 Beta（`modules/dynamic-workflows/workflow_cli.py`，标准库 + SQLite WAL）提供自包含 DAG 引擎与可插拔 `step_runner` 契约（故障转移与崩溃恢复由测试套件验证）；创始人工作空间已接入 Codex、Antigravity 与 `$0` 本地 Ollama。"
       },
       "mobile-companion": {
@@ -497,7 +497,7 @@
         "status_badge": "今天可用 (AIWA Core)",
         "body": "无论代码、写作、调研还是网站，每个项目都遵循相同的四文件契约（`PROJECT.md`、`TASKS.md`、`HANDOFF.md`、`AGENTS.md`）。从 Claude 切到 Codex、Gemini、Cursor 或本地 Ollama 只需一条 `aiwa start`，因为模型不再充当数据库。",
         "sample_bar": "合成 HANDOFF.md 检查点（与公开版 AIWA Core 完全一致）",
-        "sample": "# HANDOFF — example-project\n- Date: 2026-12-21\n- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)\n- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py\n- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures\n- Next action: Open second model and implement Subscription Manager pricing.py"
+        "sample": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: Static bundle verified (checksum matched, tests green)\n- Evidence: 9c928e5 [checked: git commit exists]\n- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures\n- Open questions or blockers: None.\n- Next action: Open second model and implement Subscription Manager pricing.py"
       },
       {
         "id": "founder-local-llm",
@@ -585,9 +585,9 @@
         "kicker": "11 · DYNAMIC WORKFLOWS · 公开 BETA",
         "title": "Dynamic Workflow Engine 与多模型动态编排",
         "status_badge": "今天可用 (dynamic-workflow-engine, Beta)",
-        "body": "支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 `0600` SQLite WAL 幂等断点续跑，默认 Shadow Mode + 通过可插拔 Python `step_runner(wf, step)` 回调启用 Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。",
+        "body": "支持任务动态拆解、并行 DAG 执行、跨模型独立 Critic 核验、自动故障转移与重规划以及 private local SQLite WAL 幂等断点续跑，默认 Shadow Mode + 通过可插拔 Python `step_runner(wf, step)` 回调启用 Opt-in Mode，并内置 fail-closed No-PAYG 与隐私闸门。",
         "sample_bar": "Diamond DAG 离线 dry-run 演示（公开 Beta）",
-        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs)."
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in private local SQLite WAL (plug in step_runner for live opt-in runs)."
       }
     ],
     "matrix_h": "公开版 AIWA 与创始人工作空间能力对照表",
@@ -626,7 +626,7 @@
         "Personal AI Chief of Staff",
         "今天可用 (Beta)",
         "每日/每周运行",
-        "公开 v1 基于标准 TASKS.md、0600 SQLite WAL 与可插拔邮件/日历 JSON 适配器"
+        "公开 v1 基于标准 TASKS.md、private local SQLite WAL 与可插拔邮件/日历 JSON 适配器"
       ],
       [
         "Voice to Action",
@@ -656,7 +656,7 @@
         "Dynamic Workflow Engine",
         "今天可用 (Beta)",
         "运行中 (Shadow + Opt-in)",
-        "公开 Beta (`workflow_cli.py`)：dry-run 演示、可插拔 `step_runner` 契约、并行 DAG、故障切换、独立 Critic 与 0600 SQLite WAL"
+        "公开 Beta (`workflow_cli.py`)：dry-run 演示、可插拔 `step_runner` 契约、并行 DAG、故障切换、独立 Critic 与 private local SQLite WAL"
       ]
     ]
   }

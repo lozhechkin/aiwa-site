@@ -267,7 +267,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
                 <div class="scenario-card-top">
                   <span class="card-num">06</span>
-                  <span class="status-pill status-partial_horizon">Частично · В росте</span>
+                  <span class="status-pill status-partial_horizon">Частично · В развитии</span>
                 </div>
                 <div class="scenario-card-title">Создавать софт с командой ИИ-агентов</div>
                 <div class="scenario-card-short">Конституция, ограниченный MCP-прокси и preview-шлюз сегодня · Оркестратор в плане</div>
@@ -559,7 +559,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-partial_horizon">Частично · В росте</span>
+                  <span class="status-pill status-partial_horizon">Частично · В развитии</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Продвинутый · 10 мин</span>
                 </div>
@@ -596,7 +596,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Пример / превью</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.2 --json
 $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # OAuth 2.1 + PKCE прокси: ветки и PR разрешены, пуши в main и удаления заблокированы.</pre>
                 </div>
@@ -633,7 +633,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Ожидаемый результат</span>
-                  <p>Доступно сегодня (Beta): <code>modules/voice-to-action/voice_to_action.py</code> очищает секреты в неизменяемый журнал <code>0600</code>, раскладывает решения и задачи по уровням A/B/C, проверяет файлы read-only (<code>verified | mismatch | conflict | unverified</code>) и идемпотентно пишет только Level-A в <code>TASKS.md</code> и <code>HANDOFF.md</code> (плюс опциональный локальный Whisper <code>--stt-cmd</code> и Telegram-бот).</p>
+                  <p>Доступно сегодня (Beta): <code>modules/voice-to-action/voice_to_action.py</code> очищает секреты в приватный неизменяемый журнал, раскладывает решения и задачи по уровням A/B/C, проверяет файлы read-only (<code>verified | mismatch | conflict | unverified</code>) и идемпотентно пишет только Level-A в <code>TASKS.md</code> и <code>HANDOFF.md</code> (плюс опциональный локальный Whisper <code>--stt-cmd</code> и Telegram-бот).</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Необходимые модули</span>
@@ -684,7 +684,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Ожидаемый результат</span>
-                  <p>Доступно сегодня (Beta): <code>modules/personal-chief-of-staff/chief_of_staff.py</code> синхронизирует <code>TASKS.md</code> в <code>0600</code> SQLite WAL, выявляет зависшие ответы и обещания (<code>Commitments Radar</code>), собирает 1-страничные брифы к встречам с fail-closed контекстом вики и готовит только черновики ответов (<code>draft_only: true</code>, без автоотправки) — плюс офлайн-демо на синтетических данных.</p>
+                  <p>Доступно сегодня (Beta): <code>modules/personal-chief-of-staff/chief_of_staff.py</code> синхронизирует <code>TASKS.md</code> в private local SQLite WAL, выявляет зависшие ответы и обещания (<code>Commitments Radar</code>), собирает 1-страничные брифы к встречам с fail-closed контекстом вики и готовит только черновики ответов (<code>draft_only: true</code>, без автоотправки) — плюс офлайн-демо на синтетических данных.</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Необходимые модули</span>
@@ -794,7 +794,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
           <div>
             <div class="section-kicker">Запуск Айвы за 2 минуты</div>
             <h2>Запустите ядро за 2 минуты. Расширяйте только по мере нужды.</h2>
-            <p class="lead" style="margin-bottom:0;">Нужны только Python 3.9+ и Git — ноль сторонних пакетов, ноль облачных ключей, ноль телеметрии. Вставьте один промпт в любого ИИ-агента или выполните четыре команды локально.</p>
+            <p class="lead" style="margin-bottom:0;">Нужны только Python 3.9+ и Git — ноль сторонних пакетов, ноль облачных ключей, ноль телеметрии. Вставьте один промпт в любого ИИ-агента или выполните команды локально.</p>
           </div>
           <a class="btn btn-secondary" href="/ru/docs/">Быстрый старт →</a>
         </div>
@@ -816,7 +816,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Копировать</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Установи и настрой Айву (AIWA v1.3.1, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root &lt;workspace&gt; --hints и aiwa check &lt;workspace&gt;.</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Установи и настрой Айву (AIWA v1.3.2, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root &lt;workspace&gt; --hints и aiwa check &lt;workspace&gt;.</pre>
             </div>
           </div>
 
@@ -826,10 +826,10 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <span>macOS и Linux · только стандартная библиотека Python 3.9+</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Копировать</button>
               </div>
-              <pre id="install-cmd-unix">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-unix">git clone --branch v1.3.2 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
 pipx install .                       # or: python3 -m pip install --no-deps .
-aiwa --version                       # matches 1.3.1
+aiwa --version                       # matches 1.3.2
 aiwa setup ~/AIWorkspace first-project
 aiwa start ~/AIWorkspace first-project</pre>
             </div>
@@ -841,7 +841,7 @@ aiwa start ~/AIWorkspace first-project</pre>
                 <span>Windows PowerShell · только стандартная библиотека Python 3.9+</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Копировать</button>
               </div>
-              <pre id="install-cmd-win">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+              <pre id="install-cmd-win">git clone --branch v1.3.2 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
 py aiworkspace.py demo
 pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
@@ -856,7 +856,7 @@ aiwa start "$HOME\AIWorkspace" first-project</pre>
                 <span>Без установки в систему · запуск напрямую из клона</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Копировать</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-noinstall">git clone --branch v1.3.2 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
 python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
@@ -957,7 +957,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="quickstart">
             <span class="demo-tab-num">02 · 0:45</span>
             <span class="demo-tab-title">Живой CLI: передача между моделями</span>
-            <span class="demo-tab-sub">Записано на aiwa 1.0.0 (поток актуален в 1.3.1): setup → close → start → check</span>
+            <span class="demo-tab-sub">Записано на aiwa 1.0.0 (поток актуален в 1.3.2): setup → close → start → check</span>
           </button>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="router">
             <span class="demo-tab-num">03 · 0:52</span>
@@ -1027,7 +1027,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>02 · Быстрый старт за 45 секунд и кросс-модельный handoff</strong> — Реальный вывод <code>aiwa 1.0.0</code>: инициализация пространства, закрытие шага в Модели A и чистое продолжение в Модели B.</span>
+              <span><strong>02 · Быстрый старт за 45 секунд и кросс-модельный handoff</strong> — Записано на <code>aiwa 1.0.0</code> (поток актуален в <code>1.3.2</code>): инициализация пространства, закрытие шага в Модели A и чистое продолжение в Модели B.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Переключить субтитры">CC: ВКЛ</button>
                 <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">

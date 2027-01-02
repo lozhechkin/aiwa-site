@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "Laisser plusieurs agents coder dans un dépôt sans garde-fous mène à des accidents sur `main`, des tests sautés et des prototypes jetables.",
         "outcome": "Disponible aujourd'hui : Constitution de projet (`aiwa-build`), `github-mcp-proxy` limité aux branches feature et portes preview SHA-256. À l'horizon : `Multi-Agent Orchestrator` et `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Proxy OAuth 2.1 + PKCE : branches feature et PR autorisées, pushes sur main bloqués.",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.2 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Proxy OAuth 2.1 + PKCE : branches feature et PR autorisées, pushes sur main bloqués.",
         "prereqs": "Python 3.9+, Git, dépôt GitHub (Node.js 22.12+ et Cloudflare Workers Free en option pour MCP Proxy).",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
@@ -189,7 +189,7 @@
         "setup_time": "5 min",
         "founder_running": true,
         "problem": "Les promesses par e-mail, réponses attendues et préparations de réunions se perdent entre agenda, boîte de réception et documents.",
-        "outcome": "Disponible aujourd'hui (Bêta) : `modules/personal-chief-of-staff/chief_of_staff.py` synchronise `TASKS.md` dans SQLite WAL (`0600`), repère les promesses et fils sans réponse (`Commitments Radar`), génère des briefs d'une page avec contexte wiki fail-closed et des réponses en brouillon uniquement (`draft_only: true`).",
+        "outcome": "Disponible aujourd'hui (Bêta) : `modules/personal-chief-of-staff/chief_of_staff.py` synchronise `TASKS.md` dans приватный локальный SQLite WAL, repère les promesses et fils sans réponse (`Commitments Radar`), génère des briefs d'une page avec contexte wiki fail-closed et des réponses en brouillon uniquement (`draft_only: true`).",
         "example": "$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo\n# Brief matinal : Focus GTD + Commitments Radar (brouillon uniquement) + Briefs de réunion",
         "prereqs": "Python 3.9+ stdlib (SQLite WAL intégré ; adaptateurs JSON mail/calendrier optionnels).",
         "prompt": "Install AIWA Core and modules/personal-chief-of-staff from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/personal-chief-of-staff/chief_of_staff.py demo` offline and sync TASKS.md."
@@ -346,7 +346,7 @@
         "name": "Personal AI Chief of Staff",
         "summary": "GTD personnel portable, Commitments Radar (réponses attendues & promesses) et Meeting Briefs avec adaptateurs draft-first.",
         "user_problem": "Engagements, relances et préparations de réunions se noient entre e-mails, agendas et documents.",
-        "demonstrable_outcome": "Disponible aujourd'hui (Bêta) : `modules/personal-chief-of-staff/chief_of_staff.py` synchronise `TASKS.md` dans SQLite WAL (`0600`), repère les promesses et fils sans réponse (`Commitments Radar`), génère des briefs d'une page avec contexte wiki fail-closed et des réponses en brouillon uniquement (`draft_only: true`).",
+        "demonstrable_outcome": "Disponible aujourd'hui (Bêta) : `modules/personal-chief-of-staff/chief_of_staff.py` synchronise `TASKS.md` dans приватный локальный SQLite WAL, repère les promesses et fils sans réponse (`Commitments Radar`), génère des briefs d'une page avec contexte wiki fail-closed et des réponses en brouillon uniquement (`draft_only: true`).",
         "founder_notes": "v1 (Beta): modules/personal-chief-of-staff/chief_of_staff.py — v1 publique sur TASKS.md standard, SQLite WAL 0600 et adaptateurs JSON draft-first"
       },
       "voice-to-action": {
@@ -368,7 +368,7 @@
         "summary": "Harnais d'évaluation local-first sans dépendance (`aiwa eval`) : Prod-Eval passif, Golden Suite de 15 cas, garde FinOps No-PAYG, isolation locale `confidential`, juge par paires à l'aveugle et détection de dérive (`>= 10%`).",
         "user_problem": "Avec plusieurs abonnements IA et modèles locaux, difficile de savoir quel fournisseur performe le mieux par tâche, quand un modèle dérive ou quel plan mérite d'être renouvelé.",
         "demonstrable_outcome": "Lancez `aiwa eval run --budget local-only --dry-run` (ou des evals `$0` sur Ollama), vérifiez les dérives avec `aiwa eval drift --drop-threshold 0.10` et obtenez des recommandations non mutantes `KEEP / REVIEW_DOWNGRADE / CANDIDATE_CANCEL`.",
-        "founder_notes": "La v1 publique (Bêta) est livrée dans `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) avec mode lecture seule, SQLite WAL `0600` et masquage des clés PEM."
+        "founder_notes": "La v1 publique (Bêta) est livrée dans `aiwa_eval` (`aiwa eval {prod,run,drift,recommend-router,report}`) avec mode lecture seule, приватный локальный SQLite WAL et masquage des clés PEM."
       },
       "integration-hub": {
         "name": "Portable Integration Hub",
@@ -400,9 +400,9 @@
       },
       "dynamic-workflow-engine": {
         "name": "Dynamic Workflow Engine",
-        "summary": "Orchestrateur DAG multi-fournisseurs portable (`workflow_cli.py`, Bêta publique) : Shadow Mode par défaut + Opt-in Mode via callback Python `step_runner`, exécution parallèle, Critic indépendant inter-modèles, bascule/replanification automatique, reprise idempotente SQLite WAL `0600` et garde No-PAYG fail-closed.",
+        "summary": "Orchestrateur DAG multi-fournisseurs portable (`workflow_cli.py`, Bêta publique) : Shadow Mode par défaut + Opt-in Mode via callback Python `step_runner`, exécution parallèle, Critic indépendant inter-modèles, bascule/replanification automatique, reprise idempotente приватный локальный SQLite WAL et garde No-PAYG fail-closed.",
         "user_problem": "Les pipelines figés mono-modèle gaspillent des quotas rares, bloquent dès qu'un fournisseur échoue et laissent un modèle s'auto-évaluer.",
-        "demonstrable_outcome": "Lancez le dry-run reproductible Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) montrant branches parallèles et Critic inter-modèles en SQLite WAL `0600`, puis branchez votre callback Python `step_runner(wf, step)` pour l'exécution opt-in réelle.",
+        "demonstrable_outcome": "Lancez le dry-run reproductible Diamond DAG (`workflow_cli.py --db /tmp/aiwa-wf-demo.db demo`) montrant branches parallèles et Critic inter-modèles en приватный локальный SQLite WAL, puis branchez votre callback Python `step_runner(wf, step)` pour l'exécution opt-in réelle.",
         "founder_notes": "La Bêta publique (`modules/dynamic-workflows/workflow_cli.py`, stdlib + SQLite WAL) fournit le moteur DAG et le contrat `step_runner` (bascule et reprise vérifiées par les tests). Chez le fondateur, les workflows opt-in tournent sur Codex, Antigravity et Ollama `$0`."
       },
       "mobile-companion": {
@@ -497,7 +497,7 @@
         "status_badge": "Disponible aujourd'hui (AIWA Core)",
         "body": "Chaque projet — code, livre, recherche, site — partage le même contrat en quatre fichiers (`PROJECT.md`, `TASKS.md`, `HANDOFF.md`, `AGENTS.md`). Passer de Claude à Codex, Gemini, Cursor ou Ollama local prend une commande (`aiwa start`), car le modèle n'est plus la base de données.",
         "sample_bar": "Checkpoint HANDOFF.md synthétique (identique dans AIWA Core public)",
-        "sample": "# HANDOFF — example-project\n- Date: 2026-12-21\n- Last verified result: Static bundle verified (SHA-256 matched, 42/42 tests green)\n- Evidence: PR #18 merged @ 9c928e5, tests/test_site_build.py\n- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures\n- Next action: Open second model and implement Subscription Manager pricing.py"
+        "sample": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: Static bundle verified (checksum matched, tests green)\n- Evidence: 9c928e5 [checked: git commit exists]\n- Decisions: Keep core CLI zero-dependency; extract modules with synthetic fixtures\n- Open questions or blockers: None.\n- Next action: Open second model and implement Subscription Manager pricing.py"
       },
       {
         "id": "founder-local-llm",
@@ -585,9 +585,9 @@
         "kicker": "11 · DYNAMIC WORKFLOWS · BÊTA PUBLIQUE",
         "title": "Dynamic Workflow Engine et orchestration multi-fournisseurs",
         "status_badge": "Disponible aujourd'hui (dynamic-workflow-engine, Bêta)",
-        "body": "Décomposition dynamique, exécution DAG parallèle, Critic indépendant inter-modèles, bascule/replanification automatique et reprise idempotente SQLite WAL `0600` — avec Shadow Mode par défaut, Opt-in Mode via un callback Python `step_runner(wf, step)` et garde No-PAYG fail-closed.",
+        "body": "Décomposition dynamique, exécution DAG parallèle, Critic indépendant inter-modèles, bascule/replanification automatique et reprise idempotente приватный локальный SQLite WAL — avec Shadow Mode par défaut, Opt-in Mode via un callback Python `step_runner(wf, step)` et garde No-PAYG fail-closed.",
         "sample_bar": "Démo dry-run hors ligne Diamond DAG (Bêta publique)",
-        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in 0600 SQLite WAL (plug in step_runner for live opt-in runs)."
+        "sample": "$ python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo\n-> Offline dry-run Diamond DAG verified: parallel branches + independent cross-model Critic in private local SQLite WAL (plug in step_runner for live opt-in runs)."
       }
     ],
     "matrix_h": "Matrice de disponibilité : AIWA Public vs. Workspace du fondateur",
