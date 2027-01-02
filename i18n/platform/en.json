@@ -174,7 +174,7 @@
         "setup_time": "5 min",
         "founder_running": true,
         "problem": "Walking voice notes and spoken brainstorms turn into messy transcripts that never become verified tasks or decisions.",
-        "outcome": "Available today (Beta): `modules/voice-to-action/voice_to_action.py` scrubs secrets into an private immutable transcript ledger, splits decisions/tasks into Autonomy A/B/C, runs a read-only workspace fact-checker (`verified | mismatch | conflict | unverified`), and writes idempotent Level-A updates to `TASKS.md` and `HANDOFF.md` — plus optional local Whisper STT and Telegram inbox capture.",
+        "outcome": "Available today (Beta): `modules/voice-to-action/voice_to_action.py` scrubs secrets into a private immutable transcript ledger, splits decisions/tasks into Autonomy A/B/C, runs a read-only workspace fact-checker (`verified | mismatch | conflict | unverified`), and writes idempotent Level-A updates to `TASKS.md` and `HANDOFF.md` — plus optional local Whisper STT and Telegram inbox capture.",
         "example": "$ python3 modules/voice-to-action/voice_to_action.py demo\n# Verdicts: verified=2, unverified=3, mismatch=1, conflict=1\n# Applied Level-A -> TASKS.md & HANDOFF.md | Held mismatches & Level-B/C forks",
         "prereqs": "Python 3.9+ stdlib (zero external deps; optional local Whisper CLI / `--stt-cmd` or `--llm-cmd` hook).",
         "prompt": "Install AIWA Core and modules/voice-to-action from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Run `python3 modules/voice-to-action/voice_to_action.py demo` offline, then dry-run `pipeline` on a sample transcript against ~/AIWorkspace."
