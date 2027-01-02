@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=86cf8d6e">
+  <link rel="stylesheet" href="/assets/styles.css?v=7bc8f973">
 </head>
 <body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
@@ -99,7 +99,7 @@
           <div class="meta-strip">
             <span>Python 3.9+ stdlib · Zero deps</span>
             <span>Plain Markdown + Git</span>
-            <span>MIT · Zero Core telemetry</span>
+            <span>MIT · v1.5.0 · Zero Core telemetry</span>
           </div>
         </div>
 
@@ -141,21 +141,23 @@
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="1" hidden>
-              <div class="wt-caption">Two CLI commands (setup once, then close every session) validate your workspace, update TASKS.md, archive any prior handoff, and write a fresh HANDOFF.md.</div>
+              <div class="wt-caption">Clone v1.5.0 once, run setup once, then close every session to update TASKS.md, archive prior handoffs, and write a fresh HANDOFF.md.</div>
               <div class="term">
                 <div class="term-bar">
-                  <span>02 · Save via aiwa close — Verified checkpoint</span>
+                  <span>02 · Save via aiwa close — Recorded checkpoint</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">Copy</button>
                 </div>
-                <pre id="hero-wt-code-1">aiwa setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
+                <pre id="hero-wt-code-1">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw
+python3 -m pip install --no-deps . &amp;&amp; aiwa --version   # zero deps; or use python3 aiworkspace.py
+aiwa setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
 aiwa close ~/AIWorkspace demo \
-  --result &quot;API spec drafted and reviewed&quot; \
+  --result &quot;API spec drafted in TASKS.md&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
   --decision &quot;ARCH-01: Keep core CLI zero-dependency&quot; \
   --persist-decision \
   --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
   --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
-# -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file] [decision persisted to PROJECT.md]</pre>
+# -&gt; Session closed (demo): .../HANDOFF.md [evidence: checked: file exists] (add --verify-cmd to run tests)</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -168,15 +170,15 @@ aiwa close ~/AIWorkspace demo \
                 <pre id="hero-wt-code-2"># Latest handoff
 
 - Date: 2027-01-02
-- Last verified result: API spec drafted and reviewed
-- Evidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]
+- Last verified result: API spec drafted in TASKS.md
+- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
 - Decisions: ARCH-01: Keep core CLI zero-dependency
 - Open questions or blockers: None.
 - Next action: Implement unit tests in Codex or local Ollama</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="3" hidden>
-              <div class="wt-caption">Open any other assistant and run aiwa start ~/AIWorkspace demo. Model B picks up the recorded checkpoint, evidence status, and active task count in seconds.</div>
+              <div class="wt-caption">In any CLI/IDE agent, run aiwa start ~/AIWorkspace demo — or run it locally and paste the printed HANDOFF.md block into any web chat (ChatGPT, Claude, Gemini Web).</div>
               <div class="term">
                 <div class="term-bar">
                   <span>04 · Resume in Model B — Codex / Gemini / Ollama</span>
@@ -184,8 +186,8 @@ aiwa close ~/AIWorkspace demo \
                 </div>
                 <pre id="hero-wt-code-3">Project: demo
 Goal: Cross-model API spec &amp; schema verification.
-Last verified result: API spec drafted and reviewed
-Evidence: 10 Projects/demo/TASKS.md [path exists; use --verify-cmd to run tests]
+Last verified result: API spec drafted in TASKS.md
+Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
 Active constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.
 Blockers: None.
 Next action: Implement unit tests in Codex or local Ollama
@@ -213,7 +215,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
         <div class="scenario-groups" role="tablist" aria-label="What do you want to do?">
           <div class="scenario-group scenario-group-core">
             <div class="scenario-group-head">
-              <span class="scenario-group-badge">Core · Start Here (01–04)</span>
+              <span class="scenario-group-badge">Starter Scenarios (01–04 · Core + Optional Modules)</span>
               <span class="scenario-group-sub">Primary focus of AIWA: cross-model handoffs, AI subscription ROI, shared Markdown knowledge base, and $0 local AI.</span>
             </div>
             <div class="scenario-grid">
@@ -223,7 +225,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
                   <span class="status-pill status-available">Stable</span>
                 </div>
                 <div class="scenario-card-title">Switch AI models without losing context</div>
-                <div class="scenario-card-short">Portable Markdown handoffs across Claude, Codex, Gemini &amp; Ollama</div>
+                <div class="scenario-card-short">Core CLI only: portable Markdown handoffs across Claude, Codex, Gemini &amp; Ollama</div>
               </button>
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
                 <div class="scenario-card-top">
@@ -231,7 +233,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
                   <span class="status-pill status-beta">Beta · Opt-in</span>
                 </div>
                 <div class="scenario-card-title">Get more value from my AI subscriptions</div>
-                <div class="scenario-card-short">Local CLI log scanning, local-only SQLite usage log (never leaves your machine), renewal alerts &amp; honest ROI signals</div>
+                <div class="scenario-card-short">Core + modules/finops-registry (sub_manager.py): local CLI log scanning, local-only SQLite log &amp; honest ROI signals</div>
               </button>
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
                 <div class="scenario-card-top">
@@ -239,7 +241,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
                   <span class="status-pill status-available">Stable</span>
                 </div>
                 <div class="scenario-card-title">Build a personal knowledge base for all my AI assistants</div>
-                <div class="scenario-card-short">Git-backed Markdown wiki with backlinks &amp; privacy-safe slices</div>
+                <div class="scenario-card-short">Core + modules/second-brain-wiki: Git-backed Markdown wiki with backlinks &amp; privacy-safe slices</div>
               </button>
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
                 <div class="scenario-card-top">
@@ -247,7 +249,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
                   <span class="status-pill status-available">Stable</span>
                 </div>
                 <div class="scenario-card-title">Use local AI for private and routine work</div>
-                <div class="scenario-card-short">$0 Ollama / llama.cpp / vLLM routing with strict secret blocking</div>
+                <div class="scenario-card-short">Core + modules/llm-router: $0 Ollama/vLLM routing; blocks secret-tagged tasks across cloud &amp; local backends</div>
               </button>
             </div>
           </div>
@@ -318,7 +320,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Expected result</span>
-                  <p>A portable project folder (PROJECT.md, TASKS.md, HANDOFF.md) where <code>aiwa close</code> records verified progress and <code>aiwa start</code> resumes cleanly in any other model.</p>
+                  <p>A portable project folder (PROJECT.md, TASKS.md, HANDOFF.md) where <code>aiwa close</code> records progress + evidence checks (<code>--verify-cmd</code> for tests) and <code>aiwa start</code> resumes cleanly in any other model or web chat.</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Required modules</span>
@@ -332,9 +334,9 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ aiwa close ~/AIWorkspace demo --result &quot;Auth flow verified&quot; --evidence &quot;10 Projects/demo/TASKS.md&quot; --next-action &quot;Add rate limit tests in Codex&quot;
-$ aiwa start ~/AIWorkspace demo
--&gt; Loaded verified result, evidence, and exact next action.</pre>
+                  <pre>aiwa close ~/AIWorkspace demo --result &quot;Auth flow drafted&quot; --evidence &quot;10 Projects/demo/TASKS.md&quot; --next-action &quot;Add rate limit tests in Codex&quot;
+aiwa start ~/AIWorkspace demo
+# -&gt; Loaded recorded result, evidence ([checked: file exists]), and exact next action.</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
@@ -369,7 +371,7 @@ $ aiwa start ~/AIWorkspace demo
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Expected result</span>
-                  <p>Available today: source-cited pricing/TCO (<code>finops-registry</code>) + <code>AI Subscription Manager</code> (<code>sub_manager.py</code>, Beta) scanning Codex, Claude/ccusage, OpenCode, Kimi, and Ollama logs with strict Measured / Estimated / Unavailable ROI signals + quota-aware routing (<code>llm-router</code>).</p>
+                  <p>Available today inside <code>modules/finops-registry/</code>: source-cited pricing/TCO + <code>sub_manager.py</code> (AI Subscription Manager Beta, catalog ID <code>ai-subscription-manager</code>) scanning Codex, Claude/ccusage, OpenCode, Kimi, and Ollama logs with strict Measured / Estimated / Unavailable ROI signals + quota-aware routing (<code>modules/llm-router</code>).</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Required modules</span>
@@ -384,10 +386,10 @@ $ aiwa start ~/AIWorkspace demo
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
                   <pre># Run the 100% offline demo on synthetic logs &amp; subscriptions:
-$ python3 modules/finops-registry/sub_manager.py demo
-| Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |
-| Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |
-| Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |</pre>
+python3 modules/finops-registry/sub_manager.py demo
+# | Coding CLI Pro Plan | 20.00 USD | 22.80M | ~$59.96 est.* | RENEW |
+# | Frontier Assistant Pro | 20.00 USD | 1.29M | ~$5.50 est.* | DOWNGRADE |
+# | Home Ollama Workstation | 0.00 USD | 31.70M | ~$38.56 avoided* | KEEP |</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
@@ -436,9 +438,9 @@ $ python3 modules/finops-registry/sub_manager.py demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki
-$ python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki &amp;&amp; python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki
-$ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal</pre>
+                  <pre>python3 modules/second-brain-wiki/wiki_tool.py init ~/aiwa-wiki
+python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki &amp;&amp; python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki
+python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
@@ -473,7 +475,7 @@ $ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensiti
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Expected result</span>
-                  <p>Available today: declarative YAML routing planner &amp; policy engine (<code>modules/llm-router</code>) outputting deterministic JSON/CLI plans that prioritize <code>$0</code> local Ollama/vLLM nodes, skip paused laptops, enforce a 92% cloud quota fuse, and hard-block <code>secret</code>-tagged tasks. (A live OpenAI-compatible local gateway wrapper runs in the founder&#x27;s workspace.)</p>
+                  <p>Available today: declarative YAML routing planner &amp; policy engine (<code>modules/llm-router</code>) that prioritizes <code>$0</code> local Ollama/vLLM nodes, skips paused laptops, enforces a 92% cloud quota fuse, and fails closed on <code>--sensitivity secret</code> across ALL backends (cloud &amp; local). Secret blocking applies to classified tasks routed through <code>llm-router</code> (not raw files pasted directly into external web chats).</p>
                 </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Required modules</span>
@@ -487,10 +489,10 @@ $ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensiti
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast
-1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local
-$ python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret
-Profile=aiwa-auto ok=False (secret_blocked across all backends)</pre>
+                  <pre>python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast
+# -&gt; 1. local-fast (local_ollama/qwen3:14b) score=0.9475 lane=http_local
+python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --sensitivity secret
+# -&gt; Profile=aiwa-auto ok=False (secret_blocked across cloud &amp; local backends)</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
@@ -543,8 +545,8 @@ Profile=aiwa-auto ok=False (secret_blocked across all backends)</pre>
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ aiwa status-card ~/AIWorkspace demo
-$ aiwa status-index ~/AIWorkspace --project demo
+                  <pre>aiwa status-card ~/AIWorkspace demo
+aiwa status-index ~/AIWorkspace --project demo
 # Plus optional Cloudflare Workers Free Telegram bot writing scrubbed notes to 00 Inbox/</pre>
                 </div>
                 <div class="term">
@@ -598,8 +600,8 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json
-$ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
+                  <pre>aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json
+cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # Scoped OAuth 2.1 + PKCE proxy: feature branches &amp; PRs allowed, main pushes &amp; deletes blocked.</pre>
                 </div>
                 <div class="term">
@@ -649,7 +651,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ python3 modules/voice-to-action/voice_to_action.py demo
+                  <pre>python3 modules/voice-to-action/voice_to_action.py demo
 # Verdicts: verified=2, unverified=3, mismatch=1, conflict=1
 # Applied Level-A -&gt; TASKS.md &amp; HANDOFF.md | Held mismatches &amp; Level-B/C forks</pre>
                 </div>
@@ -700,7 +702,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ python3 modules/personal-chief-of-staff/chief_of_staff.py demo
+                  <pre>python3 modules/personal-chief-of-staff/chief_of_staff.py demo
 # 1-screen Morning Brief: GTD Focus + Commitments Radar (draft-only) + Pre-Meeting 1-Pagers
 # Fail-closed wiki context: skips secret/confidential notes automatically</pre>
                 </div>

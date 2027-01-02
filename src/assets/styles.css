@@ -1352,7 +1352,9 @@ video.cc-off::cue {
 .nav a,
 .lang-switch a {
   min-height: 36px;
-  padding-inline: 6px;
+  min-width: 36px;
+  padding-inline: 8px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 }
