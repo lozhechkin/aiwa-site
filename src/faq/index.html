@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=8617a2ad">
+  <link rel="stylesheet" href="/assets/styles.css?v=91c3c3f5">
 </head>
 <body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
@@ -86,7 +86,7 @@
       <div class="wrap prose">
         <div class="eyebrow">FAQ &amp; Ecosystem Guide · Honest Comparisons &amp; Pairing Recipes</div>
         <h1>Frequently Asked Questions &amp; Ecosystem Comparison</h1>
-        <p class="lead">The #1 question developers ask when they hear about AIWA is: “Isn&#x27;t that just OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw, or JetBrains Air?” Here is the exact layer map, what we run daily ourselves, how to pair AIWA underneath your existing tools, and 13 direct answers.</p>
+        <p class="lead">The #1 question developers ask when they hear about AIWA is: “Isn&#x27;t that just OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw, or JetBrains Air?” Here is the exact layer map, what we run daily ourselves, how to pair AIWA underneath your existing tools, and 16 direct answers.</p>
         <div class="layer-callout" style="margin-bottom:0;">
           Want the Working Backwards press release and architectural thesis behind AIWA? <a href="/manifesto/">Read the PR Manifesto →</a>
         </div>
@@ -117,7 +117,7 @@
                 <td><strong>Coding Agents &amp; CLI Harnesses</strong><br><span class="table-sub">OpenCode · Pi · OMP (oh-my-pi) · Claude Code · Codex CLI · Gemini CLI · Antigravity</span></td>
                 <td>The execution engine inside a coding session: edits files, runs shell/tests, LSP/DAP, and tool loops.</td>
                 <td>AIWA does not edit code or replace your terminal agent. It owns canonical state <em>between</em> sessions, across multiple CLIs, and beyond code (docs, books, research, voice).</td>
-                <td><strong>We use daily:</strong> Claude Code, Codex CLI, Gemini CLI / Antigravity, OpenCode, and <code>$0</code> local Ollama (<code>sub_manager.py</code> scans their logs; <code>aiwa eval</code> benchmarks them). Plug in <strong>Pi</strong> or <strong>OMP</strong> the exact same way via a 2-line <code>AGENTS.md</code> ritual.</td>
+                <td><strong>We use daily:</strong> Claude Code, Codex CLI, Gemini CLI / Antigravity, OpenCode, and <code>$0</code> local Ollama (<code>sub_manager.py</code> has collectors for Codex, Claude/ccusage, OpenCode, Kimi, Ollama &amp; generic JSONL; <code>aiwa eval</code> benchmarks installed CLI/local providers). Plug in <strong>Pi</strong> or <strong>OMP</strong> the exact same way via a 2-line <code>AGENTS.md</code> ritual.</td>
               </tr>
               <tr>
                 <td><strong>Terminal Agent Multiplexers</strong><br><span class="table-sub">Herdr · tmux / Zellij agent panes</span></td>
@@ -171,7 +171,7 @@
         <p><strong>Herdr</strong> (<code>herdr.dev</code>) is a Rust terminal workspace multiplexer and PTY daemon built to run parallel CLI agents (Claude Code, Codex, OpenCode, Pi), monitor live <em>working/blocked/done</em> states, and let panes drive each other. Herdr manages <strong>running processes</strong>; AIWA manages <strong>durable project state on disk</strong> — verified <code>HANDOFF.md</code> checkpoints, cross-project <code>TASKS.md</code>, a Second Brain Wiki, privacy classes (<code>confidential</code> / <code>secret</code>), and subscription FinOps — covering books, docs, and voice as well as code. They pair cleanly: use Herdr to multiplex live panes, and AIWA so every pane shares one auditable source of truth that outlives any terminal session.</p>
 
         <h3>5. How is AIWA different from self-hosted personal agents like Hermes Agent or OpenClaw?</h3>
-        <p><strong>Hermes Agent</strong> (NousResearch) and <strong>OpenClaw</strong> (ex-Clawdbot) are always-on self-hosted agent runtimes with internal memory/skills and Telegram/Discord/Slack/WhatsApp gateways — you move your workflow inside one persistent daemon. AIWA takes the opposite stance: <strong>zero daemon in the core</strong>, plain Git-diffable files, works with standard web chats (ChatGPT, Claude, Gemini) without API keys, and enforces structural guardrails (dry-run by default, A/B/C autonomy boundaries, fail-closed <code>secret</code> blocking, and No-PAYG <code>aiwa eval</code>). Instead of one monolith with broad OS rights, optional modules snap on like Lego — and if you still run Hermes or OpenClaw, point them at AIWA's <code>00 Inbox/</code> and <code>vault-guard</code> sanitized mirrors.</p>
+        <p><strong>Hermes Agent</strong> (NousResearch) and <strong>OpenClaw</strong> (ex-Clawdbot) are always-on self-hosted agent runtimes with internal memory/skills and Telegram/Discord/Slack/WhatsApp gateways — you move your workflow inside one persistent daemon. AIWA takes the opposite stance: <strong>zero daemon in the core</strong>, plain Git-diffable files, works with standard web chats (ChatGPT, Claude, Gemini) without API keys, and enforces structural guardrails (non-destructive setup, read-only doctor/check, and explicit --dry-run previews (`aiwa close --dry-run`, `aiwa upgrade --dry-run`, `corp_edition.py init`), A/B/C autonomy boundaries, fail-closed <code>secret</code> blocking, and No-PAYG <code>aiwa eval</code>). Instead of one monolith with broad OS rights, optional modules snap on modularly — and if you still run Hermes or OpenClaw, point them at AIWA's <code>00 Inbox/</code> and <code>vault-guard</code> sanitized mirrors.</p>
 
         <h3>6. What about paid Agentic IDEs like JetBrains Air, Cursor, Windsurf, or Lovable/Bolt?</h3>
         <p><strong>JetBrains Air</strong> (evolved from Fleet into a Bring-Your-Own-Agent IDE workspace supporting Junie, Claude Code, Codex, and Gemini CLI via ACP with JetBrains semantic indexes, parallel worktrees/Docker, and Air Teams/Governance), <strong>Cursor</strong>, and <strong>Windsurf</strong> are commercial, repository-focused coding environments, while <strong>Lovable/Bolt</strong> build quick web prototypes. None of them is an MIT, zero-dependency personal OS spanning books, documents, voice memos, a Second Brain Wiki, Chief of Staff briefs, and local <code>$0</code> Ollama FinOps. Pair them directly: code inside JetBrains Air or Cursor on your repos while AIWA holds cross-project memory and handoffs — so jumping to a terminal CLI, web chat, or phone never loses context.</p>
@@ -197,14 +197,14 @@
         <h3>13. Is AIWA affiliated with aiwa.codes or Aiwa electronics?</h3>
         <p>No. AIWA is a recursive acronym for <em>AI Workspace AIWA</em> (in the GNU tradition) and borrows its quince fruit emblem from the Russian word <em>айва / Cydonia</em>. It is an independent, non-commercial MIT open-source project.</p>
 
-        <h3>Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?</h3>
+        <h3>14. Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?</h3>
         <p>AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and <code>aiwa project-archive</code> creates checksum-verified snapshots. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync.</p>
 
-        <h3>What happens if two AI agents close a session for the same project at the same time?</h3>
-        <p><code>aiwa close</code> writes atomically and re-reads written state, preserving prior handoffs in <code>90 Archive/&lt;slug&gt;/</code> with sequential suffixes instead of silently losing them. Still, two concurrent writers on the same <code>HANDOFF.md</code> follow last-writer-wins for the active file — so the recommended workflow is <strong>one active writer per project slug</strong>, or separate feature branches / sub-slugs when running agents in parallel.</p>
+        <h3>15. What happens if two AI agents close a session for the same project at the same time?</h3>
+        <p><code>aiwa close</code> writes each individual file crash-safely via sibling temp file + <code>os.fsync</code> + <code>os.replace()</code> followed by readback verification, and archives the prior handoff into <code>90 Archive/&lt;slug&gt;/</code>. Because there is no cross-file project lock across simultaneous processes, two concurrent writers can still race on the active <code>HANDOFF.md</code> — keep <strong>one active writer per project slug</strong> or separate branches/sub-slugs for parallel agents.</p>
 
-        <h3>Can I use an optional module (like llm-router or sub_manager.py) without setting up AIWorkspace?</h3>
-        <p>Yes. Every module under <code>modules/</code> is decoupled and runnable standalone straight from a clone — for example <code>python3 modules/finops-registry/sub_manager.py demo</code> for a 60-second subscription ROI preview, or <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code> without initializing <code>~/AIWorkspace</code>.</p>
+        <h3>16. Can I use an optional module (like llm-router or sub_manager.py) without setting up AIWorkspace?</h3>
+        <p>Yes for the Python stdlib modules: you can run them standalone straight from a clone without initializing <code>~/AIWorkspace</code> (for example <code>python3 modules/finops-registry/sub_manager.py demo</code> or <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code>). Optional Cloudflare Worker modules (<code>telegram-inbox-worker</code>, <code>github-mcp-proxy</code>) require Node.js 22.12+ and <code>npm</code>; <code>sync-and-factory</code> provides docs and Core skill bundles.</p>
       </div>
     </section>
   </main>

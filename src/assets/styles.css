@@ -1171,6 +1171,11 @@ video.cc-off::cue {
   gap: 16px;
   flex-wrap: wrap;
 }
+.site-footer .nav {
+  flex-wrap: wrap;
+  row-gap: 10px;
+  max-width: 100%;
+}
 
 @media (max-width: 1240px) {
   .brand-tag { display: none; }
@@ -1249,4 +1254,9 @@ video.cc-off::cue {
     justify-content: center;
   }
   th, td { padding: 9px 10px; font-size: 0.84rem; }
+}
+
+@media (max-width: 720px) {
+  .brand { min-height: 40px; padding: 6px 0; }
+  .term-bar a { min-height: 40px; display: inline-flex; align-items: center; }
 }

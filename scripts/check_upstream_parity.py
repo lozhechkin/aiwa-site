@@ -40,8 +40,8 @@ HANDOFF_FIELDS = (
     "- Open questions or blockers:",
     "- Next action:",
 )
-DOCUMENTED_CLOSE_FLAGS = ("--strict-evidence", "--allow-external-evidence", "--decision", "--evidence", "--next-action")
-DOCUMENTED_SUBCOMMANDS = ("demo", "setup", "start", "close", "handoff-log", "doctor", "check")
+DOCUMENTED_CLOSE_FLAGS = ("--strict-evidence", "--allow-external-evidence", "--dry-run", "--decision", "--evidence", "--next-action", "--task")
+DOCUMENTED_SUBCOMMANDS = ("demo", "setup", "status", "start", "close", "handoff-log", "doctor", "check")
 
 
 def load_catalog_meta(root: Path) -> tuple[str, str, int]:
@@ -69,7 +69,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
         root / "src" / "install-prompt.txt",
         *sorted((root / "i18n").rglob("*.json")),
     ]
-    stale_ver_re = re.compile(r"\bv?1\.(?:0|1|2)\.0\b")
+    stale_ver_re = re.compile(r"\bv?1\.(?:0|1|2|3)\.0\b")
     for path in scan_paths:
         if not path.is_file():
             continue
@@ -90,7 +90,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             if val == "1.0.0" and ('"sub":' in line or '"caption_html":' in line or "--revision v1.0.0" in line):
                 continue
             ctx = text[max(0, match.start() - 30) : match.end() + 20]
-            if val in ("1.1.0", "1.2.0") or "aiwa " in ctx.lower() or "aiwa@" in ctx.lower():
+            if val in ("1.1.0", "1.2.0", "1.3.0") or "aiwa " in ctx.lower() or "aiwa@" in ctx.lower():
                 errors.append(f"{rel}: stale version '{match.group(0)}' (expected {target_version})")
 
     # 2. Validate src/llms-full.txt declares target_version, target_tag, and 6-field HANDOFF.md
@@ -130,11 +130,47 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             "# HANDOFF — demo",
             "12 modules available today",
             "Arduino-Style Modularity",
+            "Arduino Model",
+            "Модель Arduino",
             "Lego Builder",
+            "Lego-конструкторе",
+            "optional optional modules",
+            "опциональные опциональные модули",
             "Artificial Intelligence Workspace Assistant",
         ):
             if must_not_have in htext:
                 errors.append(f"{rel}: rendered Home still contains stale snippet '{must_not_have}'")
+
+    # 3b. Validate RU Home, /founder/, /faq/, llms.txt, and mobile footer CSS wrap
+    ru_home = root / "src" / "ru" / "index.html"
+    if ru_home.is_file():
+        ru_text = ru_home.read_text(encoding="utf-8")
+        for bad in ("Модель Arduino", "По принципу Arduino", "Lego-конструкторе", "опциональные опциональные", "Журнал 0600"):
+            if bad in ru_text:
+                errors.append(f"src/ru/index.html: contains stale snippet '{bad}'")
+
+    founder_html = root / "src" / "founder" / "index.html"
+    if founder_html.is_file():
+        ft = founder_html.read_text(encoding="utf-8")
+        for bad in ("COMING NEXT #1", "COMING NEXT (PERSONAL AI CHIEF OF STAFF)", "COMING NEXT (VOICE TO ACTION)", "COMING NEXT (BONUS EXTRACTION)", "Priority #1 public extraction", "AVAILABLE + #1 NEXT"):
+            if bad in ft:
+                errors.append(f"src/founder/index.html: contains stale shipped-module status '{bad}'")
+
+    faq_html = root / "src" / "faq" / "index.html"
+    if faq_html.is_file():
+        fqt = faq_html.read_text(encoding="utf-8")
+        if "13 direct answers" in fqt:
+            errors.append("src/faq/index.html: stale FAQ count '13 direct answers' (expected 16)")
+        if "<h3>16. " not in fqt:
+            errors.append("src/faq/index.html: missing numbered question '16.'")
+
+    llms_txt = root / "src" / "llms.txt"
+    if llms_txt.is_file() and "49 commands" in llms_txt.read_text(encoding="utf-8"):
+        errors.append("src/llms.txt: stale command count '49 commands' (expected 53)")
+
+    styles_css = root / "src" / "assets" / "styles.css"
+    if styles_css.is_file() and ".site-footer .nav" not in styles_css.read_text(encoding="utf-8"):
+        errors.append("src/assets/styles.css: missing '.site-footer .nav' flex-wrap rule for mobile")
 
     # 4. Validate src/sitemap.xml covers all 6 locales x 8 page kinds
     sitemap = root / "src" / "sitemap.xml"
@@ -216,6 +252,36 @@ def verify_cli_tag(root: Path, cli_dir: Path | None = None) -> List[str]:
                 payload = json.loads(p.stdout)
                 if payload.get("evidenceCheck", {}).get("status") != "verified_file":
                     errors.append(f"Expected evidenceCheck.status=verified_file, got {payload.get('evidenceCheck')}")
+
+        # 4. Verify catalog/modules.json parity between aiwa-site and tagged lozhechkin/aiw + smoke-run catalog commands
+        tag_cat_path = target_dir / "catalog" / "modules.json"
+        if not tag_cat_path.is_file():
+            errors.append(f"Missing catalog/modules.json at {pinned_tag}")
+        else:
+            site_cat = json.loads((root / "catalog" / "modules.json").read_text(encoding="utf-8"))
+            tag_cat = json.loads(tag_cat_path.read_text(encoding="utf-8"))
+            if tag_cat.get("cli_version") != target_version or tag_cat.get("catalog_version") != site_cat.get("catalog_version"):
+                errors.append(
+                    f"Catalog drift: site={site_cat.get('catalog_version')}/{site_cat.get('cli_version')} "
+                    f"vs tag={tag_cat.get('catalog_version')}/{tag_cat.get('cli_version')}"
+                )
+            for mod_id, cmd in (
+                ("session-hub", ["modules/session-hub/session_hub.py", "backends"]),
+                ("gws-bridge", ["modules/gws-bridge/gws_bridge.py", "status"]),
+                ("vault-and-secrets-guard", ["modules/vault-and-secrets-guard/vault_guard.py", "demo"]),
+            ):
+                mp = subprocess.run([sys.executable, str(target_dir / cmd[0]), *cmd[1:]], capture_output=True, text=True, cwd=str(target_dir), check=False)
+                if mod_id == "gws-bridge":
+                    # status exits 0 when OAuth configured or 1 when unconfigured, always printing valid JSON (never rc=2 usage error)
+                    try:
+                        json.loads(mp.stdout)
+                        ok_mod = mp.returncode in (0, 1)
+                    except Exception:
+                        ok_mod = False
+                else:
+                    ok_mod = mp.returncode == 0
+                if not ok_mod:
+                    errors.append(f"Catalog command failed for {mod_id} at {pinned_tag} (rc={mp.returncode}): {mp.stderr.strip()}")
 
     return errors
 

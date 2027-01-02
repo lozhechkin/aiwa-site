@@ -30,7 +30,7 @@
         "title": "Speichern per aiwa close",
         "badge": "Geprüfter Checkpoint",
         "caption": "Ein echter CLI-Befehl prüft den Workspace, aktualisiert TASKS.md, archiviert den vorherigen Stand und schreibt ein frisches HANDOFF.md.",
-        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
+        "code": "aiwa setup ~/AIWorkspace demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -46,8 +46,8 @@
         "title": "Weiter in Modell B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Öffne einen anderen Assistenten und starte aiwa start + aiwa check. Modell B übernimmt den verifizierten Stand in Sekunden.",
-        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
-        "copyable": true
+        "code": "Project: demo\nGoal: Describe the outcome this project exists to deliver.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "copyable": false
       }
     ]
   },
@@ -69,7 +69,7 @@
       "available": "Heute verfügbar",
       "partial": "Heute teilweise verfügbar · Nächster Ausbau",
       "coming_next": "Als Nächstes",
-      "partial_horizon": "Heute teilweise verfügbar · Ausbau am Horizont",
+      "partial_horizon": "Partial · Extending",
       "beta": "Beta · Opt-in"
     },
     "founder_badge": "Läuft im Workspace des Gründers",
@@ -160,8 +160,8 @@
         "founder_running": true,
         "problem": "Mehrere Coding-Agenten am selben Repo führen ohne Leitplanken zu Main-Branch-Unfällen, fehlenden Tests und unwartbarem Wildwuchs.",
         "outcome": "Heute verfügbar: Projekt-Konstitution (`aiwa-build`), Branch-begrenzter `github-mcp-proxy` (sperrt Pushes auf `main` & Löschungen) und SHA-256 Preview-Gates. Am Horizont: `Multi-Agent Orchestrator` und `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.0.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE Proxy: Feature-Branches & PRs erlaubt, Main-Pushes blockiert.",
-        "prereqs": "Python 3.9+, Git, GitHub-Repo (optional Node.js 22+ & Cloudflare Workers Free für MCP Proxy).",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE Proxy: Feature-Branches & PRs erlaubt, Main-Pushes blockiert.",
+        "prereqs": "Python 3.9+, Git, GitHub-Repo (optional Node.js 22.12+ & Cloudflare Workers Free für MCP Proxy).",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
       {
@@ -169,7 +169,7 @@
         "num": "07",
         "title": "Sprachnotizen in konkrete Aufgaben verwandeln",
         "short": "0600-Transkript-Ledger ohne Secrets, A/B/C-Triage, Read-only-Faktencheck & TASKS.md (Beta)",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Fortgeschritten",
         "setup_time": "5 Min.",
         "founder_running": true,
@@ -184,7 +184,7 @@
         "num": "08",
         "title": "Meetings, Zusagen und Follow-ups im Griff behalten",
         "short": "Personal AI Chief of Staff: GTD über TASKS.md, Commitments Radar & Meeting Briefs (Beta)",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Fortgeschritten",
         "setup_time": "5 Min.",
         "founder_running": true,

@@ -48,7 +48,7 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/categories/ideas",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+AIWA+Core",
       "install_commands": [
-        "git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git && cd aiw",
+        "git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git && cd aiw",
         "python3 aiworkspace.py demo",
         "pipx install .  # or: python3 -m pip install --no-deps .",
         "aiwa setup ~/AIWorkspace demo && aiwa start ~/AIWorkspace demo"
@@ -86,19 +86,19 @@
         "python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml",
         "python3 modules/llm-router/llm_router.py plan --pool modules/llm-router/llm-pool.example.yaml --quotas-json modules/llm-router/quotas.example.json --profile aiwa-fast"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "finops-registry",
       "name": "FinOps & Pricing Registry",
       "summary": "Source-cited AI pricing/limit YAML validator and monthly/annual TCO calculator with zero fabricated numbers.",
       "user_problem": "AI subscriptions, domains, and cloud tools quietly pile up while model prices change faster than spreadsheets.",
-      "demonstrable_outcome": "Validate every price against a verified HTTPS quote and compute exact monthly and annualized TCO in Markdown or JSON.",
+      "demonstrable_outcome": "Validate every price against locally recorded quote text and compute exact monthly and annualized TCO in Markdown or JSON (100% offline).",
       "horizon": "available_today",
       "status": "available",
       "maturity": "ga",
       "running_in_founder_workspace": true,
-      "founder_notes": "Public module covers verified pricing registries and TCO rollups. Live log-based utilization and ROI recommendations are being extracted next into AI Subscription Manager.",
+      "founder_notes": "Public module covers offline pricing registries and TCO rollups; log-based utilization and ROI recommendations ship alongside it in `modules/finops-registry/sub_manager.py` (Beta).",
       "founder_section_anchor": "founder-finops",
       "dependencies": [
         "aiwa-core"
@@ -119,7 +119,7 @@
         "python3 modules/finops-registry/registry_check.py check modules/finops-registry/limits-registry.example.yaml",
         "python3 modules/finops-registry/registry_check.py tco modules/finops-registry/tco-registry.example.yaml"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "second-brain-wiki",
@@ -153,7 +153,7 @@
         "python3 modules/second-brain-wiki/wiki_tool.py build ~/aiwa-wiki && python3 modules/second-brain-wiki/wiki_tool.py check ~/aiwa-wiki",
         "python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensitivity personal"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "telegram-inbox-worker",
@@ -187,7 +187,7 @@
       "install_commands": [
         "cd modules/telegram-inbox-worker && npm ci --ignore-scripts && npm test"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "github-mcp-proxy",
@@ -219,7 +219,7 @@
       "install_commands": [
         "cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm run typecheck && npm test"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "sync-and-factory",
@@ -251,10 +251,10 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/categories/ideas",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Sync+and+Factory",
       "install_commands": [
-        "python3 aiworkspace.py skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build-bundle --revision v1.0.0 --json",
+        "python3 aiworkspace.py skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build-bundle --revision v1.3.1 --json",
         "python3 aiworkspace.py skills-verify --bundle /tmp/aiwa-build-bundle --json"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "ai-subscription-manager",
@@ -288,7 +288,7 @@
         "python3 modules/finops-registry/sub_manager.py demo",
         "python3 modules/finops-registry/sub_manager.py validate --subscriptions modules/finops-registry/examples/subscriptions.example.yaml --rates modules/finops-registry/examples/rates.example.yaml"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "personal-chief-of-staff",
@@ -320,7 +320,7 @@
       "install_commands": [
         "python3 modules/personal-chief-of-staff/chief_of_staff.py demo"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "voice-to-action",
@@ -352,7 +352,7 @@
       "install_commands": [
         "python3 modules/voice-to-action/voice_to_action.py demo"
       ],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "vault-and-secrets-guard",
@@ -382,10 +382,9 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Vault+%26+Secrets+Guard",
       "install_commands": [
-        "python3 modules/vault-and-secrets-guard/vault_guard.py demo",
-        "python3 modules/vault-and-secrets-guard/vault_guard.py vault check-expiry --index vault-index.json --warn-days 14"
+        "python3 modules/vault-and-secrets-guard/vault_guard.py demo"
       ],
-      "last_verified": "2026-12-23"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "aiwa-eval",
@@ -418,7 +417,7 @@
         "aiwa eval run --budget local-only --dry-run",
         "aiwa eval drift --drop-threshold 0.10"
       ],
-      "last_verified": "2026-12-22"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "integration-hub",
@@ -451,7 +450,7 @@
         "python3 modules/integration-hub/hub_cli.py validate",
         "python3 modules/integration-hub/hub_cli.py status"
       ],
-      "last_verified": "2026-12-25"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "dynamic-workflow-engine",
@@ -484,14 +483,14 @@
       "install_commands": [
         "python3 modules/dynamic-workflows/workflow_cli.py --db /tmp/aiwa-wf-demo.db demo"
       ],
-      "last_verified": "2026-12-25"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "mobile-companion",
       "name": "Mobile Companion Bridge",
-      "summary": "Zero-dependency Python stdlib server implementing AIWA Mobile Protocol v1 (Bring Your Own Server): dynamic `/capabilities` discovery, `aiwa://pair` QR onboarding, idempotent Inbox capture, offline Markdown wiki snapshots, and verified HTML5 workspace plugin manifests.",
+      "summary": "Local-first phone bridge (`mobile_server.py`, Beta) with `aiwa://pair` pairing URI, sensitivity-filtered offline wiki snapshot (`public`/`personal` only, excluding `raw/`), and inbox capture.",
       "user_problem": "Most open-source AI workspaces only work at a laptop CLI and lack a private, zero-cloud-cost mobile companion for offline capture, decisions, and second-brain wiki reading.",
-      "demonstrable_outcome": "Generate a 0600 pairing token + `aiwa://pair` URI, run a self-hosted Protocol v1 server on localhost, capture notes idempotently into `00 Inbox`, and serve offline Markdown wiki snapshots with `access:` fields stripped.",
+      "demonstrable_outcome": "Generate a `0600` pairing token + `aiwa://pair` URI, run the Protocol v1 server locally, and serve privacy-filtered offline wiki snapshots.",
       "horizon": "available_today",
       "status": "available",
       "maturity": "beta",
@@ -517,7 +516,7 @@
         "python3 modules/mobile-companion/mobile_server.py demo",
         "python3 modules/mobile-companion/mobile_server.py pair --url https://your-host.example.com"
       ],
-      "last_verified": "2026-12-27"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "corp-edition",
@@ -547,17 +546,17 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Corporate+Edition",
       "install_commands": [
-        "python3 modules/corp-edition/corp_edition.py demo --json",
-        "python3 modules/corp-edition/corp_edition.py init ~/work/aiwa-corp"
+        "python3 modules/corp-edition/corp_edition.py init ~/work/aiwa-corp --apply",
+        "python3 modules/corp-edition/corp_edition.py hybrid-check ~/AIWorkspace ~/work/aiwa-corp"
       ],
-      "last_verified": "2026-12-27"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "session-hub",
       "name": "Session Hub & Multi-Backend Chat",
-      "summary": "Zero-dependency SQLite WAL thread store, portable backend registry (Codex, Claude, Gemini, OpenCode, Ollama, custom CLI/SSH), incremental streaming, and Stop/Cancel control for owning your AI conversations across Web, Mobile, Desktop, and Telegram.",
+      "summary": "Portable local multi-backend chat thread store (`session_hub.py`, Beta) over Ollama/OpenAI/Anthropic/CLI adapters with SQLite transcript persistence and Markdown export.",
       "user_problem": "Switching between AI providers or chat UIs fractures conversation history and locks you into one vendor's interface and session format.",
-      "demonstrable_outcome": "Run `session_hub.py demo --json` to create a portable thread, switch backends mid-conversation with automatic context handoff, and inspect SQLite-backed thread state without external dependencies.",
+      "demonstrable_outcome": "Inspect detected backends (`session_hub.py backends`), create threads, switch backend target, and export clean Markdown transcripts.",
       "horizon": "available_today",
       "status": "available",
       "maturity": "beta",
@@ -580,17 +579,16 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+Session+Hub",
       "install_commands": [
-        "python3 modules/session-hub/session_hub.py demo --json",
-        "python3 modules/session-hub/session_hub.py backends --json"
+        "python3 modules/session-hub/session_hub.py backends"
       ],
-      "last_verified": "2026-12-27"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "gws-bridge",
       "name": "Portable Google Workspace Bridge",
-      "summary": "Provider-independent 3-tier Google Drive, Docs, Gmail, and Calendar CLI bridge (`standalone-oauth` -> `gog-cli` -> IDE plugin fallback) with secret scrubbing and zero vendor lock-in.",
+      "summary": "Portable Google Workspace CLI bridge (`gws_bridge.py`, Beta) for Gmail, Calendar, and Drive via standalone OAuth credentials (with local gog CLI detection).",
       "user_problem": "Google Workspace integrations tied to a single AI IDE plugin break the moment you switch assistants or run headless automations.",
-      "demonstrable_outcome": "Run `gws_bridge.py status --json` or `gws_bridge.py demo --json` to probe available tiers and execute portable Drive/Docs/Gmail/Calendar commands across any AI CLI.",
+      "demonstrable_outcome": "Check backend & OAuth readiness as JSON (`gws_bridge.py status`) and run Gmail/Calendar/Drive actions once standalone OAuth is configured.",
       "horizon": "available_today",
       "status": "available",
       "maturity": "beta",
@@ -613,10 +611,9 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BModule%5D+GWS+Bridge",
       "install_commands": [
-        "python3 modules/gws-bridge/gws_bridge.py demo --json",
-        "python3 modules/gws-bridge/gws_bridge.py status --json"
+        "python3 modules/gws-bridge/gws_bridge.py status"
       ],
-      "last_verified": "2026-12-27"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "multi-agent-orchestrator",
@@ -646,7 +643,7 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BRoadmap%5D+Multi-Agent+Orchestrator",
       "install_commands": [],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "autonomous-product-owner",
@@ -677,7 +674,7 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BRoadmap%5D+Autonomous+Product+Owner",
       "install_commands": [],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     },
     {
       "id": "mission-control",
@@ -708,7 +705,7 @@
       "discussions_url": "https://github.com/lozhechkin/aiw/discussions/105",
       "issues_url": "https://github.com/lozhechkin/aiw/issues/new?template=feature_request.yml&title=%5BRoadmap%5D+Mission+Control",
       "install_commands": [],
-      "last_verified": "2026-12-21"
+      "last_verified": "2027-01-02"
     }
   ],
   "presets": [
@@ -927,6 +924,6 @@
     "proposal_url": "https://github.com/lozhechkin/aiw/discussions/categories/ideas",
     "contributing_url": "https://github.com/lozhechkin/aiw/blob/main/CONTRIBUTING.md"
   },
-  "cli_version": "1.3.0",
-  "cli_tag": "v1.3.0"
+  "cli_version": "1.3.1",
+  "cli_tag": "v1.3.1"
 }

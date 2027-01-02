@@ -3,7 +3,7 @@
     "title": "Документация — AIWA (Айва) Open-Source AI Workspace",
     "description": "Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и все 6 DIY-модулей Айвы 1.0.",
     "brand_tag": "ДОКИ",
-    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.0",
+    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.1",
     "h1": "Архитектура Айвы и гид по модулям",
     "lead_html": "Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 49 команд и ноль внешних зависимостей. Все шесть опциональных модулей лежат в <code>modules/</code> репозитория <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Структура рабочего пространства",
@@ -98,7 +98,7 @@
     "title": "Модули, конструктор стека и дорожная карта — Айва (AIWA)",
     "description": "Подключайте только нужные кубики: интерактивный конструктор стека modular и полный публичный каталог из 16 модулей Айвы.",
     "brand_tag": "МОДУЛИ",
-    "teaser_kicker": "Модульный DIY-стек · Модель Arduino",
+    "teaser_kicker": "Модульный стек · 16 опциональных модулей",
     "teaser_heading": "{module_count} опциональных модулей доступны сегодня — подключайте только нужное.",
     "teaser_body": "Начните с ядра Markdown + Git, а затем добавляйте локальный роутер Ollama за $0, Second Brain Wiki, учёт подписок, Vault & Secrets Guard, Voice to Action, Chief of Staff и AIWA Meta-Eval в интерактивном конструкторе.",
     "teaser_cta": "Открыть конструктор и модули →",
@@ -110,7 +110,7 @@
     "brand_tag": "FAQ",
     "eyebrow": "FAQ и карта экосистемы · Честные сравнения и рабочие связки",
     "h1": "Частые вопросы и сравнение с экосистемой",
-    "lead": "Первый вопрос, который задают разработчики: «Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?» Ниже — точная карта слоёв, список инструментов, которыми мы пользуемся каждый день, рецепты совместной работы и 13 прямых ответов.",
+    "lead": "Первый вопрос, который задают разработчики: «Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?» Ниже — точная карта слоёв, список инструментов, которыми мы пользуемся каждый день, рецепты совместной работы и 16 прямых ответов.",
     "manifesto_note": "Нужен исходный пресс-релиз Working Backwards и архитектурный тезис Айвы?",
     "manifesto_link_label": "Читать манифест (PR)",
     "faq_cta_note": "Ищете подробное сравнение с OpenCode, Pi/OMP, Herdr, Hermes Agent, OpenClaw, JetBrains Air, Obsidian и 12 прямых ответов FAQ?",
@@ -238,16 +238,16 @@
         "Нет. AIWA (Айва) — это рекурсивный акроним <em>AI Workspace AIWA</em> (в традиции GNU), а символ плода взят от русского слова <em>айва / Cydonia</em>. Это независимый некоммерческий open-source проект под лицензией MIT."
       ],
       [
-        "Кто и когда коммитит HANDOFF.md, если workspace лежит в синхронизируемой папке (Drive / iCloud / Syncthing), а не в Git?",
+        "14. Кто и когда коммитит HANDOFF.md, если workspace лежит в синхронизируемой папке (Drive / iCloud / Syncthing), а не в Git?",
         "AIWA намеренно разделяет два слоя. Рабочие <strong>кодовые репозитории</strong> живут в Git строго вне облачных папок (чтобы синхронизация не ломала индекс <code>.git</code>). А <strong>документный слой workspace</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) может жить прямо в синхронизируемой папке без Git-коммитов: <code>aiwa close</code> сам архивирует прошлые handoff в <code>90 Archive/&lt;slug&gt;/</code> с датами, а <code>aiwa project-archive</code> делает снимки с контрольной суммой. Если нужна ещё и Git-история самого workspace, ведите её на одном основном узле либо храните workspace в Git вместо облачного диска."
       ],
       [
-        "Что происходит, если два ИИ-агента одновременно закрывают сессию одного проекта?",
-        "<code>aiwa close</code> пишет файл атомарно, перечитывает результат и сохраняет предыдущий handoff в <code>90 Archive/&lt;slug&gt;/</code> с порядковым суффиксом, не теряя его молча. Но для самого активного <code>HANDOFF.md</code> при параллельной записи действует правило «последний записавший побеждает», поэтому рабочий контракт простой: <strong>один активный писатель на один проект</strong> либо отдельные ветки/подпроекты для параллельных агентов."
+        "15. Что происходит, если два ИИ-агента одновременно закрывают сессию одного проекта?",
+        "<code>aiwa close</code> записывает каждый файл атомарно через временный файл + <code>fsync</code> + <code>os.replace()</code> с последующей перечиткой и архивирует прошлый handoff в <code>90 Archive/&lt;slug&gt;/</code>. Однако межфайловой блокировки на время одновременной записи двух агентов нет — для надёжности держите <strong>одного активного писателя на один slug проекта</strong> (или разносите параллельных агентов по отдельным веткам/подпроектам)."
       ],
       [
-        "Можно ли взять отдельный модуль (например llm-router или sub_manager.py) без настройки всего AIWorkspace?",
-        "Да. Все модули в <code>modules/</code> отвязаны от обязательной инициализации воркспейса и запускаются автономно прямо из клона — например <code>python3 modules/finops-registry/sub_manager.py demo</code> для 60-секундного аудита подписок или <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code>."
+        "16. Можно ли взять отдельный модуль (например llm-router или sub_manager.py) без настройки всего AIWorkspace?",
+        "Да для Python stdlib-модулей: их можно запускать автономно прямо из клона без инициализации <code>~/AIWorkspace</code> (например, <code>python3 modules/finops-registry/sub_manager.py demo</code> или <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code>). Cloudflare Workers-модули (<code>telegram-inbox-worker</code>, <code>github-mcp-proxy</code>) дополнительно требуют Node.js 22.12+ и <code>npm</code>."
       ]
     ]
   },
@@ -281,7 +281,7 @@
     ],
     "quick_h": "2. Универсальный промпт установки (скопируйте в любого агента)",
     "quick_bar": "Универсальный промпт развёртывания · работает в любом CLI, IDE или чат-агенте с доступом к терминалу",
-    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.0, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули Lego подключить).\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.\n5. Проверь выбранные опциональные модули в dry-run/офлайн-тестах и выдай короткую сводку: что создано и как пользоваться aiwa-start / aiwa-close.",
+    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.1, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули Lego подключить).\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . (or python3 -m pip install --no-deps . in a venv)), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.\n5. Проверь выбранные опциональные модули в dry-run/офлайн-тестах и выдай короткую сводку: что создано и как пользоваться aiwa-start / aiwa-close.",
     "builder_h": "3. Конструктор промпта развёртывания под вашу конфигурацию",
     "builder_lead": "Задайте папку, способ синхронизации и нужные кубики Lego — агент выполнит установку чисто, без лишних уточнений.",
     "lbl_ws": "Папка рабочего пространства",
@@ -340,7 +340,7 @@
     ],
     "js": {
       "mods_none": "только базовый CLI (без опциональных модулей)",
-      "p_intro": "Установи и настрой Айву (AIWA v1.3.0, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
+      "p_intro": "Установи и настрой Айву (AIWA v1.3.1, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
       "p_params": "Целевая конфигурация:",
       "p_ws": "Папка рабочего пространства",
       "p_proj": "Slug первого проекта",

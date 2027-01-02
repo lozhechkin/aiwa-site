@@ -3,7 +3,7 @@
     "title": "文档 — AIWA 开源 AI 工作区",
     "description": "AIWA 架构指南、60 秒安装、全模型兼容说明及乐高 DIY 模块文档。",
     "brand_tag": "文档",
-    "eyebrow": "二级架构文档 · 已针对 lozhechkin/aiw 1.3.0 校验",
+    "eyebrow": "二级架构文档 · 已针对 lozhechkin/aiw 1.3.1 校验",
     "h1": "AIWA 架构与模块指南",
     "lead_html": "AIWA 核心是一个纯 Python 3.9+ 标准库 CLI（<code>aiworkspace.py</code> / 安装为 <code>aiwa</code>），内置 49 条命令且零第三方依赖。全部六个可选模块均位于 <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a> 的 <code>modules/</code> 目录下。",
     "s1_title": "1. 工作区目录结构",
@@ -110,7 +110,7 @@
     "brand_tag": "FAQ",
     "eyebrow": "FAQ 与生态指南 · 坦诚对比与搭配配方",
     "h1": "常见问题与生态对比",
-    "lead": "开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 13 个直接回答。",
+    "lead": "开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 16 个直接回答。",
     "manifesto_note": "想读 AIWA 背后的 Working Backwards 新闻稿与架构宣言？",
     "manifesto_link_label": "阅读 PR 宣言",
     "faq_cta_note": "想看与 OpenCode、Pi/OMP、Herdr、Hermes Agent、OpenClaw、JetBrains Air、Obsidian 的完整对比以及 12 个 FAQ 解答？",
@@ -238,16 +238,16 @@
         "无关。AIWA 是递归缩写 <em>AI Workspace AIWA</em>（致敬 GNU 传统），榅桲果实徽标源自俄语 <em>айва / Cydonia</em>，是独立、非商业的 MIT 开源项目。"
       ],
       [
-        "Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?",
+        "14. Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?",
         "AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and <code>aiwa project-archive</code> creates checksum-verified snapshots. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync."
       ],
       [
-        "What happens if two AI agents close a session for the same project at the same time?",
-        "<code>aiwa close</code> writes atomically and re-reads written state, preserving prior handoffs in <code>90 Archive/&lt;slug&gt;/</code> with sequential suffixes instead of silently losing them. Still, two concurrent writers on the same <code>HANDOFF.md</code> follow last-writer-wins for the active file — so the recommended workflow is <strong>one active writer per project slug</strong>, or separate feature branches / sub-slugs when running agents in parallel."
+        "15. What happens if two AI agents close a session for the same project at the same time?",
+        "<code>aiwa close</code> writes each individual file crash-safely via sibling temp file + <code>os.fsync</code> + <code>os.replace()</code> followed by readback verification, and archives the prior handoff into <code>90 Archive/&lt;slug&gt;/</code>. Because there is no cross-file project lock across simultaneous processes, two concurrent writers can still race on the active <code>HANDOFF.md</code> — keep <strong>one active writer per project slug</strong> or separate branches/sub-slugs for parallel agents."
       ],
       [
-        "Can I use an optional module (like llm-router or sub_manager.py) without setting up AIWorkspace?",
-        "Yes. Every module under <code>modules/</code> is decoupled and runnable standalone straight from a clone — for example <code>python3 modules/finops-registry/sub_manager.py demo</code> for a 60-second subscription ROI preview, or <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code> without initializing <code>~/AIWorkspace</code>."
+        "16. Can I use an optional module (like llm-router or sub_manager.py) without setting up AIWorkspace?",
+        "Yes for the Python stdlib modules: you can run them standalone straight from a clone without initializing <code>~/AIWorkspace</code> (for example <code>python3 modules/finops-registry/sub_manager.py demo</code> or <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code>). Optional Cloudflare Worker modules (<code>telegram-inbox-worker</code>, <code>github-mcp-proxy</code>) require Node.js 22.12+ and <code>npm</code>; <code>sync-and-factory</code> provides docs and Core skill bundles."
       ]
     ]
   },
@@ -281,7 +281,7 @@
     ],
     "quick_h": "2. 通用一键部署提示词（复制粘贴给任意 Agent）",
     "quick_bar": "通用部署提示词 · 适用于任何具备终端能力的 CLI、IDE 或对话 Agent",
-    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA v1.3.0（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选乐高模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 初始化，并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
+    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA v1.3.1（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选乐高模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 初始化，并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
     "builder_h": "3. 定制你的 Agent 部署提示词",
     "builder_lead": "预填目标目录、同步方式与需要的乐高模块，让你的 Agent 一次执行到位、减少反复确认。",
     "lbl_ws": "工作区目录",
@@ -340,7 +340,7 @@
     ],
     "js": {
       "mods_none": "仅核心 CLI（暂不启用可选模块）",
-      "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA v1.3.0（https://github.com/lozhechkin/aiw）。",
+      "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA v1.3.1（https://github.com/lozhechkin/aiw）。",
       "p_params": "目标配置：",
       "p_ws": "工作区目录",
       "p_proj": "首个项目标识",

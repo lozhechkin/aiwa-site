@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=8617a2ad">
+  <link rel="stylesheet" href="/assets/styles.css?v=91c3c3f5">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -86,7 +86,7 @@
       <div class="wrap prose">
         <div class="eyebrow">FAQ и карта экосистемы · Честные сравнения и рабочие связки</div>
         <h1>Частые вопросы и сравнение с экосистемой</h1>
-        <p class="lead">Первый вопрос, который задают разработчики: «Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?» Ниже — точная карта слоёв, список инструментов, которыми мы пользуемся каждый день, рецепты совместной работы и 13 прямых ответов.</p>
+        <p class="lead">Первый вопрос, который задают разработчики: «Так это же OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw или JetBrains Air?» Ниже — точная карта слоёв, список инструментов, которыми мы пользуемся каждый день, рецепты совместной работы и 16 прямых ответов.</p>
         <div class="layer-callout" style="margin-bottom:0;">
           Нужен исходный пресс-релиз Working Backwards и архитектурный тезис Айвы? <a href="/ru/manifesto/">Читать манифест (PR) →</a>
         </div>
@@ -197,14 +197,14 @@
         <h3>13. Связана ли Айва с aiwa.codes или электроникой Aiwa?</h3>
         <p>Нет. AIWA (Айва) — это рекурсивный акроним <em>AI Workspace AIWA</em> (в традиции GNU), а символ плода взят от русского слова <em>айва / Cydonia</em>. Это независимый некоммерческий open-source проект под лицензией MIT.</p>
 
-        <h3>Кто и когда коммитит HANDOFF.md, если workspace лежит в синхронизируемой папке (Drive / iCloud / Syncthing), а не в Git?</h3>
+        <h3>14. Кто и когда коммитит HANDOFF.md, если workspace лежит в синхронизируемой папке (Drive / iCloud / Syncthing), а не в Git?</h3>
         <p>AIWA намеренно разделяет два слоя. Рабочие <strong>кодовые репозитории</strong> живут в Git строго вне облачных папок (чтобы синхронизация не ломала индекс <code>.git</code>). А <strong>документный слой workspace</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) может жить прямо в синхронизируемой папке без Git-коммитов: <code>aiwa close</code> сам архивирует прошлые handoff в <code>90 Archive/&lt;slug&gt;/</code> с датами, а <code>aiwa project-archive</code> делает снимки с контрольной суммой. Если нужна ещё и Git-история самого workspace, ведите её на одном основном узле либо храните workspace в Git вместо облачного диска.</p>
 
-        <h3>Что происходит, если два ИИ-агента одновременно закрывают сессию одного проекта?</h3>
-        <p><code>aiwa close</code> пишет файл атомарно, перечитывает результат и сохраняет предыдущий handoff в <code>90 Archive/&lt;slug&gt;/</code> с порядковым суффиксом, не теряя его молча. Но для самого активного <code>HANDOFF.md</code> при параллельной записи действует правило «последний записавший побеждает», поэтому рабочий контракт простой: <strong>один активный писатель на один проект</strong> либо отдельные ветки/подпроекты для параллельных агентов.</p>
+        <h3>15. Что происходит, если два ИИ-агента одновременно закрывают сессию одного проекта?</h3>
+        <p><code>aiwa close</code> записывает каждый файл атомарно через временный файл + <code>fsync</code> + <code>os.replace()</code> с последующей перечиткой и архивирует прошлый handoff в <code>90 Archive/&lt;slug&gt;/</code>. Однако межфайловой блокировки на время одновременной записи двух агентов нет — для надёжности держите <strong>одного активного писателя на один slug проекта</strong> (или разносите параллельных агентов по отдельным веткам/подпроектам).</p>
 
-        <h3>Можно ли взять отдельный модуль (например llm-router или sub_manager.py) без настройки всего AIWorkspace?</h3>
-        <p>Да. Все модули в <code>modules/</code> отвязаны от обязательной инициализации воркспейса и запускаются автономно прямо из клона — например <code>python3 modules/finops-registry/sub_manager.py demo</code> для 60-секундного аудита подписок или <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code>.</p>
+        <h3>16. Можно ли взять отдельный модуль (например llm-router или sub_manager.py) без настройки всего AIWorkspace?</h3>
+        <p>Да для Python stdlib-модулей: их можно запускать автономно прямо из клона без инициализации <code>~/AIWorkspace</code> (например, <code>python3 modules/finops-registry/sub_manager.py demo</code> или <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code>). Cloudflare Workers-модули (<code>telegram-inbox-worker</code>, <code>github-mcp-proxy</code>) дополнительно требуют Node.js 22.12+ и <code>npm</code>.</p>
       </div>
     </section>
   </main>

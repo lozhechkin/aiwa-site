@@ -30,7 +30,7 @@
         "title": "用 aiwa close 保存",
         "badge": "已验证检查点",
         "caption": "一条真实 CLI 命令会校验工作空间、更新 TASKS.md、归档旧交接记录，并生成全新的 HANDOFF.md。",
-        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
+        "code": "aiwa setup ~/AIWorkspace demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -46,8 +46,8 @@
         "title": "在模型 B 中继续",
         "badge": "Codex / Gemini / Ollama",
         "caption": "打开任意另一个助手，运行 aiwa start 和 aiwa check，模型 B 几秒钟即可接续已验证的准确状态。",
-        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
-        "copyable": true
+        "code": "Project: demo\nGoal: Describe the outcome this project exists to deliver.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "copyable": false
       }
     ]
   },
@@ -69,7 +69,7 @@
       "available": "今天可用",
       "partial": "今天部分可用 · 即将扩展",
       "coming_next": "即将推出",
-      "partial_horizon": "今天部分可用 · 远景规划扩展",
+      "partial_horizon": "Partial · Extending",
       "beta": "Beta · Opt-in"
     },
     "founder_badge": "已在创始人工作空间运行",
@@ -160,8 +160,8 @@
         "founder_running": true,
         "problem": "让多个编程 Agent 同时修改仓库容易造成误推 `main`、跳过测试以及原型代码失控。",
         "outcome": "今天可用：项目宪法技能（`aiwa-build`）、仅限特性分支的 `github-mcp-proxy`（禁止直推 `main` 与删除）和 SHA-256 预览门禁。远景规划：`Multi-Agent Orchestrator` 与 `Autonomous Product Owner`。",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.0.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
-        "prereqs": "Python 3.9+、Git、GitHub 仓库（MCP Proxy 需 Node.js 22+ 与 Cloudflare Workers Free）。",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。",
+        "prereqs": "Python 3.9+、Git、GitHub 仓库（MCP Proxy 需 Node.js 22.12+ 与 Cloudflare Workers Free）。",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
       {
@@ -169,7 +169,7 @@
         "num": "07",
         "title": "把语音对话变成可执行任务",
         "short": "0600 脱敏转录账本、A/B/C 自治分级、只读事实核查与 TASKS.md 摘要 (Beta)",
-        "status": "available",
+        "status": "beta",
         "difficulty": "中级",
         "setup_time": "5 分钟",
         "founder_running": true,
@@ -184,7 +184,7 @@
         "num": "08",
         "title": "掌控会议、承诺与后续跟进",
         "short": "Personal AI Chief of Staff：基于 TASKS.md 的 GTD、承诺雷达与会前简报 (Beta)",
-        "status": "available",
+        "status": "beta",
         "difficulty": "中级",
         "setup_time": "5 分钟",
         "founder_running": true,

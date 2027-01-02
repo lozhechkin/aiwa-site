@@ -17,7 +17,7 @@ Official open-source landing page, interactive DIY Lego stack configurator, PR/F
 ## Links
 
 - Production domain: `https://aiwa.build` (Pages subdomain: `https://aiwa-site-elg.pages.dev`)
-- Core CLI repository: `https://github.com/lozhechkin/aiw` (latest release: `v1.3.0`)
+- Core CLI repository: `https://github.com/lozhechkin/aiw` (latest release: `v1.3.1`)
 - Community roadmap voting: `https://github.com/lozhechkin/aiw/discussions/105`
 - Community Telegram: `https://t.me/aiwacommunity`
 - Deployment runbook: `docs/DEPLOY-AND-LAUNCH.md`
