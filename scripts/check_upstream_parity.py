@@ -208,6 +208,8 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
                 errors.append(f"{html_file.relative_to(root)}: duplicate-word typo '{dup}'")
         if '&amp;amp;' in low:
             errors.append(f"{html_file.relative_to(root)}: double-escaped HTML entity '&amp;amp;'")
+        if '**horizon' in low or '**горизонт' in low:
+            errors.append(f"{html_file.relative_to(root)}: unrendered Markdown bold '**' in HTML")
         if 'aiwa eval --budget' in low:
             errors.append(f"{html_file.relative_to(root)}: invalid CLI command 'aiwa eval --budget' (missing 'run')")
         rel_parts = html_file.relative_to(root / 'src').parts
