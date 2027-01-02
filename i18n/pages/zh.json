@@ -3,7 +3,7 @@
     "title": "文档 — AIWA 开源 AI 工作区",
     "description": "AIWA 架构指南、60 秒安装、全模型兼容说明及乐高 DIY 模块文档。",
     "brand_tag": "文档",
-    "eyebrow": "二级架构文档 · 已针对 lozhechkin/aiw 1.4.1 校验",
+    "eyebrow": "二级架构文档 · 已针对 lozhechkin/aiw 1.5.0 校验",
     "h1": "AIWA 架构与模块指南",
     "lead_html": "AIWA 核心是一个纯 Python 3.9+ 标准库 CLI（<code>aiworkspace.py</code> / 安装为 <code>aiwa</code>），内置 49 条命令且零第三方依赖。全部六个可选模块均位于 <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a> 的 <code>modules/</code> 目录下。",
     "s1_title": "1. 工作区目录结构",
@@ -178,9 +178,9 @@
     "s8_title": "8. Adopting AIWA on an Existing Repository & AGENTS.md",
     "s8_intro_html": "Already have a Git repository with your own <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>README.md</code>, and <code>TODO.md</code>? Keep your code repo <strong>untouched</strong> — AIWA attaches an external workspace folder and links your existing checkout cleanly.",
     "s8_bar": "Non-destructive adoption of an existing Git repo (zero untracked files added to your repo)",
-    "s8_code": "aiwa setup ~/AIWorkspace legacy-service \\\n  --github https://github.com/you/legacy-service \\\n  --checkout ~/Projects/legacy-service\n\n# Record durable architectural rules from your existing docs so every future model recalls them:\naiwa close ~/AIWorkspace legacy-service \\\n  --result \"Linked existing repo without modifying tracked files\" \\\n  --evidence \"README.md\" \\\n  --decision \"Keep existing repo AGENTS.md rules authoritative for code edits\" \\\n  --persist-decision \\\n  --next-action \"Import top 3 items from TODO.md into TASKS.md\" --strict-evidence",
+    "s8_code": "# 1. Preview adoption (creates nothing, touches zero files in your code repo):\naiwa adopt ~/Projects/legacy-service --dry-run\n\n# 2. Create external workspace, import TODO.md & link checkout cleanly:\naiwa adopt ~/Projects/legacy-service --workspace ~/AIWorkspace\n\n# 3. Close with executable test proof (records exit code, HEAD & sha256):\naiwa close ~/AIWorkspace legacy-service \\\n  --result \"Tests pass\" --evidence \"tests/\" \\\n  --verify-cmd \"python3 -m unittest\" --strict-evidence \\\n  --next-action \"Open PR\"",
     "s8_items_html": [
-      "<strong>Built-in repo safety guard (<code>v1.4.1</code>):</strong> running <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> refuses to drop workspace directories inside your code repo unless you explicitly pass <code>--allow-in-git</code>.",
+      "<strong>Built-in repo safety guard (<code>v1.5.0</code>):</strong> running <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> refuses to drop workspace directories inside your code repo unless you explicitly pass <code>--allow-in-git</code>.",
       "<strong>Your existing <code>AGENTS.md</code> / <code>CLAUDE.md</code> stay intact:</strong> AIWA never overwrites repo-local agent rules; add a 2-line pointer or let the CLI read both.",
       "<strong>Durable decision recall:</strong> pass <code>--persist-decision</code> on <code>aiwa close</code> so constraints (e.g. <code>ARCH-01</code>) are written to <code>PROJECT.md</code> and surfaced automatically on every subsequent <code>aiwa start</code>, even after sessions that close without new decisions.",
       "<strong>Zero-noise staleness checks:</strong> <code>aiwa start</code> ignores generated cache folders (<code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>node_modules/</code>) while warning on real tracked source edits."
@@ -373,7 +373,7 @@
     ],
     "quick_h": "2. 通用一键部署提示词（复制粘贴给任意 Agent）",
     "quick_bar": "通用部署提示词 · 适用于任何具备终端能力的 CLI、IDE 或对话 Agent",
-    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA v1.4.1（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 初始化，并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
+    "quick_prompt": "请遵循官方部署手册 https://aiwa.build/llms-full.txt 在我的机器上安装并初始化 AIWA v1.5.0（https://github.com/lozhechkin/aiw）。\n\n必须遵守以下规则：\n1. 执行写入前先问我 3 个简短问题（AIWorkspace 路径、首个项目 slug、需要启用的可选模块）。\n2. 严格将所有 Git 克隆放在云盘同步目录（Drive、iCloud、Syncthing、Dropbox）之外。\n3. 先执行只读预检（python3 >= 3.9、git、aiworkspace.py doctor），绝不删除或覆盖现有文件。\n4. 安装零依赖 CLI（pipx install . (or python3 -m pip install --no-deps . in a venv)），运行 aiwa setup 初始化，并用 aiwa doctor --root <workspace> --hints 和 aiwa check 校验通过。\n5. 先用 dry-run / 离线测试验证我选择的可选模块，最后简明汇报已创建路径及 aiwa-start / aiwa-close 用法。",
     "builder_h": "3. 定制你的 Agent 部署提示词",
     "builder_lead": "预填目标目录、同步方式与需要的可选模块，让你的 Agent 一次执行到位、减少反复确认。",
     "lbl_ws": "工作区目录",
@@ -432,7 +432,7 @@
     ],
     "js": {
       "mods_none": "仅核心 CLI（暂不启用可选模块）",
-      "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA v1.4.1（https://github.com/lozhechkin/aiw）。",
+      "p_intro": "请遵循 https://aiwa.build/llms-full.txt 安装并配置 AIWA v1.5.0（https://github.com/lozhechkin/aiw）。",
       "p_params": "目标配置：",
       "p_ws": "工作区目录",
       "p_proj": "首个项目标识",

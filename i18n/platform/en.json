@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "Letting multiple AI coding agents touch your repo leads to main-branch accidents, skipped tests, and unmaintainable prototype sprawl.",
         "outcome": "Available today: Project Constitution (`aiwa-build`), scoped branch-only `github-mcp-proxy` (blocks pushes to `main` and deletions), and SHA-256 preview-before-production static deploy gates (`aiwa deploy-preview`). On the horizon: `Multi-Agent Orchestrator` and `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE proxy: feature branches & PRs allowed, main pushes & deletes blocked.",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE proxy: feature branches & PRs allowed, main pushes & deletes blocked.",
         "prereqs": "Python 3.9+, Git, GitHub repo (plus Node.js 22.12+ and Cloudflare Workers Free for github-mcp-proxy).",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
@@ -494,7 +494,7 @@
         "id": "day-in-the-life",
         "kicker": "3-Horizon Walkthrough · Portable Memory → Infrastructure → Personal AI OS",
         "title": "A realistic Day-in-the-Life (any engineer, zero proprietary cloud)",
-        "status_badge": "ALL COMMANDS SHIPPED IN v1.4.1",
+        "status_badge": "ALL COMMANDS SHIPPED IN v1.5.0",
         "body": "How the three horizons connect in one ordinary workday: Horizon 1 (Portable Memory) saves your place and durable `ARCH-01` constraints across models; Horizon 2 (Personal AI Infrastructure) routes drafts to `$0` local Ollama and tracks subscription ROI; Horizon 3 (Personal AI OS) turns morning briefs and voice capture into verifiable tasks.",
         "sample_bar": "08:30 Morning → 13:15 Claude Limit → 13:17 Codex Resume → 18:40 Evening Review",
         "sample": "# 08:30 — Morning briefing (Chief of Staff + durable constraints)\n$ aiwa start ~/AIWorkspace ledger-app\nProject: ledger-app [active]\nGoal: Multi-currency subscription ledger with exact decimal math.\nActive constraint: 2027-01-02: ARCH-01: Store amounts in integer cents.\nNext action: Fix duplicate-entry test in cost.py\n\n# 13:15 — Claude Code hits 5h session limit mid-bugfix -> close & persist\n$ aiwa close ~/AIWorkspace ledger-app \\\n  --result \"Reproduced duplicate bug (119 vs 20 USD); wrote failing test\" \\\n  --evidence \"tests/test_cost.py\" --task \"Fix duplicates\" --task-status \"In progress\" \\\n  --decision \"ARCH-02: Keep first occurrence on duplicate invoice IDs\" --persist-decision \\\n  --next-action \"Fix dedupe loop in cost.py without modifying tests\" --strict-evidence\n\n# 13:17 — Open fresh Codex CLI or Cursor (zero chat history pasted)\n$ aiwa start ~/AIWorkspace ledger-app   # recalls ARCH-01 + ARCH-02 + failing test path\n\n# 18:40 — Check monthly AI subscription ROI locally ($0 telemetry)\n$ python3 modules/finops-registry/sub_manager.py demo"

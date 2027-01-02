@@ -90,7 +90,7 @@
         "id": "quickstart",
         "num": "02 · 0:45",
         "title": "Live CLI: Cross-Model Handoff",
-        "sub": "Recorded on aiwa 1.0.0 (same core flow in 1.4.1) setup → close → start → check"
+        "sub": "Recorded on aiwa 1.0.0 (same core flow in 1.5.0) setup → close → start → check"
       },
       {
         "id": "router",
@@ -110,7 +110,7 @@
         "link_all": "All formats & VTT"
       },
       "quickstart": {
-        "caption_html": "<strong>02 · 45-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output recorded on <code>aiwa 1.0.0</code> (same core flow in <code>1.4.1</code>): initialize workspace, close a step in Model A, and resume cleanly in Model B.",
+        "caption_html": "<strong>02 · 45-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output recorded on <code>aiwa 1.0.0</code> (same core flow in <code>1.5.0</code>): initialize workspace, close a step in Model A, and resume cleanly in Model B.",
         "link_guide": "Read CLI guide"
       },
       "router": {
@@ -450,7 +450,7 @@
     "prompt_bar": "First-chat onboarding prompt · paste into any LLM or IDE",
     "prompt_text": "Read AGENTS.md and 10 Projects/first-project/PROJECT.md inside my AIWorkspace folder. Follow the aiwa-start / aiwa-close session rules, then summarize the current goal, open tasks, and exact next action before making any changes.",
     "cmd_bar_agent": "Paste into ANY AI agent (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Install and onboard AIWA v1.4.1 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --root <workspace> --hints and aiwa check <workspace>.",
+    "agent_prompt_short": "Install and onboard AIWA v1.5.0 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --root <workspace> --hints and aiwa check <workspace>.",
     "agent_builder_link": "Customize prompt & llms.txt →",
     "tracks_html": "<strong>Two layers · Zero-install option:</strong> Start with <em>Layer 1 (plain Markdown only)</em> — copy <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, and <code>HANDOFF.md</code> and tell any chat <code>aiwa-start</code> / <code>aiwa-close</code> with zero Python. Add <em>Layer 2 (the CLI: 5 daily commands — <code>demo</code>, <code>setup</code>, <code>status</code>, <code>start</code>, <code>close</code> (plus <code>handoff-log</code> for history search))</em> for automatic history archival, searchable decisions, crash-safe task updates, and real file/commit <code>--evidence</code> checks.<br><strong>Two tracks:</strong> <strong>Track A (CLI/IDE agents — Claude Code, Codex, Cursor, OpenCode, Ollama)</strong> run <code>aiwa start</code> / <code>aiwa close</code> directly. <strong>Track B (Web chat apps — ChatGPT, Claude, Gemini Web)</strong> connect via a synced Drive/desktop folder, MCP bridge, or by pasting the <code>HANDOFF.md</code> block. <em>Fast 60s ROI preview without migrating folders:</em> <code>python3 modules/finops-registry/sub_manager.py demo</code>."
   }

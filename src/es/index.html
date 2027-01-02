@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=026dfda1">
+  <link rel="stylesheet" href="/assets/styles.css?v=c4ed00d0">
 </head>
 <body data-locale="es" data-copied-label="Copiado" data-copy-fallback-label="Seleccionar texto" data-cc-on="CC: SÍ" data-cc-off="CC: NO">
   <header class="site-header">
@@ -598,7 +598,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Ejemplo / Vista previa</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.1 --json
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.5.0 --json
 $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # Proxy OAuth 2.1 + PKCE: permite ramas feature y PRs; bloquea pushes a main y borrados.</pre>
                 </div>
@@ -717,6 +717,118 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
       </div>
     </section>
 
+    <!-- Try AIWA in 2 Minutes (Human & AI Agent Quickstart) -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Prueba AIWA en 2 minutos</div>
+            <h2>Empieza con Core en 2 minutos. Expande solo cuando haga falta.</h2>
+            <p class="lead" style="margin-bottom:0;">Solo necesitas Python 3.9+ y Git — cero paquetes externos, cero claves en la nube, cero telemetría. Pega un prompt en tu agente de IA o ejecuta cuatro comandos locales.</p>
+          </div>
+          <a class="btn btn-secondary" href="/es/docs/">Inicio rápido →</a>
+        </div>
+
+        <div class="install-tabs" role="tablist" aria-label="Métodos de instalación">
+          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">Agente IA (1 Prompt)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
+          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Ejecutar sin pip</button>
+        </div>
+
+        <div class="install-stage">
+          <div class="install-pane is-active" data-install-pane="agent">
+            <div class="term">
+              <div class="term-bar">
+                <span>Pégalo en CUALQUIER agente IA (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)</span>
+                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <a href="/es/agent/" style="color:var(--quince);">Personalizar prompt y llms.txt →</a>
+                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copiar</button>
+                </div>
+              </div>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Instala y configura AIWA v1.5.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="unix" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>macOS y Linux · biblioteca estándar Python 3.9+</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copiar</button>
+              </div>
+              <pre id="install-cmd-unix">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
+pipx install .                       # or: python3 -m pip install --no-deps .
+aiwa --version                       # matches 1.5.0
+aiwa setup ~/AIWorkspace first-project
+aiwa start ~/AIWorkspace first-project</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="win" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Windows PowerShell · biblioteca estándar Python 3.9+</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copiar</button>
+              </div>
+              <pre id="install-cmd-win">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py aiworkspace.py demo
+pipx install .                       # or: py -m pip install --no-deps .
+aiwa --version
+aiwa setup "$HOME\AIWorkspace" first-project
+aiwa start "$HOME\AIWorkspace" first-project</pre>
+            </div>
+          </div>
+
+          <div class="install-pane" data-install-pane="noinstall" hidden>
+            <div class="term">
+              <div class="term-bar">
+                <span>Sin instalar · ejecuta directo desde el clon</span>
+                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copiar</button>
+              </div>
+              <pre id="install-cmd-noinstall">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo
+python3 aiworkspace.py setup ~/AIWorkspace first-project
+python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer-callout" style="margin-top:16px;"><strong>Dos capas · opción sin instalación:</strong> empieza con la <em>Capa 1 (solo Markdown)</em> — copia <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code> y <code>HANDOFF.md</code> y escribe <code>aiwa-start</code> / <code>aiwa-close</code> en cualquier chat sin Python. La <em>Capa 2 (CLI: 5 comandos diarios — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> añade archivo automático, historial buscable, actualización atómica de tareas y verificación real de archivos/commits en <code>--evidence</code>.<br><strong>Dos vías:</strong> <strong>Vía A (agentes CLI/IDE)</strong> ejecutan la CLI directamente. <strong>Vía B (chats web)</strong> conectan vía carpeta sincronizada, puente Drive/MCP o pegando el bloque <code>HANDOFF.md</code>.</div>
+
+        <div class="grid-4" style="margin-top:20px;">
+          <article class="card">
+            <div class="card-num">PASO 01 · 30 SEG</div>
+            <h3>Crea tu espacio portable</h3>
+            <p>Ejecuta <code>aiwa setup ~/AIWorkspace first-project</code> (añade <code>--claude-md</code> para Claude Code). Mantén los clones Git fuera de carpetas Drive / iCloud / Syncthing.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">PASO 02 · 30 SEG</div>
+            <h3>Conecta cualquier asistente IA</h3>
+            <p>Abre tu carpeta en Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf u Ollama local y pega el prompt de inicio de abajo.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">PASO 03 · 45 SEG</div>
+            <h3>Prueba un handoff entre modelos</h3>
+            <p>Cierra un bloque con <code>aiwa-close</code> (o <code>aiwa close</code>), abre otro modelo distinto y ejecuta <code>aiwa-start</code> para retomar exactamente donde lo dejaste.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">PASO 04 · 15 SEG</div>
+            <h3>Verifica y añade módulos opcionales</h3>
+            <p>Ejecuta <code>aiwa doctor --root ~/AIWorkspace --hints</code> y <code>aiwa check ~/AIWorkspace</code>, luego elige módulos opcionales en el <a href="/es/modules/#lego">Constructor de Stack</a>.</p>
+          </article>
+        </div>
+
+        <div class="term install-prompt" style="margin-top:20px;">
+          <div class="term-bar">
+            <span>Prompt inicial para tu primer chat · pégalo en cualquier LLM o IDE</span>
+            <button class="copy-btn" type="button" data-copy-target="install-prompt">Copiar</button>
+          </div>
+          <pre id="install-prompt" class="install-prompt-pre">Lee AGENTS.md y 10 Projects/first-project/PROJECT.md dentro de mi carpeta AIWorkspace. Sigue las reglas de sesión (aiwa-start / aiwa-close) y resume el objetivo actual, tareas abiertas y el siguiente paso exacto antes de cambiar nada.</pre>
+        </div>
+      </div>
+    </section>
+
     <!-- Honest Comparison (Direct Memory Alternatives) -->
     <section class="section" id="compare">
       <div class="wrap">
@@ -792,118 +904,6 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
         </div>
         <div class="layer-callout compare-ritual-box"><strong>Cómo recuerda el agente actualizar la memoria (sin magia):</strong> AIWA funciona <em>encima</em> de tu <code>AGENTS.md</code>. Añade dos líneas — <em>«Ejecuta <code>aiwa start</code> al abrir sesión; antes de cambiar de modelo guarda estado con <code>aiwa close --result ... --evidence ... --next-action ...</code>»</em> — y cualquier CLI o IDE escribirá el mismo checkpoint auditable en Git.</div>
         <div class="layer-callout compare-ritual-box compare-ecosystem-box"><strong>«¿No es esto OpenCode, Pi/OMP, Herdr, Hermes, OpenClaw o JetBrains Air?»</strong> No — esos son agentes de código, multiplexores de terminal, runtimes de bots o IDEs. AIWA es la capa portátil de memoria Markdown + Git, privacidad y FinOps <em>debajo</em> de ellos (y trabaja junto a ellos). <a href="/es/faq/#vs-ecosystem">Ver comparativa completa del ecosistema y FAQ →</a></div>
-      </div>
-    </section>
-
-    <!-- Try AIWA in 2 Minutes (Human & AI Agent Quickstart) -->
-    <section id="install" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Prueba AIWA en 2 minutos</div>
-            <h2>Empieza con Core en 2 minutos. Expande solo cuando haga falta.</h2>
-            <p class="lead" style="margin-bottom:0;">Solo necesitas Python 3.9+ y Git — cero paquetes externos, cero claves en la nube, cero telemetría. Pega un prompt en tu agente de IA o ejecuta cuatro comandos locales.</p>
-          </div>
-          <a class="btn btn-secondary" href="/es/docs/">Inicio rápido →</a>
-        </div>
-
-        <div class="install-tabs" role="tablist" aria-label="Métodos de instalación">
-          <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install-tab="agent">Agente IA (1 Prompt)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="unix">macOS / Linux</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="win">Windows (PowerShell)</button>
-          <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="noinstall">Ejecutar sin pip</button>
-        </div>
-
-        <div class="install-stage">
-          <div class="install-pane is-active" data-install-pane="agent">
-            <div class="term">
-              <div class="term-bar">
-                <span>Pégalo en CUALQUIER agente IA (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)</span>
-                <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <a href="/es/agent/" style="color:var(--quince);">Personalizar prompt y llms.txt →</a>
-                  <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copiar</button>
-                </div>
-              </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Instala y configura AIWA v1.4.1 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="unix" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>macOS y Linux · biblioteca estándar Python 3.9+</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copiar</button>
-              </div>
-              <pre id="install-cmd-unix">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
-pipx install .                       # or: python3 -m pip install --no-deps .
-aiwa --version                       # matches 1.4.1
-aiwa setup ~/AIWorkspace first-project
-aiwa start ~/AIWorkspace first-project</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="win" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>Windows PowerShell · biblioteca estándar Python 3.9+</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copiar</button>
-              </div>
-              <pre id="install-cmd-win">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
-py aiworkspace.py demo
-pipx install .                       # or: py -m pip install --no-deps .
-aiwa --version
-aiwa setup "$HOME\AIWorkspace" first-project
-aiwa start "$HOME\AIWorkspace" first-project</pre>
-            </div>
-          </div>
-
-          <div class="install-pane" data-install-pane="noinstall" hidden>
-            <div class="term">
-              <div class="term-bar">
-                <span>Sin instalar · ejecuta directo desde el clon</span>
-                <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copiar</button>
-              </div>
-              <pre id="install-cmd-noinstall">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py demo
-python3 aiworkspace.py setup ~/AIWorkspace first-project
-python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="layer-callout" style="margin-top:16px;"><strong>Dos capas · opción sin instalación:</strong> empieza con la <em>Capa 1 (solo Markdown)</em> — copia <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code> y <code>HANDOFF.md</code> y escribe <code>aiwa-start</code> / <code>aiwa-close</code> en cualquier chat sin Python. La <em>Capa 2 (CLI: 5 comandos diarios — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> añade archivo automático, historial buscable, actualización atómica de tareas y verificación real de archivos/commits en <code>--evidence</code>.<br><strong>Dos vías:</strong> <strong>Vía A (agentes CLI/IDE)</strong> ejecutan la CLI directamente. <strong>Vía B (chats web)</strong> conectan vía carpeta sincronizada, puente Drive/MCP o pegando el bloque <code>HANDOFF.md</code>.</div>
-
-        <div class="grid-4" style="margin-top:20px;">
-          <article class="card">
-            <div class="card-num">PASO 01 · 30 SEG</div>
-            <h3>Crea tu espacio portable</h3>
-            <p>Ejecuta <code>aiwa setup ~/AIWorkspace first-project</code> (añade <code>--claude-md</code> para Claude Code). Mantén los clones Git fuera de carpetas Drive / iCloud / Syncthing.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">PASO 02 · 30 SEG</div>
-            <h3>Conecta cualquier asistente IA</h3>
-            <p>Abre tu carpeta en Claude, ChatGPT, Codex, Gemini, Antigravity, Cursor, Windsurf u Ollama local y pega el prompt de inicio de abajo.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">PASO 03 · 45 SEG</div>
-            <h3>Prueba un handoff entre modelos</h3>
-            <p>Cierra un bloque con <code>aiwa-close</code> (o <code>aiwa close</code>), abre otro modelo distinto y ejecuta <code>aiwa-start</code> para retomar exactamente donde lo dejaste.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">PASO 04 · 15 SEG</div>
-            <h3>Verifica y añade módulos opcionales</h3>
-            <p>Ejecuta <code>aiwa doctor --root ~/AIWorkspace --hints</code> y <code>aiwa check ~/AIWorkspace</code>, luego elige módulos opcionales en el <a href="/es/modules/#lego">Constructor de Stack</a>.</p>
-          </article>
-        </div>
-
-        <div class="term install-prompt" style="margin-top:20px;">
-          <div class="term-bar">
-            <span>Prompt inicial para tu primer chat · pégalo en cualquier LLM o IDE</span>
-            <button class="copy-btn" type="button" data-copy-target="install-prompt">Copiar</button>
-          </div>
-          <pre id="install-prompt" class="install-prompt-pre">Lee AGENTS.md y 10 Projects/first-project/PROJECT.md dentro de mi carpeta AIWorkspace. Sigue las reglas de sesión (aiwa-start / aiwa-close) y resume el objetivo actual, tareas abiertas y el siguiente paso exacto antes de cambiar nada.</pre>
-        </div>
       </div>
     </section>
 

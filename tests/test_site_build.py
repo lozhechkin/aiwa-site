@@ -292,13 +292,13 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     8,
                     f"Expected 8 scenario cards in {home_rel}",
                 )
-                # Comparison table must stay high on the home page (right below #scenarios, before #install)
+                # Quick-try #install sits directly below #scenarios, followed by #compare
                 pos_scenarios = home_html.index('id="scenarios"')
-                pos_compare = home_html.index('id="compare"')
                 pos_install = home_html.index('id="install"')
+                pos_compare = home_html.index('id="compare"')
                 self.assertTrue(
-                    pos_scenarios < pos_compare < pos_install,
-                    f"Expected #compare between #scenarios and #install in {home_rel}",
+                    pos_scenarios < pos_install < pos_compare,
+                    f"Expected #install between #scenarios and #compare in {home_rel}",
                 )
                 self.assertIn(
                     f'href="{faq_path}#vs-ecosystem"',
@@ -327,7 +327,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     f"Expected 6 starter-kit presets in {modules_rel}",
                 )
                 self.assertEqual(
-                    len(re.findall(r'class="roadmap-card"', modules_html)),
+                    len(re.findall(r'class="roadmap-card(?:\s[^"]*)?"', modules_html)),
                     21,
                     f"Expected 21 roadmap cards in {modules_rel}",
                 )
