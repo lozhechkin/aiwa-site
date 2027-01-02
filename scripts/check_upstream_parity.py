@@ -210,6 +210,9 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             errors.append(f"{html_file.relative_to(root)}: double-escaped HTML entity '&amp;amp;'")
         if 'aiwa eval --budget' in low:
             errors.append(f"{html_file.relative_to(root)}: invalid CLI command 'aiwa eval --budget' (missing 'run')")
+        rel_parts = html_file.relative_to(root / 'src').parts
+        if rel_parts and rel_parts[0] == 'agent' and re.search(r'\b(?:или|внутри)\b', low):
+            errors.append(f"{html_file.relative_to(root)}: Cyrillic leak in EN agent page")
 
     return errors
 

@@ -262,7 +262,7 @@
       "bp_rules": "Safety invariants:",
       "bp_r1": "Keep Git clones strictly outside cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).",
       "bp_r2": "Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.",
-      "bp_r3": "Install Core (pipx install . — или python3 -m pip install --no-deps . внутри venv), initialize ~/AIWorkspace with project 'demo', and verify with aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace.",
+      "bp_r3": "Install Core (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize ~/AIWorkspace with project 'demo', and verify with aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace.",
       "bp_r4": "Validate only the selected available modules offline/dry-run and summarize created paths and next steps."
     },
     "callout_html": "<strong>90% of users only need AIWA Core</strong> — plain Markdown + Git + 4 commands (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>). Everything below is strictly <em>opt-in</em> for advanced setups (local LLM routing, FinOps TCO, Second Brain Wiki, Cloudflare workers)."

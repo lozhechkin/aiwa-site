@@ -409,7 +409,7 @@
       ],
       [
         "零外部依赖",
-        "核心 CLI 通过 `pip install --no-deps .` 安装，仅依赖 Python 3.9+ 标准库。"
+        "核心 CLI 通过 `pipx install .` (`venv`: `python3 -m pip install --no-deps .`) 安装，仅依赖 Python 3.9+ 标准库。"
       ],
       [
         "Fail-Closed 隐私保护",

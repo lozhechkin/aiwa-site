@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=752603ed">
+  <link rel="stylesheet" href="/assets/styles.css?v=98d9f1ce">
 </head>
 <body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
@@ -252,7 +252,7 @@ aiwa check ~/AIWorkspace</pre>
                 <td data-label="Capability"><strong>Interrupted-session recovery</strong></td>
                 <td data-label="Enforced by">Core CLI</td>
                 <td data-label="What is guaranteed"><code>aiwa start</code> compares <code>HANDOFF.md</code> against modified project files and dirty/newer linked Git checkouts, emitting an explicit <code>WARNING:</code> on staleness.</td>
-                <td data-label="Honest limitations">No background daemon autosaves mid-session; you still rely on <code>aiwa close</code> or agent checkpoints.</td>
+                <td data-label="Honest limitations">Uses a <code>&gt;1s</code> mtime/commit-timestamp heuristic (same-second edits may be missed, and pre-existing dirty Git trees also trigger the warning). No background daemon autosaves mid-session.</td>
               </tr>
               <tr>
                 <td data-label="Capability"><strong>Multi-agent concurrency</strong></td>
@@ -303,15 +303,15 @@ aiwa check ~/AIWorkspace</pre>
               </tr>
               <tr>
                 <td data-label="Client / Environment"><strong>Local Ollama / llama.cpp / vLLM</strong></td>
-                <td data-label="Track">Track A ($0 Local)</td>
-                <td data-label="How it connects to AIWA">Plug into <code>modules/llm-router</code> or run <code>aiwa eval run --budget local-only --dry-run</code> over loopback.</td>
-                <td data-label="What works">Zero-cost local drafting, summarization, and confidential routing with fail-closed gates.</td>
+                <td data-label="Track">Track A (via agent wrapper)</td>
+                <td data-label="How it connects to AIWA">Local model server only — pair with a tool-enabled CLI/IDE (OpenCode, Aider, Cline) to read `AGENTS.md` and run shell commands, or plan routes via `modules/llm-router`.</td>
+                <td data-label="What works">Zero-cost local drafting, summarization, and fail-closed routing (dry-run config check: <code>aiwa eval run --budget local-only --dry-run</code>).</td>
               </tr>
             </tbody>
           </table>
         </div>
         <h3>How to leave AIWA (Zero Lock-In)</h3>
-        <p>Leaving AIWA takes one command and loses zero data: run <code>pipx uninstall aiwa</code> (or remove your venv / local <code>aiw</code> clone), and optionally remove <code>AGENTS.md</code> / <code>CLAUDE.md</code> after keeping any custom rules you added. Every project brief (<code>PROJECT.md</code>), task table (<code>TASKS.md</code>), handoff archive (<code>90 Archive/</code>), inbox note (<code>00 Inbox/</code>), and Git repository remains ordinary, human-readable Markdown and standard Git on your own disk.</p>
+        <p>Leaving AIWA Core takes one command and loses zero data: run <code>pipx uninstall aiwa</code> (or remove your venv / local <code>aiw</code> clone), and optionally remove <code>AGENTS.md</code> / <code>CLAUDE.md</code> after keeping any custom rules you added. Every project brief (<code>PROJECT.md</code>), task table (<code>TASKS.md</code>), handoff archive (<code>90 Archive/</code>), inbox note (<code>00 Inbox/</code>), and Git repository remains ordinary, human-readable Markdown and standard Git on your own disk. If you enabled optional modules with local SQLite stores, external Cloudflare Workers, or vault credentials, export/remove those separately.</p>
       </div>
     </section>
   </main>
