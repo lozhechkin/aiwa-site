@@ -509,7 +509,7 @@
       },
       {
         "id": "founder-finops",
-        "kicker": "03 · FINOPS · AVAILABLE (REGISTRY) + COMING NEXT #1 (AI SUBSCRIPTION MANAGER)",
+        "kicker": "03 · FINOPS · AVAILABLE (REGISTRY) + AVAILABLE IN BETA (AI SUBSCRIPTION MANAGER)",
         "title": "Tracking AI subscriptions, quotas & real utilization",
         "status_badge": "Running in founder's workspace · Priority #1 public extraction",
         "body": "Paying for several AI subscriptions without telemetry leads to silent waste. In the founder's workspace, a 15-minute SQLite WAL collector scans local CLI session logs (token counts only, zero prompt text) and compares subscription spend against verified API rates — strictly separating measured facts, API-equivalent estimates, and unavailable live metrics.",

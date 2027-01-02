@@ -1,11 +1,11 @@
-# AIWA 1.1 — Полная машиночитаемая спецификация и руководство по запуску (RU)
+# AIWA 1.2 — Полная машиночитаемая спецификация и руководство по запуску (RU)
 
 Источник: https://aiwa.build/llms-full-ru.txt
 Английская версия: https://aiwa.build/llms-full.txt
 Репозиторий: https://github.com/lozhechkin/aiw (лицензия MIT)
 Каталог модулей: https://aiwa.build/catalog/modules.json
 Эталонная конфигурация: https://aiwa.build/ru/founder/
-Версия: 1.1.0 (GA)
+Версия: 1.2.0 (GA)
 
 ---
 
@@ -44,8 +44,8 @@ AIWorkspace/
    - Клонируйте `https://github.com/lozhechkin/aiw.git` вне синхронизируемых папок (например, `~/Projects/aiw`).
    - Запустите `python3 aiworkspace.py demo` (или `aiwa demo` после установки) — команда прогонит полный цикл передачи между Моделью A и Моделью B во временной папке и аккуратно уберёт её за собой (передайте `--keep DIR`, чтобы оставить файлы).
 2. **Установка CLI `aiwa`:**
-   - Выполните `python3 -m pip install --no-deps .` (или запускайте `python3 aiworkspace.py` напрямую без установки).
-   - Проверьте версию: `aiwa --version` (выведет `1.1.0`).
+   - Предпочитайте `pipx install .` (или `python3 -m pip install --no-deps .` внутри `venv`) (или запускайте `python3 aiworkspace.py` напрямую без установки).
+   - Проверьте версию: `aiwa --version` (совпадает с последним релизом, сейчас `1.2.0`).
 3. **Инициализация рабочего пространства (идемпотентно — существующие файлы не перезаписываются):**
    - Проверка среды: `aiwa doctor --workspace-parent "$HOME" --require-git --json`.
    - Создание workspace и первого проекта: `aiwa setup ~/AIWorkspace demo` (добавьте `--claude-md` для Claude Code или `--github <repo-url> --checkout ~/Projects/demo` для привязки GitHub).
