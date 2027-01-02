@@ -196,6 +196,15 @@
 
         <h3>13. Связана ли Айва с aiwa.codes или электроникой Aiwa?</h3>
         <p>Нет. AIWA (Айва) — это рекурсивный акроним <em>AI Workspace AIWA</em> (в традиции GNU), а символ плода взят от русского слова <em>айва / Cydonia</em>. Это независимый некоммерческий open-source проект под лицензией MIT.</p>
+
+        <h3>Кто и когда коммитит HANDOFF.md, если workspace лежит в синхронизируемой папке (Drive / iCloud / Syncthing), а не в Git?</h3>
+        <p>AIWA намеренно разделяет два слоя. Рабочие <strong>кодовые репозитории</strong> живут в Git строго вне облачных папок (чтобы синхронизация не ломала индекс <code>.git</code>). А <strong>документный слой workspace</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) может жить прямо в синхронизируемой папке без Git-коммитов: <code>aiwa close</code> сам архивирует прошлые handoff в <code>90 Archive/&lt;slug&gt;/</code> с датами, а <code>aiwa project-archive</code> делает снимки с контрольной суммой. Если нужна ещё и Git-история самого workspace, ведите её на одном основном узле либо храните workspace в Git вместо облачного диска.</p>
+
+        <h3>Что происходит, если два ИИ-агента одновременно закрывают сессию одного проекта?</h3>
+        <p><code>aiwa close</code> пишет файл атомарно, перечитывает результат и сохраняет предыдущий handoff в <code>90 Archive/&lt;slug&gt;/</code> с порядковым суффиксом, не теряя его молча. Но для самого активного <code>HANDOFF.md</code> при параллельной записи действует правило «последний записавший побеждает», поэтому рабочий контракт простой: <strong>один активный писатель на один проект</strong> либо отдельные ветки/подпроекты для параллельных агентов.</p>
+
+        <h3>Можно ли взять отдельный модуль (например llm-router или sub_manager.py) без настройки всего AIWorkspace?</h3>
+        <p>Да. Все модули в <code>modules/</code> отвязаны от обязательной инициализации воркспейса и запускаются автономно прямо из клона — например <code>python3 modules/finops-registry/sub_manager.py demo</code> для 60-секундного аудита подписок или <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code>.</p>
       </div>
     </section>
   </main>

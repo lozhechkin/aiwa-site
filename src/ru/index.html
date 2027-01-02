@@ -82,7 +82,7 @@
   </header>
 
   <main>
-    <!-- Hero: Arduino-Model Positioning + Real 4-Step Handoff Demo -->
+    <!-- Hero: Modular Stack Positioning + Real 4-Step Handoff Demo -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
@@ -147,11 +147,13 @@
                   <span>02 · Сохранение (aiwa close) — Проверенный чекпоинт</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">Копировать</button>
                 </div>
-                <pre id="hero-wt-code-1"># (Если пространство новое, выполните один раз: aiwa setup ~/AIWorkspace demo)
+                <pre id="hero-wt-code-1"># Try offline first: python3 aiworkspace.py demo
 aiwa close ~/AIWorkspace demo \
   --result &quot;API spec drafted and reviewed&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
-  --next-action &quot;Implement unit tests in Codex or local Ollama&quot;</pre>
+  --decision &quot;Keep core CLI zero-dependency&quot; \
+  --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
+# -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file]</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -161,10 +163,13 @@ aiwa close ~/AIWorkspace demo \
                   <span>03 · Прозрачный HANDOFF.md — Обычный текст · git diff</span>
                   
                 </div>
-                <pre id="hero-wt-code-2"># HANDOFF — demo
-- Date: 2026-12-21
+                <pre id="hero-wt-code-2"># Latest handoff
+
+- Date: 2027-01-02
 - Last verified result: API spec drafted and reviewed
-- Evidence: 10 Projects/demo/TASKS.md
+- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
+- Decisions: Keep core CLI zero-dependency
+- Open questions or blockers: None.
 - Next action: Implement unit tests in Codex or local Ollama</pre>
               </div>
             </div>
@@ -175,10 +180,15 @@ aiwa close ~/AIWorkspace demo \
                   <span>04 · Продолжение в Модели B — Codex / Gemini / Ollama</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-3">Копировать</button>
                 </div>
-                <pre id="hero-wt-code-3">aiwa start ~/AIWorkspace demo
-aiwa check ~/AIWorkspace
-# -&gt; Workspace layout is valid (1 project(s)).
-# -&gt; Готово для Codex, Gemini, Cursor или локального Ollama за $0.</pre>
+                <pre id="hero-wt-code-3">$ aiwa start ~/AIWorkspace demo
+Project: demo
+Goal: Draft cross-model API spec
+Last verified result: API spec drafted and reviewed
+Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
+Blockers: None.
+Next action: Implement unit tests in Codex or local Ollama
+Tasks: open=1 in_progress=0 in_review=0 done=0
+# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo</pre>
               </div>
             </div>
           </div>
@@ -208,7 +218,7 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card is-active" type="button" role="tab" aria-selected="true" data-scenario-btn="switch-models">
                 <div class="scenario-card-top">
                   <span class="card-num">01</span>
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                 </div>
                 <div class="scenario-card-title">Переключать ИИ-модели без потери контекста</div>
                 <div class="scenario-card-short">Переносимые Markdown-handoff между Claude, Codex, Gemini и Ollama</div>
@@ -216,15 +226,15 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
                 <div class="scenario-card-top">
                   <span class="card-num">02</span>
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-beta">Бета · Опционально</span>
                 </div>
                 <div class="scenario-card-title">Получать больше пользы от моих ИИ-подписок</div>
-                <div class="scenario-card-short">Сканирование локальных логов CLI, SQLite 0600, алерты продления и честный ROI</div>
+                <div class="scenario-card-short">Сканирование локальных логов CLI, локальный приватный SQLite, алерты продления и честный ROI</div>
               </button>
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
                 <div class="scenario-card-top">
                   <span class="card-num">03</span>
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                 </div>
                 <div class="scenario-card-title">Собрать персональную базу знаний для всех ИИ-ассистентов</div>
                 <div class="scenario-card-short">Markdown-вики в Git с обратными ссылками и безопасными срезами</div>
@@ -232,7 +242,7 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="local-private">
                 <div class="scenario-card-top">
                   <span class="card-num">04</span>
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                 </div>
                 <div class="scenario-card-title">Использовать локальный ИИ для приватной и рутинной работы</div>
                 <div class="scenario-card-short">Маршрутизация на Ollama / llama.cpp / vLLM за $0 с блокировкой секретов</div>
@@ -249,7 +259,7 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
                 <div class="scenario-card-top">
                   <span class="card-num">05</span>
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-beta">Бета · Опционально</span>
                 </div>
                 <div class="scenario-card-title">Управлять проектами с телефона</div>
                 <div class="scenario-card-short">Мобильные карточки статуса, захват из Telegram и безопасная синхронизация</div>
@@ -257,7 +267,7 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
                 <div class="scenario-card-top">
                   <span class="card-num">06</span>
-                  <span class="status-pill status-partial_horizon">Доступно частично · Расширяется на горизонте</span>
+                  <span class="status-pill status-partial_horizon">Частично · В планах</span>
                 </div>
                 <div class="scenario-card-title">Создавать софт с командой ИИ-агентов</div>
                 <div class="scenario-card-short">Конституция, ограниченный MCP-прокси и preview-шлюз сегодня · Оркестратор в плане</div>
@@ -265,7 +275,7 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
                 <div class="scenario-card-top">
                   <span class="card-num">07</span>
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                 </div>
                 <div class="scenario-card-title">Превращать голосовые разговоры в конкретные задачи</div>
                 <div class="scenario-card-short">Журнал 0600 без секретов, разбор A/B/C, read-only фактчек и дайджест в TASKS.md (Beta)</div>
@@ -273,7 +283,7 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
                 <div class="scenario-card-top">
                   <span class="card-num">08</span>
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                 </div>
                 <div class="scenario-card-title">Держать под контролем встречи, обязательства и фоллоу-апы</div>
                 <div class="scenario-card-short">Personal AI Chief of Staff: GTD поверх TASKS.md, радар обязательств и брифы встреч (Beta)</div>
@@ -287,7 +297,7 @@ aiwa check ~/AIWorkspace
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Начальный · 2 мин</span>
                 </div>
@@ -338,7 +348,7 @@ $ aiwa start ~/AIWorkspace demo
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-beta">Бета · Опционально</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Начальный · 5 мин</span>
                 </div>
@@ -391,7 +401,7 @@ $ python3 modules/finops-registry/sub_manager.py demo
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Начальный · 5 мин</span>
                 </div>
@@ -442,7 +452,7 @@ $ python3 modules/second-brain-wiki/wiki_tool.py slice ~/aiwa-wiki --max-sensiti
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Средний · 5 мин</span>
                 </div>
@@ -494,7 +504,7 @@ Profile=aiwa-auto ok=False (жёсткая блокировка secret на вс
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-beta">Бета · Опционально</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Средний · 10 мин</span>
                 </div>
@@ -549,7 +559,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-partial_horizon">Доступно частично · Расширяется на горизонте</span>
+                  <span class="status-pill status-partial_horizon">Частично · В планах</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Продвинутый · 10 мин</span>
                 </div>
@@ -604,7 +614,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Средний · 5 мин</span>
                 </div>
@@ -655,7 +665,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Доступно сегодня</span>
+                  <span class="status-pill status-available">Стабильно · Ядро</span>
                   <span class="badge-founder">Работает в workspace основателя</span>
                   <span class="badge-meta">Средний · 5 мин</span>
                 </div>
@@ -806,7 +816,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Копировать</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Установи и настрой Айву (AIWA v1.2.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Установи и настрой Айву (AIWA v1.3.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные опциональные модули подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.</pre>
             </div>
           </div>
 
@@ -816,11 +826,12 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <span>macOS и Linux · только стандартная библиотека Python 3.9+</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Копировать</button>
               </div>
-              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 -m pip install --no-deps .
-aiwa --version
+              <pre id="install-cmd-unix">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo          # 10s offline walkthrough (zero writes)
+pipx install .                       # or: python3 -m pip install --no-deps .
+aiwa --version                       # matches 1.3.0
 aiwa setup ~/AIWorkspace first-project
-aiwa doctor --root ~/AIWorkspace --hints</pre>
+aiwa start ~/AIWorkspace first-project</pre>
             </div>
           </div>
 
@@ -830,11 +841,12 @@ aiwa doctor --root ~/AIWorkspace --hints</pre>
                 <span>Windows PowerShell · только стандартная библиотека Python 3.9+</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Копировать</button>
               </div>
-              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
-py -m pip install --no-deps .
+              <pre id="install-cmd-win">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py aiworkspace.py demo
+pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
 aiwa setup "$HOME\AIWorkspace" first-project
-aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
+aiwa start "$HOME\AIWorkspace" first-project</pre>
             </div>
           </div>
 
@@ -844,13 +856,15 @@ aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
                 <span>Без установки в систему · запуск напрямую из клона</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Копировать</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py doctor --require-git
+              <pre id="install-cmd-noinstall">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
-python3 aiworkspace.py check ~/AIWorkspace</pre>
+python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
             </div>
           </div>
         </div>
+
+        <div class="layer-callout" style="margin-top:16px;"><strong>Два слоя · можно без установки:</strong> начните со <em>Слоя 1 (только Markdown)</em> — положите <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code> и <code>HANDOFF.md</code> и пишите в любом чате <code>aiwa-start</code> / <code>aiwa-close</code> без Python. <em>Слой 2 (CLI: 5 ежедневных команд — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> добавляет автоархив прошлых handoff в <code>90 Archive/</code>, поиск по истории решений, атомарное обновление задач и реальную проверку файлов/коммитов в <code>--evidence</code>.<br><strong>Две дорожки:</strong> <strong>Дорожка A (CLI/IDE — Claude Code, Codex, Cursor, OpenCode, Ollama)</strong> сами вызывают <code>aiwa start</code> / <code>aiwa close</code>. <strong>Дорожка B (веб-чаты — ChatGPT, Claude, Gemini Web)</strong> работают через синхронизируемую папку, Drive/MCP-мост или вставку блока <code>HANDOFF.md</code>. <em>Быстрый тест ROI подписок за 60 сек без переноса папок:</em> <code>python3 modules/finops-registry/sub_manager.py demo</code>.</div>
 
         <div class="grid-4" style="margin-top:20px;">
           <article class="card">
@@ -871,7 +885,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
           <article class="card">
             <div class="card-num">ШАГ 04 · 15 СЕК</div>
             <h3>Проверьте здоровье и добавьте модули</h3>
-            <p>Запустите <code>aiwa doctor --root ~/AIWorkspace --hints</code> и <code>aiwa check ~/AIWorkspace</code>, а нужные опциональные модули выберите в <a href="#lego">Lego-конструкторе</a>.</p>
+            <p>Запустите <code>aiwa doctor --root ~/AIWorkspace --hints</code> и <code>aiwa check ~/AIWorkspace</code>, а нужные опциональные модули выберите в <a href="/ru/modules/#lego">Lego-конструкторе</a>.</p>
           </article>
         </div>
 
@@ -891,7 +905,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         <div class="founder-teaser">
           <div>
             <div class="section-kicker">Модульный DIY-стек · Модель Arduino</div>
-            <h2>12 модулей доступны уже сегодня — собирайте только нужное.</h2>
+            <h2>16 опциональных модулей доступны сегодня — подключайте только нужное.</h2>
             <p class="lead" style="margin-bottom:0; max-width:68ch;">Начните с ядра Markdown + Git, а затем добавляйте локальный роутер Ollama за $0, Second Brain Wiki, учёт подписок, Vault &amp; Secrets Guard, Voice to Action, Chief of Staff и AIWA Meta-Eval в интерактивном конструкторе.</p>
           </div>
           <div class="actions" style="margin-bottom:0;">
@@ -943,7 +957,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="quickstart">
             <span class="demo-tab-num">02 · 0:45</span>
             <span class="demo-tab-title">Живой CLI: передача между моделями</span>
-            <span class="demo-tab-sub">Настоящий aiwa 1.0.0: setup → close → start → check</span>
+            <span class="demo-tab-sub">Записано на aiwa 1.0.0: setup → close → start → check</span>
           </button>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="router">
             <span class="demo-tab-num">03 · 0:52</span>
@@ -983,7 +997,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>01 · Трейлер Айвы (1080p, русская озвучка)</strong> — Владейте памятью сами, меняйте любую облачную или локальную LLM посреди задачи и берите только нужные кубики Lego.</span>
+              <span><strong>01 · Трейлер Айвы (1080p, русская озвучка)</strong> — Владейте памятью сами, меняйте любую облачную или локальную LLM посреди задачи и берите только нужные опциональные модули.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Переключить субтитры">CC: ВКЛ</button>
                 <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">

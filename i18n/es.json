@@ -49,7 +49,7 @@
     "cc_title": "Activar o desactivar subtítulos en inglés"
   },
   "hero": {
-    "eyebrow": "AI Workspace Personal Open Source · Modularidad estilo Arduino",
+    "eyebrow": "AI Workspace Personal Open Source · Stack Modular",
     "h1_line1": "Construye tu propio AI Workspace.",
     "h1_line2": "Empieza con un problema hoy.",
     "lead_html": "<strong>AIWA</strong> es una herramienta open source sin dependencias basada en <strong>Markdown + Git</strong>. Resuelve un problema real en dos minutos — transfiere tareas vivas entre Claude, Codex, Gemini, Cursor y Ollama local — y añade enrutamiento local, control de suscripciones, Second Brain Wiki y automatización cuando los necesites.",
@@ -106,7 +106,7 @@
         "link_wide": "MP4 16:9"
       },
       "trailer": {
-        "caption_html": "<strong>01 · Tráiler de AIWA (1080p, audio ES)</strong> — Conserva tu memoria de IA, cambia entre cualquier LLM en la nube, IDE o local, y elige solo los bloques Lego que necesitas.",
+        "caption_html": "<strong>01 · Tráiler de AIWA (1080p, audio ES)</strong> — Conserva tu memoria de IA, cambia entre cualquier LLM en la nube, IDE o local, y elige solo los módulos opcionales que necesitas.",
         "link_all": "Todos los formatos y VTT"
       },
       "quickstart": {
@@ -434,14 +434,15 @@
       },
       {
         "num": "PASO 04 · 15 SEG",
-        "title": "Verifica y añade módulos Lego",
-        "body_html": "Ejecuta <code>aiwa doctor --root ~/AIWorkspace --hints</code> y <code>aiwa check ~/AIWorkspace</code>, luego elige módulos opcionales en el <a href=\"#lego\">Configurador Lego</a>."
+        "title": "Verifica y añade módulos opcionales",
+        "body_html": "Ejecuta <code>aiwa doctor --root ~/AIWorkspace --hints</code> y <code>aiwa check ~/AIWorkspace</code>, luego elige módulos opcionales en el <a href=\"/es/modules/#lego\">Constructor de Stack</a>."
       }
     ],
     "prompt_bar": "Prompt inicial para tu primer chat · pégalo en cualquier LLM o IDE",
     "prompt_text": "Lee AGENTS.md y 10 Projects/first-project/PROJECT.md dentro de mi carpeta AIWorkspace. Sigue las reglas de sesión (aiwa-start / aiwa-close) y resume el objetivo actual, tareas abiertas y el siguiente paso exacto antes de cambiar nada.",
     "cmd_bar_agent": "Pégalo en CUALQUIER agente IA (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Instala y configura AIWA v1.2.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos Lego opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.",
-    "agent_builder_link": "Personalizar prompt y llms.txt →"
+    "agent_prompt_short": "Instala y configura AIWA v1.3.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos opcionales opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.",
+    "agent_builder_link": "Personalizar prompt y llms.txt →",
+    "tracks_html": "<strong>Dos capas · opción sin instalación:</strong> empieza con la <em>Capa 1 (solo Markdown)</em> — copia <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code> y <code>HANDOFF.md</code> y escribe <code>aiwa-start</code> / <code>aiwa-close</code> en cualquier chat sin Python. La <em>Capa 2 (CLI: 5 comandos diarios — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> añade archivo automático, historial buscable, actualización atómica de tareas y verificación real de archivos/commits en <code>--evidence</code>.<br><strong>Dos vías:</strong> <strong>Vía A (agentes CLI/IDE)</strong> ejecutan la CLI directamente. <strong>Vía B (chats web)</strong> conectan vía carpeta sincronizada, puente Drive/MCP o pegando el bloque <code>HANDOFF.md</code>."
   }
 }

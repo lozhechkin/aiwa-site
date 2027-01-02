@@ -82,11 +82,11 @@
   </header>
 
   <main>
-    <!-- Hero: Arduino-Model Positioning + Real 4-Step Handoff Demo -->
+    <!-- Hero: Modular Stack Positioning + Real 4-Step Handoff Demo -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">AI Workspace Personal Open Source · Modularidad estilo Arduino</div>
+          <div class="eyebrow">AI Workspace Personal Open Source · Stack Modular</div>
           <h1>Construye tu propio AI Workspace.<br>Empieza con un problema hoy.</h1>
           <div class="hero-subhook">Tu memoria de IA es tuya. Cambia de modelo sin perder nada.</div>
           <p class="lead">
@@ -147,11 +147,13 @@
                   <span>02 · Guarda con aiwa close — Checkpoint verificado</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">Copiar</button>
                 </div>
-                <pre id="hero-wt-code-1"># (Si es un workspace nuevo, ejecuta una vez: aiwa setup ~/AIWorkspace demo)
+                <pre id="hero-wt-code-1"># Try offline first: python3 aiworkspace.py demo
 aiwa close ~/AIWorkspace demo \
   --result &quot;API spec drafted and reviewed&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
-  --next-action &quot;Implement unit tests in Codex or local Ollama&quot;</pre>
+  --decision &quot;Keep core CLI zero-dependency&quot; \
+  --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
+# -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file]</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -161,10 +163,13 @@ aiwa close ~/AIWorkspace demo \
                   <span>03 · Revisa HANDOFF.md — Texto plano · git diff</span>
                   
                 </div>
-                <pre id="hero-wt-code-2"># HANDOFF — demo
-- Date: 2026-12-21
+                <pre id="hero-wt-code-2"># Latest handoff
+
+- Date: 2027-01-02
 - Last verified result: API spec drafted and reviewed
-- Evidence: 10 Projects/demo/TASKS.md
+- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
+- Decisions: Keep core CLI zero-dependency
+- Open questions or blockers: None.
 - Next action: Implement unit tests in Codex or local Ollama</pre>
               </div>
             </div>
@@ -175,10 +180,15 @@ aiwa close ~/AIWorkspace demo \
                   <span>04 · Continúa en Modelo B — Codex / Gemini / Ollama</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-3">Copiar</button>
                 </div>
-                <pre id="hero-wt-code-3">aiwa start ~/AIWorkspace demo
-aiwa check ~/AIWorkspace
-# -&gt; Workspace layout is valid (1 project(s)).
-# -&gt; Listo para Codex, Gemini, Cursor u Ollama local ($0).</pre>
+                <pre id="hero-wt-code-3">$ aiwa start ~/AIWorkspace demo
+Project: demo
+Goal: Draft cross-model API spec
+Last verified result: API spec drafted and reviewed
+Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
+Blockers: None.
+Next action: Implement unit tests in Codex or local Ollama
+Tasks: open=1 in_progress=0 in_review=0 done=0
+# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo</pre>
               </div>
             </div>
           </div>
@@ -194,7 +204,7 @@ aiwa check ~/AIWorkspace
           <div>
             <div class="section-kicker">¿Qué quieres lograr hoy?</div>
             <h2>Elige un problema real para empezar.</h2>
-            <p class="lead" style="margin-bottom:0; max-width:74ch;">Como Arduino, AIWA te permite crecer hasta un sistema operativo personal de IA — sin obligarte a instalarlo todo el primer día. Haz clic en cualquier escenario para ver la ruta exacta, módulos y estado real.</p>
+            <p class="lead" style="margin-bottom:0; max-width:74ch;">Como stack modular, AIWA te permite crecer hasta un sistema operativo personal de IA — sin obligarte a instalarlo todo el primer día. Haz clic en cualquier escenario para ver la ruta exacta, módulos y estado real.</p>
           </div>
         </div>
 
@@ -216,10 +226,10 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="subscription-value">
                 <div class="scenario-card-top">
                   <span class="card-num">02</span>
-                  <span class="status-pill status-available">Disponible hoy</span>
+                  <span class="status-pill status-beta">Beta · Opt-in</span>
                 </div>
                 <div class="scenario-card-title">Sacar más partido a mis suscripciones de IA</div>
-                <div class="scenario-card-short">Escaneo local de logs CLI, telemetría SQLite 0600, alertas de renovación y señales ROI</div>
+                <div class="scenario-card-short">Escaneo local de logs CLI, telemetría локальный приватный SQLite, alertas de renovación y señales ROI</div>
               </button>
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="personal-kb">
                 <div class="scenario-card-top">
@@ -235,7 +245,7 @@ aiwa check ~/AIWorkspace
                   <span class="status-pill status-available">Disponible hoy</span>
                 </div>
                 <div class="scenario-card-title">Usar IA local para trabajo privado y rutinario</div>
-                <div class="scenario-card-short">Enrutamiento $0 con Ollama / llama.cpp / vLLM y bloqueo fail-closed</div>
+                <div class="scenario-card-short">Enrutamiento $0 con Ollama / llama.cpp / vLLM y bloqueo strict blocking</div>
               </button>
             </div>
           </div>
@@ -249,7 +259,7 @@ aiwa check ~/AIWorkspace
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="phone-projects">
                 <div class="scenario-card-top">
                   <span class="card-num">05</span>
-                  <span class="status-pill status-available">Disponible hoy</span>
+                  <span class="status-pill status-beta">Beta · Opt-in</span>
                 </div>
                 <div class="scenario-card-title">Gestionar mis proyectos desde el móvil</div>
                 <div class="scenario-card-short">Tarjetas móviles, captura por Telegram y sincronización segura iOS/Android</div>
@@ -338,7 +348,7 @@ $ aiwa start ~/AIWorkspace demo
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Disponible hoy</span>
+                  <span class="status-pill status-beta">Beta · Opt-in</span>
                   <span class="badge-founder">En uso en el workspace del fundador</span>
                   <span class="badge-meta">Principiante · 5 min</span>
                 </div>
@@ -494,7 +504,7 @@ Profile=aiwa-auto ok=False (secret_blocked across all backends)</pre>
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Disponible hoy</span>
+                  <span class="status-pill status-beta">Beta · Opt-in</span>
                   <span class="badge-founder">En uso en el workspace del fundador</span>
                   <span class="badge-meta">Intermedio · 10 min</span>
                 </div>
@@ -805,7 +815,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copiar</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Instala y configura AIWA v1.2.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos Lego opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Instala y configura AIWA v1.3.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt. Hazme primero 3 preguntas breves (carpeta AIWorkspace, nombre del primer proyecto, módulos opcionales opcionales), mantén los clones Git fuera de carpetas sincronizadas en la nube, no borres archivos existentes, instala la CLI sin dependencias y verifica con aiwa doctor --root ~/AIWorkspace --hints y aiwa check ~/AIWorkspace.</pre>
             </div>
           </div>
 
@@ -815,11 +825,12 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <span>macOS y Linux · biblioteca estándar Python 3.9+</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copiar</button>
               </div>
-              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 -m pip install --no-deps .
-aiwa --version
+              <pre id="install-cmd-unix">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo          # 10s offline walkthrough (zero writes)
+pipx install .                       # or: python3 -m pip install --no-deps .
+aiwa --version                       # matches 1.3.0
 aiwa setup ~/AIWorkspace first-project
-aiwa doctor --root ~/AIWorkspace --hints</pre>
+aiwa start ~/AIWorkspace first-project</pre>
             </div>
           </div>
 
@@ -829,11 +840,12 @@ aiwa doctor --root ~/AIWorkspace --hints</pre>
                 <span>Windows PowerShell · biblioteca estándar Python 3.9+</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copiar</button>
               </div>
-              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
-py -m pip install --no-deps .
+              <pre id="install-cmd-win">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py aiworkspace.py demo
+pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
 aiwa setup "$HOME\AIWorkspace" first-project
-aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
+aiwa start "$HOME\AIWorkspace" first-project</pre>
             </div>
           </div>
 
@@ -843,13 +855,15 @@ aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
                 <span>Sin instalar · ejecuta directo desde el clon</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copiar</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py doctor --require-git
+              <pre id="install-cmd-noinstall">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
-python3 aiworkspace.py check ~/AIWorkspace</pre>
+python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
             </div>
           </div>
         </div>
+
+        <div class="layer-callout" style="margin-top:16px;"><strong>Dos capas · opción sin instalación:</strong> empieza con la <em>Capa 1 (solo Markdown)</em> — copia <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code> y <code>HANDOFF.md</code> y escribe <code>aiwa-start</code> / <code>aiwa-close</code> en cualquier chat sin Python. La <em>Capa 2 (CLI: 5 comandos diarios — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> añade archivo automático, historial buscable, actualización atómica de tareas y verificación real de archivos/commits en <code>--evidence</code>.<br><strong>Dos vías:</strong> <strong>Vía A (agentes CLI/IDE)</strong> ejecutan la CLI directamente. <strong>Vía B (chats web)</strong> conectan vía carpeta sincronizada, puente Drive/MCP o pegando el bloque <code>HANDOFF.md</code>.</div>
 
         <div class="grid-4" style="margin-top:20px;">
           <article class="card">
@@ -869,8 +883,8 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
           </article>
           <article class="card">
             <div class="card-num">PASO 04 · 15 SEG</div>
-            <h3>Verifica y añade módulos Lego</h3>
-            <p>Ejecuta <code>aiwa doctor --root ~/AIWorkspace --hints</code> y <code>aiwa check ~/AIWorkspace</code>, luego elige módulos opcionales en el <a href="#lego">Configurador Lego</a>.</p>
+            <h3>Verifica y añade módulos opcionales</h3>
+            <p>Ejecuta <code>aiwa doctor --root ~/AIWorkspace --hints</code> y <code>aiwa check ~/AIWorkspace</code>, luego elige módulos opcionales en el <a href="/es/modules/#lego">Constructor de Stack</a>.</p>
           </article>
         </div>
 
@@ -890,7 +904,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
         <div class="founder-teaser">
           <div>
             <div class="section-kicker">Stack DIY modular · Modelo Arduino</div>
-            <h2>12 módulos disponibles hoy — acopla solo lo que necesitas.</h2>
+            <h2>16 módulos opcionales disponibles hoy — añade solo lo que necesitas.</h2>
             <p class="lead" style="margin-bottom:0; max-width:68ch;">Empieza con el núcleo Markdown + Git y añade enrutamiento Ollama local a $0, Second Brain Wiki, Gestor de Suscripciones, Vault &amp; Secrets Guard, Voice to Action, Chief of Staff y AIWA Meta-Eval en el constructor interactivo.</p>
           </div>
           <div class="actions" style="margin-bottom:0;">
@@ -982,7 +996,7 @@ python3 aiworkspace.py check ~/AIWorkspace</pre>
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>01 · Tráiler de AIWA (1080p, audio ES)</strong> — Conserva tu memoria de IA, cambia entre cualquier LLM en la nube, IDE o local, y elige solo los bloques Lego que necesitas.</span>
+              <span><strong>01 · Tráiler de AIWA (1080p, audio ES)</strong> — Conserva tu memoria de IA, cambia entre cualquier LLM en la nube, IDE o local, y elige solo los módulos opcionales que necesitas.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Activar o desactivar subtítulos en inglés">CC: SÍ</button>
                 <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">

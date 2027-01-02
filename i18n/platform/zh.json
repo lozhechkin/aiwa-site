@@ -1,6 +1,6 @@
 {
   "hero": {
-    "eyebrow": "开源个人 AI 工作空间 · Arduino 式模块化架构",
+    "eyebrow": "开源个人 AI 工作空间 · 模块化技术栈架构",
     "h1_line1": "打造你自己的 AI 工作空间。",
     "h1_line2": "今天从一个问题开始。",
     "subhook": "掌控你的 AI 记忆。自由切换任何模型。",
@@ -30,7 +30,7 @@
         "title": "用 aiwa close 保存",
         "badge": "已验证检查点",
         "caption": "一条真实 CLI 命令会校验工作空间、更新 TASKS.md、归档旧交接记录，并生成全新的 HANDOFF.md。",
-        "code": "# （若是全新工作空间，先运行一次：aiwa setup ~/AIWorkspace demo）\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"",
+        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "检查 HANDOFF.md",
         "badge": "纯文本 · git diff",
         "caption": "没有黑盒向量数据库。每条决策、证据路径和下一步都以纯 Markdown 保存，随时可读、可 diff、可版本控制。",
-        "code": "# HANDOFF — demo\n- Date: 2026-12-21\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "在模型 B 中继续",
         "badge": "Codex / Gemini / Ollama",
         "caption": "打开任意另一个助手，运行 aiwa start 和 aiwa check，模型 B 几秒钟即可接续已验证的准确状态。",
-        "code": "aiwa start ~/AIWorkspace demo\naiwa check ~/AIWorkspace\n# -> Workspace layout is valid (1 project(s)).\n# -> 已就绪，可切换至 Codex、Gemini、Cursor 或 $0 本地 Ollama。",
+        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
         "copyable": true
       }
     ]
@@ -54,7 +54,7 @@
   "scenarios_section": {
     "kicker": "你今天想解决什么问题？",
     "heading": "先挑一个你现在遇到的痛点。",
-    "lead": "像 Arduino 一样，AIWA 可以逐步成长为完整的个人 AI 操作系统，但绝不强迫你第一天装全套。点击下方任意场景，查看具体路径、所需模块和真实的可用状态。",
+    "lead": "作为模块化技术栈，AIWA 可以逐步成长为完整的个人 AI 操作系统，但绝不强迫你第一天装全套。点击下方任意场景，查看具体路径、所需模块和真实的可用状态。",
     "lbl_problem": "面临的问题",
     "lbl_outcome": "预期成果",
     "lbl_example": "示例 / 预览",
@@ -69,7 +69,8 @@
       "available": "今天可用",
       "partial": "今天部分可用 · 即将扩展",
       "coming_next": "即将推出",
-      "partial_horizon": "今天部分可用 · 远景规划扩展"
+      "partial_horizon": "今天部分可用 · 远景规划扩展",
+      "beta": "Beta · Opt-in"
     },
     "founder_badge": "已在创始人工作空间运行",
     "items": [
@@ -93,7 +94,7 @@
         "num": "02",
         "title": "把我的多个 AI 订阅用得更值",
         "short": "本地 CLI 日志扫描、0600 SQLite 遥测、续费提醒与诚实 ROI 信号",
-        "status": "available",
+        "status": "beta",
         "difficulty": "入门",
         "setup_time": "5 分钟",
         "founder_running": true,
@@ -138,7 +139,7 @@
         "num": "05",
         "title": "在手机上管理我的项目",
         "short": "移动端状态卡、Telegram 收件箱收集与安全跨端同步",
-        "status": "available",
+        "status": "beta",
         "difficulty": "中级",
         "setup_time": "10 分钟",
         "founder_running": true,

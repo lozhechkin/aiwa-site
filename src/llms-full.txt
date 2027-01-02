@@ -1,10 +1,10 @@
-# AIWA 1.2 — Full Machine-Readable Specification & Agent Bootstrap Runbook
+# AIWA 1.3 — Full Machine-Readable Specification & Agent Bootstrap Runbook
 
 Source: https://aiwa.build/llms-full.txt
 Repository: https://github.com/lozhechkin/aiw (MIT License)
 Module Catalog: https://aiwa.build/catalog/modules.json
 Founder Reference: https://aiwa.build/founder/
-Version: 1.2.0 (GA)
+Version: 1.3.0 (GA)
 
 ---
 
@@ -42,7 +42,7 @@ AIWorkspace/
 
 - Date: 2027-01-02
 - Last verified result: API spec drafted and reviewed
-- Evidence: 10 Projects/demo/TASKS.md
+- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
 - Decisions: Keep core zero-dependency
 - Open questions or blockers: None.
 - Next action: Implement tests in Codex, Gemini, or local Ollama
@@ -64,12 +64,12 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
    - Optional modules to enable (default: core CLI only; see https://aiwa.build/catalog/modules.json)
 2. **Pre-flight diagnostics (read-only):**
    - Verify `python3 --version` (>= 3.9) and `git --version`.
-   - Clone `https://github.com/lozhechkin/aiw.git` at the latest release tag (e.g., `git clone --branch v1.2.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw`) outside any cloud-synced folder.
+   - Clone `https://github.com/lozhechkin/aiw.git` at the latest release tag (e.g., `git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw`) outside any cloud-synced folder.
    - Run the 10-second offline demo first if the user wants a zero-write preview: `python3 aiworkspace.py demo`.
    - Run `python3 aiworkspace.py doctor --workspace-parent "<parent-of-workspace>" --require-git --json`.
 3. **Zero-dependency CLI install (isolated env preferred):**
    - Prefer `pipx install .` (or a `venv` with `python3 -m pip install --no-deps .`), or skip install and invoke `python3 aiworkspace.py` directly.
-   - Verify `aiwa --version` matches the latest release tag from GitHub Releases (currently `1.2.0`).
+   - Verify `aiwa --version` matches the latest release tag from GitHub Releases (currently `1.3.0`).
 4. **Initialize workspace (idempotent — preserves existing files):**
    - Run `aiwa setup "<workspace>" "<project-slug>"` (append `--claude-md` for Claude Code; append `--github <repo-url> --checkout <outside-sync-path>` only for an existing GitHub repo).
 5. **Verify invariants (read-only):**
@@ -95,7 +95,7 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
 - `aiwa demo [--keep DIR]` — 10-second offline walkthrough of the full handoff cycle (auto-cleans temp files).
 - `aiwa setup ~/AIWorkspace demo` — Initialize portable workspace and first project folder.
 - `aiwa start ~/AIWorkspace demo` (chat: `aiwa-start` / RU: `айва-старт`) — Read-only briefing: goal, last result, evidence, blockers, next action, and open tasks.
-- `aiwa close ~/AIWorkspace demo --result "<outcome>" --evidence "<file or commit>" --next-action "<next step>"` — Archives prior `HANDOFF.md` into `90 Archive/`, updates `TASKS.md`, re-reads written state, and reports `evidenceCheck` (opt-in `--strict-evidence` verifies local path/commit existence).
+- `aiwa close ~/AIWorkspace demo --result "<outcome>" --evidence "<file or commit>" --next-action "<next step>"` — Archives prior `HANDOFF.md` into `90 Archive/`, updates `TASKS.md`, re-reads written state, and reports `evidenceCheck` (checks project Git checkout outside workspace first, writes `[checked: ...]` / `[unverified: ...]` into `HANDOFF.md`; opt-in `--strict-evidence` and `--allow-external-evidence`).
 - `aiwa handoff-log ~/AIWorkspace demo [--since YYYY-MM-DD] [--query TEXT] [--blockers-only]` — Searchable history of past handoffs and decisions.
 
 Health checks: `aiwa doctor --root <workspace> --hints` and `aiwa check <workspace>`.

@@ -30,7 +30,7 @@
         "title": "Сохранение (aiwa close)",
         "badge": "Проверенный чекпоинт",
         "caption": "Одна реальная команда CLI проверяет структуру, обновляет TASKS.md, архивирует прошлый handoff и записывает свежий HANDOFF.md.",
-        "code": "# (Если пространство новое, выполните один раз: aiwa setup ~/AIWorkspace demo)\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"",
+        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "Прозрачный HANDOFF.md",
         "badge": "Обычный текст · git diff",
         "caption": "Никаких чёрных ящиков и векторных БД. Каждое решение, подтверждение и следующий шаг — чистый Markdown, который видно в git diff.",
-        "code": "# HANDOFF — demo\n- Date: 2026-12-21\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Продолжение в Модели B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Открываете любой другой ассистент и запускаете aiwa start + aiwa check. Модель B мгновенно продолжает с проверенного шага.",
-        "code": "aiwa start ~/AIWorkspace demo\naiwa check ~/AIWorkspace\n# -> Workspace layout is valid (1 project(s)).\n# -> Готово для Codex, Gemini, Cursor или локального Ollama за $0.",
+        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
         "copyable": true
       }
     ]
@@ -66,10 +66,11 @@
     "lbl_open_builder": "Открыть в конструкторе ↓",
     "lbl_view_roadmap": "Смотреть в Roadmap ↓",
     "status_labels": {
-      "available": "Доступно сегодня",
-      "partial": "Доступно частично · Расширяется в следующем релизе",
+      "available": "Стабильно · Ядро",
+      "partial": "Бета · Расширяется",
       "coming_next": "Скоро",
-      "partial_horizon": "Доступно частично · Расширяется на горизонте"
+      "partial_horizon": "Частично · В планах",
+      "beta": "Бета · Опционально"
     },
     "founder_badge": "Работает в workspace основателя",
     "items": [
@@ -92,8 +93,8 @@
         "id": "subscription-value",
         "num": "02",
         "title": "Получать больше пользы от моих ИИ-подписок",
-        "short": "Сканирование локальных логов CLI, SQLite 0600, алерты продления и честный ROI",
-        "status": "available",
+        "short": "Сканирование локальных логов CLI, локальный приватный SQLite, алерты продления и честный ROI",
+        "status": "beta",
         "difficulty": "Начальный",
         "setup_time": "5 мин",
         "founder_running": true,
@@ -138,7 +139,7 @@
         "num": "05",
         "title": "Управлять проектами с телефона",
         "short": "Мобильные карточки статуса, захват из Telegram и безопасная синхронизация",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Средний",
         "setup_time": "10 мин",
         "founder_running": true,

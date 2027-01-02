@@ -67,7 +67,7 @@
   </header>
 
   <main>
-    <!-- Hero: Arduino-Model Positioning + Real 4-Step Handoff Demo -->
+    <!-- Hero: Modular Stack Positioning + Real 4-Step Handoff Demo -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
@@ -203,11 +203,12 @@
                 <span>{{install_cmd_bar_unix}}</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">{{ui_copy}}</button>
               </div>
-              <pre id="install-cmd-unix">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 -m pip install --no-deps .
-aiwa --version
+              <pre id="install-cmd-unix">git clone --branch {{cli_tag}} --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo          # 10s offline walkthrough (zero writes)
+pipx install .                       # or: python3 -m pip install --no-deps .
+aiwa --version                       # matches {{cli_version}}
 aiwa setup ~/AIWorkspace first-project
-aiwa doctor --root ~/AIWorkspace --hints</pre>
+aiwa start ~/AIWorkspace first-project</pre>
             </div>
           </div>
 
@@ -217,11 +218,12 @@ aiwa doctor --root ~/AIWorkspace --hints</pre>
                 <span>{{install_cmd_bar_win}}</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">{{ui_copy}}</button>
               </div>
-              <pre id="install-cmd-win">git clone https://github.com/lozhechkin/aiw.git; Set-Location aiw
-py -m pip install --no-deps .
+              <pre id="install-cmd-win">git clone --branch {{cli_tag}} --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+py aiworkspace.py demo
+pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
 aiwa setup "$HOME\AIWorkspace" first-project
-aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
+aiwa start "$HOME\AIWorkspace" first-project</pre>
             </div>
           </div>
 
@@ -231,13 +233,15 @@ aiwa doctor --root "$HOME\AIWorkspace" --hints</pre>
                 <span>{{install_cmd_bar_noinstall}}</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">{{ui_copy}}</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py doctor --require-git
+              <pre id="install-cmd-noinstall">git clone --branch {{cli_tag}} --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
-python3 aiworkspace.py check ~/AIWorkspace</pre>
+python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
             </div>
           </div>
         </div>
+
+        <div class="layer-callout" style="margin-top:16px;">{{install_tracks_html}}</div>
 
         <div class="grid-4" style="margin-top:20px;">
 {{install_steps_html}}
