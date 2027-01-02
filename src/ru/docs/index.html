@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=98d9f1ce">
+  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -84,7 +84,7 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.4</div>
+        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.4.0</div>
         <h1>Архитектура Айвы и гид по модулям</h1>
         <p class="lead">
           Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 53 команды и ноль внешних зависимостей. 16 опциональных модулей (в 15 каталогах) лежат в <code>modules/</code> репозитория <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
@@ -144,7 +144,7 @@
             <span>Установка без зависимостей (или развёртывание в 1 промпт на /ru/agent/)</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">Копировать</button>
           </div>
-          <pre id="doc-install">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+          <pre id="doc-install">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
 python3 aiworkspace.py demo            # 10-секундное офлайн-демо (без постоянных файлов)
 pipx install .                         # или: python3 -m pip install --no-deps . внутри venv
@@ -312,6 +312,32 @@ aiwa check ~/AIWorkspace</pre>
         </div>
         <h3>Как уйти из Айвы без потерь (Zero Lock-In)</h3>
         <p>Выход для ядра занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code>, ваш venv или локальный клон <code>aiw</code>) и при желании уберите <code>AGENTS.md</code> / <code>CLAUDE.md</code> (предварительно сохранив свои правила). Все паспорта (<code>PROJECT.md</code>), задачи (<code>TASKS.md</code>), архивы (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным Markdown и Git. Если вы подключали опциональные модули с локальными SQLite-базами, внешние Cloudflare Workers или токены в сейфе, выгрузите/удалите их отдельно перед очисткой.</p>
+
+        <h2 id="migration">8. Подключение Айвы к существующему репозиторию и AGENTS.md</h2>
+        <p>У вас уже есть Git-репозиторий со своим <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>README.md</code> и <code>TODO.md</code>? Оставьте кодовый репозиторий <strong>нетронутым</strong> — Айва создаёт внешний workspace и аккуратно привязывает ваш существующий клон.</p>
+        <div class="term" style="margin:16px 0 20px;">
+          <div class="term-bar">
+            <span>Безопасное подключение существующего Git-репозитория (ноль лишних файлов внутри кода)</span>
+            <button class="copy-btn" type="button" data-copy-target="doc-migration">Копировать</button>
+          </div>
+          <pre id="doc-migration">aiwa setup ~/AIWorkspace legacy-service \
+  --github https://github.com/you/legacy-service \
+  --checkout ~/Projects/legacy-service
+
+# Зафиксируйте ключевые архитектурные правила, чтобы каждая следующая модель видела их при старте:
+aiwa close ~/AIWorkspace legacy-service \
+  --result &quot;Подключён существующий репозиторий без изменения его файлов&quot; \
+  --evidence &quot;README.md&quot; \
+  --decision &quot;Правила репозиторного AGENTS.md остаются главными для правок кода&quot; \
+  --persist-decision \
+  --next-action &quot;Перенести 3 главные задачи из TODO.md в TASKS.md&quot; --strict-evidence</pre>
+        </div>
+        <ul>
+          <li><strong>Встроенная защита от порчи репозитория (<code>v1.4.0</code>):</strong> команда <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> откажется создавать папки workspace внутри кодового Git-репозитория без явного флага <code>--allow-in-git</code>.</li>
+          <li><strong>Ваш <code>AGENTS.md</code> / <code>CLAUDE.md</code> не трогается:</strong> Айва никогда не перезаписывает правила внутри кодового репозитория.</li>
+          <li><strong>Долговечная память решений:</strong> флаг <code>--persist-decision</code> в <code>aiwa close</code> записывает решения (например, <code>ARCH-01</code>) в <code>PROJECT.md</code>, и каждый следующий <code>aiwa start</code> автоматически выводит их даже после сессий без новых решений.</li>
+          <li><strong>Умные предупреждения без шума:</strong> <code>aiwa start</code> игнорирует служебный кэш (<code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>node_modules/</code>) и предупреждает только о реальных правках кода.</li>
+        </ul>
       </div>
     </section>
   </main>
@@ -336,6 +362,6 @@ aiwa check ~/AIWorkspace</pre>
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=37ec39c0"></script>
+  <script src="/assets/app.js?v=cf876f2b"></script>
 </body>
 </html>

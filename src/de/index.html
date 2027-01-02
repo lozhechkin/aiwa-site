@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=98d9f1ce">
+  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
 </head>
 <body data-locale="de" data-copied-label="Kopiert" data-copy-fallback-label="Text markieren" data-cc-on="CC: AN" data-cc-off="CC: AUS">
   <header class="site-header">
@@ -182,7 +182,7 @@ aiwa close ~/AIWorkspace demo \
                   
                 </div>
                 <pre id="hero-wt-code-3">Project: demo
-Goal: Describe the outcome this project exists to deliver.
+Goal: Cross-model API spec &amp; schema verification.
 Last verified result: API spec drafted and reviewed
 Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
 Blockers: None.
@@ -596,7 +596,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Beispiel / Vorschau</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.4 --json
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.0 --json
 $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # Scoped OAuth 2.1 + PKCE Proxy: Feature-Branches &amp; PRs erlaubt, Main-Pushes blockiert.</pre>
                 </div>
@@ -744,6 +744,13 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <td>Repo-Konventionen für Agenten</td>
               </tr>
               <tr>
+                <td><strong>Eigenes Markdown + Git</strong><br><span style="color:var(--ink-muted)">Eigene AGENTS.md + TODO.md + Skripte</span></td>
+                <td>Ad-hoc-Notizen &amp; manuelle Zusammenfassungen</td>
+                <td>Manuell; Entscheidungen gehen beim nächsten Start verloren</td>
+                <td>Keine Checkout-Evidence-Prüfung, keine Staleness-Warnung, kein durchsuchbares Archiv</td>
+                <td>1–2 Repos bei eigener Skriptpflege</td>
+              </tr>
+              <tr>
                 <td><strong>Cline Memory Bank</strong><br><span style="color:var(--ink-muted)">memory-bank/ Markdown-Konvention</span></td>
                 <td>5–6 Markdown-Dateien in einer IDE</td>
                 <td>Manuelles <code>update memory bank</code>; IDE-gebunden</td>
@@ -815,7 +822,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Kopieren</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Installiere und richte AIWA v1.3.4 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein. Stelle zuerst 3 kurze Fragen (Workspace-Ordner, erstes Projekt, optionale Module), halte Git-Klone strikt außerhalb synchronisierter Cloud-Ordner, lösche keine Dateien, installiere die CLI ohne Abhängigkeiten und prüfe mit aiwa doctor --root ~/AIWorkspace --hints sowie aiwa check ~/AIWorkspace.</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Installiere und richte AIWA v1.4.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein. Stelle zuerst 3 kurze Fragen (Workspace-Ordner, erstes Projekt, optionale Module), halte Git-Klone strikt außerhalb synchronisierter Cloud-Ordner, lösche keine Dateien, installiere die CLI ohne Abhängigkeiten und prüfe mit aiwa doctor --root ~/AIWorkspace --hints sowie aiwa check ~/AIWorkspace.</pre>
             </div>
           </div>
 
@@ -825,10 +832,10 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <span>macOS &amp; Linux · reine Python-3.9+-Standardbibliothek</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Kopieren</button>
               </div>
-              <pre id="install-cmd-unix">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-unix">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
 pipx install .                       # or: python3 -m pip install --no-deps .
-aiwa --version                       # matches 1.3.4
+aiwa --version                       # matches 1.4.0
 aiwa setup ~/AIWorkspace first-project
 aiwa start ~/AIWorkspace first-project</pre>
             </div>
@@ -840,7 +847,7 @@ aiwa start ~/AIWorkspace first-project</pre>
                 <span>Windows PowerShell · reine Python-3.9+-Standardbibliothek</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Kopieren</button>
               </div>
-              <pre id="install-cmd-win">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+              <pre id="install-cmd-win">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
 py aiworkspace.py demo
 pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
@@ -855,7 +862,7 @@ aiwa start "$HOME\AIWorkspace" first-project</pre>
                 <span>Ohne Installation · direkt aus dem Klon ausführen</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Kopieren</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-noinstall">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
 python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
@@ -916,7 +923,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
     </section>
 
     <!-- Founder's Personal AI OS Teaser -->
-    <section class="section founder-teaser-section">
+    <section id="founder" class="section founder-teaser-section">
       <div class="wrap">
         <div class="founder-teaser">
           <div>
@@ -984,7 +991,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
 
           <div class="demo-pane is-active" data-demo-pane="trailer">
             <div class="video-frame">
-              <video controls preload="metadata" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
+              <video controls preload="none" playsinline poster="/assets/videos/01-trailer-16x9-poster.webp">
                 <source src="https://github.com/lozhechkin/aiwa-site/releases/download/media-v1/01-trailer-16x9.de.mp4?v=7" type="video/mp4">
                 <source src="https://media.aiwa.build/v1/01-trailer-16x9.de.mp4?v=7" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="/assets/videos/01-trailer.vtt">
@@ -1162,6 +1169,6 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=37ec39c0"></script>
+  <script src="/assets/app.js?v=cf876f2b"></script>
 </body>
 </html>

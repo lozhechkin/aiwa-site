@@ -46,7 +46,7 @@
         "title": "Continúa en Modelo B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Abre otro asistente y ejecuta aiwa start + aiwa check. El Modelo B retoma exactamente el estado verificado en segundos.",
-        "code": "Project: demo\nGoal: Describe the outcome this project exists to deliver.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
         "copyable": false
       }
     ]
@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "Dejar varios agentes tocando el mismo repositorio sin barreras provoca accidentes en `main`, tests omitidos y prototipos frágiles.",
         "outcome": "Disponible hoy: Constitución de proyecto (`aiwa-build`), `github-mcp-proxy` solo en feature-branches y puertas preview SHA-256. En el horizonte: `Multi-Agent Orchestrator` y `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.4 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Proxy OAuth 2.1 + PKCE: permite ramas feature y PRs; bloquea pushes a main y borrados.",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Proxy OAuth 2.1 + PKCE: permite ramas feature y PRs; bloquea pushes a main y borrados.",
         "prereqs": "Python 3.9+, Git, repo GitHub (opcional Node.js 22.12+ y Cloudflare Workers Free para MCP Proxy).",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
@@ -490,6 +490,15 @@
       }
     ],
     "sections": [
+      {
+        "id": "day-in-the-life",
+        "kicker": "3-Horizon Walkthrough · Portable Memory → Infrastructure → Personal AI OS",
+        "title": "A realistic Day-in-the-Life (any engineer, zero proprietary cloud)",
+        "status_badge": "ALL COMMANDS SHIPPED IN v1.4.0",
+        "body": "How the three horizons connect in one ordinary workday: **Horizon 1 (Portable Memory)** saves your place and durable `ARCH-01` constraints across models; **Horizon 2 (Personal AI Infrastructure)** routes drafts to `$0` local Ollama and tracks subscription ROI; **Horizon 3 (Personal AI OS)** turns morning briefs and voice capture into verifiable tasks.",
+        "sample_bar": "08:30 Morning → 13:15 Claude Limit → 13:17 Codex Resume → 18:40 Evening Review",
+        "sample": "# 08:30 — Morning briefing (Chief of Staff + durable constraints)\n$ aiwa start ~/AIWorkspace ledger-app\nProject: ledger-app [active]\nGoal: Multi-currency subscription ledger with exact decimal math.\nActive constraint: 2027-01-02: ARCH-01: Store amounts in integer cents.\nNext action: Fix duplicate-entry test in cost.py\n\n# 13:15 — Claude Code hits 5h session limit mid-bugfix -> close & persist\n$ aiwa close ~/AIWorkspace ledger-app \\\n  --result \"Reproduced duplicate bug (119 vs 20 USD); wrote failing test\" \\\n  --evidence \"tests/test_cost.py\" --task \"Fix duplicates\" --task-status \"In progress\" \\\n  --decision \"ARCH-02: Keep first occurrence on duplicate invoice IDs\" --persist-decision \\\n  --next-action \"Fix dedupe loop in cost.py without modifying tests\" --strict-evidence\n\n# 13:17 — Open fresh Codex CLI or Cursor (zero chat history pasted)\n$ aiwa start ~/AIWorkspace ledger-app   # recalls ARCH-01 + ARCH-02 + failing test path\n\n# 18:40 — Check monthly AI subscription ROI locally ($0 telemetry)\n$ python3 modules/finops-registry/sub_manager.py demo"
+      },
       {
         "id": "founder-core",
         "kicker": "01 · BASE · DISPONIBLE HOY EN AIWA PÚBLICO",

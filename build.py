@@ -742,6 +742,12 @@ def render_modules_html(
         css_ver=css_ver,
         js_ver=js_ver,
     )
+    coming_next_count = sum(1 for m in modules_catalog["modules"] if m.get("horizon") == "coming_next")
+    roadmap_filter_next_btn = (
+        f'<button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">{_esc(roadmap_sec["filter_next"])}</button>'
+        if coming_next_count > 0
+        else ""
+    )
     replacements.update({
         "builder_kicker": _esc(builder_sec["kicker"]),
         "builder_heading": _esc(builder_sec["heading"]),
@@ -762,7 +768,7 @@ def render_modules_html(
         "roadmap_lead": _esc(roadmap_sec["lead"]),
         "roadmap_filter_all": _esc(roadmap_sec["filter_all"]),
         "roadmap_filter_available": _esc(roadmap_sec["filter_available"]),
-        "roadmap_filter_next": _esc(roadmap_sec["filter_next"]),
+        "roadmap_filter_next_btn": roadmap_filter_next_btn,
         "roadmap_filter_horizon": _esc(roadmap_sec["filter_horizon"]),
         "roadmap_filter_founder": _esc(roadmap_sec["filter_founder"]),
         "roadmap_cards_html": "\n".join(roadmap_cards),
@@ -947,6 +953,8 @@ def render_docs_html(
         )
         s7_rows.append(f"              <tr>\n{cells}\n              </tr>")
 
+    s8_items = "\n".join(f"          <li>{item}</li>" for item in d.get("s8_items_html", d_en["s8_items_html"]))
+
     replacements.update({
         "docs_eyebrow": _esc(d["eyebrow"]),
         "docs_h1": _esc(d["h1"]),
@@ -979,6 +987,11 @@ def render_docs_html(
         "docs_s7_rows_html": "\n".join(s7_rows),
         "docs_s7_exit_title": _esc(d.get("s7_exit_title", d_en["s7_exit_title"])),
         "docs_s7_exit_html": d.get("s7_exit_html", d_en["s7_exit_html"]),
+        "docs_s8_title": _esc(d.get("s8_title", d_en["s8_title"])),
+        "docs_s8_intro_html": d.get("s8_intro_html", d_en["s8_intro_html"]),
+        "docs_s8_bar": _esc(d.get("s8_bar", d_en["s8_bar"])),
+        "docs_s8_code": _esc(d.get("s8_code", d_en["s8_code"])),
+        "docs_s8_items_html": s8_items,
     })
     return _apply_template(template, replacements, f"docs:{code}")
 

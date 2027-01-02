@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=98d9f1ce">
+  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
 </head>
 <body data-locale="es" data-copied-label="Copiado" data-copy-fallback-label="Seleccionar texto" data-cc-on="CC: SÍ" data-cc-off="CC: NO">
   <header class="site-header">
@@ -135,6 +135,38 @@
         </div>
 
         <div class="founder-sections">
+          <article class="founder-block" id="day-in-the-life">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">3-Horizon Walkthrough · Portable Memory → Infrastructure → Personal AI OS</div>
+                <h3>A realistic Day-in-the-Life (any engineer, zero proprietary cloud)</h3>
+              </div>
+              <span class="badge-founder">ALL COMMANDS SHIPPED IN v1.4.0</span>
+            </div>
+            <p>How the three horizons connect in one ordinary workday: **Horizon 1 (Portable Memory)** saves your place and durable <code>ARCH-01</code> constraints across models; **Horizon 2 (Personal AI Infrastructure)** routes drafts to <code>$0</code> local Ollama and tracks subscription ROI; **Horizon 3 (Personal AI OS)** turns morning briefs and voice capture into verifiable tasks.</p>
+            <div class="term">
+              <div class="term-bar"><span>08:30 Morning → 13:15 Claude Limit → 13:17 Codex Resume → 18:40 Evening Review</span></div>
+              <pre># 08:30 — Morning briefing (Chief of Staff + durable constraints)
+$ aiwa start ~/AIWorkspace ledger-app
+Project: ledger-app [active]
+Goal: Multi-currency subscription ledger with exact decimal math.
+Active constraint: 2027-01-02: ARCH-01: Store amounts in integer cents.
+Next action: Fix duplicate-entry test in cost.py
+
+# 13:15 — Claude Code hits 5h session limit mid-bugfix -&gt; close &amp; persist
+$ aiwa close ~/AIWorkspace ledger-app \
+  --result &quot;Reproduced duplicate bug (119 vs 20 USD); wrote failing test&quot; \
+  --evidence &quot;tests/test_cost.py&quot; --task &quot;Fix duplicates&quot; --task-status &quot;In progress&quot; \
+  --decision &quot;ARCH-02: Keep first occurrence on duplicate invoice IDs&quot; --persist-decision \
+  --next-action &quot;Fix dedupe loop in cost.py without modifying tests&quot; --strict-evidence
+
+# 13:17 — Open fresh Codex CLI or Cursor (zero chat history pasted)
+$ aiwa start ~/AIWorkspace ledger-app   # recalls ARCH-01 + ARCH-02 + failing test path
+
+# 18:40 — Check monthly AI subscription ROI locally ($0 telemetry)
+$ python3 modules/finops-registry/sub_manager.py demo</pre>
+            </div>
+          </article>
           <article class="founder-block" id="founder-core">
             <div class="founder-block-head">
               <div>
@@ -408,7 +440,7 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
 
         <div class="actions" style="margin-top:32px;">
           <a class="btn btn-primary" href="/es/#install">Probar AIWA</a>
-          <a class="btn btn-secondary" href="/es/#roadmap">Roadmap →</a>
+          <a class="btn btn-secondary" href="/es/modules/#roadmap">Roadmap →</a>
           <a class="btn btn-secondary" href="/es/docs/">Docs</a>
           <a class="btn btn-secondary" href="/es/manifesto/">Por qué AIWA</a>
         </div>
@@ -436,6 +468,6 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=37ec39c0"></script>
+  <script src="/assets/app.js?v=cf876f2b"></script>
 </body>
 </html>

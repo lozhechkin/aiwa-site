@@ -1296,3 +1296,10 @@ video.cc-off::cue {
   .brand { min-height: 40px; padding: 6px 0; }
   .term-bar a { min-height: 40px; display: inline-flex; align-items: center; }
 }
+
+/* Round 1 UX polish: 44px mobile drawer touch targets & compact desktop hero */
+@media (min-width: 960px) { .hero { padding-top: 38px; padding-bottom: 34px; } }
+@media (max-width: 900px) {
+  .site-header .nav.is-open a,
+  .site-header .nav.is-open .theme-btn { min-height: 44px; display: inline-flex; align-items: center; }
+}

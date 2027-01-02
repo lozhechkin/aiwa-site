@@ -67,14 +67,34 @@
   // Shareable URL copy buttons (e.g. Stack Builder ?preset= / ?mods= deep-links)
   document.querySelectorAll('[data-copy-share-link]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      const old = btn.textContent;
+      const urlText = window.location.href;
+      let copied = false;
       try {
-        await navigator.clipboard.writeText(window.location.href);
-        const old = btn.textContent;
-        btn.textContent = copiedLabel;
-        setTimeout(() => { btn.textContent = old; }, 1600);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(urlText);
+          copied = true;
+        }
       } catch (_) {
-        btn.textContent = copyFallbackLabel;
+        copied = false;
       }
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = urlText;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {
+          copied = false;
+        }
+      }
+      btn.textContent = copied ? copiedLabel : 'URL updated';
+      setTimeout(() => { btn.textContent = old; }, 1600);
     });
   });
 
@@ -623,6 +643,12 @@
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       applyPreset(btn.getAttribute('data-preset-id'), true);
+      if (window.innerWidth <= 920) {
+        const outCol = document.getElementById('lego-output-col');
+        if (outCol && outCol.scrollIntoView) {
+          outCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
     });
   });
 

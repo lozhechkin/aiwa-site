@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=98d9f1ce">
+  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -135,6 +135,38 @@
         </div>
 
         <div class="founder-sections">
+          <article class="founder-block" id="day-in-the-life">
+            <div class="founder-block-head">
+              <div>
+                <div class="section-kicker">Три горизонта в одном дне · Память → Инфраструктура → Личная AI OS</div>
+                <h3>Обычный рабочий день инженера с Айвой (без чужих облаков)</h3>
+              </div>
+              <span class="badge-founder">ВСЕ КОМАНДЫ В v1.4.0</span>
+            </div>
+            <p>Как три горизонта складываются в один день: **Горизонт 1 (Переносимая память)** сохраняет состояние и долговечные решения <code>ARCH-01</code> между моделями; **Горизонт 2 (Личная AI-инфраструктура)** отправляет черновики на локальную Ollama за <code>$0</code> и считает окупаемость подписок; **Горизонт 3 (Личная AI OS)** превращает утренний бриф и голосовые заметки в проверяемые задачи.</p>
+            <div class="term">
+              <div class="term-bar"><span>08:30 Утро → 13:15 Лимит Claude → 13:17 Продолжение в Codex → 18:40 Вечерний итог</span></div>
+              <pre># 08:30 — Утренний старт (подгружаются цель и постоянные ограничения)
+$ aiwa start ~/AIWorkspace ledger-app
+Project: ledger-app [active]
+Goal: Мультивалютный учёт подписок с точной десятичной арифметикой.
+Active constraint: 2027-01-02: ARCH-01: Хранить суммы в целых центах.
+Next action: Починить тест на дубликаты в cost.py
+
+# 13:15 — В Claude Code кончилась квота -&gt; закрываем и фиксируем решение навсегда
+$ aiwa close ~/AIWorkspace ledger-app \
+  --result &quot;Воспроизведён баг дублей (119 вместо 20 USD); написан падающий тест&quot; \
+  --evidence &quot;tests/test_cost.py&quot; --task &quot;Fix duplicates&quot; --task-status &quot;In progress&quot; \
+  --decision &quot;ARCH-02: При дубле оставлять первую запись&quot; --persist-decision \
+  --next-action &quot;Поправить цикл дедупликации в cost.py, не меняя тесты&quot; --strict-evidence
+
+# 13:17 — Открываем чистый Codex CLI или Cursor (без пересказа истории)
+$ aiwa start ~/AIWorkspace ledger-app   # сразу видит ARCH-01, ARCH-02 и путь к тесту
+
+# 18:40 — Локальный отчёт окупаемости подписок (без телеметрии)
+$ python3 modules/finops-registry/sub_manager.py demo</pre>
+            </div>
+          </article>
           <article class="founder-block" id="founder-core">
             <div class="founder-block-head">
               <div>
@@ -408,7 +440,7 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
 
         <div class="actions" style="margin-top:32px;">
           <a class="btn btn-primary" href="/ru/#install">Попробовать</a>
-          <a class="btn btn-secondary" href="/ru/#roadmap">Дорожная карта →</a>
+          <a class="btn btn-secondary" href="/ru/modules/#roadmap">Дорожная карта →</a>
           <a class="btn btn-secondary" href="/ru/docs/">Документация</a>
           <a class="btn btn-secondary" href="/ru/manifesto/">Зачем Айва</a>
         </div>
@@ -436,6 +468,6 @@ Search mirror: Copied 2 | Skipped secret/confidential: 1 | Stripped access: bloc
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=37ec39c0"></script>
+  <script src="/assets/app.js?v=cf876f2b"></script>
 </body>
 </html>
