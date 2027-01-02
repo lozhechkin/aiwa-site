@@ -49,7 +49,7 @@
     "cc_title": "切换英文字幕"
   },
   "hero": {
-    "eyebrow": "开源个人 AI 工作空间 · Arduino 式模块化架构",
+    "eyebrow": "开源个人 AI 工作空间 · 模块化技术栈架构",
     "h1_line1": "打造你自己的 AI 工作空间。",
     "h1_line2": "今天从一个问题开始。",
     "lead_html": "<strong>AIWA</strong> 是一款零外部依赖的开源工具箱，完全建立在纯 <strong>Markdown + Git</strong> 之上。2 分钟解决一个真实痛点——在 Claude、Codex、Gemini、Cursor 和本地 Ollama 之间无缝交接任务——再按需加装本地模型路由、订阅追踪、第二大脑维基与自动化模块。",
@@ -106,7 +106,7 @@
         "link_wide": "16:9 宽屏 MP4"
       },
       "trailer": {
-        "caption_html": "<strong>01 · AIWA 产品宣传片（1080p，中文配音）</strong>——掌控自己的 AI 记忆，随时切换任意云端、IDE 或本地大模型，只拼装真正需要的乐高模块。",
+        "caption_html": "<strong>01 · AIWA 产品宣传片（1080p，中文配音）</strong>——掌控自己的 AI 记忆，随时切换任意云端、IDE 或本地大模型，只拼装真正需要的可选模块。",
         "link_all": "全部格式与 VTT 字幕"
       },
       "quickstart": {
@@ -434,14 +434,15 @@
       },
       {
         "num": "步骤 04 · 15 秒",
-        "title": "自检并拼装乐高模块",
-        "body_html": "运行 <code>aiwa doctor --root ~/AIWorkspace --hints</code> 与 <code>aiwa check ~/AIWorkspace</code>，随后在<a href=\"#lego\">乐高配置器</a>中按需勾选可选模块。"
+        "title": "自检并拼装可选模块",
+        "body_html": "运行 <code>aiwa doctor --root ~/AIWorkspace --hints</code> 与 <code>aiwa check ~/AIWorkspace</code>，随后在<a href=\"/zh/modules/#lego\">技术栈配置器</a>中按需勾选可选模块。"
       }
     ],
     "prompt_bar": "首次对话引导提示词 · 粘贴至任意大模型或 IDE",
     "prompt_text": "请阅读我 AIWorkspace 目录下的 AGENTS.md 与 10 Projects/first-project/PROJECT.md。遵循 aiwa-start / aiwa-close 会话规则，在做任何修改前先总结当前目标、未完成任务与确切的下一步行动。",
     "cmd_bar_agent": "粘贴至任意 AI Agent（Claude Code、Codex、ChatGPT、Gemini、Antigravity、Cursor、Ollama）",
-    "agent_prompt_short": "请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA v1.2.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选乐高模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --root ~/AIWorkspace --hints 和 aiwa check 完成校验。",
-    "agent_builder_link": "定制部署提示词与 llms.txt →"
+    "agent_prompt_short": "请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA v1.3.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选可选模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --root ~/AIWorkspace --hints 和 aiwa check 完成校验。",
+    "agent_builder_link": "定制部署提示词与 llms.txt →",
+    "tracks_html": "<strong>双层架构 · 可免安装试用：</strong>第 1 层（纯 Markdown 约定）只需放置 <code>AGENTS.md</code>、<code>PROJECT.md</code>、<code>TASKS.md</code> 和 <code>HANDOFF.md</code>，在任意聊天窗口输入 <code>aiwa-start</code> / <code>aiwa-close</code> 即可工作。第 2 层（CLI：5 个日常命令 <code>demo</code>、<code>setup</code>、<code>start</code>、<code>close</code>、<code>handoff-log</code>）提供自动归档、历史检索、原子任务更新和真实文件/提交 <code>--evidence</code> 校验。<br><strong>两条路径：</strong><strong>路径 A（CLI/IDE 代理）</strong>直接运行命令；<strong>路径 B（网页聊天）</strong>通过同步目录、网盘/MCP 或粘贴 <code>HANDOFF.md</code> 衔接。"
   }
 }

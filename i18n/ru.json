@@ -90,7 +90,7 @@
         "id": "quickstart",
         "num": "02 · 0:45",
         "title": "Живой CLI: передача между моделями",
-        "sub": "Настоящий aiwa 1.0.0: setup → close → start → check"
+        "sub": "Записано на aiwa 1.0.0: setup → close → start → check"
       },
       {
         "id": "router",
@@ -106,7 +106,7 @@
         "link_wide": "Широкий 16:9 MP4"
       },
       "trailer": {
-        "caption_html": "<strong>01 · Трейлер Айвы (1080p, русская озвучка)</strong> — Владейте памятью сами, меняйте любую облачную или локальную LLM посреди задачи и берите только нужные кубики Lego.",
+        "caption_html": "<strong>01 · Трейлер Айвы (1080p, русская озвучка)</strong> — Владейте памятью сами, меняйте любую облачную или локальную LLM посреди задачи и берите только нужные опциональные модули.",
         "link_all": "Все форматы и VTT"
       },
       "quickstart": {
@@ -435,13 +435,14 @@
       {
         "num": "ШАГ 04 · 15 СЕК",
         "title": "Проверьте здоровье и добавьте модули",
-        "body_html": "Запустите <code>aiwa doctor --root ~/AIWorkspace --hints</code> и <code>aiwa check ~/AIWorkspace</code>, а нужные опциональные модули выберите в <a href=\"#lego\">Lego-конструкторе</a>."
+        "body_html": "Запустите <code>aiwa doctor --root ~/AIWorkspace --hints</code> и <code>aiwa check ~/AIWorkspace</code>, а нужные опциональные модули выберите в <a href=\"/ru/modules/#lego\">Lego-конструкторе</a>."
       }
     ],
     "prompt_bar": "Стартовый промпт для первого чата · вставьте в любую LLM или IDE",
     "prompt_text": "Прочитай AGENTS.md и 10 Projects/first-project/PROJECT.md в моей папке AIWorkspace. Следуй правилам сессии (aiwa-start / aiwa-close), затем кратко перечисли текущую цель, открытые задачи и точный следующий шаг, прежде чем что-то менять.",
     "cmd_bar_agent": "Вставьте в ЛЮБОГО ИИ-агента (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Установи и настрой Айву (AIWA v1.2.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули Lego подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.",
-    "agent_builder_link": "Конструктор промпта и llms.txt →"
+    "agent_prompt_short": "Установи и настрой Айву (AIWA v1.3.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные опциональные модули подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root ~/AIWorkspace --hints и aiwa check ~/AIWorkspace.",
+    "agent_builder_link": "Конструктор промпта и llms.txt →",
+    "tracks_html": "<strong>Два слоя · можно без установки:</strong> начните со <em>Слоя 1 (только Markdown)</em> — положите <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code> и <code>HANDOFF.md</code> и пишите в любом чате <code>aiwa-start</code> / <code>aiwa-close</code> без Python. <em>Слой 2 (CLI: 5 ежедневных команд — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> добавляет автоархив прошлых handoff в <code>90 Archive/</code>, поиск по истории решений, атомарное обновление задач и реальную проверку файлов/коммитов в <code>--evidence</code>.<br><strong>Две дорожки:</strong> <strong>Дорожка A (CLI/IDE — Claude Code, Codex, Cursor, OpenCode, Ollama)</strong> сами вызывают <code>aiwa start</code> / <code>aiwa close</code>. <strong>Дорожка B (веб-чаты — ChatGPT, Claude, Gemini Web)</strong> работают через синхронизируемую папку, Drive/MCP-мост или вставку блока <code>HANDOFF.md</code>. <em>Быстрый тест ROI подписок за 60 сек без переноса папок:</em> <code>python3 modules/finops-registry/sub_manager.py demo</code>."
   }
 }

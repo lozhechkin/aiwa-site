@@ -649,11 +649,12 @@ class TestAiwaSiteBuild(unittest.TestCase):
         term_pre_match = re.search(r"\.term pre\s*\{[^}]+\}", css)
         self.assertIsNotNone(term_pre_match)
         self.assertIn("white-space: pre-wrap;", term_pre_match.group(0))
-        # Ensure machine-readable endpoints and PROJECT.md reflect v1.2.0
-        self.assertIn("1.2.0", (REPO_ROOT / "PROJECT.md").read_text(encoding="utf-8"))
-        self.assertIn("v1.2.0", (REPO_ROOT / "src" / "llms.txt").read_text(encoding="utf-8"))
-        self.assertIn("1.2.0", (REPO_ROOT / "src" / "llms-full.txt").read_text(encoding="utf-8"))
-        self.assertIn("1.2.0", (REPO_ROOT / "src" / "llms-full-ru.txt").read_text(encoding="utf-8"))
+        # Ensure machine-readable endpoints and PROJECT.md match catalog/modules.json cli_version
+        cli_ver = json.loads((REPO_ROOT / "catalog" / "modules.json").read_text(encoding="utf-8"))["cli_version"]
+        self.assertIn(cli_ver, (REPO_ROOT / "PROJECT.md").read_text(encoding="utf-8"))
+        self.assertIn(f"v{cli_ver}", (REPO_ROOT / "src" / "llms.txt").read_text(encoding="utf-8"))
+        self.assertIn(cli_ver, (REPO_ROOT / "src" / "llms-full.txt").read_text(encoding="utf-8"))
+        self.assertIn(cli_ver, (REPO_ROOT / "src" / "llms-full-ru.txt").read_text(encoding="utf-8"))
         # Regression (QA-4 Pre-Build #2 & #6): shareable stack URL support & zero stale "AIWA 1.0" in titles/prompts
         js = (REPO_ROOT / "src" / "assets" / "app.js").read_text(encoding="utf-8")
         self.assertIn("data-copy-share-link", js)

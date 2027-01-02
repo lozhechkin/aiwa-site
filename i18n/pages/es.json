@@ -3,7 +3,7 @@
     "title": "Documentación — AIWA Open-Source AI Workspace",
     "description": "Guía de arquitectura, instalación en 60 segundos, compatibilidad con cualquier proveedor LLM y los módulos DIY de AIWA.",
     "brand_tag": "DOCS",
-    "eyebrow": "Documentación Nivel 2 · Verificada contra lozhechkin/aiw 1.2.0",
+    "eyebrow": "Documentación Nivel 2 · Verificada contra lozhechkin/aiw 1.3.0",
     "h1": "Guía de Arquitectura y Módulos de AIWA",
     "lead_html": "AIWA Core es una CLI en biblioteca estándar de Python 3.9+ (<code>aiworkspace.py</code> / instalada como <code>aiwa</code>) con 49 comandos y cero dependencias externas. Los seis módulos opcionales viven en <code>modules/</code> dentro de <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Estructura del espacio de trabajo",
@@ -96,10 +96,10 @@
   },
   "modules": {
     "title": "Módulos, Constructor DIY y Hoja de Ruta — AIWA",
-    "description": "Añade solo los módulos que necesitas: constructor interactivo tipo Lego más el catálogo público completo de 16 módulos de AIWA.",
+    "description": "Añade solo los módulos que necesitas: constructor interactivo modular más el catálogo público completo de 16 módulos de AIWA.",
     "brand_tag": "MÓDULOS",
     "teaser_kicker": "Stack DIY modular · Modelo Arduino",
-    "teaser_heading": "12 módulos disponibles hoy — acopla solo lo que necesitas.",
+    "teaser_heading": "{module_count} módulos opcionales disponibles hoy — añade solo lo que necesitas.",
     "teaser_body": "Empieza con el núcleo Markdown + Git y añade enrutamiento Ollama local a $0, Second Brain Wiki, Gestor de Suscripciones, Vault & Secrets Guard, Voice to Action, Chief of Staff y AIWA Meta-Eval en el constructor interactivo.",
     "teaser_cta": "Abrir constructor y módulos →",
     "teaser_roadmap_cta": "Ver hoja de ruta"
@@ -236,6 +236,18 @@
       [
         "13. ¿Tiene relación AIWA con aiwa.codes o la electrónica Aiwa?",
         "No. AIWA es un acrónimo recursivo de <em>AI Workspace AIWA</em> (en la tradición de GNU) y toma su emblema de membrillo del ruso <em>айва / Cydonia</em>. Es un proyecto open source MIT independiente."
+      ],
+      [
+        "Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?",
+        "AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and <code>aiwa project-archive</code> creates checksum-verified snapshots. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync."
+      ],
+      [
+        "What happens if two AI agents close a session for the same project at the same time?",
+        "<code>aiwa close</code> writes atomically and re-reads written state, preserving prior handoffs in <code>90 Archive/&lt;slug&gt;/</code> with sequential suffixes instead of silently losing them. Still, two concurrent writers on the same <code>HANDOFF.md</code> follow last-writer-wins for the active file — so the recommended workflow is <strong>one active writer per project slug</strong>, or separate feature branches / sub-slugs when running agents in parallel."
+      ],
+      [
+        "Can I use an optional module (like llm-router or sub_manager.py) without setting up AIWorkspace?",
+        "Yes. Every module under <code>modules/</code> is decoupled and runnable standalone straight from a clone — for example <code>python3 modules/finops-registry/sub_manager.py demo</code> for a 60-second subscription ROI preview, or <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code> without initializing <code>~/AIWorkspace</code>."
       ]
     ]
   },
@@ -269,7 +281,7 @@
     ],
     "quick_h": "2. Prompt universal de instalación (copia y pega en cualquier agente)",
     "quick_bar": "Prompt universal · compatible con cualquier CLI, IDE o agente con acceso a terminal",
-    "quick_prompt": "Instala y configura AIWA v1.2.0 (https://github.com/lozhechkin/aiw) en mi equipo siguiendo https://aiwa.build/llms-full.txt.\n\nReglas:\n1. Hazme primero 3 preguntas breves (carpeta AIWorkspace, slug del primer proyecto, módulos Lego opcionales).\n2. Mantén todos los clones Git estrictamente FUERA de carpetas sincronizadas en la nube (Drive, iCloud, Syncthing, Dropbox).\n3. Ejecuta primero controles de solo lectura (python3 >= 3.9, git, aiworkspace.py doctor) y nunca borres archivos existentes.\n4. Instala la CLI sin dependencias (pipx install . (or python3 -m pip install --no-deps . in a venv)), inicializa con aiwa setup y verifica con aiwa doctor --root <workspace> --hints y aiwa check.\n5. Valida los módulos elegidos en modo dry-run/offline y resume las rutas creadas y el uso de aiwa-start / aiwa-close.",
+    "quick_prompt": "Instala y configura AIWA v1.3.0 (https://github.com/lozhechkin/aiw) en mi equipo siguiendo https://aiwa.build/llms-full.txt.\n\nReglas:\n1. Hazme primero 3 preguntas breves (carpeta AIWorkspace, slug del primer proyecto, módulos Lego opcionales).\n2. Mantén todos los clones Git estrictamente FUERA de carpetas sincronizadas en la nube (Drive, iCloud, Syncthing, Dropbox).\n3. Ejecuta primero controles de solo lectura (python3 >= 3.9, git, aiworkspace.py doctor) y nunca borres archivos existentes.\n4. Instala la CLI sin dependencias (pipx install . (or python3 -m pip install --no-deps . in a venv)), inicializa con aiwa setup y verifica con aiwa doctor --root <workspace> --hints y aiwa check.\n5. Valida los módulos elegidos en modo dry-run/offline y resume las rutas creadas y el uso de aiwa-start / aiwa-close.",
     "builder_h": "3. Generador de prompt de despliegue a medida",
     "builder_lead": "Preconfigura tu carpeta, sincronización y módulos Lego para que el agente ejecute todo a la primera.",
     "lbl_ws": "Carpeta del workspace",
@@ -328,7 +340,7 @@
     ],
     "js": {
       "mods_none": "solo CLI base (sin módulos opcionales todavía)",
-      "p_intro": "Instala y configura AIWA v1.2.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt.",
+      "p_intro": "Instala y configura AIWA v1.3.0 (https://github.com/lozhechkin/aiw) siguiendo https://aiwa.build/llms-full.txt.",
       "p_params": "Configuración objetivo:",
       "p_ws": "Carpeta del workspace",
       "p_proj": "Slug del primer proyecto",

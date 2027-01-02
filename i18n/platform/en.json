@@ -1,6 +1,6 @@
 {
   "hero": {
-    "eyebrow": "Open-Source Personal AI Workspace · Arduino-Style Modularity",
+    "eyebrow": "Open-Source Personal AI Workspace · Modular Stack",
     "h1_line1": "Build your own AI workspace.",
     "h1_line2": "Start with one problem today.",
     "subhook": "Own your AI memory. Swap any model.",
@@ -30,7 +30,7 @@
         "title": "Save via aiwa close",
         "badge": "Verified checkpoint",
         "caption": "One real CLI command validates your workspace, updates TASKS.md, archives any prior handoff, and writes a fresh HANDOFF.md.",
-        "code": "# (If starting a new workspace, run once: aiwa setup ~/AIWorkspace demo)\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"",
+        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "Inspect HANDOFF.md",
         "badge": "Plain text · git diff",
         "caption": "No black-box vector DB. Every decision, evidence path, and next action is plain Markdown you can read, diff, and version in Git.",
-        "code": "# HANDOFF — demo\n- Date: 2026-12-21\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Resume in Model B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Open any other assistant and run aiwa start + aiwa check. Model B picks up the exact verified state in seconds.",
-        "code": "aiwa start ~/AIWorkspace demo\naiwa check ~/AIWorkspace\n# -> Workspace layout is valid (1 project(s)).\n# -> Ready for Codex, Gemini, Cursor, or $0 local Ollama.",
+        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
         "copyable": true
       }
     ]
@@ -54,7 +54,7 @@
   "scenarios_section": {
     "kicker": "What do you want to do?",
     "heading": "Pick one problem you have today.",
-    "lead": "Like Arduino, AIWA lets you build a complete personal AI operating system over time — without forcing you to install everything on day one. Click any scenario below for the exact path, modules, and honest availability status.",
+    "lead": "As a modular stack, AIWA lets you build a complete personal AI operating system over time — without forcing you to install everything on day one. Click any scenario below for the exact path, modules, and honest availability status.",
     "lbl_problem": "The problem",
     "lbl_outcome": "Expected result",
     "lbl_example": "Example / Preview",
@@ -66,10 +66,11 @@
     "lbl_open_builder": "Load in Stack Builder ↓",
     "lbl_view_roadmap": "View on Roadmap ↓",
     "status_labels": {
-      "available": "Available today",
-      "partial": "Available today (partial) · Extending next",
+      "available": "Stable · Core",
+      "partial": "Beta · Extending next",
       "coming_next": "Coming next",
-      "partial_horizon": "Available today (partial) · Extending on horizon"
+      "partial_horizon": "Partial · Extending on horizon",
+      "beta": "Beta · Opt-in"
     },
     "founder_badge": "Running in founder's workspace",
     "items": [
@@ -92,8 +93,8 @@
         "id": "subscription-value",
         "num": "02",
         "title": "Get more value from my AI subscriptions",
-        "short": "Local CLI log scanning, 0600 SQLite telemetry, renewal alerts & honest ROI signals",
-        "status": "available",
+        "short": "Local CLI log scanning, private local SQLite telemetry, renewal alerts & honest ROI signals",
+        "status": "beta",
         "difficulty": "Beginner",
         "setup_time": "5 min",
         "founder_running": true,
@@ -122,7 +123,7 @@
         "id": "local-private",
         "num": "04",
         "title": "Use local AI for private and routine work",
-        "short": "$0 Ollama / llama.cpp / vLLM routing with fail-closed secret gates",
+        "short": "$0 Ollama / llama.cpp / vLLM routing with strict secret blocking",
         "status": "available",
         "difficulty": "Intermediate",
         "setup_time": "5 min",
@@ -138,7 +139,7 @@
         "num": "05",
         "title": "Manage my projects from my phone",
         "short": "Phone status cards, Telegram inbox capture & safe iOS/Android sync",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Intermediate",
         "setup_time": "10 min",
         "founder_running": true,
@@ -167,7 +168,7 @@
         "id": "voice-to-tasks",
         "num": "07",
         "title": "Turn voice conversations into actionable tasks",
-        "short": "0600 secret-scrubbed ledger, A/B/C triage, read-only fact-check & TASKS.md digests (Beta)",
+        "short": "private secret-scrubbed log, A/B/C triage, read-only fact-check & TASKS.md digests (Beta)",
         "status": "available",
         "difficulty": "Intermediate",
         "setup_time": "5 min",

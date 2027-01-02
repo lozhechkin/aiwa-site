@@ -49,7 +49,7 @@
     "cc_title": "Englische Untertitel umschalten"
   },
   "hero": {
-    "eyebrow": "Open-Source Personal AI Workspace · Arduino-Modularität",
+    "eyebrow": "Open-Source Personal AI Workspace · Modularer Stack",
     "h1_line1": "Baue deinen eigenen AI Workspace.",
     "h1_line2": "Starte mit einem Problem heute.",
     "lead_html": "<strong>AIWA</strong> ist ein Open-Source-Toolkit ohne Abhängigkeiten auf reinem <strong>Markdown + Git</strong>. Löse heute in zwei Minuten ein echtes Problem — übergebe laufende Aufgaben zwischen Claude, Codex, Gemini, Cursor und lokalem Ollama — und ergänze bei Bedarf lokales Routing, Abo-Tracking, Second Brain Wiki und Automatisierung.",
@@ -106,7 +106,7 @@
         "link_wide": "16:9 MP4"
       },
       "trailer": {
-        "caption_html": "<strong>01 · AIWA Produkttrailer (1080p, deutsche Vertonung)</strong> — Dein KI-Speicher, frei austauschbare Cloud-, IDE- und lokale LLMs und genau die Lego-Bausteine, die du brauchst.",
+        "caption_html": "<strong>01 · AIWA Produkttrailer (1080p, deutsche Vertonung)</strong> — Dein KI-Speicher, frei austauschbare Cloud-, IDE- und lokale LLMs und genau die optionale Module, die du brauchst.",
         "link_all": "Alle Formate & VTT"
       },
       "quickstart": {
@@ -434,14 +434,15 @@
       },
       {
         "num": "SCHRITT 04 · 15 SEK",
-        "title": "Prüfen & Lego-Module ergänzen",
-        "body_html": "Starte <code>aiwa doctor --root ~/AIWorkspace --hints</code> sowie <code>aiwa check ~/AIWorkspace</code> und wähle optionale Bausteine im <a href=\"#lego\">Lego-Builder</a>."
+        "title": "Prüfen & optionale Module ergänzen",
+        "body_html": "Starte <code>aiwa doctor --root ~/AIWorkspace --hints</code> sowie <code>aiwa check ~/AIWorkspace</code> und wähle optionale Bausteine im <a href=\"/de/modules/#lego\">Lego-Builder</a>."
       }
     ],
     "prompt_bar": "Erster Onboarding-Prompt · in jedes LLM oder jede IDE einfügen",
     "prompt_text": "Lies AGENTS.md und 10 Projects/first-project/PROJECT.md in meinem AIWorkspace-Ordner. Befolge die Sitzungsregeln (aiwa-start / aiwa-close) und fasse Ziel, offene Aufgaben und den nächsten Schritt zusammen, bevor du etwas änderst.",
     "cmd_bar_agent": "In JEDEN KI-Agenten einfügen (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Installiere und richte AIWA v1.2.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein. Stelle zuerst 3 kurze Fragen (Workspace-Ordner, erstes Projekt, optionale Lego-Module), halte Git-Klone strikt außerhalb synchronisierter Cloud-Ordner, lösche keine Dateien, installiere die CLI ohne Abhängigkeiten und prüfe mit aiwa doctor --root ~/AIWorkspace --hints sowie aiwa check ~/AIWorkspace.",
-    "agent_builder_link": "Prompt anpassen & llms.txt →"
+    "agent_prompt_short": "Installiere und richte AIWA v1.3.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein. Stelle zuerst 3 kurze Fragen (Workspace-Ordner, erstes Projekt, optionale optionale Module), halte Git-Klone strikt außerhalb synchronisierter Cloud-Ordner, lösche keine Dateien, installiere die CLI ohne Abhängigkeiten und prüfe mit aiwa doctor --root ~/AIWorkspace --hints sowie aiwa check ~/AIWorkspace.",
+    "agent_builder_link": "Prompt anpassen & llms.txt →",
+    "tracks_html": "<strong>Zwei Ebenen · ohne Installation nutzbar:</strong> Starte mit <em>Ebene 1 (nur Markdown)</em> — kopiere <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code> und <code>HANDOFF.md</code> und nutze <code>aiwa-start</code> / <code>aiwa-close</code> in jedem Chat ohne Python. <em>Ebene 2 (CLI: 5 Alltagskommandos — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> ergänzt Archivierung, durchsuchbare Historie, atomare Task-Updates und echte Datei-/Commit-Prüfung für <code>--evidence</code>.<br><strong>Zwei Wege:</strong> <strong>Track A (CLI/IDE-Agenten)</strong> führen <code>aiwa start</code> / <code>close</code> selbst aus. <strong>Track B (Web-Chats)</strong> nutzen synchronisierte Ordner, Drive/MCP oder Copy-Paste von <code>HANDOFF.md</code>."
   }
 }

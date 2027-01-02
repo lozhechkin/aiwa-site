@@ -30,7 +30,7 @@
         "title": "Sauvegarde via aiwa close",
         "badge": "Checkpoint vérifié",
         "caption": "Une vraie commande CLI vérifie l'espace de travail, met à jour TASKS.md, archive le précédent relais et écrit un nouveau HANDOFF.md.",
-        "code": "# (Pour un nouvel espace, exécutez une fois : aiwa setup ~/AIWorkspace demo)\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"",
+        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "Inspecter HANDOFF.md",
         "badge": "Texte brut · git diff",
         "caption": "Aucune base vectorielle opaque. Chaque décision, preuve et prochaine étape reste en Markdown lisible et versionné dans Git.",
-        "code": "# HANDOFF — demo\n- Date: 2026-12-21\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Reprendre dans Modèle B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Ouvrez n'importe quel autre assistant et lancez aiwa start + aiwa check. Le Modèle B reprend l'état exact vérifié en quelques secondes.",
-        "code": "aiwa start ~/AIWorkspace demo\naiwa check ~/AIWorkspace\n# -> Workspace layout is valid (1 project(s)).\n# -> Prêt pour Codex, Gemini, Cursor ou Ollama local ($0).",
+        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
         "copyable": true
       }
     ]
@@ -69,7 +69,8 @@
       "available": "Disponible aujourd'hui",
       "partial": "Disponible partiellement · Extension à venir",
       "coming_next": "Prochainement",
-      "partial_horizon": "Disponible partiellement · Extension à l'horizon"
+      "partial_horizon": "Disponible partiellement · Extension à l'horizon",
+      "beta": "Beta · Opt-in"
     },
     "founder_badge": "Actif dans le workspace du fondateur",
     "items": [
@@ -92,8 +93,8 @@
         "id": "subscription-value",
         "num": "02",
         "title": "Tirer davantage de valeur de mes abonnements IA",
-        "short": "Scan local de logs CLI, télémétrie SQLite 0600, alertes de renouvellement et signaux ROI",
-        "status": "available",
+        "short": "Scan local de logs CLI, télémétrie локальный приватный SQLite, alertes de renouvellement et signaux ROI",
+        "status": "beta",
         "difficulty": "Débutant",
         "setup_time": "5 min",
         "founder_running": true,
@@ -122,7 +123,7 @@
         "id": "local-private",
         "num": "04",
         "title": "Utiliser l'IA locale pour le travail privé et routinier",
-        "short": "Routage $0 Ollama / llama.cpp / vLLM avec blocage fail-closed des secrets",
+        "short": "Routage $0 Ollama / llama.cpp / vLLM avec blocage strict blocking des secrets",
         "status": "available",
         "difficulty": "Intermédiaire",
         "setup_time": "5 min",
@@ -138,7 +139,7 @@
         "num": "05",
         "title": "Piloter mes projets depuis mon téléphone",
         "short": "Cartes de statut mobiles, capture Telegram et synchro iOS/Android sûre",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Intermédiaire",
         "setup_time": "10 min",
         "founder_running": true,

@@ -49,7 +49,7 @@
     "cc_title": "Toggle English subtitles"
   },
   "hero": {
-    "eyebrow": "Open-Source Personal AI Workspace · Arduino-Style Modularity",
+    "eyebrow": "Open-Source Personal AI Workspace · Modular Stack",
     "h1_line1": "Build your own AI workspace.",
     "h1_line2": "Start with one problem today.",
     "lead_html": "<strong>AIWA</strong> is a zero-dependency open-source toolkit built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.",
@@ -90,7 +90,7 @@
         "id": "quickstart",
         "num": "02 · 0:45",
         "title": "Live CLI: Cross-Model Handoff",
-        "sub": "Real aiwa 1.0.0 setup → close → start → check"
+        "sub": "Recorded on aiwa 1.0.0 setup → close → start → check"
       },
       {
         "id": "router",
@@ -106,7 +106,7 @@
         "link_wide": "16:9 MP4"
       },
       "trailer": {
-        "caption_html": "<strong>01 · AIWA Product Trailer (1080p, voiced EN)</strong> — Own your AI memory, swap any cloud, IDE, or local LLM mid-task, and pick only the Lego bricks you need.",
+        "caption_html": "<strong>01 · AIWA Product Trailer (1080p, voiced EN)</strong> — Own your AI memory, swap any cloud, IDE, or local LLM mid-task, and pick only the optional modules you need.",
         "link_all": "All formats & VTT"
       },
       "quickstart": {
@@ -434,14 +434,15 @@
       },
       {
         "num": "STEP 04 · 15 SEC",
-        "title": "Verify & add Lego modules",
-        "body_html": "Run <code>aiwa doctor --root ~/AIWorkspace --hints</code> and <code>aiwa check ~/AIWorkspace</code>, then pick optional modules in the <a href=\"#lego\">Lego Builder</a>."
+        "title": "Verify & add optional modules",
+        "body_html": "Run <code>aiwa doctor --root ~/AIWorkspace --hints</code> and <code>aiwa check ~/AIWorkspace</code>, then pick optional modules in the <a href=\"/modules/#lego\">Stack Builder</a>."
       }
     ],
     "prompt_bar": "First-chat onboarding prompt · paste into any LLM or IDE",
     "prompt_text": "Read AGENTS.md and 10 Projects/first-project/PROJECT.md inside my AIWorkspace folder. Follow the aiwa-start / aiwa-close session rules, then summarize the current goal, open tasks, and exact next action before making any changes.",
     "cmd_bar_agent": "Paste into ANY AI agent (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Install and onboard AIWA v1.2.0 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional Lego modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace.",
-    "agent_builder_link": "Customize prompt & llms.txt →"
+    "agent_prompt_short": "Install and onboard AIWA v1.3.0 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional optional modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace.",
+    "agent_builder_link": "Customize prompt & llms.txt →",
+    "tracks_html": "<strong>Two layers · Zero-install option:</strong> Start with <em>Layer 1 (plain Markdown only)</em> — copy <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, and <code>HANDOFF.md</code> and tell any chat <code>aiwa-start</code> / <code>aiwa-close</code> with zero Python. Add <em>Layer 2 (the CLI: 5 daily commands — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> for automatic history archival, searchable decisions, atomic task updates, and real file/commit <code>--evidence</code> checks.<br><strong>Two tracks:</strong> <strong>Track A (CLI/IDE agents — Claude Code, Codex, Cursor, OpenCode, Ollama)</strong> run <code>aiwa start</code> / <code>aiwa close</code> directly. <strong>Track B (Web chat apps — ChatGPT, Claude, Gemini Web)</strong> connect via a synced Drive/desktop folder, MCP bridge, or by pasting the <code>HANDOFF.md</code> block. <em>Fast 60s ROI preview without migrating folders:</em> <code>python3 modules/finops-registry/sub_manager.py demo</code>."
   }
 }

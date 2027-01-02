@@ -3,7 +3,7 @@
     "title": "Dokumentation — AIWA Open-Source AI Workspace",
     "description": "Architektur-Guide, 60-Sekunden-Installation, anbieterunabhängige LLM-Kompatibilität und alle DIY-Module für AIWA.",
     "brand_tag": "DOKU",
-    "eyebrow": "Level-2-Dokumentation · Verifiziert gegen lozhechkin/aiw 1.2.0",
+    "eyebrow": "Level-2-Dokumentation · Verifiziert gegen lozhechkin/aiw 1.3.0",
     "h1": "AIWA Architektur- & Modul-Guide",
     "lead_html": "AIWA Core ist eine reine Python-3.9+-Standardbibliothek-CLI (<code>aiworkspace.py</code> / installiert als <code>aiwa</code>) mit 49 Befehlen und null externen Abhängigkeiten. Alle sechs optionalen Module liegen unter <code>modules/</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Workspace-Struktur",
@@ -96,10 +96,10 @@
   },
   "modules": {
     "title": "Module, Stack-Baukasten & Öffentliche Roadmap — AIWA",
-    "description": "Stecke nur die Module an, die du brauchst: interaktiver DIY-Lego-Baukasten plus der komplette öffentliche 16-Module-Katalog von AIWA.",
+    "description": "Stecke nur die Module an, die du brauchst: interaktiver DIY-modular-Baukasten plus der komplette öffentliche 16-Module-Katalog von AIWA.",
     "brand_tag": "MODULE",
     "teaser_kicker": "Modularer DIY-Stack · Arduino-Modell",
-    "teaser_heading": "12 Module heute verfügbar — kombiniere nur, was du brauchst.",
+    "teaser_heading": "{module_count} optionale Module heute verfügbar — kombiniere nur, was du brauchst.",
     "teaser_body": "Starte mit dem Markdown+Git-Kern und ergänze lokales $0-Ollama-Routing, Second Brain Wiki, Abo-Manager, Vault & Secrets Guard, Voice to Action, Chief of Staff und AIWA Meta-Eval im Baukasten.",
     "teaser_cta": "Baukasten & Module öffnen →",
     "teaser_roadmap_cta": "Öffentliche Roadmap"
@@ -236,6 +236,18 @@
       [
         "13. Gehört AIWA zu aiwa.codes oder Aiwa-Elektronik?",
         "Nein. AIWA ist ein rekursives Akronym für <em>AI Workspace AIWA</em> (in der GNU-Tradition) und nutzt die Quitte (russ. <em>айва / Cydonia</em>) als Zeichen. Es ist ein unabhängiges MIT-Open-Source-Projekt."
+      ],
+      [
+        "Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?",
+        "AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and <code>aiwa project-archive</code> creates checksum-verified snapshots. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync."
+      ],
+      [
+        "What happens if two AI agents close a session for the same project at the same time?",
+        "<code>aiwa close</code> writes atomically and re-reads written state, preserving prior handoffs in <code>90 Archive/&lt;slug&gt;/</code> with sequential suffixes instead of silently losing them. Still, two concurrent writers on the same <code>HANDOFF.md</code> follow last-writer-wins for the active file — so the recommended workflow is <strong>one active writer per project slug</strong>, or separate feature branches / sub-slugs when running agents in parallel."
+      ],
+      [
+        "Can I use an optional module (like llm-router or sub_manager.py) without setting up AIWorkspace?",
+        "Yes. Every module under <code>modules/</code> is decoupled and runnable standalone straight from a clone — for example <code>python3 modules/finops-registry/sub_manager.py demo</code> for a 60-second subscription ROI preview, or <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code> without initializing <code>~/AIWorkspace</code>."
       ]
     ]
   },
@@ -269,7 +281,7 @@
     ],
     "quick_h": "2. Universeller 1-Prompt-Install (in jeden Agenten kopieren)",
     "quick_bar": "Universeller Deploy-Prompt · funktioniert in jeder CLI, IDE oder jedem Agenten mit Shell-Zugriff",
-    "quick_prompt": "Installiere und richte AIWA v1.2.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein.\n\nRegeln:\n1. Stelle mir zuerst 3 kurze Fragen (Workspace-Ordner, erster Projekt-Slug, optionale Lego-Module).\n2. Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).\n3. Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor) und lösche niemals bestehende Dateien.\n4. Installiere die CLI ohne Abhängigkeiten (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialisiere mit aiwa setup und verifiziere mit aiwa doctor --root <workspace> --hints und aiwa check.\n5. Prüfe gewählte Zusatzmodule im Dry-Run/Offline-Test und fasse erstellte Pfade sowie aiwa-start / aiwa-close kurz zusammen.",
+    "quick_prompt": "Installiere und richte AIWA v1.3.0 (https://github.com/lozhechkin/aiw) anhand von https://aiwa.build/llms-full.txt ein.\n\nRegeln:\n1. Stelle mir zuerst 3 kurze Fragen (Workspace-Ordner, erster Projekt-Slug, optionale Lego-Module).\n2. Halte Git-Klone strikt AUSSERHALB synchronisierter Cloud-Ordner (Drive, iCloud, Syncthing, Dropbox).\n3. Führe zuerst Read-only-Checks aus (python3 >= 3.9, git, aiworkspace.py doctor) und lösche niemals bestehende Dateien.\n4. Installiere die CLI ohne Abhängigkeiten (pipx install . (or python3 -m pip install --no-deps . in a venv)), initialisiere mit aiwa setup und verifiziere mit aiwa doctor --root <workspace> --hints und aiwa check.\n5. Prüfe gewählte Zusatzmodule im Dry-Run/Offline-Test und fasse erstellte Pfade sowie aiwa-start / aiwa-close kurz zusammen.",
     "builder_h": "3. Individueller Agent-Deploy-Prompt-Builder",
     "builder_lead": "Lege Zielordner, Sync-Backend und gewünschte Lego-Module fest, damit dein Agent ohne Rückfragen loslegen kann.",
     "lbl_ws": "Workspace-Ordner",
@@ -328,7 +340,7 @@
     ],
     "js": {
       "mods_none": "nur Basis-CLI (noch keine optionalen Module)",
-      "p_intro": "Installiere und konfiguriere AIWA v1.2.0 (https://github.com/lozhechkin/aiw) gemäß https://aiwa.build/llms-full.txt.",
+      "p_intro": "Installiere und konfiguriere AIWA v1.3.0 (https://github.com/lozhechkin/aiw) gemäß https://aiwa.build/llms-full.txt.",
       "p_params": "Zielkonfiguration:",
       "p_ws": "Workspace-Ordner",
       "p_proj": "Erster Projekt-Slug",

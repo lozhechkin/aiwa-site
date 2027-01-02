@@ -1,6 +1,6 @@
 {
   "hero": {
-    "eyebrow": "AI Workspace Personal Open Source · Modularidad estilo Arduino",
+    "eyebrow": "AI Workspace Personal Open Source · Stack Modular",
     "h1_line1": "Construye tu propio AI Workspace.",
     "h1_line2": "Empieza con un problema hoy.",
     "subhook": "Tu memoria de IA es tuya. Cambia de modelo sin perder nada.",
@@ -30,7 +30,7 @@
         "title": "Guarda con aiwa close",
         "badge": "Checkpoint verificado",
         "caption": "Un comando CLI real valida el workspace, actualiza TASKS.md, archiva el handoff anterior y escribe un nuevo HANDOFF.md.",
-        "code": "# (Si es un workspace nuevo, ejecuta una vez: aiwa setup ~/AIWorkspace demo)\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"",
+        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "Revisa HANDOFF.md",
         "badge": "Texto plano · git diff",
         "caption": "Sin bases vectoriales opacas. Cada decisión, evidencia y siguiente paso queda en Markdown legible y versionado en Git.",
-        "code": "# HANDOFF — demo\n- Date: 2026-12-21\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Continúa en Modelo B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Abre otro asistente y ejecuta aiwa start + aiwa check. El Modelo B retoma exactamente el estado verificado en segundos.",
-        "code": "aiwa start ~/AIWorkspace demo\naiwa check ~/AIWorkspace\n# -> Workspace layout is valid (1 project(s)).\n# -> Listo para Codex, Gemini, Cursor u Ollama local ($0).",
+        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
         "copyable": true
       }
     ]
@@ -54,7 +54,7 @@
   "scenarios_section": {
     "kicker": "¿Qué quieres lograr hoy?",
     "heading": "Elige un problema real para empezar.",
-    "lead": "Como Arduino, AIWA te permite crecer hasta un sistema operativo personal de IA — sin obligarte a instalarlo todo el primer día. Haz clic en cualquier escenario para ver la ruta exacta, módulos y estado real.",
+    "lead": "Como stack modular, AIWA te permite crecer hasta un sistema operativo personal de IA — sin obligarte a instalarlo todo el primer día. Haz clic en cualquier escenario para ver la ruta exacta, módulos y estado real.",
     "lbl_problem": "El problema",
     "lbl_outcome": "Resultado esperado",
     "lbl_example": "Ejemplo / Vista previa",
@@ -69,7 +69,8 @@
       "available": "Disponible hoy",
       "partial": "Disponible hoy (parcial) · Próxima expansión",
       "coming_next": "Próximamente",
-      "partial_horizon": "Disponible hoy (parcial) · Expansión en el horizonte"
+      "partial_horizon": "Disponible hoy (parcial) · Expansión en el horizonte",
+      "beta": "Beta · Opt-in"
     },
     "founder_badge": "En uso en el workspace del fundador",
     "items": [
@@ -92,8 +93,8 @@
         "id": "subscription-value",
         "num": "02",
         "title": "Sacar más partido a mis suscripciones de IA",
-        "short": "Escaneo local de logs CLI, telemetría SQLite 0600, alertas de renovación y señales ROI",
-        "status": "available",
+        "short": "Escaneo local de logs CLI, telemetría локальный приватный SQLite, alertas de renovación y señales ROI",
+        "status": "beta",
         "difficulty": "Principiante",
         "setup_time": "5 min",
         "founder_running": true,
@@ -122,7 +123,7 @@
         "id": "local-private",
         "num": "04",
         "title": "Usar IA local para trabajo privado y rutinario",
-        "short": "Enrutamiento $0 con Ollama / llama.cpp / vLLM y bloqueo fail-closed",
+        "short": "Enrutamiento $0 con Ollama / llama.cpp / vLLM y bloqueo strict blocking",
         "status": "available",
         "difficulty": "Intermedio",
         "setup_time": "5 min",
@@ -138,7 +139,7 @@
         "num": "05",
         "title": "Gestionar mis proyectos desde el móvil",
         "short": "Tarjetas móviles, captura por Telegram y sincronización segura iOS/Android",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Intermedio",
         "setup_time": "10 min",
         "founder_running": true,

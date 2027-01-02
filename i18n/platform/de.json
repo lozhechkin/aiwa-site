@@ -1,6 +1,6 @@
 {
   "hero": {
-    "eyebrow": "Open-Source Personal AI Workspace · Arduino-Modularität",
+    "eyebrow": "Open-Source Personal AI Workspace · Modularer Stack",
     "h1_line1": "Baue deinen eigenen AI Workspace.",
     "h1_line2": "Starte mit einem Problem heute.",
     "subhook": "Dein KI-Speicher gehört dir. Tausche jedes Modell.",
@@ -30,7 +30,7 @@
         "title": "Speichern per aiwa close",
         "badge": "Geprüfter Checkpoint",
         "caption": "Ein echter CLI-Befehl prüft den Workspace, aktualisiert TASKS.md, archiviert den vorherigen Stand und schreibt ein frisches HANDOFF.md.",
-        "code": "# (Bei neuem Workspace einmalig: aiwa setup ~/AIWorkspace demo)\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"",
+        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "HANDOFF.md prüfen",
         "badge": "Klartext · git diff",
         "caption": "Keine Blackbox-Vektordatenbank. Jede Entscheidung, jeder Nachweis und der nächste Schritt liegen als lesbares, versionierbares Markdown vor.",
-        "code": "# HANDOFF — demo\n- Date: 2026-12-21\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2027-01-02\n- Last verified result: API spec drafted and reviewed\n- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]\n- Decisions: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Weiter in Modell B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Öffne einen anderen Assistenten und starte aiwa start + aiwa check. Modell B übernimmt den verifizierten Stand in Sekunden.",
-        "code": "aiwa start ~/AIWorkspace demo\naiwa check ~/AIWorkspace\n# -> Workspace layout is valid (1 project(s)).\n# -> Bereit für Codex, Gemini, Cursor oder lokales Ollama ($0).",
+        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
         "copyable": true
       }
     ]
@@ -69,7 +69,8 @@
       "available": "Heute verfügbar",
       "partial": "Heute teilweise verfügbar · Nächster Ausbau",
       "coming_next": "Als Nächstes",
-      "partial_horizon": "Heute teilweise verfügbar · Ausbau am Horizont"
+      "partial_horizon": "Heute teilweise verfügbar · Ausbau am Horizont",
+      "beta": "Beta · Opt-in"
     },
     "founder_badge": "Läuft im Workspace des Gründers",
     "items": [
@@ -92,8 +93,8 @@
         "id": "subscription-value",
         "num": "02",
         "title": "Mehr aus meinen KI-Abos herausholen",
-        "short": "Lokaler CLI-Log-Scan, 0600-SQLite-Telemetrie, Verlängerungs-Alarme & ehrliche ROI-Signale",
-        "status": "available",
+        "short": "Lokaler CLI-Log-Scan, privates lokales SQLite-Telemetrie, Verlängerungs-Alarme & ehrliche ROI-Signale",
+        "status": "beta",
         "difficulty": "Einsteiger",
         "setup_time": "5 Min.",
         "founder_running": true,
@@ -138,7 +139,7 @@
         "num": "05",
         "title": "Projekte vom Smartphone aus steuern",
         "short": "Mobile Status-Karten, Telegram-Inbox & sicherer iOS/Android-Sync",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Fortgeschritten",
         "setup_time": "10 Min.",
         "founder_running": true,
