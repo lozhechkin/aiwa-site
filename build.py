@@ -878,52 +878,71 @@ def render_docs_html(
         js_ver=js_ver,
     )
 
-    s1_roles_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d["s1_roles_headers"])
+    s1_h = d["s1_roles_headers"]
+    s1_roles_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in s1_h)
     s1_roles_rows: list[str] = []
     for file_name, role_text, when_text in d["s1_roles_rows"]:
         s1_roles_rows.append(
             f"              <tr>\n"
-            f"                <td><code>{_esc(file_name)}</code></td>\n"
-            f"                <td>{_esc(role_text)}</td>\n"
-            f"                <td>{_format_backticks(when_text)}</td>\n"
+            f'                <td data-label="{_esc(s1_h[0])}"><code>{_esc(file_name)}</code></td>\n'
+            f'                <td data-label="{_esc(s1_h[1])}">{_esc(role_text)}</td>\n'
+            f'                <td data-label="{_esc(s1_h[2])}">{_format_backticks(when_text)}</td>\n'
             f"              </tr>"
         )
     s3_items = "\n".join(f"          <li>{item}</li>" for item in d["s3_items_html"])
-    s4_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d["s4_headers"])
+    s4_h = d["s4_headers"]
+    s4_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in s4_h)
     s4_rows: list[str] = []
     for mod_name, purpose_html, mod_path in d["s4_rows"]:
         mod_href = f"https://github.com/lozhechkin/aiw/tree/main/{mod_path}"
         s4_rows.append(
             f"              <tr>\n"
-            f"                <td><strong>{_esc(mod_name)}</strong></td>\n"
-            f"                <td>{purpose_html}</td>\n"
-            f'                <td><a href="{_esc(mod_href)}" target="_blank" rel="noopener"><code>{_esc(mod_path)}/</code></a></td>\n'
+            f'                <td data-label="{_esc(s4_h[0])}"><strong>{_esc(mod_name)}</strong></td>\n'
+            f'                <td data-label="{_esc(s4_h[1])}">{purpose_html}</td>\n'
+            f'                <td data-label="{_esc(s4_h[2])}"><a href="{_esc(mod_href)}" target="_blank" rel="noopener"><code>{_esc(mod_path)}/</code></a></td>\n'
             f"              </tr>"
         )
     s5_items = "\n".join(f"          <li>{item}</li>" for item in d["s5_items_html"])
-    s2_code = (
-        f"git clone --branch {cli_tag} --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw\n"
-        "cd ~/Projects/aiw\n"
-        "python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)\n"
-        "pipx install .                         # or: python3 -m pip install --no-deps . inside a venv\n\n"
-        "aiwa setup ~/AIWorkspace demo          # add --github <url> --checkout ~/Projects/demo for an existing repo\n"
-        "aiwa doctor --root ~/AIWorkspace --hints\n"
-        "aiwa check ~/AIWorkspace"
-    )
-    s6_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d.get("s6_headers", d_en["s6_headers"]))
+    if code == "ru":
+        s2_code = (
+            f"git clone --branch {cli_tag} --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw\n"
+            "cd ~/Projects/aiw\n"
+            "python3 aiworkspace.py demo            # 10-секундное офлайн-демо (без постоянных файлов)\n"
+            "pipx install .                         # или: python3 -m pip install --no-deps . внутри venv\n\n"
+            "aiwa setup ~/AIWorkspace demo          # добавьте --github <url> --checkout ~/Projects/demo для своего репо\n"
+            "aiwa doctor --root ~/AIWorkspace --hints\n"
+            "aiwa check ~/AIWorkspace"
+        )
+    else:
+        s2_code = (
+            f"git clone --branch {cli_tag} --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw\n"
+            "cd ~/Projects/aiw\n"
+            "python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)\n"
+            "pipx install .                         # or: python3 -m pip install --no-deps . inside a venv\n\n"
+            "aiwa setup ~/AIWorkspace demo          # add --github <url> --checkout ~/Projects/demo for an existing repo\n"
+            "aiwa doctor --root ~/AIWorkspace --hints\n"
+            "aiwa check ~/AIWorkspace"
+        )
+    s6_h = d.get("s6_headers", d_en["s6_headers"])
+    s6_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in s6_h)
     s6_rows: list[str] = []
     for row in d.get("s6_rows", d_en["s6_rows"]):
         cells = "\n".join(
-            f"                <td><strong>{_esc(cell)}</strong></td>" if idx == 0 else f"                <td>{cell}</td>"
+            f'                <td data-label="{_esc(s6_h[idx])}"><strong>{_esc(cell)}</strong></td>'
+            if idx == 0
+            else f'                <td data-label="{_esc(s6_h[idx])}">{cell}</td>'
             for idx, cell in enumerate(row)
         )
         s6_rows.append(f"              <tr>\n{cells}\n              </tr>")
 
-    s7_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in d.get("s7_headers", d_en["s7_headers"]))
+    s7_h = d.get("s7_headers", d_en["s7_headers"])
+    s7_headers = "\n".join(f"                <th>{_esc(h)}</th>" for h in s7_h)
     s7_rows: list[str] = []
     for row in d.get("s7_rows", d_en["s7_rows"]):
         cells = "\n".join(
-            f"                <td><strong>{_esc(cell)}</strong></td>" if idx == 0 else f"                <td>{cell}</td>"
+            f'                <td data-label="{_esc(s7_h[idx])}"><strong>{_esc(cell)}</strong></td>'
+            if idx == 0
+            else f'                <td data-label="{_esc(s7_h[idx])}">{cell}</td>'
             for idx, cell in enumerate(row)
         )
         s7_rows.append(f"              <tr>\n{cells}\n              </tr>")

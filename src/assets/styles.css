@@ -456,6 +456,41 @@ table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: 
 th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; background: var(--surface-strong); }
 tr:last-child td { border-bottom: none; }
+.prose .table-wrap table { table-layout: fixed; width: 100%; }
+.prose .table-wrap th,
+.prose .table-wrap td { overflow-wrap: break-word; word-break: break-word; }
+
+@media (max-width: 720px) {
+  .prose .table-wrap { overflow-x: visible; border: none; background: transparent; }
+  .prose .table-wrap table,
+  .prose .table-wrap tbody,
+  .prose .table-wrap tr,
+  .prose .table-wrap td { display: block; width: 100%; }
+  .prose .table-wrap thead { display: none; }
+  .prose .table-wrap tr {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 12px;
+    padding: 4px 0;
+  }
+  .prose .table-wrap tr:last-child { margin-bottom: 0; }
+  .prose .table-wrap td {
+    border-bottom: 1px dashed var(--border);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+  .prose .table-wrap td:last-child { border-bottom: none; }
+  .prose .table-wrap td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+}
 
 /* Code inline */
 code {

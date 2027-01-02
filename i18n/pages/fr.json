@@ -3,7 +3,7 @@
     "title": "Documentation — AIWA Open-Source AI Workspace",
     "description": "Guide d'architecture, installation en 60 secondes, compatibilité multi-LLM ouverte et les modules DIY d'AIWA.",
     "brand_tag": "DOCS",
-    "eyebrow": "Documentation Niveau 2 · Vérifiée sur lozhechkin/aiw 1.3.3",
+    "eyebrow": "Documentation Niveau 2 · Vérifiée sur lozhechkin/aiw 1.3.4",
     "h1": "Guide d'Architecture & Modules AIWA",
     "lead_html": "AIWA Core est une CLI en bibliothèque standard Python 3.9+ (<code>aiworkspace.py</code> / installée comme <code>aiwa</code>) avec 53 commandes et zéro dépendance externe. Les six modules optionnels résident sous <code>modules/</code> dans <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Structure de l'espace de travail",
@@ -169,7 +169,7 @@
       [
         "Ollama / llama.cpp / vLLM local",
         "Track A ($0 Local)",
-        "Via <code>modules/llm-router</code> ou <code>aiwa eval --budget local-only</code> en loopback.",
+        "Via <code>modules/llm-router</code> ou <code>aiwa eval run --budget local-only --dry-run</code> en loopback.",
         "Brouillons locaux gratuits et routage confidentiel fail-closed."
       ]
     ],
@@ -363,7 +363,7 @@
     ],
     "quick_h": "2. Prompt universel d'installation (à coller dans tout agent)",
     "quick_bar": "Prompt universel · fonctionne dans tout CLI, IDE ou agent disposant d'un terminal",
-    "quick_prompt": "Installe et configure AIWA v1.3.3 (https://github.com/lozhechkin/aiw) sur ma machine en suivant https://aiwa.build/llms-full.txt.\n\nRègles :\n1. Pose-moi d'abord 3 courtes questions (dossier AIWorkspace, slug du premier projet, modules optionnels).\n2. Garde tous les clones Git strictement HORS des dossiers cloud synchronisés (Drive, iCloud, Syncthing, Dropbox).\n3. Exécute d'abord des vérifications en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor) et ne supprime aucun fichier existant.\n4. Installe la CLI sans dépendance (pipx install . — or python3 -m pip install --no-deps . in a venv), initialise avec aiwa setup et vérifie avec aiwa doctor --root <workspace> --hints et aiwa check.\n5. Valide les modules sélectionnés via dry-run/tests hors ligne puis résume les chemins créés et l'usage d'aiwa-start / aiwa-close.",
+    "quick_prompt": "Installe et configure AIWA v1.3.4 (https://github.com/lozhechkin/aiw) sur ma machine en suivant https://aiwa.build/llms-full.txt.\n\nRègles :\n1. Pose-moi d'abord 3 courtes questions (dossier AIWorkspace, slug du premier projet, modules optionnels).\n2. Garde tous les clones Git strictement HORS des dossiers cloud synchronisés (Drive, iCloud, Syncthing, Dropbox).\n3. Exécute d'abord des vérifications en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor) et ne supprime aucun fichier existant.\n4. Installe la CLI sans dépendance (pipx install . — или python3 -m pip install --no-deps . внутри venv), initialise avec aiwa setup et vérifie avec aiwa doctor --root <workspace> --hints et aiwa check.\n5. Valide les modules sélectionnés via dry-run/tests hors ligne puis résume les chemins créés et l'usage d'aiwa-start / aiwa-close.",
     "builder_h": "3. Générateur de prompt de déploiement sur mesure",
     "builder_lead": "Pré-remplissez votre dossier, votre synchronisation et vos modules optionnels pour que l'agent déploie tout sans aller-retour.",
     "lbl_ws": "Dossier du workspace",
@@ -422,7 +422,7 @@
     ],
     "js": {
       "mods_none": "CLI de base uniquement (aucun module optionnel pour l'instant)",
-      "p_intro": "Installe et configure AIWA v1.3.3 (https://github.com/lozhechkin/aiw) selon https://aiwa.build/llms-full.txt.",
+      "p_intro": "Installe et configure AIWA v1.3.4 (https://github.com/lozhechkin/aiw) selon https://aiwa.build/llms-full.txt.",
       "p_params": "Configuration cible :",
       "p_ws": "Dossier du workspace",
       "p_proj": "Slug du premier projet",
@@ -431,7 +431,7 @@
       "p_rules": "Règles de sécurité obligatoires :",
       "p_r1": "Garde tous les clones Git strictement HORS des dossiers synchronisés (Drive, iCloud, Syncthing, Dropbox).",
       "p_r2": "Exécute d'abord les contrôles en lecture seule (python3 >= 3.9, git, aiworkspace.py doctor). Ne supprime ni n'écrase jamais de fichiers.",
-      "p_r3": "Installe la CLI sans dépendance (pipx install . — or python3 -m pip install --no-deps . in a venv), initialise avec aiwa setup et vérifie avec aiwa doctor --root <workspace> --hints et aiwa check.",
+      "p_r3": "Installe la CLI sans dépendance (pipx install . — или python3 -m pip install --no-deps . внутри venv), initialise avec aiwa setup et vérifie avec aiwa doctor --root <workspace> --hints et aiwa check.",
       "p_r4": "Valide les modules sélectionnés via dry-run/tests hors ligne puis récapitule les chemins créés et les prochaines étapes."
     }
   },

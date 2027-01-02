@@ -160,7 +160,7 @@
         "founder_running": true,
         "problem": "Когда несколько ИИ-агентов пишут код параллельно, без дисциплины начинаются прямые пуши в main, пропущенные тесты и хаотичные правки.",
         "outcome": "Доступно сегодня: Конституция проекта (`aiwa-build`), ограниченный `github-mcp-proxy` (только feature-ветки и PR, без пушей в `main` и удалений) и preview-перед-продом (`aiwa deploy-preview`). На горизонте: `Multi-Agent Orchestrator` и `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.3 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE прокси: ветки и PR разрешены, пуши в main и удаления заблокированы.",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.4 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE прокси: ветки и PR разрешены, пуши в main и удаления заблокированы.",
         "prereqs": "Python 3.9+, Git, репозиторий GitHub (плюс Node.js 22.12+ и Cloudflare Workers Free для MCP-прокси).",
         "prompt": "Установи ядро Айвы, modules/sync-and-factory и проверь офлайн modules/github-mcp-proxy из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Подготовь Конституцию проекта для моего репозитория и настрой работу строго через feature-ветки и PR."
       },

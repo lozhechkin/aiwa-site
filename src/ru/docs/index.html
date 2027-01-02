@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=91c3c3f5">
+  <link rel="stylesheet" href="/assets/styles.css?v=752603ed">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -84,7 +84,7 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.3</div>
+        <div class="eyebrow">Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.4</div>
         <h1>Архитектура Айвы и гид по модулям</h1>
         <p class="lead">
           Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 53 команды и ноль внешних зависимостей. 16 опциональных модулей (в 15 каталогах) лежат в <code>modules/</code> репозитория <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
@@ -115,24 +115,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>AGENTS.md</code></td>
-                <td>Статичные правила рабочего пространства, границы безопасности и 2-строчный ритуал старта/закрытия для любого агента.</td>
-                <td>Редко — когда меняются правила или добавляется инструмент.</td>
+                <td data-label="Файл"><code>AGENTS.md</code></td>
+                <td data-label="За что отвечает">Статичные правила рабочего пространства, границы безопасности и 2-строчный ритуал старта/закрытия для любого агента.</td>
+                <td data-label="Когда обновляется">Редко — когда меняются правила или добавляется инструмент.</td>
               </tr>
               <tr>
-                <td><code>PROJECT.md</code></td>
-                <td>Живой паспорт проекта: цель, ключевые архитектурные решения, текущее состояние и ссылка на репозиторий.</td>
-                <td>На вехах, при принятии решений или смене рамок проекта.</td>
+                <td data-label="Файл"><code>PROJECT.md</code></td>
+                <td data-label="За что отвечает">Живой паспорт проекта: цель, ключевые архитектурные решения, текущее состояние и ссылка на репозиторий.</td>
+                <td data-label="Когда обновляется">На вехах, при принятии решений или смене рамок проекта.</td>
               </tr>
               <tr>
-                <td><code>TASKS.md</code></td>
-                <td>Открытый бэклог задач с исполнителями, критериями готовности, блокерами и ссылками на артефакты.</td>
-                <td>Постоянно — по мере постановки, взятия и закрытия задач.</td>
+                <td data-label="Файл"><code>TASKS.md</code></td>
+                <td data-label="За что отвечает">Открытый бэклог задач с исполнителями, критериями готовности, блокерами и ссылками на артефакты.</td>
+                <td data-label="Когда обновляется">Постоянно — по мере постановки, взятия и закрытия задач.</td>
               </tr>
               <tr>
-                <td><code>HANDOFF.md</code></td>
-                <td>Детерминированный кросс-модельный чекпоинт: подтверждённый итог, доказательства (файлы/коммиты) и точный следующий шаг.</td>
-                <td>В конце каждой сессии командой <code>aiwa close</code>.</td>
+                <td data-label="Файл"><code>HANDOFF.md</code></td>
+                <td data-label="За что отвечает">Детерминированный кросс-модельный чекпоинт: подтверждённый итог, доказательства (файлы/коммиты) и точный следующий шаг.</td>
+                <td data-label="Когда обновляется">В конце каждой сессии командой <code>aiwa close</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -144,16 +144,16 @@
             <span>Установка без зависимостей (или развёртывание в 1 промпт на /ru/agent/)</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">Копировать</button>
           </div>
-          <pre id="doc-install">git clone --branch v1.3.3 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+          <pre id="doc-install">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
-python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)
-pipx install .                         # or: python3 -m pip install --no-deps . inside a venv
+python3 aiworkspace.py demo            # 10-секундное офлайн-демо (без постоянных файлов)
+pipx install .                         # или: python3 -m pip install --no-deps . внутри venv
 
-aiwa setup ~/AIWorkspace demo          # add --github &lt;url&gt; --checkout ~/Projects/demo for an existing repo
+aiwa setup ~/AIWorkspace demo          # добавьте --github &lt;url&gt; --checkout ~/Projects/demo для своего репо
 aiwa doctor --root ~/AIWorkspace --hints
 aiwa check ~/AIWorkspace</pre>
         </div>
-        <p>Полный список 53 команды: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Проверка подписанных релизов: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href="/ru/agent/">Для агентов и llms.txt</a>.</p>
+        <p>Полный список 53 команд: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md" target="_blank" rel="noopener">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md" target="_blank" rel="noopener">docs/SCHEMAS-V1.md</a> · Проверка контрольных сумм и релизов: <a href="https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md" target="_blank" rel="noopener">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href="/ru/agent/">Для агентов и llms.txt</a>.</p>
 
         <h2>3. Работает с любым провайдером LLM (сегодня и завтра)</h2>
         <p>Айва принципиально независима от вендоров — в ядре нет привязки ни к одной модели. Поскольку память хранится в Markdown и Git, вы свободно комбинируете сегодняшние инструменты и подключаете любые будущие модели без правки ядра:</p>
@@ -177,34 +177,34 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. Динамический и локальный LLM-роутер</strong></td>
-                <td>Многофакторная маршрутизация между локальными узлами Ollama / vLLM за <code>$0</code>, API и CLI-подписками с fail-closed классами доступа и предохранителем 92%.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener"><code>modules/llm-router/</code></a></td>
+                <td data-label="Модуль"><strong>1. Динамический и локальный LLM-роутер</strong></td>
+                <td data-label="Назначение">Многофакторная маршрутизация между локальными узлами Ollama / vLLM за <code>$0</code>, API и CLI-подписками с fail-closed классами доступа и предохранителем 92%.</td>
+                <td data-label="Код в lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener"><code>modules/llm-router/</code></a></td>
               </tr>
               <tr>
-                <td><strong>2. FinOps и реестр тарифов</strong></td>
-                <td>Валидатор тарифов и лимитов со ссылками на источники (обязательный <code>https://</code>, цитата и срок свежести) + расчёт месячного и годового TCO.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener"><code>modules/finops-registry/</code></a></td>
+                <td data-label="Модуль"><strong>2. FinOps и реестр тарифов</strong></td>
+                <td data-label="Назначение">Валидатор тарифов и лимитов со ссылками на источники (обязательный <code>https://</code>, цитата и срок свежести) + расчёт месячного и годового TCO.</td>
+                <td data-label="Код в lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener"><code>modules/finops-registry/</code></a></td>
               </tr>
               <tr>
-                <td><strong>3. Вики «Второй мозг»</strong></td>
-                <td>Трёхслойная база знаний <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> с автосборкой обратных ссылок, <code>index.md</code>, линтером секретов и безопасной нарезкой контекста.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener"><code>modules/second-brain-wiki/</code></a></td>
+                <td data-label="Модуль"><strong>3. Вики «Второй мозг»</strong></td>
+                <td data-label="Назначение">Трёхслойная база знаний <code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> с автосборкой обратных ссылок, <code>index.md</code>, линтером секретов и безопасной нарезкой контекста.</td>
+                <td data-label="Код в lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener"><code>modules/second-brain-wiki/</code></a></td>
               </tr>
               <tr>
-                <td><strong>4. Telegram Inbox Worker</strong></td>
-                <td>Cloudflare Worker (бесплатный тариф) для захвата текста, голосовых Whisper и пересланных <code>/task</code> прямо в <code>00 Inbox</code> с очисткой секретов.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener"><code>modules/telegram-inbox-worker/</code></a></td>
+                <td data-label="Модуль"><strong>4. Telegram Inbox Worker</strong></td>
+                <td data-label="Назначение">Cloudflare Worker (бесплатный тариф) для захвата текста, голосовых Whisper и пересланных <code>/task</code> прямо в <code>00 Inbox</code> с очисткой секретов.</td>
+                <td data-label="Код в lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener"><code>modules/telegram-inbox-worker/</code></a></td>
               </tr>
               <tr>
-                <td><strong>5. GitHub MCP Proxy</strong></td>
-                <td>OAuth 2.1 + PKCE Worker, дающий агентам строго ограниченный доступ к feature-веткам и PR при запрете прямых пушей в <code>main</code>, мержей и удалений.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener"><code>modules/github-mcp-proxy/</code></a></td>
+                <td data-label="Модуль"><strong>5. GitHub MCP Proxy</strong></td>
+                <td data-label="Назначение">OAuth 2.1 + PKCE Worker, дающий агентам строго ограниченный доступ к feature-веткам и PR при запрете прямых пушей в <code>main</code>, мержей и удалений.</td>
+                <td data-label="Код в lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener"><code>modules/github-mcp-proxy/</code></a></td>
               </tr>
               <tr>
-                <td><strong>6. Рецепты синхронизации и Software Factory</strong></td>
-                <td>Пошаговые рецепты синхронизации (Drive, Syncthing, iCloud, Obsidian + Working Copy) и переносимый навык <code>aiwa-build</code> (<code>SKILL.md</code> + Конституция проекта).</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener"><code>modules/sync-and-factory/</code></a></td>
+                <td data-label="Модуль"><strong>6. Рецепты синхронизации и Software Factory</strong></td>
+                <td data-label="Назначение">Пошаговые рецепты синхронизации (Drive, Syncthing, iCloud, Obsidian + Working Copy) и переносимый навык <code>aiwa-build</code> (<code>SKILL.md</code> + Конституция проекта).</td>
+                <td data-label="Код в lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener"><code>modules/sync-and-factory/</code></a></td>
               </tr>
             </tbody>
           </table>
@@ -231,40 +231,40 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Атомарная запись и архив handoff</strong></td>
-                <td>Ядро CLI</td>
-                <td>Каждая запись идёт через временный файл + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + перечитывание; прошлый <code>HANDOFF.md</code> уходит в <code>90 Archive/</code>.</td>
-                <td>Атомарность действует на уровне отдельного файла (это не многофайловая БД-транзакция).</td>
+                <td data-label="Возможность"><strong>Атомарная запись и архив handoff</strong></td>
+                <td data-label="Чем обеспечивается">Ядро CLI</td>
+                <td data-label="Что гарантировано">Каждая запись идёт через временный файл + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + перечитывание; прошлый <code>HANDOFF.md</code> уходит в <code>90 Archive/</code>.</td>
+                <td data-label="Честные ограничения">Атомарность действует на уровне отдельного файла (это не многофайловая БД-транзакция).</td>
               </tr>
               <tr>
-                <td><strong>Переносимость через Git</strong></td>
-                <td>Ядро CLI</td>
-                <td><code>init</code> кладёт <code>.gitkeep</code> во все 6 канонических папок; <code>setup</code> безопасно восстанавливает недостающие папки после распаковки архива без перезаписи данных.</td>
-                <td><code>aiwa setup</code> не запускает <code>git init</code> сам — вы решаете, версионировать ли workspace через Git или синхронизировать через Drive/Syncthing/iCloud.</td>
+                <td data-label="Возможность"><strong>Переносимость через Git</strong></td>
+                <td data-label="Чем обеспечивается">Ядро CLI</td>
+                <td data-label="Что гарантировано"><code>init</code> кладёт <code>.gitkeep</code> во все 6 канонических папок; <code>setup</code> безопасно восстанавливает недостающие папки после распаковки архива без перезаписи данных.</td>
+                <td data-label="Честные ограничения"><code>aiwa setup</code> не запускает <code>git init</code> сам — вы решаете, версионировать ли workspace через Git или синхронизировать через Drive/Syncthing/iCloud.</td>
               </tr>
               <tr>
-                <td><strong>Проверка evidence</strong></td>
-                <td>Ядро CLI</td>
-                <td><code>aiwa close</code> проверяет пути в workspace и коммиты в привязанном Git-клоне, записывает <code>[checked: ...]</code> / <code>[unverified: ...]</code> в <code>HANDOFF.md</code>; <code>--strict-evidence</code> блокирует несуществующие пути.</td>
-                <td>Доказывает наличие файла или коммита (<em>Артефакт существует</em>), но <strong>не</strong> проверяет семантику: не запускает тесты и не доказывает отсутствие багов.</td>
+                <td data-label="Возможность"><strong>Проверка evidence</strong></td>
+                <td data-label="Чем обеспечивается">Ядро CLI</td>
+                <td data-label="Что гарантировано"><code>aiwa close</code> проверяет пути в workspace и коммиты в привязанном Git-клоне, записывает <code>[checked: ...]</code> / <code>[unverified: ...]</code> в <code>HANDOFF.md</code>; <code>--strict-evidence</code> блокирует несуществующие пути.</td>
+                <td data-label="Честные ограничения">Доказывает наличие файла или коммита (<em>Артефакт существует</em>), но <strong>не</strong> проверяет семантику: не запускает тесты и не доказывает отсутствие багов.</td>
               </tr>
               <tr>
-                <td><strong>Обрыв незакрытой сессии</strong></td>
-                <td>Ядро CLI</td>
-                <td><code>aiwa start</code> сверяет <code>HANDOFF.md</code> с изменёнными файлами проекта и незакоммиченными правками/новыми коммитами в Git-клоне, выдавая явный <code>WARNING:</code>.</td>
-                <td>Фонового демона автосохранения посреди сессии в ядре нет — закрытие по-прежнему делает <code>aiwa close</code> или чекпоинт агента.</td>
+                <td data-label="Возможность"><strong>Обрыв незакрытой сессии</strong></td>
+                <td data-label="Чем обеспечивается">Ядро CLI</td>
+                <td data-label="Что гарантировано"><code>aiwa start</code> сверяет <code>HANDOFF.md</code> с изменёнными файлами проекта и незакоммиченными правками/новыми коммитами в Git-клоне, выдавая явный <code>WARNING:</code>.</td>
+                <td data-label="Честные ограничения">Фонового демона автосохранения посреди сессии в ядре нет — закрытие по-прежнему делает <code>aiwa close</code> или чекпоинт агента.</td>
               </tr>
               <tr>
-                <td><strong>Несколько агентов одновременно</strong></td>
-                <td>Ядро CLI + Git</td>
-                <td>Атомарные записи защищают от битых файлов; feature-ветки и PR в Git изолируют параллельные правки кода.</td>
-                <td>Ядро не склеивает одновременные правки одного <code>HANDOFF.md</code> — держите одного писателя на проект или разные ветки.</td>
+                <td data-label="Возможность"><strong>Несколько агентов одновременно</strong></td>
+                <td data-label="Чем обеспечивается">Ядро CLI + Git</td>
+                <td data-label="Что гарантировано">Атомарные записи защищают от битых файлов; feature-ветки и PR в Git изолируют параллельные правки кода.</td>
+                <td data-label="Честные ограничения">Ядро не склеивает одновременные правки одного <code>HANDOFF.md</code> — держите одного писателя на проект или разные ветки.</td>
               </tr>
               <tr>
-                <td><strong>Конфиденциальность и секреты</strong></td>
-                <td>Опциональные модули</td>
-                <td><code>second-brain-wiki</code>, <code>llm-router</code> и <code>vault-guard</code> фильтруют top-level <code>sensitivity</code> в режиме fail-closed и вырезают блоки <code>access:</code>.</td>
-                <td>В обычном Markdown ядра нет встроенного шифрования — никогда не храните сырые ключи и пароли в Markdown.</td>
+                <td data-label="Возможность"><strong>Конфиденциальность и секреты</strong></td>
+                <td data-label="Чем обеспечивается">Опциональные модули</td>
+                <td data-label="Что гарантировано"><code>second-brain-wiki</code>, <code>llm-router</code> и <code>vault-guard</code> фильтруют top-level <code>sensitivity</code> в режиме fail-closed и вырезают блоки <code>access:</code>.</td>
+                <td data-label="Честные ограничения">В обычном Markdown ядра нет встроенного шифрования — никогда не храните сырые ключи и пароли в Markdown.</td>
               </tr>
             </tbody>
           </table>
@@ -284,34 +284,34 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Claude Code, Codex CLI, Cursor, OpenCode, Antigravity, Gemini CLI</strong></td>
-                <td>Track A (Нативно)</td>
-                <td>Читает <code>AGENTS.md</code> и вызывает <code>aiwa start</code> / <code>aiwa close</code> прямо в терминале.</td>
-                <td>Полный цикл handoff, проверка evidence, предупреждения об устаревшем состоянии, привязка Git и модули.</td>
+                <td data-label="Клиент / среда"><strong>Claude Code, Codex CLI, Cursor, OpenCode, Antigravity, Gemini CLI</strong></td>
+                <td data-label="Дорожка">Track A (Нативно)</td>
+                <td data-label="Как подключается к Айве">Читает <code>AGENTS.md</code> и вызывает <code>aiwa start</code> / <code>aiwa close</code> прямо в терминале.</td>
+                <td data-label="Что доступно">Полный цикл handoff, проверка evidence, предупреждения об устаревшем состоянии, привязка Git и модули.</td>
               </tr>
               <tr>
-                <td><strong>ChatGPT Web, Claude Web, Gemini Web</strong></td>
-                <td>Track B (Веб-чат)</td>
-                <td>Через синхронизируемую папку Drive / Desktop-коннектор или копипасту компактного <code>HANDOFF.md</code>.</td>
-                <td>Переносимая память и ритуал <code>aiwa-start</code> / <code>aiwa-close</code> (без терминала агент отдаёт готовый Markdown).</td>
+                <td data-label="Клиент / среда"><strong>ChatGPT Web, Claude Web, Gemini Web</strong></td>
+                <td data-label="Дорожка">Track B (Веб-чат)</td>
+                <td data-label="Как подключается к Айве">Через синхронизируемую папку Drive / Desktop-коннектор или копипасту компактного <code>HANDOFF.md</code>.</td>
+                <td data-label="Что доступно">Переносимая память и ритуал <code>aiwa-start</code> / <code>aiwa-close</code> (без терминала агент отдаёт готовый Markdown).</td>
               </tr>
               <tr>
-                <td><strong>iOS / Android и Obsidian</strong></td>
-                <td>Track B (Мобильный / PKM)</td>
-                <td>Откройте workspace или Second Brain Wiki как хранилище Obsidian (iCloud / Working Copy / Drive) либо поднимите Mobile Companion.</td>
-                <td>Чтение и захват заметок, задачи и вики с телефона без привязки к чужому облаку.</td>
+                <td data-label="Клиент / среда"><strong>iOS / Android и Obsidian</strong></td>
+                <td data-label="Дорожка">Track B (Мобильный / PKM)</td>
+                <td data-label="Как подключается к Айве">Откройте workspace или Second Brain Wiki как хранилище Obsidian (iCloud / Working Copy / Drive) либо поднимите Mobile Companion.</td>
+                <td data-label="Что доступно">Чтение и захват заметок, задачи и вики с телефона без привязки к чужому облаку.</td>
               </tr>
               <tr>
-                <td><strong>Локальные Ollama / llama.cpp / vLLM</strong></td>
-                <td>Track A ($0 локально)</td>
-                <td>Подключаются через <code>modules/llm-router</code> или <code>aiwa eval --budget local-only</code> по loopback.</td>
-                <td>Бесплатная локальная вычитка, черновики и приватная маршрутизация с fail-closed барьерами.</td>
+                <td data-label="Клиент / среда"><strong>Локальные Ollama / llama.cpp / vLLM</strong></td>
+                <td data-label="Дорожка">Track A ($0 локально)</td>
+                <td data-label="Как подключается к Айве">Подключаются через <code>modules/llm-router</code> или <code>aiwa eval run --budget local-only --dry-run</code> по loopback.</td>
+                <td data-label="Что доступно">Бесплатная локальная вычитка, черновики и приватная маршрутизация с fail-closed барьерами.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <h3>Как уйти из Айвы без потерь (Zero Lock-In)</h3>
-        <p>Выход занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code> или ваш venv) и при желании уберите <code>AGENTS.md</code>. Все паспорта проектов (<code>PROJECT.md</code>), таблицы задач (<code>TASKS.md</code>), архивы передач (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным человекочитаемым Markdown и стандартным Git на вашем диске.</p>
+        <p>Выход занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code>, ваш venv или локальный клон <code>aiw</code>) и при желании уберите <code>AGENTS.md</code> / <code>CLAUDE.md</code>, сохранив свои правила, если вы их дописывали. Все паспорта проектов (<code>PROJECT.md</code>), таблицы задач (<code>TASKS.md</code>), архивы передач (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным человекочитаемым Markdown и стандартным Git на вашем диске.</p>
       </div>
     </section>
   </main>

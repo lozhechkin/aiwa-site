@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=91c3c3f5">
+  <link rel="stylesheet" href="/assets/styles.css?v=752603ed">
 </head>
 <body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
@@ -596,7 +596,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.3 --json
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.4 --json
 $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # Scoped OAuth 2.1 + PKCE proxy: feature branches &amp; PRs allowed, main pushes &amp; deletes blocked.</pre>
                 </div>
@@ -816,7 +816,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copy</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Install and onboard AIWA v1.3.3 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --root &lt;workspace&gt; --hints and aiwa check &lt;workspace&gt;.</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Install and onboard AIWA v1.3.4 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --root &lt;workspace&gt; --hints and aiwa check &lt;workspace&gt;.</pre>
             </div>
           </div>
 
@@ -826,10 +826,10 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <span>macOS &amp; Linux · pure Python 3.9+ stdlib</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copy</button>
               </div>
-              <pre id="install-cmd-unix">git clone --branch v1.3.3 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-unix">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
 pipx install .                       # or: python3 -m pip install --no-deps .
-aiwa --version                       # matches 1.3.3
+aiwa --version                       # matches 1.3.4
 aiwa setup ~/AIWorkspace first-project
 aiwa start ~/AIWorkspace first-project</pre>
             </div>
@@ -841,7 +841,7 @@ aiwa start ~/AIWorkspace first-project</pre>
                 <span>Windows PowerShell · pure Python 3.9+ stdlib</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copy</button>
               </div>
-              <pre id="install-cmd-win">git clone --branch v1.3.3 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+              <pre id="install-cmd-win">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
 py aiworkspace.py demo
 pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
@@ -856,7 +856,7 @@ aiwa start "$HOME\AIWorkspace" first-project</pre>
                 <span>Zero-install mode · run straight from clone</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copy</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone --branch v1.3.3 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-noinstall">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
 python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
@@ -957,7 +957,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="quickstart">
             <span class="demo-tab-num">02 · 0:45</span>
             <span class="demo-tab-title">Live CLI: Cross-Model Handoff</span>
-            <span class="demo-tab-sub">Recorded on aiwa 1.0.0 (same core flow in 1.3.3) setup → close → start → check</span>
+            <span class="demo-tab-sub">Recorded on aiwa 1.0.0 (same core flow in 1.3.4) setup → close → start → check</span>
           </button>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="router">
             <span class="demo-tab-num">03 · 0:52</span>
@@ -1027,7 +1027,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>02 · 45-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output recorded on <code>aiwa 1.0.0</code> (same core flow in <code>1.3.3</code>): initialize workspace, close a step in Model A, and resume cleanly in Model B.</span>
+              <span><strong>02 · 45-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output recorded on <code>aiwa 1.0.0</code> (same core flow in <code>1.3.4</code>): initialize workspace, close a step in Model A, and resume cleanly in Model B.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Toggle English subtitles">CC: ON</button>
                 <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">

@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=91c3c3f5">
+  <link rel="stylesheet" href="/assets/styles.css?v=752603ed">
 </head>
 <body data-locale="fr" data-copied-label="Copié" data-copy-fallback-label="Sélectionner le texte" data-cc-on="CC : ON" data-cc-off="CC : OFF">
   <header class="site-header">
@@ -84,7 +84,7 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">Documentation Niveau 2 · Vérifiée sur lozhechkin/aiw 1.3.3</div>
+        <div class="eyebrow">Documentation Niveau 2 · Vérifiée sur lozhechkin/aiw 1.3.4</div>
         <h1>Guide d&#x27;Architecture &amp; Modules AIWA</h1>
         <p class="lead">
           AIWA Core est une CLI en bibliothèque standard Python 3.9+ (<code>aiworkspace.py</code> / installée comme <code>aiwa</code>) avec 53 commandes et zéro dépendance externe. Les six modules optionnels résident sous <code>modules/</code> dans <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
@@ -115,24 +115,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>AGENTS.md</code></td>
-                <td>Règles statiques de l&#x27;espace de travail, garde-fous de sécurité et rituel en 2 lignes (start/close) lu par tout assistant.</td>
-                <td>Rarement — lors d&#x27;un changement de règles ou d&#x27;ajout d&#x27;outil.</td>
+                <td data-label="Fichier"><code>AGENTS.md</code></td>
+                <td data-label="Responsabilité">Règles statiques de l&#x27;espace de travail, garde-fous de sécurité et rituel en 2 lignes (start/close) lu par tout assistant.</td>
+                <td data-label="Fréquence de mise à jour">Rarement — lors d&#x27;un changement de règles ou d&#x27;ajout d&#x27;outil.</td>
               </tr>
               <tr>
-                <td><code>PROJECT.md</code></td>
-                <td>Passeport vivant du projet : objectif, décisions d&#x27;architecture, état courant et lien vers le dépôt.</td>
-                <td>Aux jalons, nouvelles décisions ou évolutions de périmètre.</td>
+                <td data-label="Fichier"><code>PROJECT.md</code></td>
+                <td data-label="Responsabilité">Passeport vivant du projet : objectif, décisions d&#x27;architecture, état courant et lien vers le dépôt.</td>
+                <td data-label="Fréquence de mise à jour">Aux jalons, nouvelles décisions ou évolutions de périmètre.</td>
               </tr>
               <tr>
-                <td><code>TASKS.md</code></td>
-                <td>Backlog des tâches ouvertes avec responsables, critères d&#x27;acceptation, blocages et preuves.</td>
-                <td>En continu — à chaque création, prise en charge ou clôture.</td>
+                <td data-label="Fichier"><code>TASKS.md</code></td>
+                <td data-label="Responsabilité">Backlog des tâches ouvertes avec responsables, critères d&#x27;acceptation, blocages et preuves.</td>
+                <td data-label="Fréquence de mise à jour">En continu — à chaque création, prise en charge ou clôture.</td>
               </tr>
               <tr>
-                <td><code>HANDOFF.md</code></td>
-                <td>Point de contrôle déterministe multi-modèles : résultat vérifié, preuves (fichiers/commits) et prochaine action précise.</td>
-                <td>À la fin de chaque session via <code>aiwa close</code>.</td>
+                <td data-label="Fichier"><code>HANDOFF.md</code></td>
+                <td data-label="Responsabilité">Point de contrôle déterministe multi-modèles : résultat vérifié, preuves (fichiers/commits) et prochaine action précise.</td>
+                <td data-label="Fréquence de mise à jour">À la fin de chaque session via <code>aiwa close</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -144,7 +144,7 @@
             <span>Installation sans dépendance (ou déploiement en 1 prompt via /fr/agent/)</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">Copier</button>
           </div>
-          <pre id="doc-install">git clone --branch v1.3.3 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+          <pre id="doc-install">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
 python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)
 pipx install .                         # or: python3 -m pip install --no-deps . inside a venv
@@ -177,34 +177,34 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. Routeur LLM dynamique &amp; local</strong></td>
-                <td>Scoring multi-critères entre nœuds Ollama/vLLM locaux à <code>0 $</code>, APIs et CLIs avec confidentialité fail-closed et coupe-circuit à 92 %.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener"><code>modules/llm-router/</code></a></td>
+                <td data-label="Module"><strong>1. Routeur LLM dynamique &amp; local</strong></td>
+                <td data-label="Rôle">Scoring multi-critères entre nœuds Ollama/vLLM locaux à <code>0 $</code>, APIs et CLIs avec confidentialité fail-closed et coupe-circuit à 92 %.</td>
+                <td data-label="Source dans lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener"><code>modules/llm-router/</code></a></td>
               </tr>
               <tr>
-                <td><strong>2. Registre FinOps &amp; tarifs</strong></td>
-                <td>Validateur YAML de tarifs sourcés (<code>https://</code>, citation exacte, date) + calcul de TCO mensuel et annuel.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener"><code>modules/finops-registry/</code></a></td>
+                <td data-label="Module"><strong>2. Registre FinOps &amp; tarifs</strong></td>
+                <td data-label="Rôle">Validateur YAML de tarifs sourcés (<code>https://</code>, citation exacte, date) + calcul de TCO mensuel et annuel.</td>
+                <td data-label="Source dans lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener"><code>modules/finops-registry/</code></a></td>
               </tr>
               <tr>
-                <td><strong>3. Wiki Second Brain</strong></td>
-                <td><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> avec rétroliens automatiques, <code>index.md</code>, linter de secrets et découpage de contexte sûr.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener"><code>modules/second-brain-wiki/</code></a></td>
+                <td data-label="Module"><strong>3. Wiki Second Brain</strong></td>
+                <td data-label="Rôle"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> avec rétroliens automatiques, <code>index.md</code>, linter de secrets et découpage de contexte sûr.</td>
+                <td data-label="Source dans lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener"><code>modules/second-brain-wiki/</code></a></td>
               </tr>
               <tr>
-                <td><strong>4. Telegram Inbox Worker</strong></td>
-                <td>Cloudflare Worker gratuit capturant texte, notes vocales Whisper et <code>/task</code> dans <code>00 Inbox</code> avec filtrage de secrets.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener"><code>modules/telegram-inbox-worker/</code></a></td>
+                <td data-label="Module"><strong>4. Telegram Inbox Worker</strong></td>
+                <td data-label="Rôle">Cloudflare Worker gratuit capturant texte, notes vocales Whisper et <code>/task</code> dans <code>00 Inbox</code> avec filtrage de secrets.</td>
+                <td data-label="Source dans lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener"><code>modules/telegram-inbox-worker/</code></a></td>
               </tr>
               <tr>
-                <td><strong>5. GitHub MCP Proxy</strong></td>
-                <td>Worker OAuth 2.1 + PKCE limitant les agents aux branches et PR tout en bloquant pushes sur <code>main</code>, merges et suppressions.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener"><code>modules/github-mcp-proxy/</code></a></td>
+                <td data-label="Module"><strong>5. GitHub MCP Proxy</strong></td>
+                <td data-label="Rôle">Worker OAuth 2.1 + PKCE limitant les agents aux branches et PR tout en bloquant pushes sur <code>main</code>, merges et suppressions.</td>
+                <td data-label="Source dans lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener"><code>modules/github-mcp-proxy/</code></a></td>
               </tr>
               <tr>
-                <td><strong>6. Recettes sync &amp; Software Factory</strong></td>
-                <td>Guides de synchro (Drive, Syncthing, iCloud, Obsidian + Working Copy) et skill portable <code>aiwa-build</code>.</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener"><code>modules/sync-and-factory/</code></a></td>
+                <td data-label="Module"><strong>6. Recettes sync &amp; Software Factory</strong></td>
+                <td data-label="Rôle">Guides de synchro (Drive, Syncthing, iCloud, Obsidian + Working Copy) et skill portable <code>aiwa-build</code>.</td>
+                <td data-label="Source dans lozhechkin/aiw"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener"><code>modules/sync-and-factory/</code></a></td>
               </tr>
             </tbody>
           </table>
@@ -231,40 +231,40 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Écritures atomiques et historique</strong></td>
-                <td>Core CLI</td>
-                <td>Chaque écriture passe par fichier temporaire + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + relecture ; l'ancien <code>HANDOFF.md</code> est archivé dans <code>90 Archive/</code>.</td>
-                <td>Atomicité par fichier (pas de transaction multi-fichiers).</td>
+                <td data-label="Capacité"><strong>Écritures atomiques et historique</strong></td>
+                <td data-label="Assuré par">Core CLI</td>
+                <td data-label="Ce qui est garanti">Chaque écriture passe par fichier temporaire + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + relecture ; l'ancien <code>HANDOFF.md</code> est archivé dans <code>90 Archive/</code>.</td>
+                <td data-label="Limites honnêtes">Atomicité par fichier (pas de transaction multi-fichiers).</td>
               </tr>
               <tr>
-                <td><strong>Portabilité Git</strong></td>
-                <td>Core CLI</td>
-                <td><code>init</code> crée <code>.gitkeep</code> dans les 6 dossiers canoniques ; <code>setup</code> recrée les dossiers manquants après une restauration Git sans écraser les données.</td>
-                <td><code>aiwa setup</code> ne lance pas <code>git init</code> automatiquement ; vous choisissez Git ou Drive/Syncthing/iCloud.</td>
+                <td data-label="Capacité"><strong>Portabilité Git</strong></td>
+                <td data-label="Assuré par">Core CLI</td>
+                <td data-label="Ce qui est garanti"><code>init</code> crée <code>.gitkeep</code> dans les 6 dossiers canoniques ; <code>setup</code> recrée les dossiers manquants après une restauration Git sans écraser les données.</td>
+                <td data-label="Limites honnêtes"><code>aiwa setup</code> ne lance pas <code>git init</code> automatiquement ; vous choisissez Git ou Drive/Syncthing/iCloud.</td>
               </tr>
               <tr>
-                <td><strong>Vérification des preuves</strong></td>
-                <td>Core CLI</td>
-                <td><code>aiwa close</code> vérifie les chemins et commits du checkout Git et écrit <code>[checked: ...]</code> / <code>[unverified: ...]</code> dans <code>HANDOFF.md</code> ; <code>--strict-evidence</code> bloque les chemins absents.</td>
-                <td>Prouve que le fichier ou commit existe, mais ne lance pas les tests et ne garantit pas l'absence de bugs.</td>
+                <td data-label="Capacité"><strong>Vérification des preuves</strong></td>
+                <td data-label="Assuré par">Core CLI</td>
+                <td data-label="Ce qui est garanti"><code>aiwa close</code> vérifie les chemins et commits du checkout Git et écrit <code>[checked: ...]</code> / <code>[unverified: ...]</code> dans <code>HANDOFF.md</code> ; <code>--strict-evidence</code> bloque les chemins absents.</td>
+                <td data-label="Limites honnêtes">Prouve que le fichier ou commit existe, mais ne lance pas les tests et ne garantit pas l'absence de bugs.</td>
               </tr>
               <tr>
-                <td><strong>Session interrompue</strong></td>
-                <td>Core CLI</td>
-                <td><code>aiwa start</code> détecte les fichiers modifiés ou changements Git non commités postérieurs à <code>HANDOFF.md</code> et affiche un <code>WARNING:</code> explicite.</td>
-                <td>Pas de démon d'autosauvegarde en arrière-plan ; la clôture passe par <code>aiwa close</code>.</td>
+                <td data-label="Capacité"><strong>Session interrompue</strong></td>
+                <td data-label="Assuré par">Core CLI</td>
+                <td data-label="Ce qui est garanti"><code>aiwa start</code> détecte les fichiers modifiés ou changements Git non commités postérieurs à <code>HANDOFF.md</code> et affiche un <code>WARNING:</code> explicite.</td>
+                <td data-label="Limites honnêtes">Pas de démon d'autosauvegarde en arrière-plan ; la clôture passe par <code>aiwa close</code>.</td>
               </tr>
               <tr>
-                <td><strong>Concurrence multi-agents</strong></td>
-                <td>Core CLI + Git</td>
-                <td>Les écritures atomiques évitent les fichiers corrompus ; les branches et PR Git isolent les éditions parallèles.</td>
-                <td>Core ne fusionne pas deux écritures simultanées sur le même <code>HANDOFF.md</code>.</td>
+                <td data-label="Capacité"><strong>Concurrence multi-agents</strong></td>
+                <td data-label="Assuré par">Core CLI + Git</td>
+                <td data-label="Ce qui est garanti">Les écritures atomiques évitent les fichiers corrompus ; les branches et PR Git isolent les éditions parallèles.</td>
+                <td data-label="Limites honnêtes">Core ne fusionne pas deux écritures simultanées sur le même <code>HANDOFF.md</code>.</td>
               </tr>
               <tr>
-                <td><strong>Confidentialité et secrets</strong></td>
-                <td>Modules optionnels</td>
-                <td><code>second-brain-wiki</code>, <code>llm-router</code> et <code>vault-guard</code> filtrent la clé top-level <code>sensitivity</code> en fail-closed et suppriment les blocs <code>access:</code>.</td>
-                <td>Le Markdown de base n'est pas chiffré : ne stockez jamais de clés brutes en Markdown.</td>
+                <td data-label="Capacité"><strong>Confidentialité et secrets</strong></td>
+                <td data-label="Assuré par">Modules optionnels</td>
+                <td data-label="Ce qui est garanti"><code>second-brain-wiki</code>, <code>llm-router</code> et <code>vault-guard</code> filtrent la clé top-level <code>sensitivity</code> en fail-closed et suppriment les blocs <code>access:</code>.</td>
+                <td data-label="Limites honnêtes">Le Markdown de base n'est pas chiffré : ne stockez jamais de clés brutes en Markdown.</td>
               </tr>
             </tbody>
           </table>
@@ -284,28 +284,28 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Claude Code, Codex CLI, Cursor, OpenCode, Antigravity, Gemini CLI</strong></td>
-                <td>Track A (Natif)</td>
-                <td>Lit <code>AGENTS.md</code> et exécute <code>aiwa start</code> / <code>aiwa close</code> dans le terminal.</td>
-                <td>Handoffs complets, vérification des preuves, alertes d'obsolescence et modules.</td>
+                <td data-label="Client / environnement"><strong>Claude Code, Codex CLI, Cursor, OpenCode, Antigravity, Gemini CLI</strong></td>
+                <td data-label="Voie">Track A (Natif)</td>
+                <td data-label="Connexion à AIWA">Lit <code>AGENTS.md</code> et exécute <code>aiwa start</code> / <code>aiwa close</code> dans le terminal.</td>
+                <td data-label="Fonctionnalités">Handoffs complets, vérification des preuves, alertes d'obsolescence et modules.</td>
               </tr>
               <tr>
-                <td><strong>ChatGPT Web, Claude Web, Gemini Web</strong></td>
-                <td>Track B (Chat web)</td>
-                <td>Dossier synchronisé via Drive/connecteur Desktop ou copier-coller de <code>HANDOFF.md</code>.</td>
-                <td>Mémoire portable et convention <code>aiwa-start</code> / <code>aiwa-close</code>.</td>
+                <td data-label="Client / environnement"><strong>ChatGPT Web, Claude Web, Gemini Web</strong></td>
+                <td data-label="Voie">Track B (Chat web)</td>
+                <td data-label="Connexion à AIWA">Dossier synchronisé via Drive/connecteur Desktop ou copier-coller de <code>HANDOFF.md</code>.</td>
+                <td data-label="Fonctionnalités">Mémoire portable et convention <code>aiwa-start</code> / <code>aiwa-close</code>.</td>
               </tr>
               <tr>
-                <td><strong>iOS / Android et Obsidian</strong></td>
-                <td>Track B (Mobile / PKM)</td>
-                <td>Ouvrez le workspace ou wiki dans Obsidian (iCloud / Working Copy / Drive) ou lancez Mobile Companion.</td>
-                <td>Notes, tâches et wiki sur mobile sans enfermement cloud.</td>
+                <td data-label="Client / environnement"><strong>iOS / Android et Obsidian</strong></td>
+                <td data-label="Voie">Track B (Mobile / PKM)</td>
+                <td data-label="Connexion à AIWA">Ouvrez le workspace ou wiki dans Obsidian (iCloud / Working Copy / Drive) ou lancez Mobile Companion.</td>
+                <td data-label="Fonctionnalités">Notes, tâches et wiki sur mobile sans enfermement cloud.</td>
               </tr>
               <tr>
-                <td><strong>Ollama / llama.cpp / vLLM local</strong></td>
-                <td>Track A ($0 Local)</td>
-                <td>Via <code>modules/llm-router</code> ou <code>aiwa eval --budget local-only</code> en loopback.</td>
-                <td>Brouillons locaux gratuits et routage confidentiel fail-closed.</td>
+                <td data-label="Client / environnement"><strong>Ollama / llama.cpp / vLLM local</strong></td>
+                <td data-label="Voie">Track A ($0 Local)</td>
+                <td data-label="Connexion à AIWA">Via <code>modules/llm-router</code> ou <code>aiwa eval run --budget local-only --dry-run</code> en loopback.</td>
+                <td data-label="Fonctionnalités">Brouillons locaux gratuits et routage confidentiel fail-closed.</td>
               </tr>
             </tbody>
           </table>
