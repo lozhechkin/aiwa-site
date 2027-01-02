@@ -102,7 +102,7 @@
               <button class="copy-btn" type="button" data-copy-target="hero-qs-cmd">Copy</button>
             </div>
             <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw &amp;&amp; python3 aiworkspace.py demo</pre>
-            <div class="hero-qs-note">No pip install needed — requires Git + Python 3.9+ (check <code>python3 --version</code> first; run <code>python3 aiworkspace.py --version</code> → <code>1.5.0</code>). Code lives in <code>~/Projects/aiw</code>; your project data lives separately in <code>~/AIWorkspace</code>. Windows PowerShell: use the PowerShell tab below (checks <code>$LASTEXITCODE</code>). Optional <code>aiwa</code> in PATH: <code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install --no-deps . &amp;&amp; .venv/bin/aiwa --version</code> (or <code>pipx install .</code> if <code>pipx</code> is installed). Never clone Git repos into cloud-synced folders.</div>
+            <div class="hero-qs-note">Requires Git + Python 3.9+ (no pip needed; <code>demo</code> is an auto-cleaned 10s preview that writes zero persistent files — run <code>python3 aiworkspace.py setup ~/AIWorkspace demo</code> next to create your real workspace). Naming: <code>lozhechkin/aiw</code> = repo, <code>aiworkspace.py</code>/<code>aiwa</code> = CLI, <code>~/AIWorkspace</code> = your project files. Optional <code>aiwa</code> in PATH: <code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install --no-deps . &amp;&amp; aiwa --version</code> (activate per shell, or run <code>.venv/bin/aiwa</code>; for global PATH with <code>pipx</code>: <code>pipx install . &amp;&amp; aiwa --version</code>). Windows PowerShell: see the PowerShell tab below. Never clone Git repos into cloud-synced folders.</div>
           </div>
           <div class="meta-strip">
             <span>Python 3.9+ stdlib · Cero dependencias</span>
@@ -143,9 +143,9 @@
                   
                 </div>
                 <pre id="hero-wt-code-0"># Active session in Claude (Model A)
-# Goal: Initialize project workspace and record task plan in 10 Projects/demo/TASKS.md
-✓ Workspace initialized &amp; task plan recorded in 10 Projects/demo/TASKS.md
-! Claude session quota reached — time to hand off cleanly.</pre>
+# Goal: Draft API spec checklist in 10 Projects/demo/TASKS.md
+✓ API spec checklist started in 10 Projects/demo/TASKS.md (auth &amp; schema sections left)
+! Claude session quota reached — run close to save a Markdown handoff.</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="1" hidden>
@@ -155,17 +155,17 @@
                   <span>02 · Guarda con aiwa close — Checkpoint verificado</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">Copiar</button>
                 </div>
-                <pre id="hero-wt-code-1">python3 aiworkspace.py setup ~/AIWorkspace demo --goal &quot;Cross-model workspace handoff&quot;
+                <pre id="hero-wt-code-1">python3 aiworkspace.py setup ~/AIWorkspace demo --goal &quot;Draft &amp; verify API spec&quot;
 python3 aiworkspace.py close ~/AIWorkspace demo \
-  --result &quot;Workspace initialized and task plan recorded (agent-written summary)&quot; \
+  --result &quot;API spec checklist drafted in TASKS.md (agent-reported summary)&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
   --verify-cmd &quot;python3 aiworkspace.py check ~/AIWorkspace&quot; \
   --decision &quot;ARCH-01: Keep core CLI zero-dependency&quot; \
   --persist-decision \
   --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
-  --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
+  --next-action &quot;Finish auth &amp; schema sections in 10 Projects/demo/TASKS.md using Codex or Ollama&quot;
 # -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]
-# CLI records the exit code and a 12-hex stdout+stderr SHA-256 fingerprint separately (exit=0 only — not semantic quality).
+# Note: CLI records exit code and a 12-hex stdout+stderr SHA-256 fingerprint separately (checks workspace structure exit=0, not spec content).
 # --verify-cmd is opt-in (runs as your user, 60s timeout — only run trusted commands); --strict-evidence blocks close on non-zero exit.</pre>
               </div>
             </div>
@@ -179,11 +179,11 @@ python3 aiworkspace.py close ~/AIWorkspace demo \
                 <pre id="hero-wt-code-2"># Latest handoff
 
 - Date: 2025-12-01 (example)
-- Last verified result: Workspace initialized and task plan recorded (agent-written summary)
+- Last verified result: API spec checklist drafted in TASKS.md (agent-reported summary)
 - Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 - Decisions: ARCH-01: Keep core CLI zero-dependency
 - Open questions or blockers: None.
-- Next action: Implement unit tests in Codex or local Ollama</pre>
+- Next action: Finish auth &amp; schema sections in 10 Projects/demo/TASKS.md using Codex or Ollama</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="3" hidden>
@@ -194,14 +194,14 @@ python3 aiworkspace.py close ~/AIWorkspace demo \
                   
                 </div>
                 <pre id="hero-wt-code-3">Project: demo
-Goal: Cross-model workspace handoff.
-Last verified result: Workspace initialized and task plan recorded (agent-written summary)
+Goal: Draft &amp; verify API spec.
+Last verified result: API spec checklist drafted in TASKS.md (agent-reported summary)
 Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 Active constraint: 2025-12-01: ARCH-01: Keep core CLI zero-dependency.
 Blockers: None.
-Next action: Implement unit tests in Codex or local Ollama
+Next action: Finish auth &amp; schema sections in 10 Projects/demo/TASKS.md using Codex or Ollama
 Tasks: open=0 in_progress=1 in_review=0 done=0
-# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo after venv/pipx install)</pre>
+# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: .venv/bin/aiwa start ~/AIWorkspace demo)</pre>
               </div>
             </div>
           </div>

@@ -13,22 +13,28 @@ Version: 1.5.0 (GA)
 CRITICAL: Clone into a local directory strictly **outside** cloud-synced folders (Google Drive, iCloud, OneDrive, Dropbox, Syncthing).
 
 ```bash
-# macOS / Linux (zero-install; works with only Python 3.9+ and Git)
-git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
-cd ~/Projects/aiw
-python3 aiworkspace.py --version       # prints: 1.5.0
-python3 aiworkspace.py demo            # 10s offline walkthrough, zero persistent files
-# Optional `aiwa` command in PATH (requires venv+pip or separately installed `pipx`):
-# python3 -m venv .venv && .venv/bin/pip install --no-deps . && .venv/bin/aiwa --version
-# or: pipx install . && aiwa --version
+# macOS / Linux (fail-fast with &&; requires only Git + Python 3.9+, no pip needed)
+python3 --version && \
+  git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw && \
+  cd ~/Projects/aiw && \
+  test "$(python3 aiworkspace.py --version)" = "1.5.0" && \
+  python3 aiworkspace.py demo
+# `demo` is an auto-cleaned 10s preview (writes zero persistent files).
+# Next step to create your real workspace: python3 aiworkspace.py setup ~/AIWorkspace demo
+# Optional `aiwa` command in PATH:
+#   venv (activate per shell): python3 -m venv .venv && source .venv/bin/activate && pip install --no-deps . && aiwa --version
+#   global PATH (requires pipx): pipx install . && aiwa --version
 ```
 
 ```powershell
-# Windows PowerShell 5.1+ (fail-fast: stops if clone or Set-Location fails; no `&&` or `\`)
+# Windows PowerShell 5.1+ (fail-fast after every step; checks Python 3.9+ and exact v1.5.0)
+py -3 -c "import sys; assert sys.version_info >= (3, 9)"
+if ($LASTEXITCODE -ne 0) { throw "Python 3.9+ required" }
 git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git "$HOME\Projects\aiw"
 if ($LASTEXITCODE -ne 0) { throw "git clone failed" }
 Set-Location -LiteralPath "$HOME\Projects\aiw" -ErrorAction Stop
-py -3 aiworkspace.py --version
+$ver = (py -3 aiworkspace.py --version).Trim()
+if ($LASTEXITCODE -ne 0 -or $ver -ne "1.5.0") { throw "Unexpected version: $ver" }
 py -3 aiworkspace.py demo
 ```
 Note: always quote workspace paths containing spaces (e.g. `"10 Projects/demo/TASKS.md"`). Manual paste of `HANDOFF.md` into cloud web chats bypasses `modules/llm-router` — review contents before pasting.
@@ -37,7 +43,7 @@ Note: always quote workspace paths containing spaces (e.g. `"10 Projects/demo/TA
 
 ## 1. Purpose & Core Architecture
 
-AIWA (AI Workspace AIWA — a recursive acronym in the GNU tradition) reverses vendor lock-in by storing canonical project state in plain Markdown and Git under the user's control, while treating every LLM, coding IDE, or local model as a replaceable engine.
+AIWA (AI Workspace AIWA — a recursive acronym where the final A stands for AIWA) reverses vendor lock-in by storing canonical project state in plain Markdown and Git under the user's control, while treating every LLM, coding IDE, or local model as a replaceable engine.
 
 Two-layer design:
 1. **Convention (zero install, works in any chat):** `AGENTS.md` + `PROJECT.md` + `TASKS.md` + `HANDOFF.md`.

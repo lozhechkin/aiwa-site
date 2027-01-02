@@ -192,7 +192,7 @@
     "brand_tag": "MODULES",
     "teaser_kicker": "Modular Stack · 16 Optional Modules",
     "teaser_heading": "{module_count} optional modules available today (18 total incl. Core & Eval) — snap on only what you need.",
-    "teaser_body": "Start with plain Markdown + Git Core, then combine local $0 Ollama routing, Second Brain Wiki, AI Subscription Manager, Vault & Secrets Guard, Voice to Action, Chief of Staff, and AIWA Meta-Eval in the interactive Stack Builder.",
+    "teaser_body": "Full 18-entry catalog (/catalog/modules.json & /modules/): Core + AIWA Eval plus 16 optional modules (llm-router, finops-registry, ai-subscription-manager, second-brain-wiki, vault-and-secrets-guard, personal-chief-of-staff, voice-to-action, integration-hub, dynamic-workflow-engine, mobile-companion, corp-edition, session-hub, gws-bridge, telegram-inbox-worker, github-mcp-proxy, sync-and-factory).",
     "teaser_cta": "Open Stack Builder & Modules →",
     "teaser_roadmap_cta": "View Public Roadmap"
   },
