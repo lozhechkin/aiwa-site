@@ -81,13 +81,13 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
 7. **Run first cross-model handoff smoke test & report summary:**
    - Preview with `aiwa close "<workspace>" "<project-slug>" --result "Initial setup verified" --evidence "10 Projects/<project-slug>/TASKS.md" --task "Initial setup" --next-action "Start real work" --strict-evidence --dry-run` (non-mutating), then after the user confirms real `PROJECT.md`/`TASKS.md` content, run `aiwa close` without `--dry-run` and `aiwa start "<workspace>" "<project-slug>"` (substitute `python3 aiworkspace.py` if using zero-install mode).
    - **Do not stop at an empty placeholder scaffold:** ask about the user's real current project, populate `PROJECT.md` (Goal & constraints) and 2–3 initial tasks in `TASKS.md` after confirmation, and invite the user to open a second model and run `aiwa-start` to see live continuity.
-   - Show exact paths created, verification outputs, and note that `init` creates `.gitkeep` in all 6 canonical directories (Git-archive safe) and `aiwa start` warns if files changed after the last `HANDOFF.md`.
+   - Show exact paths created, verification outputs, and note that `init` creates `.gitkeep` in all 6 canonical directories (Git-archive safe) and `aiwa start` uses a `>1s` mtime/commit-timestamp heuristic to warn if project files or a linked Git checkout changed after the last `HANDOFF.md` (pre-existing dirty trees also warn; same-second edits may be missed).
 
 ---
 
 ## 3. Two Onboarding Tracks
 
-- **Track A — CLI & IDE Agents (Claude Code, Codex, Cursor, OpenCode, Ollama):** Agents read `AGENTS.md` / `HANDOFF.md` directly and execute `aiwa start` / `aiwa close` themselves when the user types `aiwa-start` / `aiwa-close`.
+- **Track A — CLI & IDE Agents (Claude Code, Codex, Cursor, OpenCode — or a tool-enabled wrapper using local Ollama):** Agents read `AGENTS.md` / `HANDOFF.md` directly and execute `aiwa start` / `aiwa close` themselves when the user types `aiwa-start` / `aiwa-close`.
 - **Track B — Web & Desktop Chat Apps (ChatGPT Web, Claude Web, Gemini Web):** Without local filesystem access, connect via a synced Drive folder, desktop local-folder mount, MCP connector, or paste the `HANDOFF.md` summary block manually.
 
 ---

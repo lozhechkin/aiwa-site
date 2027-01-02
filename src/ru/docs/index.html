@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=752603ed">
+  <link rel="stylesheet" href="/assets/styles.css?v=98d9f1ce">
 </head>
 <body data-locale="ru" data-copied-label="Скопировано" data-copy-fallback-label="Выделите текст" data-cc-on="CC: ВКЛ" data-cc-off="CC: ВЫКЛ">
   <header class="site-header">
@@ -252,7 +252,7 @@ aiwa check ~/AIWorkspace</pre>
                 <td data-label="Возможность"><strong>Обрыв незакрытой сессии</strong></td>
                 <td data-label="Чем обеспечивается">Ядро CLI</td>
                 <td data-label="Что гарантировано"><code>aiwa start</code> сверяет <code>HANDOFF.md</code> с изменёнными файлами проекта и незакоммиченными правками/новыми коммитами в Git-клоне, выдавая явный <code>WARNING:</code>.</td>
-                <td data-label="Честные ограничения">Фонового демона автосохранения посреди сессии в ядре нет — закрытие по-прежнему делает <code>aiwa close</code> или чекпоинт агента.</td>
+                <td data-label="Честные ограничения">Эвристика `>1 с`: правки в ту же секунду могут не попасть в предупреждение; уже грязный Git-клон тоже вызовет WARNING. Фонового демона автосохранения в ядре нет.</td>
               </tr>
               <tr>
                 <td data-label="Возможность"><strong>Несколько агентов одновременно</strong></td>
@@ -303,15 +303,15 @@ aiwa check ~/AIWorkspace</pre>
               </tr>
               <tr>
                 <td data-label="Клиент / среда"><strong>Локальные Ollama / llama.cpp / vLLM</strong></td>
-                <td data-label="Дорожка">Track A ($0 локально)</td>
-                <td data-label="Как подключается к Айве">Подключаются через <code>modules/llm-router</code> или <code>aiwa eval run --budget local-only --dry-run</code> по loopback.</td>
-                <td data-label="Что доступно">Бесплатная локальная вычитка, черновики и приватная маршрутизация с fail-closed барьерами.</td>
+                <td data-label="Дорожка">Track A (через агент-обёртку)</td>
+                <td data-label="Как подключается к Айве">Локальный сервер инференса; для чтения `AGENTS.md` и запуска CLI нужна обёртка с инструментами (OpenCode, Aider, Cline) или `modules/llm-router` (`validate`/`plan`).</td>
+                <td data-label="Что доступно">Бесплатные локальные черновики и fail-closed маршрутизация (проверка конфига: <code>aiwa eval run --budget local-only --dry-run</code>).</td>
               </tr>
             </tbody>
           </table>
         </div>
         <h3>Как уйти из Айвы без потерь (Zero Lock-In)</h3>
-        <p>Выход занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code>, ваш venv или локальный клон <code>aiw</code>) и при желании уберите <code>AGENTS.md</code> / <code>CLAUDE.md</code>, сохранив свои правила, если вы их дописывали. Все паспорта проектов (<code>PROJECT.md</code>), таблицы задач (<code>TASKS.md</code>), архивы передач (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным человекочитаемым Markdown и стандартным Git на вашем диске.</p>
+        <p>Выход для ядра занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code>, ваш venv или локальный клон <code>aiw</code>) и при желании уберите <code>AGENTS.md</code> / <code>CLAUDE.md</code> (предварительно сохранив свои правила). Все паспорта (<code>PROJECT.md</code>), задачи (<code>TASKS.md</code>), архивы (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным Markdown и Git. Если вы подключали опциональные модули с локальными SQLite-базами, внешние Cloudflare Workers или токены в сейфе, выгрузите/удалите их отдельно перед очисткой.</p>
       </div>
     </section>
   </main>

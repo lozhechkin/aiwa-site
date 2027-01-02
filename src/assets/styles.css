@@ -459,6 +459,7 @@ tr:last-child td { border-bottom: none; }
 .prose .table-wrap table { table-layout: fixed; width: 100%; }
 .prose .table-wrap th,
 .prose .table-wrap td { overflow-wrap: break-word; word-break: break-word; }
+.prose .table-wrap code { overflow-wrap: break-word; word-break: normal; }
 
 @media (max-width: 720px) {
   .prose .table-wrap { overflow-x: visible; border: none; background: transparent; }

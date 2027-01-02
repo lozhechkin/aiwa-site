@@ -262,7 +262,7 @@
       "bp_rules": "Sicherheitsregeln:",
       "bp_r1": "Git-Klone strikt AUSSERHALB von Cloud-Sync-Ordnern (Drive, iCloud, Syncthing, Dropbox) ablegen.",
       "bp_r2": "Zuerst Read-only-Checks ausführen (python3 >= 3.9, git, aiworkspace.py doctor). Keine Dateien löschen oder überschreiben.",
-      "bp_r3": "Core installieren (pipx install . — или python3 -m pip install --no-deps . внутри venv), ~/AIWorkspace mit Projekt 'demo' anlegen und mit aiwa doctor --root ~/AIWorkspace --hints sowie aiwa check ~/AIWorkspace prüfen.",
+      "bp_r3": "Core installieren (pipx install . — or python3 -m pip install --no-deps . in a venv), ~/AIWorkspace mit Projekt 'demo' anlegen und mit aiwa doctor --root ~/AIWorkspace --hints sowie aiwa check ~/AIWorkspace prüfen.",
       "bp_r4": "Nur gewählte verfügbare Module offline/per Dry-Run testen und erstellte Pfade zusammenfassen."
     },
     "callout_html": "<strong>Für 90 % der Nutzer reicht AIWA Core völlig aus</strong> — reines Markdown + Git + 4 Befehle (<code>setup</code>, <code>close</code>, <code>start</code>, <code>check</code>). Alle folgenden Module sind reine <em>Opt-in-Extras</em> für fortgeschrittene Setups (lokales LLM-Routing, FinOps TCO, Second Brain Wiki, Cloudflare Workers)."

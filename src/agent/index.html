@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=752603ed">
+  <link rel="stylesheet" href="/assets/styles.css?v=98d9f1ce">
 </head>
 <body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
@@ -130,7 +130,7 @@ Rules:
 1. Before making changes, ask me up to 3 short questions (only if not already answered): workspace path (default ~/AIWorkspace), what real project I am working on right now (name/slug + optional existing repo/folder), and optional modules (default core CLI only).
 2. Keep Git clones strictly OUTSIDE cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).
 3. Run read-only preflight checks first (python3 &gt;= 3.9, git, aiworkspace.py doctor, plus optional auto-cleaned python3 aiworkspace.py demo) and never delete or overwrite existing files.
-4. Install zero-dependency CLI (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize with aiwa setup, and verify with aiwa doctor --root &lt;workspace&gt; --hints and aiwa check.
+4. Install zero-dependency CLI (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize with aiwa setup, and verify with aiwa doctor --root &lt;workspace&gt; --hints and aiwa check &lt;workspace&gt;.
 5. Do NOT leave PROJECT.md/TASKS.md as empty placeholders: after I confirm, fill in my real project goal, constraints, and 2-3 initial tasks, preview with aiwa close --dry-run (then record a real handoff after confirmation), validate any optional modules via dry-run/offline tests, and summarize created paths and aiwa-start / aiwa-close usage.</pre>
         </div>
 
@@ -190,7 +190,7 @@ Rules:
             <tbody>
               <tr>
                 <td><strong>Zero destructive actions</strong></td>
-                <td>Read-only diagnostics (<code>doctor</code>, <code>check</code>) run first; existing user files are never deleted or overwritten.</td>
+                <td>Read-only diagnostics (<code>doctor</code>, <code>check</code>) run first; unrelated user files are never deleted or overwritten, while managed <code>HANDOFF.md</code> / <code>TASKS.md</code> are updated only after confirmation (archiving prior <code>HANDOFF.md</code> to <code>90 Archive/</code>).</td>
               </tr>
               <tr>
                 <td><strong>Strict Git isolation</strong></td>
@@ -198,7 +198,7 @@ Rules:
               </tr>
               <tr>
                 <td><strong>Zero external dependencies</strong></td>
-                <td>Core CLI installs with <code>pip install --no-deps .</code> (or runs straight via <code>python3 aiworkspace.py</code>) using Python 3.9+ stdlib only.</td>
+                <td>Core CLI installs cleanly via <code>pipx install .</code> (or <code>python3 -m pip install --no-deps .</code> inside a <code>venv</code>, or runs straight via <code>python3 aiworkspace.py</code>) using Python 3.9+ stdlib only.</td>
               </tr>
               <tr>
                 <td><strong>Fail-closed privacy</strong></td>
@@ -235,7 +235,7 @@ Rules:
       </div>
     </div>
   </footer>
-  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "core CLI only (no optional modules yet)", "p_intro": "Install and configure AIWA v1.3.4 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.", "p_mods": "Optional modules", "p_params": "Target configuration:", "p_proj": "First project slug", "p_r1": "Keep Git clones strictly OUTSIDE any cloud-synced folder (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.", "p_r3": "Install zero-dependency CLI (pipx install . — или python3 -m pip install --no-deps . внутри venv), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check.", "p_r4": "Do not leave PROJECT.md/TASKS.md empty: ask about my real current project, populate Goal and 2-3 tasks after confirmation, validate optional modules via dry-run/offline tests first, and report created paths and next steps.", "p_rules": "Mandatory safety rules:", "p_sync": "Sync backend", "p_ws": "Workspace folder"}</script>
+  <script id="aiwa-i18n-agent" type="application/json">{"mods_none": "core CLI only (no optional modules yet)", "p_intro": "Install and configure AIWA v1.3.4 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.", "p_mods": "Optional modules", "p_params": "Target configuration:", "p_proj": "First project slug", "p_r1": "Keep Git clones strictly OUTSIDE any cloud-synced folder (Drive, iCloud, Syncthing, Dropbox).", "p_r2": "Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.", "p_r3": "Install zero-dependency CLI (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check <workspace>.", "p_r4": "Do not leave PROJECT.md/TASKS.md empty: ask about my real current project, populate Goal and 2-3 tasks after confirmation, validate optional modules via dry-run/offline tests first, and report created paths and next steps.", "p_rules": "Mandatory safety rules:", "p_sync": "Sync backend", "p_ws": "Workspace folder"}</script>
   <script src="/assets/app.js?v=37ec39c0"></script>
 </body>
 </html>
