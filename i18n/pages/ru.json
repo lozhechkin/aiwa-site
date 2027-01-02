@@ -8,7 +8,7 @@
     "lead_html": "Ядро Айвы — один CLI на стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 5 ежедневных команд (<code>demo</code>, <code>setup</code>, <code>status</code>, <code>start</code>, <code>close</code> + <code>handoff-log</code>) и 53 команды всего, без внешних зависимостей. 16 опциональных модулей (в 15 каталогах) лежат в <code>modules/</code> репозитория <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Структура рабочего пространства",
     "s1_bar": "Переносимое дерево документов (Git-клоны лежат строго снаружи)",
-    "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Переносимые правила и команды сессии (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Входящие заметки, вырезки и отчёты\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Справочные материалы\n├── 30 Templates/          # Шаблоны проектов\n├── 90 Archive/            # Датированные handoff и снимки проектов\n└── 99 System/             # Указатель ACTIVE_PROJECT",
+    "s1_tree": "AIWorkspace/\n├── AGENTS.md           # Правила и команды (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Входящие заметки, вырезки и отчёты\n├── 10 Projects/<slug>/ # PROJECT.md, TASKS.md, HANDOFF.md, project.json\n├── 20 Library/            # Справочные материалы\n├── 30 Templates/          # Шаблоны проектов\n├── 90 Archive/            # Датированные handoff и снимки проектов\n└── 99 System/             # Указатель ACTIVE_PROJECT",
     "s1_roles_title": "За что отвечает каждый файл",
     "s1_roles_headers": [
       "Файл",

@@ -1316,5 +1316,5 @@ video.cc-off::cue {
 @media (max-width: 900px) {
   .wt-head { flex-wrap: wrap; }
   .wt-pane .term pre { min-height: 0; }
-  .roadmap-links a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 6px; }
+  .roadmap-links a, .page-toc a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; }
 }

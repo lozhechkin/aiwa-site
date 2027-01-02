@@ -8,7 +8,7 @@
     "lead_html": "AIWA Core ist eine reine Python-3.9+-Standardbibliothek-CLI (<code>aiworkspace.py</code> / installiert als <code>aiwa</code>) mit 53 Befehlen und null externen Abhängigkeiten. Alle sechs optionalen Module liegen unter <code>modules/</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Workspace-Struktur",
     "s1_bar": "Portabler Dokumentbaum (Git-Klone liegen strikt außerhalb)",
-    "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Portable Regeln & Sitzungsbefehle (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Eingehende Notizen, Clips und Statusberichte\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Referenzmaterial\n├── 30 Templates/          # Projektvorlagen\n├── 90 Archive/            # Datierte Handoffs und Projekt-Snapshots\n└── 99 System/             # ACTIVE_PROJECT-Zeiger",
+    "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Portable Regeln & Sitzungsbefehle (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Eingehende Notizen, Clips und Statusberichte\n├── 10 Projects/<slug>/ # PROJECT.md, TASKS.md, HANDOFF.md, project.json\n├── 20 Library/            # Referenzmaterial\n├── 30 Templates/          # Projektvorlagen\n├── 90 Archive/            # Datierte Handoffs und Projekt-Snapshots\n└── 99 System/             # ACTIVE_PROJECT-Zeiger",
     "s1_roles_title": "Wofür jede Kerndatei zuständig ist",
     "s1_roles_headers": [
       "Datei",
