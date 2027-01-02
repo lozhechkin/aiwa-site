@@ -69,7 +69,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
         root / "src" / "install-prompt.txt",
         *sorted((root / "i18n").rglob("*.json")),
     ]
-    stale_ver_re = re.compile(r"\bv?1\.(?:0|1|2|3)\.[012]\b")
+    stale_ver_re = re.compile(r"\bv?1\.(?:0|1|2|3)\.[0123]\b")
     for path in scan_paths:
         if not path.is_file():
             continue
@@ -90,7 +90,7 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
             if val == "1.0.0" and ('"sub":' in line or '"caption_html":' in line or "--revision v1.0.0" in line):
                 continue
             ctx = text[max(0, match.start() - 30) : match.end() + 20]
-            if val in ("1.1.0", "1.2.0", "1.3.0", "1.3.1", "1.3.2") or "aiwa " in ctx.lower() or "aiwa@" in ctx.lower():
+            if val in ("1.1.0", "1.2.0", "1.3.0", "1.3.1", "1.3.2", "1.3.3") or "aiwa " in ctx.lower() or "aiwa@" in ctx.lower():
                 errors.append(f"{rel}: stale version '{match.group(0)}' (expected {target_version})")
 
     # 2. Validate src/llms-full.txt declares target_version, target_tag, and 6-field HANDOFF.md
@@ -206,6 +206,10 @@ def check_parity(root: Path = REPO_ROOT) -> List[str]:
         for dup in ('optional optional', 'опциональные опциональные', 'optionale optionale'):
             if dup in low:
                 errors.append(f"{html_file.relative_to(root)}: duplicate-word typo '{dup}'")
+        if '&amp;amp;' in low:
+            errors.append(f"{html_file.relative_to(root)}: double-escaped HTML entity '&amp;amp;'")
+        if 'aiwa eval --budget' in low:
+            errors.append(f"{html_file.relative_to(root)}: invalid CLI command 'aiwa eval --budget' (missing 'run')")
 
     return errors
 

@@ -3,7 +3,7 @@
     "title": "Документация — AIWA (Айва) Open-Source AI Workspace",
     "description": "Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и опциональные модули Айвы.",
     "brand_tag": "ДОКИ",
-    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.3",
+    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.4",
     "h1": "Архитектура Айвы и гид по модулям",
     "lead_html": "Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 53 команды и ноль внешних зависимостей. 16 опциональных модулей (в 15 каталогах) лежат в <code>modules/</code> репозитория <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Структура рабочего пространства",
@@ -39,7 +39,7 @@
     ],
     "s2_title": "2. Установка и базовые команды",
     "s2_bar": "Установка без зависимостей (или развёртывание в 1 промпт на /ru/agent/)",
-    "s2_links_html": "Полный список 53 команды: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Проверка подписанных релизов: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href=\"/ru/agent/\">Для агентов и llms.txt</a>.",
+    "s2_links_html": "Полный список 53 команд: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Замороженные схемы v1: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Проверка контрольных сумм и релизов: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Развёртывание через агента: <a href=\"/ru/agent/\">Для агентов и llms.txt</a>.",
     "s3_title": "3. Работает с любым провайдером LLM (сегодня и завтра)",
     "s3_intro": "Айва принципиально независима от вендоров — в ядре нет привязки ни к одной модели. Поскольку память хранится в Markdown и Git, вы свободно комбинируете сегодняшние инструменты и подключаете любые будущие модели без правки ядра:",
     "s3_items_html": [
@@ -169,12 +169,12 @@
       [
         "Локальные Ollama / llama.cpp / vLLM",
         "Track A ($0 локально)",
-        "Подключаются через <code>modules/llm-router</code> или <code>aiwa eval --budget local-only</code> по loopback.",
+        "Подключаются через <code>modules/llm-router</code> или <code>aiwa eval run --budget local-only --dry-run</code> по loopback.",
         "Бесплатная локальная вычитка, черновики и приватная маршрутизация с fail-closed барьерами."
       ]
     ],
     "s7_exit_title": "Как уйти из Айвы без потерь (Zero Lock-In)",
-    "s7_exit_html": "Выход занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code> или ваш venv) и при желании уберите <code>AGENTS.md</code>. Все паспорта проектов (<code>PROJECT.md</code>), таблицы задач (<code>TASKS.md</code>), архивы передач (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным человекочитаемым Markdown и стандартным Git на вашем диске."
+    "s7_exit_html": "Выход занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code>, ваш venv или локальный клон <code>aiw</code>) и при желании уберите <code>AGENTS.md</code> / <code>CLAUDE.md</code>, сохранив свои правила, если вы их дописывали. Все паспорта проектов (<code>PROJECT.md</code>), таблицы задач (<code>TASKS.md</code>), архивы передач (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным человекочитаемым Markdown и стандартным Git на вашем диске."
   },
   "modules": {
     "title": "Модули, конструктор стека и дорожная карта — Айва (AIWA)",
@@ -363,7 +363,7 @@
     ],
     "quick_h": "2. Универсальный промпт установки (скопируйте в любого агента)",
     "quick_bar": "Универсальный промпт развёртывания · работает в любом CLI, IDE или чат-агенте с доступом к терминалу",
-    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.3, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. Сначала задай мне 3 коротких вопроса (путь к папке AIWorkspace, slug первого проекта, какие опциональные модули подключить).\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor) и никогда не удаляй существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . — or python3 -m pip install --no-deps . in a venv), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.\n5. Проверь выбранные опциональные модули в dry-run/офлайн-тестах и выдай короткую сводку: что создано и как пользоваться aiwa-start / aiwa-close.",
+    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.4, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. До любых изменений задай до 3 коротких вопросов (если я ещё не ответил): путь к папке AIWorkspace (по умолчанию ~/AIWorkspace), над каким реальным проектом я сейчас работаю (slug + опциональный локальный клон/репо) и какие опциональные модули подключить.\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor и опционально python3 aiworkspace.py demo) и никогда не удаляй и не перезаписывай существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . — или python3 -m pip install --no-deps . внутри venv), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.\n5. Не оставляй PROJECT.md/TASKS.md пустыми шаблонами: после моего подтверждения заполни цель, ограничения и 2–3 реальные задачи, покажи предпросмотр через aiwa close --dry-run (и запиши handoff после подтверждения), проверь выбранные модули в dry-run и выдай сводку созданных путей и команд aiwa-start / aiwa-close.",
     "builder_h": "3. Конструктор промпта развёртывания под вашу конфигурацию",
     "builder_lead": "Задайте папку, способ синхронизации и нужные опциональные модули — агент выполнит установку чисто, без лишних уточнений.",
     "lbl_ws": "Папка рабочего пространства",
@@ -422,7 +422,7 @@
     ],
     "js": {
       "mods_none": "только базовый CLI (без опциональных модулей)",
-      "p_intro": "Установи и настрой Айву (AIWA v1.3.3, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
+      "p_intro": "Установи и настрой Айву (AIWA v1.3.4, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
       "p_params": "Целевая конфигурация:",
       "p_ws": "Папка рабочего пространства",
       "p_proj": "Slug первого проекта",
@@ -431,8 +431,8 @@
       "p_rules": "Обязательные правила безопасности:",
       "p_r1": "Держи все Git-клоны строго ВНЕ папок облачной синхронизации (Drive, iCloud, Syncthing, Dropbox).",
       "p_r2": "Сначала выполни read-only проверки (python3 >= 3.9, git, aiworkspace.py doctor). Никогда не удаляй и не перезаписывай существующие файлы.",
-      "p_r3": "Установи CLI без зависимостей (pipx install . — or python3 -m pip install --no-deps . in a venv), инициализируй через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.",
-      "p_r4": "Проверь выбранные опциональные модули через dry-run/офлайн-тесты и сообщи созданные пути и следующие шаги."
+      "p_r3": "Установи CLI без зависимостей (pipx install . — или python3 -m pip install --no-deps . внутри venv), инициализируй через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check.",
+      "p_r4": "Не оставляй PROJECT.md/TASKS.md пустыми: спроси о текущем реальном проекте, заполни цель и 2–3 задачи после подтверждения, проверь опциональные модули через dry-run и сообщи созданные пути и следующие шаги."
     }
   },
   "privacy": {

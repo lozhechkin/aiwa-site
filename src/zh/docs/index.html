@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=91c3c3f5">
+  <link rel="stylesheet" href="/assets/styles.css?v=752603ed">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -84,7 +84,7 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">二级架构文档 · 已针对 lozhechkin/aiw 1.3.3 校验</div>
+        <div class="eyebrow">二级架构文档 · 已针对 lozhechkin/aiw 1.3.4 校验</div>
         <h1>AIWA 架构与模块指南</h1>
         <p class="lead">
           AIWA 核心是一个纯 Python 3.9+ 标准库 CLI（<code>aiworkspace.py</code> / 安装为 <code>aiwa</code>），内置 49 条命令且零第三方依赖。全部六个可选模块均位于 <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a> 的 <code>modules/</code> 目录下。
@@ -115,24 +115,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>AGENTS.md</code></td>
-                <td>静态工作区规则、安全边界，以及所有助手都会读取的 2 行启动/收尾仪式。</td>
-                <td>很少改动——仅在调整规范或接入新工具时更新。</td>
+                <td data-label="文件"><code>AGENTS.md</code></td>
+                <td data-label="负责内容">静态工作区规则、安全边界，以及所有助手都会读取的 2 行启动/收尾仪式。</td>
+                <td data-label="更新时机">很少改动——仅在调整规范或接入新工具时更新。</td>
               </tr>
               <tr>
-                <td><code>PROJECT.md</code></td>
-                <td>动态项目护照：目标、核心架构决策、当前状态与代码仓库链接。</td>
-                <td>里程碑、关键决策或范围变更时更新。</td>
+                <td data-label="文件"><code>PROJECT.md</code></td>
+                <td data-label="负责内容">动态项目护照：目标、核心架构决策、当前状态与代码仓库链接。</td>
+                <td data-label="更新时机">里程碑、关键决策或范围变更时更新。</td>
               </tr>
               <tr>
-                <td><code>TASKS.md</code></td>
-                <td>开放任务清单：负责人、验收标准、阻塞项与证据链接。</td>
-                <td>持续更新——随任务创建、认领与关闭同步刷新。</td>
+                <td data-label="文件"><code>TASKS.md</code></td>
+                <td data-label="负责内容">开放任务清单：负责人、验收标准、阻塞项与证据链接。</td>
+                <td data-label="更新时机">持续更新——随任务创建、认领与关闭同步刷新。</td>
               </tr>
               <tr>
-                <td><code>HANDOFF.md</code></td>
-                <td>确定性的跨模型交接检查点：已验证结果、文件/提交证据及精确下一步。</td>
-                <td>每次会话结束时通过 <code>aiwa close</code> 写入。</td>
+                <td data-label="文件"><code>HANDOFF.md</code></td>
+                <td data-label="负责内容">确定性的跨模型交接检查点：已验证结果、文件/提交证据及精确下一步。</td>
+                <td data-label="更新时机">每次会话结束时通过 <code>aiwa close</code> 写入。</td>
               </tr>
             </tbody>
           </table>
@@ -144,7 +144,7 @@
             <span>零依赖安装（也可前往 /zh/agent/ 用一条提示词让任意 Agent 自动部署）</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">复制</button>
           </div>
-          <pre id="doc-install">git clone --branch v1.3.3 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+          <pre id="doc-install">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
 python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)
 pipx install .                         # or: python3 -m pip install --no-deps . inside a venv
@@ -177,34 +177,34 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. 动态与本地 LLM 路由器</strong></td>
-                <td>在 <code>$0</code> 本地 Ollama/vLLM 节点、API 与 CLI 通道间多目标评分路由，具备 fail-closed 隐私门控与 92% 额度熔断。</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener"><code>modules/llm-router/</code></a></td>
+                <td data-label="模块"><strong>1. 动态与本地 LLM 路由器</strong></td>
+                <td data-label="核心能力">在 <code>$0</code> 本地 Ollama/vLLM 节点、API 与 CLI 通道间多目标评分路由，具备 fail-closed 隐私门控与 92% 额度熔断。</td>
+                <td data-label="源码位置（lozhechkin/aiw）"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/llm-router" target="_blank" rel="noopener"><code>modules/llm-router/</code></a></td>
               </tr>
               <tr>
-                <td><strong>2. FinOps 与价格注册表</strong></td>
-                <td>带出处引用的价格与限额 YAML 校验器（强制 <code>https://</code> 来源、原文引用与有效期）及月度/年度 TCO 统计。</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener"><code>modules/finops-registry/</code></a></td>
+                <td data-label="模块"><strong>2. FinOps 与价格注册表</strong></td>
+                <td data-label="核心能力">带出处引用的价格与限额 YAML 校验器（强制 <code>https://</code> 来源、原文引用与有效期）及月度/年度 TCO 统计。</td>
+                <td data-label="源码位置（lozhechkin/aiw）"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/finops-registry" target="_blank" rel="noopener"><code>modules/finops-registry/</code></a></td>
               </tr>
               <tr>
-                <td><strong>3. 第二大脑维基</strong></td>
-                <td><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> 三层结构，自动生成反向链接与 <code>index.md</code>，含密钥检测与按密级切片。</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener"><code>modules/second-brain-wiki/</code></a></td>
+                <td data-label="模块"><strong>3. 第二大脑维基</strong></td>
+                <td data-label="核心能力"><code>raw/</code> + <code>atoms/</code> + <code>wiki/</code> 三层结构，自动生成反向链接与 <code>index.md</code>，含密钥检测与按密级切片。</td>
+                <td data-label="源码位置（lozhechkin/aiw）"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/second-brain-wiki" target="_blank" rel="noopener"><code>modules/second-brain-wiki/</code></a></td>
               </tr>
               <tr>
-                <td><strong>4. Telegram 收件箱 Worker</strong></td>
-                <td>运行于 Cloudflare Workers 免费层的私密采集机器人，将文字、Whisper 语音与 <code>/task</code> 写入 <code>00 Inbox</code> 并清洗密钥。</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener"><code>modules/telegram-inbox-worker/</code></a></td>
+                <td data-label="模块"><strong>4. Telegram 收件箱 Worker</strong></td>
+                <td data-label="核心能力">运行于 Cloudflare Workers 免费层的私密采集机器人，将文字、Whisper 语音与 <code>/task</code> 写入 <code>00 Inbox</code> 并清洗密钥。</td>
+                <td data-label="源码位置（lozhechkin/aiw）"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/telegram-inbox-worker" target="_blank" rel="noopener"><code>modules/telegram-inbox-worker/</code></a></td>
               </tr>
               <tr>
-                <td><strong>5. GitHub MCP 代理</strong></td>
-                <td>OAuth 2.1 + PKCE Worker，仅授权 Agent 操作特性分支与 PR，硬性阻止直推 <code>main</code>、合并与删除。</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener"><code>modules/github-mcp-proxy/</code></a></td>
+                <td data-label="模块"><strong>5. GitHub MCP 代理</strong></td>
+                <td data-label="核心能力">OAuth 2.1 + PKCE Worker，仅授权 Agent 操作特性分支与 PR，硬性阻止直推 <code>main</code>、合并与删除。</td>
+                <td data-label="源码位置（lozhechkin/aiw）"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/github-mcp-proxy" target="_blank" rel="noopener"><code>modules/github-mcp-proxy/</code></a></td>
               </tr>
               <tr>
-                <td><strong>6. 同步配方与软件工厂</strong></td>
-                <td>Drive、Syncthing、iCloud、Obsidian + Working Copy 同步方案及可移植 <code>aiwa-build</code> 技能包。</td>
-                <td><a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener"><code>modules/sync-and-factory/</code></a></td>
+                <td data-label="模块"><strong>6. 同步配方与软件工厂</strong></td>
+                <td data-label="核心能力">Drive、Syncthing、iCloud、Obsidian + Working Copy 同步方案及可移植 <code>aiwa-build</code> 技能包。</td>
+                <td data-label="源码位置（lozhechkin/aiw）"><a href="https://github.com/lozhechkin/aiw/tree/main/modules/sync-and-factory" target="_blank" rel="noopener"><code>modules/sync-and-factory/</code></a></td>
               </tr>
             </tbody>
           </table>
@@ -231,40 +231,40 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>原子写入与交接历史</strong></td>
-                <td>核心 CLI</td>
-                <td>每次写入均经临时文件 + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + 回读校验；旧 <code>HANDOFF.md</code> 自动归档到 <code>90 Archive/</code>。</td>
-                <td>保证单文件原子性（非多文件数据库事务）。</td>
+                <td data-label="能力"><strong>原子写入与交接历史</strong></td>
+                <td data-label="保障层">核心 CLI</td>
+                <td data-label="明确保证">每次写入均经临时文件 + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + 回读校验；旧 <code>HANDOFF.md</code> 自动归档到 <code>90 Archive/</code>。</td>
+                <td data-label="诚实边界">保证单文件原子性（非多文件数据库事务）。</td>
               </tr>
               <tr>
-                <td><strong>Git 迁移可移植性</strong></td>
-                <td>核心 CLI</td>
-                <td><code>init</code> 在 6 个标准目录写入 <code>.gitkeep</code>；<code>setup</code> 可在 Git 归档恢复后安全重建缺失的标准目录而不覆盖已有文件。</td>
-                <td><code>aiwa setup</code> 不自动执行 <code>git init</code>，由你决定使用 Git 或 Drive/Syncthing/iCloud。</td>
+                <td data-label="能力"><strong>Git 迁移可移植性</strong></td>
+                <td data-label="保障层">核心 CLI</td>
+                <td data-label="明确保证"><code>init</code> 在 6 个标准目录写入 <code>.gitkeep</code>；<code>setup</code> 可在 Git 归档恢复后安全重建缺失的标准目录而不覆盖已有文件。</td>
+                <td data-label="诚实边界"><code>aiwa setup</code> 不自动执行 <code>git init</code>，由你决定使用 Git 或 Drive/Syncthing/iCloud。</td>
               </tr>
               <tr>
-                <td><strong>证据核验</strong></td>
-                <td>核心 CLI</td>
-                <td><code>aiwa close</code> 核验工作区路径及关联 Git 仓库提交，并将 <code>[checked: ...]</code> / <code>[unverified: ...]</code> 写入 <code>HANDOFF.md</code>；<code>--strict-evidence</code> 拒绝缺失路径。</td>
-                <td>仅证明文件或提交存在，不会自动运行测试或证明代码无缺陷。</td>
+                <td data-label="能力"><strong>证据核验</strong></td>
+                <td data-label="保障层">核心 CLI</td>
+                <td data-label="明确保证"><code>aiwa close</code> 核验工作区路径及关联 Git 仓库提交，并将 <code>[checked: ...]</code> / <code>[unverified: ...]</code> 写入 <code>HANDOFF.md</code>；<code>--strict-evidence</code> 拒绝缺失路径。</td>
+                <td data-label="诚实边界">仅证明文件或提交存在，不会自动运行测试或证明代码无缺陷。</td>
               </tr>
               <tr>
-                <td><strong>中断会话过期告警</strong></td>
-                <td>核心 CLI</td>
-                <td><code>aiwa start</code> 检测 <code>HANDOFF.md</code> 之后被修改的项目文件或未提交的 Git 变更，并输出明确 <code>WARNING:</code>。</td>
-                <td>核心不含后台自动保存守护进程，仍需在结束时执行 <code>aiwa close</code>。</td>
+                <td data-label="能力"><strong>中断会话过期告警</strong></td>
+                <td data-label="保障层">核心 CLI</td>
+                <td data-label="明确保证"><code>aiwa start</code> 检测 <code>HANDOFF.md</code> 之后被修改的项目文件或未提交的 Git 变更，并输出明确 <code>WARNING:</code>。</td>
+                <td data-label="诚实边界">核心不含后台自动保存守护进程，仍需在结束时执行 <code>aiwa close</code>。</td>
               </tr>
               <tr>
-                <td><strong>多 Agent 并发</strong></td>
-                <td>核心 CLI + Git</td>
-                <td>原子写入防止文件撕裂；Git 分支与 PR 隔离并行代码修改。</td>
-                <td>核心不会自动合并两个 Agent 同时修改同一个 <code>HANDOFF.md</code>。</td>
+                <td data-label="能力"><strong>多 Agent 并发</strong></td>
+                <td data-label="保障层">核心 CLI + Git</td>
+                <td data-label="明确保证">原子写入防止文件撕裂；Git 分支与 PR 隔离并行代码修改。</td>
+                <td data-label="诚实边界">核心不会自动合并两个 Agent 同时修改同一个 <code>HANDOFF.md</code>。</td>
               </tr>
               <tr>
-                <td><strong>机密与敏感度隔离</strong></td>
-                <td>可选模块</td>
-                <td><code>second-brain-wiki</code>、<code>llm-router</code> 与 <code>vault-guard</code> 强制顶层 <code>sensitivity</code> 失败关闭过滤并剥离 <code>access:</code> 块。</td>
-                <td>核心纯 Markdown 不含加密，切勿在 Markdown 中存放明文密钥。</td>
+                <td data-label="能力"><strong>机密与敏感度隔离</strong></td>
+                <td data-label="保障层">可选模块</td>
+                <td data-label="明确保证"><code>second-brain-wiki</code>、<code>llm-router</code> 与 <code>vault-guard</code> 强制顶层 <code>sensitivity</code> 失败关闭过滤并剥离 <code>access:</code> 块。</td>
+                <td data-label="诚实边界">核心纯 Markdown 不含加密，切勿在 Markdown 中存放明文密钥。</td>
               </tr>
             </tbody>
           </table>
@@ -284,28 +284,28 @@ aiwa check ~/AIWorkspace</pre>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Claude Code、Codex CLI、Cursor、OpenCode、Antigravity、Gemini CLI</strong></td>
-                <td>Track A（原生）</td>
-                <td>读取 <code>AGENTS.md</code> 并在终端直接调用 <code>aiwa start</code> / <code>aiwa close</code>。</td>
-                <td>自动交接、证据核验、过期告警、Git 关联与可选模块。</td>
+                <td data-label="客户端 / 环境"><strong>Claude Code、Codex CLI、Cursor、OpenCode、Antigravity、Gemini CLI</strong></td>
+                <td data-label="路径">Track A（原生）</td>
+                <td data-label="接入方式">读取 <code>AGENTS.md</code> 并在终端直接调用 <code>aiwa start</code> / <code>aiwa close</code>。</td>
+                <td data-label="支持能力">自动交接、证据核验、过期告警、Git 关联与可选模块。</td>
               </tr>
               <tr>
-                <td><strong>ChatGPT Web、Claude Web、Gemini Web</strong></td>
-                <td>Track B（网页聊天）</td>
-                <td>通过同步文件夹 / 桌面连接器接入，或直接粘贴精简 <code>HANDOFF.md</code>。</td>
-                <td>跨模型记忆与 <code>aiwa-start</code> / <code>aiwa-close</code> 约定。</td>
+                <td data-label="客户端 / 环境"><strong>ChatGPT Web、Claude Web、Gemini Web</strong></td>
+                <td data-label="路径">Track B（网页聊天）</td>
+                <td data-label="接入方式">通过同步文件夹 / 桌面连接器接入，或直接粘贴精简 <code>HANDOFF.md</code>。</td>
+                <td data-label="支持能力">跨模型记忆与 <code>aiwa-start</code> / <code>aiwa-close</code> 约定。</td>
               </tr>
               <tr>
-                <td><strong>iOS / Android 与 Obsidian</strong></td>
-                <td>Track B（移动 / PKM）</td>
-                <td>直接以 Obsidian 库打开工作区或 Wiki（iCloud / Working Copy / Drive），或启用 Mobile Companion。</td>
-                <td>无云端锁定的移动笔记、任务与知识库访问。</td>
+                <td data-label="客户端 / 环境"><strong>iOS / Android 与 Obsidian</strong></td>
+                <td data-label="路径">Track B（移动 / PKM）</td>
+                <td data-label="接入方式">直接以 Obsidian 库打开工作区或 Wiki（iCloud / Working Copy / Drive），或启用 Mobile Companion。</td>
+                <td data-label="支持能力">无云端锁定的移动笔记、任务与知识库访问。</td>
               </tr>
               <tr>
-                <td><strong>本地 Ollama / llama.cpp / vLLM</strong></td>
-                <td>Track A（$0 本地）</td>
-                <td>通过 <code>modules/llm-router</code> 或 loopback <code>aiwa eval --budget local-only</code> 接入。</td>
-                <td>零成本本地草拟、摘要与失败关闭机密路由。</td>
+                <td data-label="客户端 / 环境"><strong>本地 Ollama / llama.cpp / vLLM</strong></td>
+                <td data-label="路径">Track A（$0 本地）</td>
+                <td data-label="接入方式">通过 <code>modules/llm-router</code> 或 loopback <code>aiwa eval run --budget local-only --dry-run</code> 接入。</td>
+                <td data-label="支持能力">零成本本地草拟、摘要与失败关闭机密路由。</td>
               </tr>
             </tbody>
           </table>

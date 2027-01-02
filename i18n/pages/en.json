@@ -3,9 +3,9 @@
     "title": "Documentation — AIWA Open-Source AI Workspace",
     "description": "Architecture guide, 60-second install, provider-agnostic LLM compatibility, and all DIY modules for AIWA.",
     "brand_tag": "DOCS",
-    "eyebrow": "Level 2 Documentation · Verified against lozhechkin/aiw 1.3.3",
+    "eyebrow": "Level 2 Documentation · Verified against lozhechkin/aiw 1.3.4",
     "h1": "AIWA Architecture & Module Guide",
-    "lead_html": "AIWA Core is a single pure-Python 3.9+ standard-library CLI (<code>aiworkspace.py</code> / installed as <code>aiwa</code>) with 5 daily commands (demo, setup, status, start, close (plus handoff-log)) plus modular subcommands and zero third-party dependencies. Optional modules live under <code>modules/</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
+    "lead_html": "AIWA Core is a single pure-Python 3.9+ standard-library CLI (<code>aiworkspace.py</code> / installed as <code>aiwa</code>) with 5 daily commands (demo, setup, status, start, close, plus handoff-log) plus modular subcommands and zero third-party dependencies. Optional modules live under <code>modules/</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Workspace Layout",
     "s1_bar": "Portable document tree (Git clones live strictly outside)",
     "s1_tree": "AIWorkspace/\n├── AGENTS.md              # Portable rules & session commands (aiwa-start / aiwa-close)\n├── 00 Inbox/              # Incoming notes, clips, and status reports\n├── 10 Projects/<slug>/    # PROJECT.md, TASKS.md, HANDOFF.md, REPOSITORY, project.json\n├── 20 Library/            # Reference material\n├── 30 Templates/          # Project templates\n├── 90 Archive/            # Dated handoff and project snapshots\n└── 99 System/             # ACTIVE_PROJECT pointer",
@@ -39,7 +39,7 @@
     ],
     "s2_title": "2. Install & Core Commands",
     "s2_bar": "Zero-dependency install (or deploy in 1 prompt via /agent/)",
-    "s2_links_html": "Full 53-command inventory: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Frozen v1 schemas: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Signed release verification: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Agent deploy runbook: <a href=\"/agent/\">For Agents &amp; llms.txt</a>.",
+    "s2_links_html": "Full 53-command inventory: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/CLI-REFERENCE.md\" target=\"_blank\" rel=\"noopener\">docs/CLI-REFERENCE.md</a> · Frozen v1 schemas: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/SCHEMAS-V1.md\" target=\"_blank\" rel=\"noopener\">docs/SCHEMAS-V1.md</a> · Release checksum &amp; verification guide: <a href=\"https://github.com/lozhechkin/aiw/blob/main/docs/RELEASE-DISTRIBUTION.md\" target=\"_blank\" rel=\"noopener\">docs/RELEASE-DISTRIBUTION.md</a> · Agent deploy runbook: <a href=\"/agent/\">For Agents &amp; llms.txt</a>.",
     "s3_title": "3. Works With Any LLM Provider (Present or Future)",
     "s3_intro": "AIWA is strictly provider-agnostic — nothing in the core CLI is hardcoded to any vendor. Because memory lives in plain Markdown and Git, you can combine any assistants you use today and drop in tomorrow's models without touching core code:",
     "s3_items_html": [
@@ -103,7 +103,7 @@
     ],
     "s6_rows": [
       [
-        "Atomic file writes &amp; handoff history",
+        "Atomic file writes & handoff history",
         "Core CLI",
         "Each file write uses sibling temp file + <code>os.fsync</code> + <code>os.replace</code>/<code>os.link</code> + readback; prior <code>HANDOFF.md</code> is archived into <code>90 Archive/</code>.",
         "Multi-file operations are per-file atomic (not a multi-file DB transaction)."
@@ -133,13 +133,13 @@
         "Core CLI does not auto-merge two agents writing the same <code>HANDOFF.md</code> simultaneously — assign one writer per project or use separate branches."
       ],
       [
-        "Confidentiality &amp; secret gating",
+        "Confidentiality & secret gating",
         "Optional modules",
         "<code>second-brain-wiki</code>, <code>llm-router</code>, and <code>vault-guard</code> enforce fail-closed top-level <code>sensitivity</code> filtering and strip <code>access:</code> blocks.",
         "Core Markdown files have no built-in encryption — never place raw API keys or passwords in Markdown."
       ]
     ],
-    "s7_title": "7. Client Compatibility, Migration &amp; How to Leave AIWA",
+    "s7_title": "7. Client Compatibility, Migration & How to Leave AIWA",
     "s7_intro_html": "AIWA works in two layers: the zero-install 4-file Markdown convention (works in any chat) and the stdlib CLI (adds validation, archives, and history search).",
     "s7_headers": [
       "Client / Environment",
@@ -161,7 +161,7 @@
         "Portable memory &amp; <code>aiwa-start</code> / <code>aiwa-close</code> convention (agent outputs ready Markdown when shell is unavailable)."
       ],
       [
-        "iOS / Android &amp; Obsidian",
+        "iOS / Android & Obsidian",
         "Track B (Mobile / PKM)",
         "Open workspace or Second Brain Wiki as an Obsidian vault (sync via iCloud / Working Copy / Drive) or run Mobile Companion.",
         "Read/capture notes, review tasks and wikis on mobile without vendor cloud lock-in."
@@ -169,12 +169,12 @@
       [
         "Local Ollama / llama.cpp / vLLM",
         "Track A ($0 Local)",
-        "Plug into <code>modules/llm-router</code> or run <code>aiwa eval --budget local-only</code> over loopback.",
+        "Plug into <code>modules/llm-router</code> or run <code>aiwa eval run --budget local-only --dry-run</code> over loopback.",
         "Zero-cost local drafting, summarization, and confidential routing with fail-closed gates."
       ]
     ],
     "s7_exit_title": "How to leave AIWA (Zero Lock-In)",
-    "s7_exit_html": "Leaving AIWA takes one command and loses zero data: run <code>pipx uninstall aiwa</code> (or remove your venv) and delete <code>AGENTS.md</code> if you no longer want the agent rules. Every project brief (<code>PROJECT.md</code>), task table (<code>TASKS.md</code>), handoff history (<code>90 Archive/</code>), inbox note (<code>00 Inbox/</code>), and Git repository remains ordinary, human-readable Markdown and standard Git on your own disk."
+    "s7_exit_html": "Leaving AIWA takes one command and loses zero data: run <code>pipx uninstall aiwa</code> (or remove your venv / local <code>aiw</code> clone), and optionally remove <code>AGENTS.md</code> / <code>CLAUDE.md</code> after keeping any custom rules you added. Every project brief (<code>PROJECT.md</code>), task table (<code>TASKS.md</code>), handoff archive (<code>90 Archive/</code>), inbox note (<code>00 Inbox/</code>), and Git repository remains ordinary, human-readable Markdown and standard Git on your own disk."
   },
   "modules": {
     "title": "Modules, DIY Stack Builder & Public Roadmap — AIWA",
@@ -233,7 +233,7 @@
           "tools": "Herdr · tmux / Zellij agent panes",
           "what_it_is": "A Rust/PTY daemon and terminal workspace manager that runs parallel coding agents, tracks live working/blocked/done states, and coordinates panes.",
           "why_not_html": "Herdr manages <strong>live terminal processes</strong>. AIWA manages <strong>persistent disk state</strong> (verified <code>HANDOFF.md</code>, Second Brain Wiki, privacy tiers, FinOps) that survives killed panes, reboots, and web/mobile chats.",
-          "pairing_html": "<strong>Clean combo:</strong> run parallel Claude Code / Codex / OpenCode / Pi sessions in <strong>Herdr</strong> panes while every pane reads and writes the same AIWA <code>PROJECT.md</code> + <code>TASKS.md</code> + <code>HANDOFF.md</code> contract."
+          "pairing_html": "<strong>Clean combo:</strong> run parallel Claude Code / Codex / OpenCode / Pi sessions in <strong>Herdr</strong> panes on separate projects or separate Git branches, each reading the shared AIWA contract while keeping one active writer per project <code>HANDOFF.md</code>."
         },
         {
           "category": "Self-Hosted Personal Agent Runtimes",
@@ -285,7 +285,7 @@
       ],
       [
         "5. How is AIWA different from self-hosted personal agents like Hermes Agent or OpenClaw?",
-        "<strong>Hermes Agent</strong> (NousResearch) and <strong>OpenClaw</strong> (ex-Clawdbot) are always-on self-hosted agent runtimes with internal memory/skills and Telegram/Discord/Slack/WhatsApp gateways — you move your workflow inside one persistent daemon. AIWA takes the opposite stance: <strong>zero daemon in the core</strong>, plain Git-diffable files, works with standard web chats (ChatGPT, Claude, Gemini) without API keys, and enforces structural guardrails (non-destructive setup, read-only doctor/check, and explicit <code>--dry-run</code> previews (<code>aiwa close --dry-run</code>, <code>aiwa upgrade --dry-run</code>, <code>corp_edition.py init</code>), A/B/C autonomy boundaries, fail-closed <code>secret</code> blocking, and No-PAYG <code>aiwa eval</code>). Instead of one monolith with broad OS rights, optional modules snap on modularly — and if you still run Hermes or OpenClaw, point them at AIWA's <code>00 Inbox/</code> and <code>vault-guard</code> sanitized mirrors."
+        "<strong>Hermes Agent</strong> (NousResearch) and <strong>OpenClaw</strong> (ex-Clawdbot) are always-on self-hosted agent runtimes with internal memory/skills and Telegram/Discord/Slack/WhatsApp gateways — you move your workflow inside one persistent daemon. AIWA takes the opposite stance: <strong>zero daemon in the core</strong>, plain Git-diffable files, works with standard web chats (ChatGPT, Claude, Gemini) without API keys, and enforces structural guardrails (non-destructive setup, read-only doctor/check, explicit <code>--dry-run</code> previews like <code>aiwa close --dry-run</code> and <code>aiwa upgrade --dry-run</code>, A/B/C autonomy boundaries, fail-closed <code>secret</code> blocking, and No-PAYG <code>aiwa eval</code>). Instead of one monolith with broad OS rights, optional modules snap on modularly — and if you still run Hermes or OpenClaw, point them at AIWA's <code>00 Inbox/</code> and <code>vault-guard</code> sanitized mirrors."
       ],
       [
         "6. What about paid Agentic IDEs like JetBrains Air, Cursor, Windsurf, or Lovable/Bolt?",
@@ -363,7 +363,7 @@
     ],
     "quick_h": "2. Universal 1-Prompt Install (Copy & Paste into Any Agent)",
     "quick_bar": "Universal deployment prompt · works in any CLI, IDE, or chat agent with shell access",
-    "quick_prompt": "Install and onboard AIWA v1.3.3 (https://github.com/lozhechkin/aiw) on my machine by following https://aiwa.build/llms-full.txt.\n\nRules:\n1. Ask me 3 short questions first (workspace path, first project slug, optional modules).\n2. Keep Git clones strictly OUTSIDE cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).\n3. Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor) and never delete existing files.\n4. Install zero-dependency CLI (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check.\n5. Validate selected optional modules via dry-run/offline tests and summarize created paths and aiwa-start / aiwa-close usage.",
+    "quick_prompt": "Install and onboard AIWA v1.3.4 (https://github.com/lozhechkin/aiw) on my machine by following https://aiwa.build/llms-full.txt.\n\nRules:\n1. Before making changes, ask me up to 3 short questions (only if not already answered): workspace path (default ~/AIWorkspace), what real project I am working on right now (name/slug + optional existing repo/folder), and optional modules (default core CLI only).\n2. Keep Git clones strictly OUTSIDE cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).\n3. Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor, plus optional auto-cleaned python3 aiworkspace.py demo) and never delete or overwrite existing files.\n4. Install zero-dependency CLI (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check.\n5. Do NOT leave PROJECT.md/TASKS.md as empty placeholders: after I confirm, fill in my real project goal, constraints, and 2-3 initial tasks, preview with aiwa close --dry-run (then record a real handoff after confirmation), validate any optional modules via dry-run/offline tests, and summarize created paths and aiwa-start / aiwa-close usage.",
     "builder_h": "3. Custom Agent Deployment Prompt Builder",
     "builder_lead": "Pre-fill your target folder, sync method, and optional modules so your agent can execute cleanly without extra back-and-forth.",
     "lbl_ws": "Workspace folder",
@@ -422,7 +422,7 @@
     ],
     "js": {
       "mods_none": "core CLI only (no optional modules yet)",
-      "p_intro": "Install and configure AIWA v1.3.3 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.",
+      "p_intro": "Install and configure AIWA v1.3.4 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.",
       "p_params": "Target configuration:",
       "p_ws": "Workspace folder",
       "p_proj": "First project slug",
@@ -431,8 +431,8 @@
       "p_rules": "Mandatory safety rules:",
       "p_r1": "Keep Git clones strictly OUTSIDE any cloud-synced folder (Drive, iCloud, Syncthing, Dropbox).",
       "p_r2": "Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor). Never delete or overwrite existing files.",
-      "p_r3": "Install zero-dependency CLI (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check.",
-      "p_r4": "Validate selected optional modules via dry-run/offline tests first, then report created paths and next steps."
+      "p_r3": "Install zero-dependency CLI (pipx install . — или python3 -m pip install --no-deps . внутри venv), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check.",
+      "p_r4": "Do not leave PROJECT.md/TASKS.md empty: ask about my real current project, populate Goal and 2-3 tasks after confirmation, validate optional modules via dry-run/offline tests first, and report created paths and next steps."
     }
   },
   "privacy": {

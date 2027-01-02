@@ -415,7 +415,7 @@ class TestAiwaSiteBuild(unittest.TestCase):
                     f"Expected exactly 4 rows in #file-roles of {docs_rel}",
                 )
                 for fname in ("AGENTS.md", "PROJECT.md", "TASKS.md", "HANDOFF.md"):
-                    self.assertIn(f"<td><code>{fname}</code></td>", roles_tbody, f"Missing {fname} row in {docs_rel}")
+                    self.assertIn(f"><code>{fname}</code></td>", roles_tbody, f"Missing {fname} row in {docs_rel}")
 
                 # Founder's OS page invariants across all 6 locales
                 founder_rel = site_build.page_rel_file(code, "founder")
