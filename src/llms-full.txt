@@ -1,10 +1,10 @@
-# AIWA 1.4.0 — Full Machine-Readable Specification & Agent Bootstrap Runbook
+# AIWA 1.4.1 — Full Machine-Readable Specification & Agent Bootstrap Runbook
 
 Source: https://aiwa.build/llms-full.txt
 Repository: https://github.com/lozhechkin/aiw (MIT License)
 Module Catalog: https://aiwa.build/catalog/modules.json
 Founder Reference: https://aiwa.build/founder/
-Version: 1.4.0 (GA)
+Version: 1.4.1 (GA)
 
 ---
 
@@ -64,12 +64,12 @@ When asked by a user to install or onboard AIWA, follow these exact steps:
    - Optional modules to enable (default: core CLI only; see https://aiwa.build/catalog/modules.json)
 2. **Pre-flight diagnostics & clone:**
    - Verify `python3 --version` (>= 3.9) and `git --version`.
-   - Clone `https://github.com/lozhechkin/aiw.git` at the pinned release tag outside any cloud-synced folder and enter it: `git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw && cd ~/Projects/aiw`.
+   - Clone `https://github.com/lozhechkin/aiw.git` at the pinned release tag outside any cloud-synced folder and enter it: `git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw && cd ~/Projects/aiw`.
    - Optional 10-second offline demo (creates an auto-cleaned temporary directory, zero persistent files): `python3 aiworkspace.py demo`.
    - Run `python3 aiworkspace.py doctor --workspace-parent "<parent-of-workspace>" --require-git --json`.
 3. **Zero-dependency CLI install (isolated env preferred):**
    - Prefer `pipx install .` (or a `venv` with `python3 -m pip install --no-deps .`), or skip install and invoke `python3 aiworkspace.py` directly.
-   - Verify `aiwa --version` (or `python3 aiworkspace.py --version` in zero-install mode) matches the cloned release tag (currently `1.4.0`).
+   - Verify `aiwa --version` (or `python3 aiworkspace.py --version` in zero-install mode) matches the cloned release tag (currently `1.4.1`).
 4. **Initialize workspace (idempotent — preserves existing files):**
    - Run `aiwa setup "<workspace>" "<project-slug>"` (append `--claude-md` for Claude Code; append `--github <repo-url> --checkout <outside-sync-path>` only for an existing GitHub repo).
 5. **Verify invariants (read-only):**

@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
+  <link rel="stylesheet" href="/assets/styles.css?v=1d777ccc">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -147,14 +147,15 @@
                   <span>02 · 用 aiwa close 保存 — 已验证检查点</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">复制</button>
                 </div>
-                <pre id="hero-wt-code-1">aiwa setup ~/AIWorkspace demo
+                <pre id="hero-wt-code-1">aiwa setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
 aiwa close ~/AIWorkspace demo \
   --result &quot;API spec drafted and reviewed&quot; \
-  --evidence &quot;10 Projects/demo/TASKS.md&quot; \
-  --decision &quot;Keep core CLI zero-dependency&quot; \
+  --evidence &quot;10 Projects/demo/PROJECT.md&quot; \
+  --decision &quot;ARCH-01: Keep core CLI zero-dependency&quot; \
+  --persist-decision \
   --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
   --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
-# -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file]</pre>
+# -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file] [decision persisted to PROJECT.md]</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -168,8 +169,8 @@ aiwa close ~/AIWorkspace demo \
 
 - Date: 2027-01-02
 - Last verified result: API spec drafted and reviewed
-- Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
-- Decisions: Keep core CLI zero-dependency
+- Evidence: 10 Projects/demo/PROJECT.md [checked: file exists]
+- Decisions: ARCH-01: Keep core CLI zero-dependency
 - Open questions or blockers: None.
 - Next action: Implement unit tests in Codex or local Ollama</pre>
               </div>
@@ -184,7 +185,8 @@ aiwa close ~/AIWorkspace demo \
                 <pre id="hero-wt-code-3">Project: demo
 Goal: Cross-model API spec &amp; schema verification.
 Last verified result: API spec drafted and reviewed
-Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
+Evidence: 10 Projects/demo/PROJECT.md [checked: file exists]
+Active constraint: 2027-01-02: ARCH-01: Keep core CLI zero-dependency.
 Blockers: None.
 Next action: Implement unit tests in Codex or local Ollama
 Tasks: open=0 in_progress=1 in_review=0 done=0
@@ -596,7 +598,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>示例 / 预览</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.0 --json
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.4.1 --json
 $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # OAuth 2.1 + PKCE 受限代理：允许特性分支与 PR，阻断 main 直推与删除。</pre>
                 </div>
@@ -822,7 +824,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">复制</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA v1.4.0（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --root ~/AIWorkspace --hints 和 aiwa check 完成校验。</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">请按照 https://aiwa.build/llms-full.txt 官方规范在我的机器上安装并初始化 AIWA v1.4.1（https://github.com/lozhechkin/aiw）。先问我 3 个简短问题（工作区路径、首个项目名称、需要启用的可选模块），严格将 Git 克隆放在网盘同步目录之外，绝不删除现有文件，安装零依赖 CLI，并用 aiwa doctor --root ~/AIWorkspace --hints 和 aiwa check 完成校验。</pre>
             </div>
           </div>
 
@@ -832,10 +834,10 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <span>macOS 与 Linux · 纯 Python 3.9+ 标准库</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">复制</button>
               </div>
-              <pre id="install-cmd-unix">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-unix">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
 pipx install .                       # or: python3 -m pip install --no-deps .
-aiwa --version                       # matches 1.4.0
+aiwa --version                       # matches 1.4.1
 aiwa setup ~/AIWorkspace first-project
 aiwa start ~/AIWorkspace first-project</pre>
             </div>
@@ -847,7 +849,7 @@ aiwa start ~/AIWorkspace first-project</pre>
                 <span>Windows PowerShell · 纯 Python 3.9+ 标准库</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">复制</button>
               </div>
-              <pre id="install-cmd-win">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+              <pre id="install-cmd-win">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
 py aiworkspace.py demo
 pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
@@ -862,7 +864,7 @@ aiwa start "$HOME\AIWorkspace" first-project</pre>
                 <span>免安装模式 · 克隆后直接运行</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">复制</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-noinstall">git clone --branch v1.4.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
 python3 aiworkspace.py start ~/AIWorkspace first-project</pre>

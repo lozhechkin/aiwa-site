@@ -1303,3 +1303,18 @@ video.cc-off::cue {
   .site-header .nav.is-open a,
   .site-header .nav.is-open .theme-btn { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* Round 2 UX polish: single primary CTA, zero walkthrough CLS, jump TOC, ASCII tree scroll, 44px roadmap links */
+.wt-head { flex-wrap: nowrap; align-items: center; gap: 10px; }
+.wt-play-btn { background: transparent; color: var(--ink); border: 1px solid var(--border-strong); min-width: 148px; text-align: center; flex-shrink: 0; }
+.wt-play-btn:hover, .wt-play-btn.is-playing { background: var(--surface-strong); color: var(--ink); border-color: var(--quince); }
+.wt-pane .term pre { min-height: 205px; }
+.term-tree pre { white-space: pre; overflow-x: auto; }
+.page-toc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 28px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.78rem; }
+.page-toc a { color: var(--ink); text-decoration: none; padding: 4px 8px; border: 1px solid var(--border); background: var(--bg); }
+.page-toc a:hover { border-color: var(--quince); }
+@media (max-width: 900px) {
+  .wt-head { flex-wrap: wrap; }
+  .wt-pane .term pre { min-height: 0; }
+  .roadmap-links a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 6px; }
+}
