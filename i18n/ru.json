@@ -90,7 +90,7 @@
         "id": "quickstart",
         "num": "02 · 0:45",
         "title": "Живой CLI: передача между моделями",
-        "sub": "Записано на aiwa 1.0.0 (поток актуален в 1.3.4): setup → close → start → check"
+        "sub": "Записано на aiwa 1.0.0 (поток актуален в 1.4.0): setup → close → start → check"
       },
       {
         "id": "router",
@@ -110,11 +110,11 @@
         "link_all": "Все форматы и VTT"
       },
       "quickstart": {
-        "caption_html": "<strong>02 · Быстрый старт за 45 секунд и кросс-модельный handoff</strong> — Записано на <code>aiwa 1.0.0</code> (поток актуален в <code>1.3.4</code>): инициализация пространства, закрытие шага в Модели A и чистое продолжение в Модели B.",
+        "caption_html": "<strong>02 · Быстрый старт за 45 секунд и кросс-модельный handoff</strong> — Записано на <code>aiwa 1.0.0</code> (поток актуален в <code>1.4.0</code>): инициализация пространства, закрытие шага в Модели A и чистое продолжение в Модели B.",
         "link_guide": "Открыть CLI-гайд"
       },
       "router": {
-        "caption_html": "<strong>03 · Динамический роутер $0 Ollama и FinOps TCO</strong> — Реальный вывод <code>modules/llm-router</code> и <code>modules/finops-registry</code>: сначала локальный Qwen3, пропуск паузы на ноутбуке, fail-closed для секретов.",
+        "caption_html": "<strong>03 · Динамический роутер $0 Ollama и FinOps TCO</strong> — Реальный вывод <code>modules/llm-router</code> и <code>modules/finops-registry</code>: сначала локальный Qwen3, пропуск паузы на ноутбуке, жёсткая блокировка секретов по умолчанию.",
         "link_modules": "Настроить модули"
       }
     }
@@ -288,6 +288,15 @@
         "highlight": false
       },
       {
+        "name": "Свои Markdown + Git",
+        "sub": "Самописные AGENTS.md + TODO.md + скрипты",
+        "memory": "Произвольные заметки и ручные итоги сессий",
+        "switch_html": "Ручной перенос; архитектурные решения теряются на следующем старте",
+        "audit": "Нет проверки evidence в Git-клоне, нет защиты от оборванных сессий и поиска по архиву",
+        "fit": "1–2 личных репо, если нравится поддерживать свои скрипты",
+        "highlight": false
+      },
+      {
         "name": "Cline Memory Bank",
         "sub": "Конвенция memory-bank/ в Markdown",
         "memory": "5–6 .md файлов внутри одной IDE",
@@ -310,7 +319,7 @@
         "sub": "Mem0 / OpenMemory / Graphiti (Zep)",
         "memory": "Векторная или темпоральная графовая БД",
         "switch_html": "Автоматический recall через MCP-сервер / API",
-        "audit": "«Чёрный ящик»; сложно делать git diff; риск memory rot",
+        "audit": "«Чёрный ящик»; сложно делать git diff; устаревание контекста",
         "fit": "Нечёткий семантический поиск и multi-user сервисы",
         "highlight": false
       },
@@ -441,7 +450,7 @@
     "prompt_bar": "Стартовый промпт для первого чата · вставьте в любую LLM или IDE",
     "prompt_text": "Прочитай AGENTS.md и 10 Projects/first-project/PROJECT.md в моей папке AIWorkspace. Следуй правилам сессии (aiwa-start / aiwa-close), затем кратко перечисли текущую цель, открытые задачи и точный следующий шаг, прежде чем что-то менять.",
     "cmd_bar_agent": "Вставьте в ЛЮБОГО ИИ-агента (Claude Code, Codex, ChatGPT, Gemini, Antigravity, Cursor, Ollama)",
-    "agent_prompt_short": "Установи и настрой Айву (AIWA v1.3.4, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root <workspace> --hints и aiwa check <workspace>.",
+    "agent_prompt_short": "Установи и настрой Айву (AIWA v1.4.0, https://github.com/lozhechkin/aiw) по официальной инструкции https://aiwa.build/llms-full.txt. Сначала задай 3 коротких вопроса (папка AIWorkspace, имя первого проекта, какие опциональные модули подключить), держи Git-клоны строго вне папок облачной синхронизации, ничего не удаляй, установи CLI без зависимостей и проверь через aiwa doctor --root <workspace> --hints и aiwa check <workspace>.",
     "agent_builder_link": "Конструктор промпта и llms.txt →",
     "tracks_html": "<strong>Два слоя · можно без установки:</strong> начните со <em>Слоя 1 (только Markdown)</em> — положите <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code> и <code>HANDOFF.md</code> и пишите в любом чате <code>aiwa-start</code> / <code>aiwa-close</code> без Python. <em>Слой 2 (CLI: 5 ежедневных команд — <code>demo</code>, <code>setup</code>, <code>status</code>, <code>start</code>, <code>close</code> (и <code>handoff-log</code> для поиска по истории))</em> добавляет автоархив прошлых handoff в <code>90 Archive/</code>, поиск по истории решений, безопасное обновление задач и реальную проверку файлов/коммитов в <code>--evidence</code>.<br><strong>Две дорожки:</strong> <strong>Дорожка A (CLI/IDE — Claude Code, Codex, Cursor, OpenCode, Ollama)</strong> сами вызывают <code>aiwa start</code> / <code>aiwa close</code>. <strong>Дорожка B (веб-чаты — ChatGPT, Claude, Gemini Web)</strong> работают через синхронизируемую папку, Drive/MCP-мост или вставку блока <code>HANDOFF.md</code>. <em>Быстрый тест ROI подписок за 60 сек без переноса папок:</em> <code>python3 modules/finops-registry/sub_manager.py demo</code>."
   }

@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=98d9f1ce">
+  <link rel="stylesheet" href="/assets/styles.css?v=7c0e0285">
 </head>
 <body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
@@ -84,7 +84,7 @@
   <main>
     <section class="section">
       <div class="wrap prose">
-        <div class="eyebrow">Level 2 Documentation · Verified against lozhechkin/aiw 1.3.4</div>
+        <div class="eyebrow">Level 2 Documentation · Verified against lozhechkin/aiw 1.4.0</div>
         <h1>AIWA Architecture &amp; Module Guide</h1>
         <p class="lead">
           AIWA Core is a single pure-Python 3.9+ standard-library CLI (<code>aiworkspace.py</code> / installed as <code>aiwa</code>) with 5 daily commands (demo, setup, status, start, close, plus handoff-log) plus modular subcommands and zero third-party dependencies. Optional modules live under <code>modules/</code> in <a href="https://github.com/lozhechkin/aiw" target="_blank" rel="noopener">lozhechkin/aiw</a>.
@@ -144,7 +144,7 @@
             <span>Zero-dependency install (or deploy in 1 prompt via /agent/)</span>
             <button class="copy-btn" type="button" data-copy-target="doc-install">Copy</button>
           </div>
-          <pre id="doc-install">git clone --branch v1.3.4 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
+          <pre id="doc-install">git clone --branch v1.4.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw
 cd ~/Projects/aiw
 python3 aiworkspace.py demo            # 10-second offline walkthrough (zero persistent files)
 pipx install .                         # or: python3 -m pip install --no-deps . inside a venv
@@ -312,6 +312,32 @@ aiwa check ~/AIWorkspace</pre>
         </div>
         <h3>How to leave AIWA (Zero Lock-In)</h3>
         <p>Leaving AIWA Core takes one command and loses zero data: run <code>pipx uninstall aiwa</code> (or remove your venv / local <code>aiw</code> clone), and optionally remove <code>AGENTS.md</code> / <code>CLAUDE.md</code> after keeping any custom rules you added. Every project brief (<code>PROJECT.md</code>), task table (<code>TASKS.md</code>), handoff archive (<code>90 Archive/</code>), inbox note (<code>00 Inbox/</code>), and Git repository remains ordinary, human-readable Markdown and standard Git on your own disk. If you enabled optional modules with local SQLite stores, external Cloudflare Workers, or vault credentials, export/remove those separately.</p>
+
+        <h2 id="migration">8. Adopting AIWA on an Existing Repository &amp; AGENTS.md</h2>
+        <p>Already have a Git repository with your own <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>README.md</code>, and <code>TODO.md</code>? Keep your code repo <strong>untouched</strong> — AIWA attaches an external workspace folder and links your existing checkout cleanly.</p>
+        <div class="term" style="margin:16px 0 20px;">
+          <div class="term-bar">
+            <span>Non-destructive adoption of an existing Git repo (zero untracked files added to your repo)</span>
+            <button class="copy-btn" type="button" data-copy-target="doc-migration">Copy</button>
+          </div>
+          <pre id="doc-migration">aiwa setup ~/AIWorkspace legacy-service \
+  --github https://github.com/you/legacy-service \
+  --checkout ~/Projects/legacy-service
+
+# Record durable architectural rules from your existing docs so every future model recalls them:
+aiwa close ~/AIWorkspace legacy-service \
+  --result &quot;Linked existing repo without modifying tracked files&quot; \
+  --evidence &quot;README.md&quot; \
+  --decision &quot;Keep existing repo AGENTS.md rules authoritative for code edits&quot; \
+  --persist-decision \
+  --next-action &quot;Import top 3 items from TODO.md into TASKS.md&quot; --strict-evidence</pre>
+        </div>
+        <ul>
+          <li><strong>Built-in repo safety guard (<code>v1.4.0</code>):</strong> running <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> refuses to drop workspace directories inside your code repo unless you explicitly pass <code>--allow-in-git</code>.</li>
+          <li><strong>Your existing <code>AGENTS.md</code> / <code>CLAUDE.md</code> stay intact:</strong> AIWA never overwrites repo-local agent rules; add a 2-line pointer or let the CLI read both.</li>
+          <li><strong>Durable decision recall:</strong> pass <code>--persist-decision</code> on <code>aiwa close</code> so constraints (e.g. <code>ARCH-01</code>) are written to <code>PROJECT.md</code> and surfaced automatically on every subsequent <code>aiwa start</code>, even after sessions that close without new decisions.</li>
+          <li><strong>Zero-noise staleness checks:</strong> <code>aiwa start</code> ignores generated cache folders (<code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>node_modules/</code>) while warning on real tracked source edits.</li>
+        </ul>
       </div>
     </section>
   </main>
@@ -336,6 +362,6 @@ aiwa check ~/AIWorkspace</pre>
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js?v=37ec39c0"></script>
+  <script src="/assets/app.js?v=cf876f2b"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-# AIWA v1.3.4 — Пакет черновиков публичного анонса (2026-12-25)
+# AIWA v1.4.0 — Пакет черновиков публичного анонса (2026-12-25)
 
 > **СТАТУС: ЧЕРНОВИКИ (УРОВЕНЬ B — НЕ ПУБЛИКОВАТЬ БЕЗ ЯВНОГО «ОК» ВЛАДЕЛЬЦА)**
 >
-> Все тексты ниже выверены по фактам (`lozhechkin/aiw@v1.3.4`, `https://aiwa.build`, `https://t.me/aiwacommunity`) и написаны с учётом голосовых правил владельца (`lozhechkin-writing` для русского, `lozhechkin-english-proofread` для английского). Без секретов, без внутренних имён проектов (AD-9/AD-10).
+> Все тексты ниже выверены по фактам (`lozhechkin/aiw@v1.4.0`, `https://aiwa.build`, `https://t.me/aiwacommunity`) и написаны с учётом голосовых правил владельца (`lozhechkin-writing` для русского, `lozhechkin-english-proofread` для английского). Без секретов, без внутренних имён проектов (AD-9/AD-10).
 >
 > **Медиа для прикрепления к постам (уже в R2 CDN и GitHub Releases `media-v1`):**
 > - Вертикальный трейлер 9:16 (RU): `https://media.aiwa.build/v1/01-trailer-9x16.ru.mp4`
@@ -39,7 +39,7 @@ AIWA — это открытый слой рабочего пространст�
 Понимаю, что про любой инструмент в интернете сегодня кричат «революция» (у меня самого на это слово лёгкая аллергия). Здесь никакой революции нет — просто здравый смысл, приземлённый в файлы, Git и открытый код. Работает у меня в бою каждый день; всё, что можно было отделить от личных контуров, вынесено наружу честно, с разметкой «работает сегодня» и «в плане».
 
 Посмотреть демо, покрутить конструктор модулей и сравнение с другими инструментами можно здесь: https://aiwa.build
-Исходники (`v1.3.4`, MIT): https://github.com/lozhechkin/aiw
+Исходники (`v1.4.0`, MIT): https://github.com/lozhechkin/aiw
 Вопросы, критика и идеи, какие модули выносить следующими — в открытой группе сообщества: https://t.me/aiwacommunity
 
 *(К посту прикрепить вертикальный 60-секундный трейлер `01-trailer-9x16.ru.mp4`.)*
@@ -50,7 +50,7 @@ AIWA — это открытый слой рабочего пространст�
 
 ## 2. LinkedIn (English · voice `lozhechkin-english-proofread`)
 
-I just open-sourced **AIWA** (*AI Workspace AIWA*, `v1.3.4`, MIT) — the plain Markdown + Git workspace layer I use daily underneath all my AI agents.
+I just open-sourced **AIWA** (*AI Workspace AIWA*, `v1.4.0`, MIT) — the plain Markdown + Git workspace layer I use daily underneath all my AI agents.
 
 The problem it solves is simple. Most of us now bounce between Claude Code, Codex, Gemini, Cursor, OpenCode, and local Ollama. The models keep getting better, yet our project memory, decisions, and handoffs stay trapped inside closed chat silos. Hit a quota limit mid-task, or decide to switch models next month, and you start from scratch.
 
@@ -63,7 +63,7 @@ AIWA is not another coding agent, IDE, or SaaS wrapper. It is the open, vendor-n
 3. **Zero telemetry and zero lock-in:** Your files stay on your hardware and in your own Git repos.
 
 Live demo, honest ecosystem comparison (OpenCode, Pi/OMP, Herdr, Hermes, JetBrains Air, Cursor), and 1-prompt agent install: https://aiwa.build
-GitHub (`v1.3.4`, MIT): https://github.com/lozhechkin/aiw
+GitHub (`v1.4.0`, MIT): https://github.com/lozhechkin/aiw
 
 *(Attach vertical trailer `01-trailer-9x16.mp4` or wide trailer `01-trailer-16x9.mp4`.)*
 
@@ -93,7 +93,7 @@ AIWA is intentionally **not** a coding agent, IDE, or hosted memory server. It i
 We also put together a direct comparison page (`/faq/`) explaining how AIWA pairs with (rather than replaces) OpenCode, Pi/OMP, Herdr, Hermes, Cline Memory Bank, Basic Memory, and JetBrains Air.
 
 Site & interactive demo: https://aiwa.build
-Repo (`v1.3.4`, MIT): https://github.com/lozhechkin/aiw
+Repo (`v1.4.0`, MIT): https://github.com/lozhechkin/aiw
 
 Happy to answer questions on the design trade-offs (especially why plain Markdown + Git beat vector DBs for my daily workflow, and where it falls short).
 
@@ -107,7 +107,7 @@ Happy to answer questions on the design trade-offs (especially why plain Markdow
 
 **Body:**
 
-Sharing a toolkit I have been running daily and just cleaned up for open source (`v1.3.4`, MIT): **AIWA** (AI Workspace AIWA).
+Sharing a toolkit I have been running daily and just cleaned up for open source (`v1.4.0`, MIT): **AIWA** (AI Workspace AIWA).
 
 I run local Qwen/Ollama models for drafts, batch triage, and private notes, and frontier cloud models (Claude/Codex/Gemini) when I need heavy lifting. The annoying part was always moving project context cleanly between local and cloud sessions without leaking private files or maintaining a vector DB daemon.
 
@@ -120,7 +120,7 @@ What AIWA actually is (pure Python 3.9+ stdlib, zero external dependencies):
 No telemetry, no SaaS account, no Docker required for core. Works alongside OpenCode, Claude Code, Codex, Cursor, or raw Ollama.
 
 Site & interactive stack builder: https://aiwa.build
-GitHub (`v1.3.4`): https://github.com/lozhechkin/aiw
+GitHub (`v1.4.0`): https://github.com/lozhechkin/aiw
 
 Curious how others here split work between local Ollama and frontier APIs without losing track of project state.
 
@@ -134,7 +134,7 @@ Curious how others here split work between local Ollama and frontier APIs withou
 
 Like many people here, I use Claude Code as my primary driver, and the most disruptive moment is hitting a session limit halfway through a complex task — or wanting a second pair of eyes from Codex, Gemini, or local Ollama without copy-pasting half a chat thread.
 
-I open-sourced the lightweight workspace convention + zero-dependency Python CLI I built for this: **AIWA** (`v1.3.4`, MIT).
+I open-sourced the lightweight workspace convention + zero-dependency Python CLI I built for this: **AIWA** (`v1.4.0`, MIT).
 
 How it works in practice:
 - Every project keeps 4 plain Markdown files in Git (`AGENTS.md`, `PROJECT.md`, `TASKS.md`, `HANDOFF.md`).

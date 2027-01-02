@@ -3,7 +3,7 @@
     "title": "Документация — AIWA (Айва) Open-Source AI Workspace",
     "description": "Архитектурный гид, установка за 60 секунд, совместимость с любыми LLM-провайдерами и опциональные модули Айвы.",
     "brand_tag": "ДОКИ",
-    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.3.4",
+    "eyebrow": "Документация уровня 2 · Сверено с lozhechkin/aiw 1.4.0",
     "h1": "Архитектура Айвы и гид по модулям",
     "lead_html": "Ядро Айвы — один CLI на чистой стандартной библиотеке Python 3.9+ (<code>aiworkspace.py</code> / команда <code>aiwa</code>): 53 команды и ноль внешних зависимостей. 16 опциональных модулей (в 15 каталогах) лежат в <code>modules/</code> репозитория <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Структура рабочего пространства",
@@ -174,7 +174,17 @@
       ]
     ],
     "s7_exit_title": "Как уйти из Айвы без потерь (Zero Lock-In)",
-    "s7_exit_html": "Выход для ядра занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code>, ваш venv или локальный клон <code>aiw</code>) и при желании уберите <code>AGENTS.md</code> / <code>CLAUDE.md</code> (предварительно сохранив свои правила). Все паспорта (<code>PROJECT.md</code>), задачи (<code>TASKS.md</code>), архивы (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным Markdown и Git. Если вы подключали опциональные модули с локальными SQLite-базами, внешние Cloudflare Workers или токены в сейфе, выгрузите/удалите их отдельно перед очисткой."
+    "s7_exit_html": "Выход для ядра занимает одну команду и не теряет ни байта: удалите CLI (<code>pipx uninstall aiwa</code>, ваш venv или локальный клон <code>aiw</code>) и при желании уберите <code>AGENTS.md</code> / <code>CLAUDE.md</code> (предварительно сохранив свои правила). Все паспорта (<code>PROJECT.md</code>), задачи (<code>TASKS.md</code>), архивы (<code>90 Archive/</code>), заметки (<code>00 Inbox/</code>) и Git-репозитории остаются обычным Markdown и Git. Если вы подключали опциональные модули с локальными SQLite-базами, внешние Cloudflare Workers или токены в сейфе, выгрузите/удалите их отдельно перед очисткой.",
+    "s8_title": "8. Подключение Айвы к существующему репозиторию и AGENTS.md",
+    "s8_intro_html": "У вас уже есть Git-репозиторий со своим <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>README.md</code> и <code>TODO.md</code>? Оставьте кодовый репозиторий <strong>нетронутым</strong> — Айва создаёт внешний workspace и аккуратно привязывает ваш существующий клон.",
+    "s8_bar": "Безопасное подключение существующего Git-репозитория (ноль лишних файлов внутри кода)",
+    "s8_code": "aiwa setup ~/AIWorkspace legacy-service \\\n  --github https://github.com/you/legacy-service \\\n  --checkout ~/Projects/legacy-service\n\n# Зафиксируйте ключевые архитектурные правила, чтобы каждая следующая модель видела их при старте:\naiwa close ~/AIWorkspace legacy-service \\\n  --result \"Подключён существующий репозиторий без изменения его файлов\" \\\n  --evidence \"README.md\" \\\n  --decision \"Правила репозиторного AGENTS.md остаются главными для правок кода\" \\\n  --persist-decision \\\n  --next-action \"Перенести 3 главные задачи из TODO.md в TASKS.md\" --strict-evidence",
+    "s8_items_html": [
+      "<strong>Встроенная защита от порчи репозитория (<code>v1.4.0</code>):</strong> команда <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> откажется создавать папки workspace внутри кодового Git-репозитория без явного флага <code>--allow-in-git</code>.",
+      "<strong>Ваш <code>AGENTS.md</code> / <code>CLAUDE.md</code> не трогается:</strong> Айва никогда не перезаписывает правила внутри кодового репозитория.",
+      "<strong>Долговечная память решений:</strong> флаг <code>--persist-decision</code> в <code>aiwa close</code> записывает решения (например, <code>ARCH-01</code>) в <code>PROJECT.md</code>, и каждый следующий <code>aiwa start</code> автоматически выводит их даже после сессий без новых решений.",
+      "<strong>Умные предупреждения без шума:</strong> <code>aiwa start</code> игнорирует служебный кэш (<code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>node_modules/</code>) и предупреждает только о реальных правках кода."
+    ]
   },
   "modules": {
     "title": "Модули, конструктор стека и дорожная карта — Айва (AIWA)",
@@ -260,7 +270,7 @@
           "category": "Платные API-прокси и агрегаторы",
           "tools": "OpenRouter · LiteLLM",
           "what_it_is": "Прокси и единый биллинг для поштучных платных API-вызовов (PAYG) к облачным LLM.",
-          "why_not_html": "Они строятся вокруг PAYG-биллинга. Айва исходит из реальности 2026: у вас уже есть фиксированные подписки + локальный Ollama за <code>$0</code> — защищает от лишних списаний, считает ROI подписок и не выпускает <code>confidential/secret</code> в облако.",
+          "why_not_html": "Они строятся вокруг PAYG-биллинга. Айва исходит из сегодняшней реальности: у вас уже есть фиксированные подписки + локальный Ollama за <code>$0</code> — защищает от лишних списаний, считает ROI подписок и не выпускает <code>confidential/secret</code> в облако.",
           "pairing_html": "<strong>Опциональный резерв:</strong> при желании пропишите OpenRouter или LiteLLM в <code>llm-pool.yaml</code> как резервную ветку после локальных узлов Ollama за <code>$0</code> и ваших подписок."
         }
       ]
@@ -363,7 +373,7 @@
     ],
     "quick_h": "2. Универсальный промпт установки (скопируйте в любого агента)",
     "quick_bar": "Универсальный промпт развёртывания · работает в любом CLI, IDE или чат-агенте с доступом к терминалу",
-    "quick_prompt": "Установи и настрой Айву (AIWA v1.3.4, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. До любых изменений задай до 3 коротких вопросов (если я ещё не ответил): путь к папке AIWorkspace (по умолчанию ~/AIWorkspace), над каким реальным проектом я сейчас работаю (slug + опциональный локальный клон/репо) и какие опциональные модули подключить.\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor и опционально python3 aiworkspace.py demo) и никогда не удаляй и не перезаписывай существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . — или python3 -m pip install --no-deps . внутри venv), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check <workspace>.\n5. Не оставляй PROJECT.md/TASKS.md пустыми шаблонами: после моего подтверждения заполни цель, ограничения и 2–3 реальные задачи, покажи предпросмотр через aiwa close --dry-run (и запиши handoff после подтверждения), проверь выбранные модули в dry-run и выдай сводку созданных путей и команд aiwa-start / aiwa-close.",
+    "quick_prompt": "Установи и настрой Айву (AIWA v1.4.0, https://github.com/lozhechkin/aiw) на моей машине по официальному runbook https://aiwa.build/llms-full.txt.\n\nОбязательные правила:\n1. До любых изменений задай до 3 коротких вопросов (если я ещё не ответил): путь к папке AIWorkspace (по умолчанию ~/AIWorkspace), над каким реальным проектом я сейчас работаю (slug + опциональный локальный клон/репо) и какие опциональные модули подключить.\n2. Держи Git-клоны строго ВНЕ папок облачной синхронизации (Google Drive, iCloud, Syncthing, Dropbox).\n3. Сначала выполни read-only диагностику (python3 >= 3.9, git, aiworkspace.py doctor и опционально python3 aiworkspace.py demo) и никогда не удаляй и не перезаписывай существующие файлы.\n4. Установи CLI без внешних зависимостей (pipx install . — или python3 -m pip install --no-deps . внутри venv), инициализируй пространство через aiwa setup и проверь через aiwa doctor --root <workspace> --hints и aiwa check <workspace>.\n5. Не оставляй PROJECT.md/TASKS.md пустыми шаблонами: после моего подтверждения заполни цель, ограничения и 2–3 реальные задачи, покажи предпросмотр через aiwa close --dry-run (и запиши handoff после подтверждения), проверь выбранные модули в dry-run и выдай сводку созданных путей и команд aiwa-start / aiwa-close.",
     "builder_h": "3. Конструктор промпта развёртывания под вашу конфигурацию",
     "builder_lead": "Задайте папку, способ синхронизации и нужные опциональные модули — агент выполнит установку чисто, без лишних уточнений.",
     "lbl_ws": "Папка рабочего пространства",
@@ -422,7 +432,7 @@
     ],
     "js": {
       "mods_none": "только базовый CLI (без опциональных модулей)",
-      "p_intro": "Установи и настрой Айву (AIWA v1.3.4, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
+      "p_intro": "Установи и настрой Айву (AIWA v1.4.0, https://github.com/lozhechkin/aiw) по официальному runbook https://aiwa.build/llms-full.txt.",
       "p_params": "Целевая конфигурация:",
       "p_ws": "Папка рабочего пространства",
       "p_proj": "Slug первого проекта",

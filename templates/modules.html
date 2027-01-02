@@ -102,7 +102,7 @@
             </div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:16px;">
+          <div id="lego-output-col" style="display:flex; flex-direction:column; gap:16px;">
             <div class="term">
               <div class="term-bar">
                 <span>{{lego_commands_bar}}</span>
@@ -145,7 +145,7 @@
         <div class="roadmap-filters" role="group" aria-label="{{roadmap_kicker}}">
           <button class="roadmap-filter is-active" type="button" data-roadmap-filter="all">{{roadmap_filter_all}}</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="available_today">{{roadmap_filter_available}}</button>
-          <button class="roadmap-filter" type="button" data-roadmap-filter="coming_next">{{roadmap_filter_next}}</button>
+          {{roadmap_filter_next_btn}}
           <button class="roadmap-filter" type="button" data-roadmap-filter="on_the_horizon">{{roadmap_filter_horizon}}</button>
           <button class="roadmap-filter" type="button" data-roadmap-filter="founder">{{roadmap_filter_founder}}</button>
         </div>

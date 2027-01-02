@@ -3,7 +3,7 @@
     "title": "Documentation — AIWA Open-Source AI Workspace",
     "description": "Architecture guide, 60-second install, provider-agnostic LLM compatibility, and all DIY modules for AIWA.",
     "brand_tag": "DOCS",
-    "eyebrow": "Level 2 Documentation · Verified against lozhechkin/aiw 1.3.4",
+    "eyebrow": "Level 2 Documentation · Verified against lozhechkin/aiw 1.4.0",
     "h1": "AIWA Architecture & Module Guide",
     "lead_html": "AIWA Core is a single pure-Python 3.9+ standard-library CLI (<code>aiworkspace.py</code> / installed as <code>aiwa</code>) with 5 daily commands (demo, setup, status, start, close, plus handoff-log) plus modular subcommands and zero third-party dependencies. Optional modules live under <code>modules/</code> in <a href=\"https://github.com/lozhechkin/aiw\" target=\"_blank\" rel=\"noopener\">lozhechkin/aiw</a>.",
     "s1_title": "1. Workspace Layout",
@@ -174,7 +174,17 @@
       ]
     ],
     "s7_exit_title": "How to leave AIWA (Zero Lock-In)",
-    "s7_exit_html": "Leaving AIWA Core takes one command and loses zero data: run <code>pipx uninstall aiwa</code> (or remove your venv / local <code>aiw</code> clone), and optionally remove <code>AGENTS.md</code> / <code>CLAUDE.md</code> after keeping any custom rules you added. Every project brief (<code>PROJECT.md</code>), task table (<code>TASKS.md</code>), handoff archive (<code>90 Archive/</code>), inbox note (<code>00 Inbox/</code>), and Git repository remains ordinary, human-readable Markdown and standard Git on your own disk. If you enabled optional modules with local SQLite stores, external Cloudflare Workers, or vault credentials, export/remove those separately."
+    "s7_exit_html": "Leaving AIWA Core takes one command and loses zero data: run <code>pipx uninstall aiwa</code> (or remove your venv / local <code>aiw</code> clone), and optionally remove <code>AGENTS.md</code> / <code>CLAUDE.md</code> after keeping any custom rules you added. Every project brief (<code>PROJECT.md</code>), task table (<code>TASKS.md</code>), handoff archive (<code>90 Archive/</code>), inbox note (<code>00 Inbox/</code>), and Git repository remains ordinary, human-readable Markdown and standard Git on your own disk. If you enabled optional modules with local SQLite stores, external Cloudflare Workers, or vault credentials, export/remove those separately.",
+    "s8_title": "8. Adopting AIWA on an Existing Repository & AGENTS.md",
+    "s8_intro_html": "Already have a Git repository with your own <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>README.md</code>, and <code>TODO.md</code>? Keep your code repo <strong>untouched</strong> — AIWA attaches an external workspace folder and links your existing checkout cleanly.",
+    "s8_bar": "Non-destructive adoption of an existing Git repo (zero untracked files added to your repo)",
+    "s8_code": "aiwa setup ~/AIWorkspace legacy-service \\\n  --github https://github.com/you/legacy-service \\\n  --checkout ~/Projects/legacy-service\n\n# Record durable architectural rules from your existing docs so every future model recalls them:\naiwa close ~/AIWorkspace legacy-service \\\n  --result \"Linked existing repo without modifying tracked files\" \\\n  --evidence \"README.md\" \\\n  --decision \"Keep existing repo AGENTS.md rules authoritative for code edits\" \\\n  --persist-decision \\\n  --next-action \"Import top 3 items from TODO.md into TASKS.md\" --strict-evidence",
+    "s8_items_html": [
+      "<strong>Built-in repo safety guard (<code>v1.4.0</code>):</strong> running <code>aiwa setup &lt;existing-git-repo&gt; &lt;slug&gt;</code> refuses to drop workspace directories inside your code repo unless you explicitly pass <code>--allow-in-git</code>.",
+      "<strong>Your existing <code>AGENTS.md</code> / <code>CLAUDE.md</code> stay intact:</strong> AIWA never overwrites repo-local agent rules; add a 2-line pointer or let the CLI read both.",
+      "<strong>Durable decision recall:</strong> pass <code>--persist-decision</code> on <code>aiwa close</code> so constraints (e.g. <code>ARCH-01</code>) are written to <code>PROJECT.md</code> and surfaced automatically on every subsequent <code>aiwa start</code>, even after sessions that close without new decisions.",
+      "<strong>Zero-noise staleness checks:</strong> <code>aiwa start</code> ignores generated cache folders (<code>__pycache__/</code>, <code>.pytest_cache/</code>, <code>node_modules/</code>) while warning on real tracked source edits."
+    ]
   },
   "modules": {
     "title": "Modules, DIY Stack Builder & Public Roadmap — AIWA",
@@ -363,7 +373,7 @@
     ],
     "quick_h": "2. Universal 1-Prompt Install (Copy & Paste into Any Agent)",
     "quick_bar": "Universal deployment prompt · works in any CLI, IDE, or chat agent with shell access",
-    "quick_prompt": "Install and onboard AIWA v1.3.4 (https://github.com/lozhechkin/aiw) on my machine by following https://aiwa.build/llms-full.txt.\n\nRules:\n1. Before making changes, ask me up to 3 short questions (only if not already answered): workspace path (default ~/AIWorkspace), what real project I am working on right now (name/slug + optional existing repo/folder), and optional modules (default core CLI only).\n2. Keep Git clones strictly OUTSIDE cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).\n3. Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor, plus optional auto-cleaned python3 aiworkspace.py demo) and never delete or overwrite existing files.\n4. Install zero-dependency CLI (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check <workspace>.\n5. Do NOT leave PROJECT.md/TASKS.md as empty placeholders: after I confirm, fill in my real project goal, constraints, and 2-3 initial tasks, preview with aiwa close --dry-run (then record a real handoff after confirmation), validate any optional modules via dry-run/offline tests, and summarize created paths and aiwa-start / aiwa-close usage.",
+    "quick_prompt": "Install and onboard AIWA v1.4.0 (https://github.com/lozhechkin/aiw) on my machine by following https://aiwa.build/llms-full.txt.\n\nRules:\n1. Before making changes, ask me up to 3 short questions (only if not already answered): workspace path (default ~/AIWorkspace), what real project I am working on right now (name/slug + optional existing repo/folder), and optional modules (default core CLI only).\n2. Keep Git clones strictly OUTSIDE cloud-synced folders (Drive, iCloud, Syncthing, Dropbox).\n3. Run read-only preflight checks first (python3 >= 3.9, git, aiworkspace.py doctor, plus optional auto-cleaned python3 aiworkspace.py demo) and never delete or overwrite existing files.\n4. Install zero-dependency CLI (pipx install . — or python3 -m pip install --no-deps . in a venv), initialize with aiwa setup, and verify with aiwa doctor --root <workspace> --hints and aiwa check <workspace>.\n5. Do NOT leave PROJECT.md/TASKS.md as empty placeholders: after I confirm, fill in my real project goal, constraints, and 2-3 initial tasks, preview with aiwa close --dry-run (then record a real handoff after confirmation), validate any optional modules via dry-run/offline tests, and summarize created paths and aiwa-start / aiwa-close usage.",
     "builder_h": "3. Custom Agent Deployment Prompt Builder",
     "builder_lead": "Pre-fill your target folder, sync method, and optional modules so your agent can execute cleanly without extra back-and-forth.",
     "lbl_ws": "Workspace folder",
@@ -422,7 +432,7 @@
     ],
     "js": {
       "mods_none": "core CLI only (no optional modules yet)",
-      "p_intro": "Install and configure AIWA v1.3.4 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.",
+      "p_intro": "Install and configure AIWA v1.4.0 (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt.",
       "p_params": "Target configuration:",
       "p_ws": "Workspace folder",
       "p_proj": "First project slug",
