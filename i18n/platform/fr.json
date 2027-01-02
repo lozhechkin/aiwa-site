@@ -22,7 +22,7 @@
         "title": "Travail dans Claude",
         "badge": "Modèle A · Quota atteint",
         "caption": "Vous rédigez une spec d'API dans Claude. En chemin, le quota tombe — ou vous préférez confier les tests à Codex ou à Ollama local.",
-        "code": "# Session active dans Claude (Modèle A)\n# Objectif : Rédiger la spec API & noter les tâches dans 10 Projects/demo\n✓ Spec rédigée dans 10 Projects/demo/TASKS.md\n! Quota Claude atteint — prêt pour un handoff propre.",
+        "code": "# Active session in Claude (Model A)\n# Goal: Initialize project workspace and record task plan in 10 Projects/demo/TASKS.md\n✓ Workspace initialized & task plan recorded in 10 Projects/demo/TASKS.md\n! Claude session quota reached — time to hand off cleanly.",
         "copyable": false
       },
       {
@@ -30,7 +30,7 @@
         "title": "Sauvegarde via aiwa close",
         "badge": "Checkpoint vérifié",
         "caption": "Une vraie commande CLI vérifie l'espace de travail, met à jour TASKS.md, archive le précédent relais et écrit un nouveau HANDOFF.md.",
-        "code": "python3 aiworkspace.py setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\npython3 aiworkspace.py close ~/AIWorkspace demo \\\n  --result \"API spec drafted in TASKS.md (agent-recorded summary)\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --verify-cmd \"python3 aiworkspace.py check ~/AIWorkspace\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]\n# --verify-cmd runs opt-in as your user in the linked checkout (or workspace root), 60s timeout — only run trusted commands.\n# The 12-hex SHA-256 hashes stdout+stderr and proves exit=0 (not semantic spec quality); --strict-evidence blocks close on non-zero exit.",
+        "code": "python3 aiworkspace.py setup ~/AIWorkspace demo --goal \"Cross-model workspace handoff\"\npython3 aiworkspace.py close ~/AIWorkspace demo \\\n  --result \"Workspace initialized and task plan recorded (agent-written summary)\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --verify-cmd \"python3 aiworkspace.py check ~/AIWorkspace\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]\n# CLI records the exit code and a 12-hex stdout+stderr SHA-256 fingerprint separately (exit=0 only — not semantic quality).\n# --verify-cmd is opt-in (runs as your user, 60s timeout — only run trusted commands); --strict-evidence blocks close on non-zero exit.",
         "copyable": true
       },
       {
@@ -38,7 +38,7 @@
         "title": "Inspecter HANDOFF.md",
         "badge": "Texte brut · git diff",
         "caption": "Aucune base vectorielle opaque. Chaque décision, preuve et prochaine étape reste en Markdown lisible et versionné dans Git.",
-        "code": "# Latest handoff\n\n- Date: 2026-12-28\n- Last verified result: API spec drafted in TASKS.md (agent-recorded summary)\n- Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2025-12-01 (example)\n- Last verified result: Workspace initialized and task plan recorded (agent-written summary)\n- Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
@@ -46,7 +46,7 @@
         "title": "Reprendre dans Modèle B",
         "badge": "Codex / Gemini / Ollama",
         "caption": "Ouvrez n'importe quel autre assistant et lancez aiwa start + aiwa check. Le Modèle B reprend l'état exact vérifié en quelques secondes.",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted in TASKS.md (agent-recorded summary)\nEvidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\nActive constraint: 2026-12-28: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo if installed in PATH)",
+        "code": "Project: demo\nGoal: Cross-model workspace handoff.\nLast verified result: Workspace initialized and task plan recorded (agent-written summary)\nEvidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\nActive constraint: 2025-12-01: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo after venv/pipx install)",
         "copyable": false
       }
     ]
@@ -81,7 +81,7 @@
         "short": "Handoffs Markdown portables entre Claude, Codex, Gemini et Ollama",
         "status": "available",
         "difficulty": "Débutant",
-        "setup_time": "2 min",
+        "setup_time": "~5 min",
         "founder_running": true,
         "problem": "Vous commencez un travail dans Claude, atteignez un quota ou souhaitez un second avis sur Codex, Gemini ou Ollama local — et perdez 15 minutes en copier-coller.",
         "outcome": "Un dossier portable (PROJECT.md, TASKS.md, HANDOFF.md) où `aiwa close` consigne l'état vérifié et `aiwa start` reprend proprement dans tout autre modèle.",

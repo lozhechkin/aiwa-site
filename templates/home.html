@@ -87,7 +87,7 @@
               <button class="copy-btn" type="button" data-copy-target="hero-qs-cmd">Copy</button>
             </div>
             <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw &amp;&amp; python3 aiworkspace.py demo</pre>
-            <div class="hero-qs-note">Zero install: run <code>python3 aiworkspace.py --version</code> (<code>1.5.0</code>) directly (PowerShell: replace <code>&amp;&amp;</code> with <code>;</code> and <code>python3</code> with <code>py -3</code>). Optional PATH command <code>aiwa</code>: use a venv (<code>python3 -m pip install --no-deps .</code>) or <code>pipx install .</code> (requires <code>pipx</code>). Never place Git clones inside cloud-synced folders.</div>
+            <div class="hero-qs-note">No pip install needed — requires Git + Python 3.9+ (check <code>python3 --version</code> first; run <code>python3 aiworkspace.py --version</code> → <code>1.5.0</code>). Code lives in <code>~/Projects/aiw</code>; your project data lives separately in <code>~/AIWorkspace</code>. Windows PowerShell: use the PowerShell tab below (checks <code>$LASTEXITCODE</code>). Optional <code>aiwa</code> in PATH: <code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install --no-deps . &amp;&amp; .venv/bin/aiwa --version</code> (or <code>pipx install .</code> if <code>pipx</code> is installed). Never clone Git repos into cloud-synced folders.</div>
           </div>
           <div class="meta-strip">
 {{hero_meta_strip}}

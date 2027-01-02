@@ -24,9 +24,10 @@ python3 aiworkspace.py demo            # 10s offline walkthrough, zero persisten
 ```
 
 ```powershell
-# Windows PowerShell 5.1+ (no `&&` or `\` line continuations)
+# Windows PowerShell 5.1+ (fail-fast: stops if clone or Set-Location fails; no `&&` or `\`)
 git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git "$HOME\Projects\aiw"
-Set-Location "$HOME\Projects\aiw"
+if ($LASTEXITCODE -ne 0) { throw "git clone failed" }
+Set-Location -LiteralPath "$HOME\Projects\aiw" -ErrorAction Stop
 py -3 aiworkspace.py --version
 py -3 aiworkspace.py demo
 ```
@@ -66,7 +67,7 @@ AIWorkspace/
 ```markdown
 # Latest handoff
 
-- Date: 2026-12-28
+- Date: 2025-12-01 (example)
 - Last verified result: API spec drafted and reviewed
 - Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 - Decisions: Keep core zero-dependency

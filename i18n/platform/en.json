@@ -4,7 +4,7 @@
     "h1_line1": "Build your own AI workspace.",
     "h1_line2": "Start with one problem today.",
     "subhook": "Own your AI memory. Swap any model.",
-    "lead_html": "<strong>AIWA</strong> is an open-source toolkit (zero-dependency Python Core) built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.",
+    "lead_html": "<strong>AIWA</strong> is an open-source toolkit (zero-dependency Python Core) built on plain <strong>Markdown + Git</strong>. Solve one real problem in ~5 minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.",
     "cta_try": "Try AIWA",
     "cta_explore": "Explore what you can build",
     "meta_strip": [
@@ -22,7 +22,7 @@
         "title": "Work in Claude",
         "badge": "Model A · Hit quota cap",
         "caption": "You draft an API spec in Claude. Halfway through, you hit a rate limit — or simply want Codex or local Ollama to implement the tests.",
-        "code": "# Active session in Claude (Model A)\n# Goal: Draft API spec & verify schema in 10 Projects/demo\n✓ Spec drafted in 10 Projects/demo/TASKS.md\n! Claude session quota reached — time to hand off cleanly.",
+        "code": "# Active session in Claude (Model A)\n# Goal: Initialize project workspace and record task plan in 10 Projects/demo/TASKS.md\n✓ Workspace initialized & task plan recorded in 10 Projects/demo/TASKS.md\n! Claude session quota reached — time to hand off cleanly.",
         "copyable": false
       },
       {
@@ -30,7 +30,7 @@
         "title": "Save via aiwa close",
         "badge": "Recorded checkpoint",
         "caption": "Clone v1.5.0 once, run setup once, then close every session to update TASKS.md, archive prior handoffs, and write a fresh HANDOFF.md.",
-        "code": "python3 aiworkspace.py setup ~/AIWorkspace demo --goal \"Cross-model API spec & schema verification\"\npython3 aiworkspace.py close ~/AIWorkspace demo \\\n  --result \"API spec drafted in TASKS.md (agent-recorded summary)\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --verify-cmd \"python3 aiworkspace.py check ~/AIWorkspace\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]\n# --verify-cmd runs opt-in as your user in the linked checkout (or workspace root), 60s timeout — only run trusted commands.\n# The 12-hex SHA-256 hashes stdout+stderr and proves exit=0 (not semantic spec quality); --strict-evidence blocks close on non-zero exit.",
+        "code": "python3 aiworkspace.py setup ~/AIWorkspace demo --goal \"Cross-model workspace handoff\"\npython3 aiworkspace.py close ~/AIWorkspace demo \\\n  --result \"Workspace initialized and task plan recorded (agent-written summary)\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --verify-cmd \"python3 aiworkspace.py check ~/AIWorkspace\" \\\n  --decision \"ARCH-01: Keep core CLI zero-dependency\" \\\n  --persist-decision \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]\n# CLI records the exit code and a 12-hex stdout+stderr SHA-256 fingerprint separately (exit=0 only — not semantic quality).\n# --verify-cmd is opt-in (runs as your user, 60s timeout — only run trusted commands); --strict-evidence blocks close on non-zero exit.",
         "copyable": true
       },
       {
@@ -38,15 +38,15 @@
         "title": "Inspect HANDOFF.md",
         "badge": "Plain text · git diff",
         "caption": "No black-box vector DB. Every decision, evidence path, and next action is plain Markdown you can read, diff, and version in Git.",
-        "code": "# Latest handoff\n\n- Date: 2026-12-28\n- Last verified result: API spec drafted in TASKS.md (agent-recorded summary)\n- Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
+        "code": "# Latest handoff\n\n- Date: 2025-12-01 (example)\n- Last verified result: Workspace initialized and task plan recorded (agent-written summary)\n- Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\n- Decisions: ARCH-01: Keep core CLI zero-dependency\n- Open questions or blockers: None.\n- Next action: Implement unit tests in Codex or local Ollama",
         "copyable": false
       },
       {
         "num": "04",
         "title": "Resume in Model B",
         "badge": "Codex / Gemini / Ollama",
-        "caption": "In any CLI/IDE agent, run aiwa start ~/AIWorkspace demo (or python3 aiworkspace.py start) — or paste HANDOFF.md into a web chat (review sensitive text first: manual paste bypasses llm-router).",
-        "code": "Project: demo\nGoal: Cross-model API spec & schema verification.\nLast verified result: API spec drafted in TASKS.md (agent-recorded summary)\nEvidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\nActive constraint: 2026-12-28: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo if installed in PATH)",
+        "caption": "In any CLI/IDE agent, run python3 aiworkspace.py start ~/AIWorkspace demo (or aiwa start ~/AIWorkspace demo after optional venv/pipx install) — or paste HANDOFF.md into a web chat (review sensitive text first: manual paste bypasses llm-router).",
+        "code": "Project: demo\nGoal: Cross-model workspace handoff.\nLast verified result: Workspace initialized and task plan recorded (agent-written summary)\nEvidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]\nActive constraint: 2025-12-01: ARCH-01: Keep core CLI zero-dependency.\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo after venv/pipx install)",
         "copyable": false
       }
     ]
@@ -81,11 +81,11 @@
         "short": "Core CLI only: portable Markdown handoffs across Claude, Codex, Gemini & Ollama",
         "status": "available",
         "difficulty": "Beginner",
-        "setup_time": "2 min",
+        "setup_time": "~5 min",
         "founder_running": true,
         "problem": "You start deep work in Claude, hit a quota limit or want a second opinion from Codex, Gemini, or local Ollama — and waste 15 minutes copy-pasting chat history.",
         "outcome": "A portable project folder (PROJECT.md, TASKS.md, HANDOFF.md) where `aiwa close` records concise Markdown checkpoints (with optional `--verify-cmd` exit/SHA-256 verification) and `aiwa start` resumes cleanly in any CLI/IDE model — or paste `HANDOFF.md` into web chats (review before pasting: manual web paste bypasses `llm-router`).",
-        "example": "aiwa close ~/AIWorkspace demo --result \"Auth flow drafted\" --evidence \"10 Projects/demo/TASKS.md\" --next-action \"Add rate limit tests in Codex\"\naiwa start ~/AIWorkspace demo\n# -> Loaded recorded result, evidence ([checked: file exists]), and exact next action.",
+        "example": "# Run directly from the cloned repo (or replace 'python3 aiworkspace.py' with 'aiwa' after venv/pipx install):\npython3 aiworkspace.py close ~/AIWorkspace demo \\\n  --result \"Workspace initialized and task plan recorded\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --next-action \"Add rate limit tests in Codex\"\n\npython3 aiworkspace.py start ~/AIWorkspace demo\n# -> Loaded agent-recorded summary, evidence path status, and exact next action.",
         "prereqs": "Python 3.9+ and Git on macOS, Linux, or Windows (works zero-install via `python3 aiworkspace.py`; optional: venv + pip or `pipx` to add `aiwa` to PATH). Zero cloud accounts required.",
         "prompt": "Install AIWA Core (https://github.com/lozhechkin/aiw) following https://aiwa.build/llms-full.txt, initialize ~/AIWorkspace with project 'demo', run aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace, and demonstrate a verified aiwa close -> aiwa start handoff."
       },

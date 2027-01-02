@@ -22,12 +22,13 @@
   - `aiwa start ~/AIWorkspace demo`
   - `aiwa check ~/AIWorkspace`
 - **Provider-Agnostic:** Works with Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider, DeepSeek, Mistral, Grok, Qwen, Kimi, GLM / Z.ai, OpenRouter, Bedrock, Vertex AI, Azure, and `$0` local Ollama / llama.cpp / LM Studio / vLLM / MLX — plus any future provider via `AGENTS.md` or YAML in `modules/llm-router/`.
-- **Hard Safety Invariants:**
+- **Enforced by Code (Core CLI & `modules/llm-router`):**
+  1. `aiwa setup` is non-destructive (preserves existing files); `aiwa doctor --root <workspace> --hints` and `aiwa check <workspace>` are read-only; `--dry-run` previews mutations before writing.
+  2. `modules/llm-router` fails closed (`exit=1`, zero backends selected, not even local Ollama) when `--sensitivity secret` is passed through the router.
+- **User & Agent Conventions (not OS-sandboxed by Core):**
   1. Never place Git clones inside cloud-synced folders (Google Drive, iCloud, Syncthing, Dropbox).
-  2. Never delete user files; `aiwa setup` is non-destructive, `aiwa doctor`/`check` are read-only, and `aiwa close --dry-run` / `aiwa upgrade --dry-run` preview mutations before writing.
-  3. Never push directly to `main`; use feature branches and PRs.
-  4. Never send `secret`-classified data to any LLM backend (`modules/llm-router` fails closed).
-  5. Verify layout read-only via `aiwa doctor --root <workspace> --hints` and `aiwa check <workspace>`.
+  2. Never push directly to `main`; use feature branches and PRs.
+  3. Never store secrets in plain Markdown; review `HANDOFF.md` before manually pasting into cloud web chats (manual paste bypasses `modules/llm-router`).
 
 ## Public Modular Catalog (`https://aiwa.build/catalog/modules.json`)
 

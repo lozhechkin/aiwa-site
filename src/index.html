@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIWA — Build Your Own AI Workspace. Start With One Problem Today.</title>
-  <meta name="description" content="Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.">
+  <meta name="description" content="Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in ~5 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.">
   <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://aiwa.build/">
   <link rel="alternate" hreflang="en" href="https://aiwa.build/">
@@ -26,7 +26,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="AIWA — Build Your Own AI Workspace. Start With One Problem Today.">
-  <meta property="og:description" content="Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.">
+  <meta property="og:description" content="Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in ~5 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.">
   <meta property="og:url" content="https://aiwa.build/">
   <meta property="og:image" content="https://aiwa.build/assets/og-aiwa.png">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="AIWA Open-Source AI Workspace — geometric golden quince logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AIWA — Build Your Own AI Workspace. Start With One Problem Today.">
-  <meta name="twitter:description" content="Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in 2 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.">
+  <meta name="twitter:description" content="Own your AI memory. Swap any model. AIWA is an open-source, zero-dependency Markdown + Git toolkit: solve cross-model handoffs in ~5 minutes and snap on local routing, subscription tracking, wiki, and automation as you grow.">
   <meta name="twitter:image" content="https://aiwa.build/assets/og-aiwa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +90,7 @@
           <h1>Build your own AI workspace.<br>Start with one problem today.</h1>
           <div class="hero-subhook">Own your AI memory. Swap any model.</div>
           <p class="lead">
-            <strong>AIWA</strong> is an open-source toolkit (zero-dependency Python Core) built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.
+            <strong>AIWA</strong> is an open-source toolkit (zero-dependency Python Core) built on plain <strong>Markdown + Git</strong>. Solve one real problem in ~5 minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#install">Try AIWA</a>
@@ -102,7 +102,7 @@
               <button class="copy-btn" type="button" data-copy-target="hero-qs-cmd">Copy</button>
             </div>
             <pre id="hero-qs-cmd" class="hero-qs-pre">git clone --branch v1.5.0 --depth 1 https://github.com/lozhechkin/aiw.git ~/Projects/aiw &amp;&amp; cd ~/Projects/aiw &amp;&amp; python3 aiworkspace.py demo</pre>
-            <div class="hero-qs-note">Zero install: run <code>python3 aiworkspace.py --version</code> (<code>1.5.0</code>) directly (PowerShell: replace <code>&amp;&amp;</code> with <code>;</code> and <code>python3</code> with <code>py -3</code>). Optional PATH command <code>aiwa</code>: use a venv (<code>python3 -m pip install --no-deps .</code>) or <code>pipx install .</code> (requires <code>pipx</code>). Never place Git clones inside cloud-synced folders.</div>
+            <div class="hero-qs-note">No pip install needed — requires Git + Python 3.9+ (check <code>python3 --version</code> first; run <code>python3 aiworkspace.py --version</code> → <code>1.5.0</code>). Code lives in <code>~/Projects/aiw</code>; your project data lives separately in <code>~/AIWorkspace</code>. Windows PowerShell: use the PowerShell tab below (checks <code>$LASTEXITCODE</code>). Optional <code>aiwa</code> in PATH: <code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install --no-deps . &amp;&amp; .venv/bin/aiwa --version</code> (or <code>pipx install .</code> if <code>pipx</code> is installed). Never clone Git repos into cloud-synced folders.</div>
           </div>
           <div class="meta-strip">
             <span>Python 3.9+ stdlib · Zero deps</span>
@@ -143,8 +143,8 @@
                   
                 </div>
                 <pre id="hero-wt-code-0"># Active session in Claude (Model A)
-# Goal: Draft API spec &amp; verify schema in 10 Projects/demo
-✓ Spec drafted in 10 Projects/demo/TASKS.md
+# Goal: Initialize project workspace and record task plan in 10 Projects/demo/TASKS.md
+✓ Workspace initialized &amp; task plan recorded in 10 Projects/demo/TASKS.md
 ! Claude session quota reached — time to hand off cleanly.</pre>
               </div>
             </div>
@@ -155,9 +155,9 @@
                   <span>02 · Save via aiwa close — Recorded checkpoint</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">Copy</button>
                 </div>
-                <pre id="hero-wt-code-1">python3 aiworkspace.py setup ~/AIWorkspace demo --goal &quot;Cross-model API spec &amp; schema verification&quot;
+                <pre id="hero-wt-code-1">python3 aiworkspace.py setup ~/AIWorkspace demo --goal &quot;Cross-model workspace handoff&quot;
 python3 aiworkspace.py close ~/AIWorkspace demo \
-  --result &quot;API spec drafted in TASKS.md (agent-recorded summary)&quot; \
+  --result &quot;Workspace initialized and task plan recorded (agent-written summary)&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
   --verify-cmd &quot;python3 aiworkspace.py check ~/AIWorkspace&quot; \
   --decision &quot;ARCH-01: Keep core CLI zero-dependency&quot; \
@@ -165,8 +165,8 @@ python3 aiworkspace.py close ~/AIWorkspace demo \
   --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
   --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
 # -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file] [cmd: exit=0 sha256=4355a46b19d3] [decision persisted to PROJECT.md]
-# --verify-cmd runs opt-in as your user in the linked checkout (or workspace root), 60s timeout — only run trusted commands.
-# The 12-hex SHA-256 hashes stdout+stderr and proves exit=0 (not semantic spec quality); --strict-evidence blocks close on non-zero exit.</pre>
+# CLI records the exit code and a 12-hex stdout+stderr SHA-256 fingerprint separately (exit=0 only — not semantic quality).
+# --verify-cmd is opt-in (runs as your user, 60s timeout — only run trusted commands); --strict-evidence blocks close on non-zero exit.</pre>
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="2" hidden>
@@ -178,8 +178,8 @@ python3 aiworkspace.py close ~/AIWorkspace demo \
                 </div>
                 <pre id="hero-wt-code-2"># Latest handoff
 
-- Date: 2026-12-28
-- Last verified result: API spec drafted in TASKS.md (agent-recorded summary)
+- Date: 2025-12-01 (example)
+- Last verified result: Workspace initialized and task plan recorded (agent-written summary)
 - Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
 - Decisions: ARCH-01: Keep core CLI zero-dependency
 - Open questions or blockers: None.
@@ -187,21 +187,21 @@ python3 aiworkspace.py close ~/AIWorkspace demo \
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="3" hidden>
-              <div class="wt-caption">In any CLI/IDE agent, run aiwa start ~/AIWorkspace demo (or python3 aiworkspace.py start) — or paste HANDOFF.md into a web chat (review sensitive text first: manual paste bypasses llm-router).</div>
+              <div class="wt-caption">In any CLI/IDE agent, run python3 aiworkspace.py start ~/AIWorkspace demo (or aiwa start ~/AIWorkspace demo after optional venv/pipx install) — or paste HANDOFF.md into a web chat (review sensitive text first: manual paste bypasses llm-router).</div>
               <div class="term">
                 <div class="term-bar">
                   <span>04 · Resume in Model B — Codex / Gemini / Ollama</span>
                   
                 </div>
                 <pre id="hero-wt-code-3">Project: demo
-Goal: Cross-model API spec &amp; schema verification.
-Last verified result: API spec drafted in TASKS.md (agent-recorded summary)
+Goal: Cross-model workspace handoff.
+Last verified result: Workspace initialized and task plan recorded (agent-written summary)
 Evidence: 10 Projects/demo/TASKS.md [verified: cmd exit=0 sha256=4355a46b19d3]
-Active constraint: 2026-12-28: ARCH-01: Keep core CLI zero-dependency.
+Active constraint: 2025-12-01: ARCH-01: Keep core CLI zero-dependency.
 Blockers: None.
 Next action: Implement unit tests in Codex or local Ollama
 Tasks: open=0 in_progress=1 in_review=0 done=0
-# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo if installed in PATH)</pre>
+# Run: python3 aiworkspace.py start ~/AIWorkspace demo  (or: aiwa start ~/AIWorkspace demo after venv/pipx install)</pre>
               </div>
             </div>
           </div>
@@ -312,7 +312,7 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
                 <div class="scenario-badges">
                   <span class="status-pill status-available">Stable</span>
                   <span class="badge-founder">Daily-driven by founder</span>
-                  <span class="badge-meta">Beginner · 2 min</span>
+                  <span class="badge-meta">Beginner · ~5 min</span>
                 </div>
                 <h3>01. Switch AI models without losing project state</h3>
               </div>
@@ -343,9 +343,14 @@ Tasks: open=0 in_progress=1 in_review=0 done=0
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>aiwa close ~/AIWorkspace demo --result &quot;Auth flow drafted&quot; --evidence &quot;10 Projects/demo/TASKS.md&quot; --next-action &quot;Add rate limit tests in Codex&quot;
-aiwa start ~/AIWorkspace demo
-# -&gt; Loaded recorded result, evidence ([checked: file exists]), and exact next action.</pre>
+                  <pre># Run directly from the cloned repo (or replace &#x27;python3 aiworkspace.py&#x27; with &#x27;aiwa&#x27; after venv/pipx install):
+python3 aiworkspace.py close ~/AIWorkspace demo \
+  --result &quot;Workspace initialized and task plan recorded&quot; \
+  --evidence &quot;10 Projects/demo/TASKS.md&quot; \
+  --next-action &quot;Add rate limit tests in Codex&quot;
+
+python3 aiworkspace.py start ~/AIWorkspace demo
+# -&gt; Loaded agent-recorded summary, evidence path status, and exact next action.</pre>
                 </div>
                 <div class="term">
                   <div class="term-bar">
@@ -734,8 +739,8 @@ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm te
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Try AIWA in 2 Minutes</div>
-            <h2>Start with Core in 2 minutes. Expand only when needed.</h2>
+            <div class="section-kicker">Try AIWA in ~5 Minutes</div>
+            <h2>Start with Core in ~5 minutes. Expand only when needed.</h2>
             <p class="lead" style="margin-bottom:0;">Only Python 3.9+ and Git are required — zero third-party packages, zero cloud keys, zero telemetry. Paste one prompt into your AI agent or run the commands locally.</p>
           </div>
           <a class="btn btn-secondary" href="/docs/">Quick start →</a>
