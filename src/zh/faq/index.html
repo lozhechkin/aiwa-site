@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=8617a2ad">
+  <link rel="stylesheet" href="/assets/styles.css?v=91c3c3f5">
 </head>
 <body data-locale="zh" data-copied-label="已复制" data-copy-fallback-label="请选择文本" data-cc-on="字幕: 开" data-cc-off="字幕: 关">
   <header class="site-header">
@@ -86,7 +86,7 @@
       <div class="wrap prose">
         <div class="eyebrow">FAQ 与生态指南 · 坦诚对比与搭配配方</div>
         <h1>常见问题与生态对比</h1>
-        <p class="lead">开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 13 个直接回答。</p>
+        <p class="lead">开发者听完 AIWA 后最常问的第一句话是：「这不就是 OpenCode、Pi/OMP、Herdr、Hermes、OpenClaw 或 JetBrains Air 吗？」这里是清晰的层级地图、我们日常在用的工具组合、搭配方案以及 16 个直接回答。</p>
         <div class="layer-callout" style="margin-bottom:0;">
           想读 AIWA 背后的 Working Backwards 新闻稿与架构宣言？ <a href="/zh/manifesto/">阅读 PR 宣言 →</a>
         </div>
@@ -197,14 +197,14 @@
         <h3>13. AIWA 与 aiwa.codes 或爱华（Aiwa）电子有关联吗？</h3>
         <p>无关。AIWA 是递归缩写 <em>AI Workspace AIWA</em>（致敬 GNU 传统），榅桲果实徽标源自俄语 <em>айва / Cydonia</em>，是独立、非商业的 MIT 开源项目。</p>
 
-        <h3>Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?</h3>
+        <h3>14. Who commits HANDOFF.md if my workspace lives in a synced folder (Drive / iCloud / Syncthing) instead of Git?</h3>
         <p>AIWA intentionally separates two layers. Your active <strong>code repositories</strong> stay in Git strictly outside cloud-synced folders (so Drive/iCloud never corrupts <code>.git</code> locks). Your <strong>workspace document layer</strong> (<code>PROJECT.md</code>, <code>TASKS.md</code>, <code>HANDOFF.md</code>) can live directly in a synced folder with no Git commits required — <code>aiwa close</code> automatically archives previous handoffs into <code>90 Archive/&lt;slug&gt;/</code> with dated filenames, and <code>aiwa project-archive</code> creates checksum-verified snapshots. If you also want Git history for the workspace itself, run Git on a single primary host or keep the workspace as a pure Git repo without cloud-drive sync.</p>
 
-        <h3>What happens if two AI agents close a session for the same project at the same time?</h3>
-        <p><code>aiwa close</code> writes atomically and re-reads written state, preserving prior handoffs in <code>90 Archive/&lt;slug&gt;/</code> with sequential suffixes instead of silently losing them. Still, two concurrent writers on the same <code>HANDOFF.md</code> follow last-writer-wins for the active file — so the recommended workflow is <strong>one active writer per project slug</strong>, or separate feature branches / sub-slugs when running agents in parallel.</p>
+        <h3>15. What happens if two AI agents close a session for the same project at the same time?</h3>
+        <p><code>aiwa close</code> writes each individual file crash-safely via sibling temp file + <code>os.fsync</code> + <code>os.replace()</code> followed by readback verification, and archives the prior handoff into <code>90 Archive/&lt;slug&gt;/</code>. Because there is no cross-file project lock across simultaneous processes, two concurrent writers can still race on the active <code>HANDOFF.md</code> — keep <strong>one active writer per project slug</strong> or separate branches/sub-slugs for parallel agents.</p>
 
-        <h3>Can I use an optional module (like llm-router or sub_manager.py) without setting up AIWorkspace?</h3>
-        <p>Yes. Every module under <code>modules/</code> is decoupled and runnable standalone straight from a clone — for example <code>python3 modules/finops-registry/sub_manager.py demo</code> for a 60-second subscription ROI preview, or <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code> without initializing <code>~/AIWorkspace</code>.</p>
+        <h3>16. Can I use an optional module (like llm-router or sub_manager.py) without setting up AIWorkspace?</h3>
+        <p>Yes for the Python stdlib modules: you can run them standalone straight from a clone without initializing <code>~/AIWorkspace</code> (for example <code>python3 modules/finops-registry/sub_manager.py demo</code> or <code>python3 modules/llm-router/llm_router.py validate --pool modules/llm-router/llm-pool.example.yaml</code>). Optional Cloudflare Worker modules (<code>telegram-inbox-worker</code>, <code>github-mcp-proxy</code>) require Node.js 22.12+ and <code>npm</code>; <code>sync-and-factory</code> provides docs and Core skill bundles.</p>
       </div>
     </section>
   </main>

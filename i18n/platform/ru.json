@@ -1,6 +1,6 @@
 {
   "hero": {
-    "eyebrow": "Открытый конструктор персонального AI Workspace · Модель Arduino",
+    "eyebrow": "Открытый конструктор персонального AI Workspace · Модульный стек",
     "h1_line1": "Соберите свой AI Workspace.",
     "h1_line2": "Начните с одной задачи сегодня.",
     "subhook": "Память — ваша. Нейросети — сменные двигатели.",
@@ -30,7 +30,7 @@
         "title": "Сохранение (aiwa close)",
         "badge": "Проверенный чекпоинт",
         "caption": "Одна реальная команда CLI проверяет структуру, обновляет TASKS.md, архивирует прошлый handoff и записывает свежий HANDOFF.md.",
-        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
+        "code": "aiwa setup ~/AIWorkspace demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -45,16 +45,16 @@
         "num": "04",
         "title": "Продолжение в Модели B",
         "badge": "Codex / Gemini / Ollama",
-        "caption": "Открываете любой другой ассистент и запускаете aiwa start + aiwa check. Модель B мгновенно продолжает с проверенного шага.",
-        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
-        "copyable": true
+        "caption": "Откройте любого другого ассистента и выполните aiwa start ~/AIWorkspace demo. Модель B за секунду получает зафиксированный итог, статус проверки evidence и счётчики задач.",
+        "code": "Project: demo\nGoal: Describe the outcome this project exists to deliver.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "copyable": false
       }
     ]
   },
   "scenarios_section": {
     "kicker": "Что вы хотите сделать?",
     "heading": "Выберите одну задачу, которая болит сегодня.",
-    "lead": "По принципу Arduino: на базе Айвы можно вырастить целую персональную ИИ-операционную систему, но начать можно с одного полезного результата за пару минут. Нажмите на любой сценарий, чтобы увидеть путь, модули и честный статус готовности.",
+    "lead": "Модульный стек: на базе Айвы можно вырастить целую персональную ИИ-операционную систему, но начать можно с одного полезного результата за пару минут. Нажмите на любой сценарий, чтобы увидеть путь, модули и честный статус готовности.",
     "lbl_problem": "Проблема",
     "lbl_outcome": "Ожидаемый результат",
     "lbl_example": "Пример / превью",
@@ -69,7 +69,7 @@
       "available": "Стабильно · Ядро",
       "partial": "Бета · Расширяется",
       "coming_next": "Скоро",
-      "partial_horizon": "Частично · В планах",
+      "partial_horizon": "Частично · В росте",
       "beta": "Бета · Опционально"
     },
     "founder_badge": "Работает в workspace основателя",
@@ -160,16 +160,16 @@
         "founder_running": true,
         "problem": "Когда несколько ИИ-агентов пишут код параллельно, без дисциплины начинаются прямые пуши в main, пропущенные тесты и хаотичные правки.",
         "outcome": "Доступно сегодня: Конституция проекта (`aiwa-build`), ограниченный `github-mcp-proxy` (только feature-ветки и PR, без пушей в `main` и удалений) и preview-перед-продом (`aiwa deploy-preview`). На горизонте: `Multi-Agent Orchestrator` и `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.0.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE прокси: ветки и PR разрешены, пуши в main и удаления заблокированы.",
-        "prereqs": "Python 3.9+, Git, репозиторий GitHub (плюс Node.js 22+ и Cloudflare Workers Free для MCP-прокси).",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# OAuth 2.1 + PKCE прокси: ветки и PR разрешены, пуши в main и удаления заблокированы.",
+        "prereqs": "Python 3.9+, Git, репозиторий GitHub (плюс Node.js 22.12+ и Cloudflare Workers Free для MCP-прокси).",
         "prompt": "Установи ядро Айвы, modules/sync-and-factory и проверь офлайн modules/github-mcp-proxy из https://github.com/lozhechkin/aiw по https://aiwa.build/llms-full.txt. Подготовь Конституцию проекта для моего репозитория и настрой работу строго через feature-ветки и PR."
       },
       {
         "id": "voice-to-tasks",
         "num": "07",
         "title": "Превращать голосовые разговоры в конкретные задачи",
-        "short": "Журнал 0600 без секретов, разбор A/B/C, read-only фактчек и дайджест в TASKS.md (Beta)",
-        "status": "available",
+        "short": "Приватный журнал без секретов, разбор A/B/C, read-only фактчек и дайджест в TASKS.md (Beta)",
+        "status": "beta",
         "difficulty": "Средний",
         "setup_time": "5 мин",
         "founder_running": true,
@@ -184,7 +184,7 @@
         "num": "08",
         "title": "Держать под контролем встречи, обязательства и фоллоу-апы",
         "short": "Personal AI Chief of Staff: GTD поверх TASKS.md, радар обязательств и брифы встреч (Beta)",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Средний",
         "setup_time": "5 мин",
         "founder_running": true,
@@ -528,7 +528,7 @@
       },
       {
         "id": "founder-chief-of-staff",
-        "kicker": "05 · ОПЕРАЦИОНКА · СКОРО (PERSONAL AI CHIEF OF STAFF)",
+        "kicker": "05 · ОПЕРАЦИОНКА · ДОСТУПНО В BETA (PERSONAL AI CHIEF OF STAFF)",
         "title": "Утренние сводки, радар обязательств и подготовка к встречам",
         "status_badge": "Доступно сегодня (personal-chief-of-staff, Beta)",
         "body": "Каждое утро локальные задачи собирают проекты, календарь и снимки почты в один экран: 3 главные задачи, ветки с ожидаемыми ответами (>48ч), обещания владельца и 1-страничные брифы к встречам. Все внешние ответы создаются строго в режиме draft-first — ничего не уходит автоматически.",

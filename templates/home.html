@@ -204,7 +204,7 @@
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">{{ui_copy}}</button>
               </div>
               <pre id="install-cmd-unix">git clone --branch {{cli_tag}} --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py demo          # 10s offline walkthrough (zero writes)
+python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
 pipx install .                       # or: python3 -m pip install --no-deps .
 aiwa --version                       # matches {{cli_version}}
 aiwa setup ~/AIWorkspace first-project

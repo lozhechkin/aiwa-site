@@ -4,7 +4,7 @@
     "h1_line1": "Build your own AI workspace.",
     "h1_line2": "Start with one problem today.",
     "subhook": "Own your AI memory. Swap any model.",
-    "lead_html": "<strong>AIWA</strong> is a zero-dependency open-source toolkit built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.",
+    "lead_html": "<strong>AIWA</strong> is a open-source toolkit (zero-dependency Python Core) built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.",
     "cta_try": "Try AIWA",
     "cta_explore": "Explore what you can build",
     "meta_strip": [
@@ -30,7 +30,7 @@
         "title": "Save via aiwa close",
         "badge": "Verified checkpoint",
         "caption": "One real CLI command validates your workspace, updates TASKS.md, archives any prior handoff, and writes a fresh HANDOFF.md.",
-        "code": "# Try offline first: python3 aiworkspace.py demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
+        "code": "aiwa setup ~/AIWorkspace demo\naiwa close ~/AIWorkspace demo \\\n  --result \"API spec drafted and reviewed\" \\\n  --evidence \"10 Projects/demo/TASKS.md\" \\\n  --decision \"Keep core CLI zero-dependency\" \\\n  --task \"Draft API spec\" --task-status \"In Progress\" \\\n  --next-action \"Implement unit tests in Codex or local Ollama\"\n# -> Session closed (demo): .../HANDOFF.md [evidence: verified_file]",
         "copyable": true
       },
       {
@@ -45,9 +45,9 @@
         "num": "04",
         "title": "Resume in Model B",
         "badge": "Codex / Gemini / Ollama",
-        "caption": "Open any other assistant and run aiwa start + aiwa check. Model B picks up the exact verified state in seconds.",
-        "code": "$ aiwa start ~/AIWorkspace demo\nProject: demo\nGoal: Draft cross-model API spec\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=1 in_progress=0 in_review=0 done=0\n# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo",
-        "copyable": true
+        "caption": "Open any other assistant and run aiwa start ~/AIWorkspace demo. Model B picks up the recorded checkpoint, evidence status, and active task count in seconds.",
+        "code": "Project: demo\nGoal: Describe the outcome this project exists to deliver.\nLast verified result: API spec drafted and reviewed\nEvidence: 10 Projects/demo/TASKS.md [checked: file exists]\nBlockers: None.\nNext action: Implement unit tests in Codex or local Ollama\nTasks: open=0 in_progress=1 in_review=0 done=0\n# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)",
+        "copyable": false
       }
     ]
   },
@@ -69,7 +69,7 @@
       "available": "Stable · Core",
       "partial": "Beta · Extending next",
       "coming_next": "Coming next",
-      "partial_horizon": "Partial · Extending on horizon",
+      "partial_horizon": "Partial · Extending",
       "beta": "Beta · Opt-in"
     },
     "founder_badge": "Running in founder's workspace",
@@ -146,7 +146,7 @@
         "problem": "Ideas, follow-ups, and project checks happen away from your desk, but mobile sync easily corrupts `.git` repos or turns into lost chat notes.",
         "outcome": "Phone-friendly Markdown status cards (`aiwa status-card`), safe multi-device sync recipes (Obsidian + Working Copy, Drive, Syncthing, iCloud), and optional Telegram text/voice capture straight into `00 Inbox`.",
         "example": "$ aiwa status-card ~/AIWorkspace demo\n$ aiwa status-index ~/AIWorkspace --project demo\n# Plus optional Cloudflare Workers Free Telegram bot writing scrubbed notes to 00 Inbox/",
-        "prereqs": "Python 3.9+ (plus optional Cloudflare Workers Free + Telegram bot token for Telegram capture).",
+        "prereqs": "Python 3.9+ for status cards (plus optional Node.js 22.12+, Wrangler, Cloudflare Workers Free, Telegram bot token, and Google OAuth for Drive writeback if enabling Telegram capture).",
         "prompt": "Install AIWA Core and inspect modules/sync-and-factory/sync-recipes.md (plus modules/telegram-inbox-worker if I want Telegram capture) from https://github.com/lozhechkin/aiw. Generate my first mobile status-card and walk me through safe phone sync with Git clones kept outside synced folders."
       },
       {
@@ -160,8 +160,8 @@
         "founder_running": true,
         "problem": "Letting multiple AI coding agents touch your repo leads to main-branch accidents, skipped tests, and unmaintainable prototype sprawl.",
         "outcome": "Available today: Project Constitution (`aiwa-build`), scoped branch-only `github-mcp-proxy` (blocks pushes to `main` and deletions), and SHA-256 preview-before-production static deploy gates (`aiwa deploy-preview`). On the horizon: `Multi-Agent Orchestrator` and `Autonomous Product Owner`.",
-        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.0.0 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE proxy: feature branches & PRs allowed, main pushes & deletes blocked.",
-        "prereqs": "Python 3.9+, Git, GitHub repo (plus Node.js 22+ and Cloudflare Workers Free for github-mcp-proxy).",
+        "example": "$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json\n$ cd modules/github-mcp-proxy && npm ci --ignore-scripts && npm test\n# Scoped OAuth 2.1 + PKCE proxy: feature branches & PRs allowed, main pushes & deletes blocked.",
+        "prereqs": "Python 3.9+, Git, GitHub repo (plus Node.js 22.12+ and Cloudflare Workers Free for github-mcp-proxy).",
         "prompt": "Install AIWA Core, modules/sync-and-factory, and validate modules/github-mcp-proxy offline from https://github.com/lozhechkin/aiw following https://aiwa.build/llms-full.txt. Set up a Project Constitution for my repo and verify branch-only guardrails."
       },
       {
@@ -169,7 +169,7 @@
         "num": "07",
         "title": "Turn voice conversations into actionable tasks",
         "short": "private secret-scrubbed log, A/B/C triage, read-only fact-check & TASKS.md digests (Beta)",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Intermediate",
         "setup_time": "5 min",
         "founder_running": true,
@@ -184,7 +184,7 @@
         "num": "08",
         "title": "Stay on top of meetings, commitments and follow-ups",
         "short": "Personal AI Chief of Staff: GTD over TASKS.md, Commitments Radar & Meeting Briefs (Beta)",
-        "status": "available",
+        "status": "beta",
         "difficulty": "Intermediate",
         "setup_time": "5 min",
         "founder_running": true,
@@ -201,7 +201,7 @@
     "group_ext_sub": "Opt-in modules once Core works for you: mobile/Telegram capture, agent software factory, voice-to-tasks, and Chief of Staff."
   },
   "builder_section": {
-    "kicker": "Modular Stack Builder (Arduino Model)",
+    "kicker": "Modular Stack Builder (Modular Stack)",
     "heading": "Start minimal. Snap on only what you need.",
     "callout_html": "<strong>Two ways to configure AIWA:</strong> pick one of <strong>6 starter kits by scenario</strong>, or assemble <strong>individual components</strong>. Every module is optional — AIWA Core works standalone with zero dependencies.",
     "mode_scenario": "By Scenario (6 Starter Kits)",
@@ -462,7 +462,7 @@
         ]
       },
       {
-        "num": "LAYER 02 · INTELLIGENCE & COST (AVAILABLE + #1 NEXT)",
+        "num": "LAYER 02 · INTELLIGENCE & COST (AVAILABLE + BETA)",
         "title": "Multi-Provider Routing, Local Models & Subscription Telemetry",
         "items": [
           "Frontier cloud CLIs & APIs + $0 local Ollama nodes on LAN",
@@ -471,7 +471,7 @@
         ]
       },
       {
-        "num": "LAYER 03 · KNOWLEDGE & DAILY OPS (AVAILABLE + NEXT)",
+        "num": "LAYER 03 · KNOWLEDGE & DAILY OPS (AVAILABLE + BETA)",
         "title": "Second Brain Wiki, Chief of Staff & Voice-to-Action",
         "items": [
           "Three-layer Markdown Wiki (`raw/` + `atoms/` + `wiki/`) with safe slices",
@@ -512,9 +512,9 @@
         "id": "founder-finops",
         "kicker": "03 · FINOPS · AVAILABLE (REGISTRY) + AVAILABLE IN BETA (AI SUBSCRIPTION MANAGER)",
         "title": "Tracking AI subscriptions, quotas & real utilization",
-        "status_badge": "Running in founder's workspace · Priority #1 public extraction",
+        "status_badge": "Running in founder's workspace · Available today (Beta)",
         "body": "Paying for several AI subscriptions without telemetry leads to silent waste. In the founder's workspace, a 15-minute SQLite WAL collector scans local CLI session logs (token counts only, zero prompt text) and compares subscription spend against verified API rates — strictly separating measured facts, API-equivalent estimates, and unavailable live metrics.",
-        "sample_bar": "Synthetic AI Subscription Manager report (Priority #1 extraction)",
+        "sample_bar": "Synthetic AI Subscription Manager report (Available today · Beta)",
         "sample": "AI Subscription Summary (30-day window · synthetic data)\n------------------------------------------------------------------\nProvider       Plan/mo   Measured Tokens   Est. API Equiv*  Signal\n------------------------------------------------------------------\nPlan A (CLI)   $20 USD   14.2M (measured)  ~$46 USD (est.)  RENEW\nPlan B (IDE)   $20 USD    1.1M (measured)   ~$5 USD (est.)  DOWNGRADE\nLocal Ollama    $0 USD   28.6M (measured)  ~$31 avoided*    KEEP\nLive Quota X   n/a       unavailable       —                VERIFY\n* API equivalent is a benchmark estimate, not guaranteed cash savings."
       },
       {
@@ -528,7 +528,7 @@
       },
       {
         "id": "founder-chief-of-staff",
-        "kicker": "05 · DAILY OPS · COMING NEXT (PERSONAL AI CHIEF OF STAFF)",
+        "kicker": "05 · DAILY OPS · AVAILABLE IN BETA (PERSONAL AI CHIEF OF STAFF)",
         "title": "Morning briefs, Commitments Radar & pre-meeting prep",
         "status_badge": "Available today (personal-chief-of-staff, Beta)",
         "body": "Every morning before the workday starts, scheduled local jobs combine project tasks, calendar events, and normalized inbox snapshots into a 1-screen brief: top 3 focus tasks, threads waiting on someone else (>48h), promises made by the owner, and pre-meeting 1-pagers. All external replies stay strictly draft-first — nothing is ever sent automatically.",
@@ -537,7 +537,7 @@
       },
       {
         "id": "founder-mobile-voice",
-        "kicker": "06 · MOBILE & VOICE · PARTIAL TODAY + COMING NEXT (VOICE TO ACTION)",
+        "kicker": "06 · MOBILE & VOICE · PARTIAL TODAY + AVAILABLE IN BETA (VOICE TO ACTION)",
         "title": "Capturing ideas from a phone & turning voice walks into tracked work",
         "status_badge": "Available today (voice-to-action, Beta)",
         "body": "From a phone, ideas arrive via quick text/voice capture (`telegram-inbox-worker` today) or spoken sessions. In the founder's workspace, raw voice transcripts are stored append-only, split into Autonomy A/B/C items, fact-checked read-only against local repos before task creation, and returned as a concise follow-up digest.",
@@ -573,7 +573,7 @@
       },
       {
         "id": "founder-security",
-        "kicker": "10 · SECURITY & HYGIENE · COMING NEXT (BONUS EXTRACTION)",
+        "kicker": "10 · SECURITY & HYGIENE · AVAILABLE IN BETA (VAULT & SECRETS GUARD)",
         "title": "Encrypted Vault, Secrets Hygiene Auditor & Sanitized Search",
         "status_badge": "Available today (vault-and-secrets-guard, Beta)",
         "body": "Running many AI agents demands strict secret hygiene: an `age`-encrypted vault separates credentials from Git while exposing a secret-free metadata index for rotation checks, a read-only host auditor flags loose `.env` permissions or Git-tracked keys, and a staging mirror strips sensitive blocks before local search indexing.",

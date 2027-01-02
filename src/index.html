@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=8617a2ad">
+  <link rel="stylesheet" href="/assets/styles.css?v=91c3c3f5">
 </head>
 <body data-locale="en" data-copied-label="Copied" data-copy-fallback-label="Select text" data-cc-on="CC: ON" data-cc-off="CC: OFF">
   <header class="site-header">
@@ -90,7 +90,7 @@
           <h1>Build your own AI workspace.<br>Start with one problem today.</h1>
           <div class="hero-subhook">Own your AI memory. Swap any model.</div>
           <p class="lead">
-            <strong>AIWA</strong> is a zero-dependency open-source toolkit built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.
+            <strong>AIWA</strong> is a open-source toolkit (zero-dependency Python Core) built on plain <strong>Markdown + Git</strong>. Solve one real problem in two minutes — hand off live tasks across Claude, Codex, Gemini, Cursor, and local Ollama — then snap on local routing, subscription tracking, a Second Brain Wiki, and automation as you grow.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#install">Try AIWA</a>
@@ -147,11 +147,12 @@
                   <span>02 · Save via aiwa close — Verified checkpoint</span>
                   <button class="copy-btn" type="button" data-copy-target="hero-wt-code-1">Copy</button>
                 </div>
-                <pre id="hero-wt-code-1"># Try offline first: python3 aiworkspace.py demo
+                <pre id="hero-wt-code-1">aiwa setup ~/AIWorkspace demo
 aiwa close ~/AIWorkspace demo \
   --result &quot;API spec drafted and reviewed&quot; \
   --evidence &quot;10 Projects/demo/TASKS.md&quot; \
   --decision &quot;Keep core CLI zero-dependency&quot; \
+  --task &quot;Draft API spec&quot; --task-status &quot;In Progress&quot; \
   --next-action &quot;Implement unit tests in Codex or local Ollama&quot;
 # -&gt; Session closed (demo): .../HANDOFF.md [evidence: verified_file]</pre>
               </div>
@@ -174,21 +175,20 @@ aiwa close ~/AIWorkspace demo \
               </div>
             </div>
             <div class="wt-pane" data-wt-pane="3" hidden>
-              <div class="wt-caption">Open any other assistant and run aiwa start + aiwa check. Model B picks up the exact verified state in seconds.</div>
+              <div class="wt-caption">Open any other assistant and run aiwa start ~/AIWorkspace demo. Model B picks up the recorded checkpoint, evidence status, and active task count in seconds.</div>
               <div class="term">
                 <div class="term-bar">
                   <span>04 · Resume in Model B — Codex / Gemini / Ollama</span>
-                  <button class="copy-btn" type="button" data-copy-target="hero-wt-code-3">Copy</button>
+                  
                 </div>
-                <pre id="hero-wt-code-3">$ aiwa start ~/AIWorkspace demo
-Project: demo
-Goal: Draft cross-model API spec
+                <pre id="hero-wt-code-3">Project: demo
+Goal: Describe the outcome this project exists to deliver.
 Last verified result: API spec drafted and reviewed
 Evidence: 10 Projects/demo/TASKS.md [checked: file exists]
 Blockers: None.
 Next action: Implement unit tests in Codex or local Ollama
-Tasks: open=1 in_progress=0 in_review=0 done=0
-# Search past decisions anytime: aiwa handoff-log ~/AIWorkspace demo</pre>
+Tasks: open=0 in_progress=1 in_review=0 done=0
+# Run: aiwa start ~/AIWorkspace demo  (or: aiwa handoff-log ~/AIWorkspace demo)</pre>
               </div>
             </div>
           </div>
@@ -267,7 +267,7 @@ Tasks: open=1 in_progress=0 in_review=0 done=0
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="agent-team-software">
                 <div class="scenario-card-top">
                   <span class="card-num">06</span>
-                  <span class="status-pill status-partial_horizon">Partial · Extending on horizon</span>
+                  <span class="status-pill status-partial_horizon">Partial · Extending</span>
                 </div>
                 <div class="scenario-card-title">Build software with a team of AI agents</div>
                 <div class="scenario-card-short">Constitutions, scoped MCP proxy &amp; preview gates today · Orchestrator on horizon</div>
@@ -275,7 +275,7 @@ Tasks: open=1 in_progress=0 in_review=0 done=0
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="voice-to-tasks">
                 <div class="scenario-card-top">
                   <span class="card-num">07</span>
-                  <span class="status-pill status-available">Stable · Core</span>
+                  <span class="status-pill status-beta">Beta · Opt-in</span>
                 </div>
                 <div class="scenario-card-title">Turn voice conversations into actionable tasks</div>
                 <div class="scenario-card-short">private secret-scrubbed log, A/B/C triage, read-only fact-check &amp; TASKS.md digests (Beta)</div>
@@ -283,7 +283,7 @@ Tasks: open=1 in_progress=0 in_review=0 done=0
               <button class="scenario-card" type="button" role="tab" aria-selected="false" data-scenario-btn="meetings-commitments">
                 <div class="scenario-card-top">
                   <span class="card-num">08</span>
-                  <span class="status-pill status-available">Stable · Core</span>
+                  <span class="status-pill status-beta">Beta · Opt-in</span>
                 </div>
                 <div class="scenario-card-title">Stay on top of meetings, commitments and follow-ups</div>
                 <div class="scenario-card-short">Personal AI Chief of Staff: GTD over TASKS.md, Commitments Radar &amp; Meeting Briefs (Beta)</div>
@@ -535,7 +535,7 @@ Profile=aiwa-auto ok=False (secret_blocked across all backends)</pre>
               </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Prerequisites</span>
-                  <p>Python 3.9+ (plus optional Cloudflare Workers Free + Telegram bot token for Telegram capture).</p>
+                  <p>Python 3.9+ for status cards (plus optional Node.js 22.12+, Wrangler, Cloudflare Workers Free, Telegram bot token, and Google OAuth for Drive writeback if enabling Telegram capture).</p>
                 </div>
               </div>
               <div class="scenario-code-col">
@@ -559,7 +559,7 @@ $ aiwa status-index ~/AIWorkspace --project demo
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-partial_horizon">Partial · Extending on horizon</span>
+                  <span class="status-pill status-partial_horizon">Partial · Extending</span>
                   <span class="badge-founder">Running in founder&#x27;s workspace</span>
                   <span class="badge-meta">Advanced · 10 min</span>
                 </div>
@@ -590,13 +590,13 @@ $ aiwa status-index ~/AIWorkspace --project demo
               </div>
                 <div class="scenario-meta-row">
                   <span class="scenario-meta-lbl">Prerequisites</span>
-                  <p>Python 3.9+, Git, GitHub repo (plus Node.js 22+ and Cloudflare Workers Free for github-mcp-proxy).</p>
+                  <p>Python 3.9+, Git, GitHub repo (plus Node.js 22.12+ and Cloudflare Workers Free for github-mcp-proxy).</p>
                 </div>
               </div>
               <div class="scenario-code-col">
                 <div class="term">
                   <div class="term-bar"><span>Example / Preview</span></div>
-                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.0.0 --json
+                  <pre>$ aiwa skills-bundle --skill-dir modules/sync-and-factory/skills/aiwa-build --output /tmp/aiwa-build --revision v1.3.1 --json
 $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm test
 # Scoped OAuth 2.1 + PKCE proxy: feature branches &amp; PRs allowed, main pushes &amp; deletes blocked.</pre>
                 </div>
@@ -614,7 +614,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Stable · Core</span>
+                  <span class="status-pill status-beta">Beta · Opt-in</span>
                   <span class="badge-founder">Running in founder&#x27;s workspace</span>
                   <span class="badge-meta">Intermediate · 5 min</span>
                 </div>
@@ -665,7 +665,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
             <div class="scenario-pane-head">
               <div>
                 <div class="scenario-badges">
-                  <span class="status-pill status-available">Stable · Core</span>
+                  <span class="status-pill status-beta">Beta · Opt-in</span>
                   <span class="badge-founder">Running in founder&#x27;s workspace</span>
                   <span class="badge-meta">Intermediate · 5 min</span>
                 </div>
@@ -794,7 +794,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
           <div>
             <div class="section-kicker">Try AIWA in 2 Minutes</div>
             <h2>Start with Core in 2 minutes. Expand only when needed.</h2>
-            <p class="lead" style="margin-bottom:0;">Only Python 3.9+ and Git are required — zero third-party packages, zero cloud keys, zero telemetry. Paste one prompt into your AI agent or run four commands locally.</p>
+            <p class="lead" style="margin-bottom:0;">Only Python 3.9+ and Git are required — zero third-party packages, zero cloud keys, zero telemetry. Paste one prompt into your AI agent or run the commands locally.</p>
           </div>
           <a class="btn btn-secondary" href="/docs/">Quick start →</a>
         </div>
@@ -816,7 +816,7 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                   <button class="copy-btn" type="button" data-copy-target="install-cmd-agent">Copy</button>
                 </div>
               </div>
-              <pre id="install-cmd-agent" class="install-prompt-pre">Install and onboard AIWA v1.3.0 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional optional modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --root ~/AIWorkspace --hints and aiwa check ~/AIWorkspace.</pre>
+              <pre id="install-cmd-agent" class="install-prompt-pre">Install and onboard AIWA v1.3.1 (https://github.com/lozhechkin/aiw) using https://aiwa.build/llms-full.txt. Ask me 3 quick questions first (workspace folder, first project name, optional modules), keep Git clones outside cloud-synced folders, never delete existing files, install the zero-dependency CLI, and verify with aiwa doctor --root &lt;workspace&gt; --hints and aiwa check &lt;workspace&gt;.</pre>
             </div>
           </div>
 
@@ -826,10 +826,10 @@ $ cd modules/github-mcp-proxy &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm 
                 <span>macOS &amp; Linux · pure Python 3.9+ stdlib</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-unix">Copy</button>
               </div>
-              <pre id="install-cmd-unix">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
-python3 aiworkspace.py demo          # 10s offline walkthrough (zero writes)
+              <pre id="install-cmd-unix">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+python3 aiworkspace.py demo          # 10s offline walkthrough (auto-cleaned temp dir)
 pipx install .                       # or: python3 -m pip install --no-deps .
-aiwa --version                       # matches 1.3.0
+aiwa --version                       # matches 1.3.1
 aiwa setup ~/AIWorkspace first-project
 aiwa start ~/AIWorkspace first-project</pre>
             </div>
@@ -841,7 +841,7 @@ aiwa start ~/AIWorkspace first-project</pre>
                 <span>Windows PowerShell · pure Python 3.9+ stdlib</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-win">Copy</button>
               </div>
-              <pre id="install-cmd-win">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
+              <pre id="install-cmd-win">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git; Set-Location aiw
 py aiworkspace.py demo
 pipx install .                       # or: py -m pip install --no-deps .
 aiwa --version
@@ -856,7 +856,7 @@ aiwa start "$HOME\AIWorkspace" first-project</pre>
                 <span>Zero-install mode · run straight from clone</span>
                 <button class="copy-btn" type="button" data-copy-target="install-cmd-noinstall">Copy</button>
               </div>
-              <pre id="install-cmd-noinstall">git clone --branch v1.3.0 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
+              <pre id="install-cmd-noinstall">git clone --branch v1.3.1 --depth 1 https://github.com/lozhechkin/aiw.git &amp;&amp; cd aiw
 python3 aiworkspace.py demo
 python3 aiworkspace.py setup ~/AIWorkspace first-project
 python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
@@ -864,7 +864,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
           </div>
         </div>
 
-        <div class="layer-callout" style="margin-top:16px;"><strong>Two layers · Zero-install option:</strong> Start with <em>Layer 1 (plain Markdown only)</em> — copy <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, and <code>HANDOFF.md</code> and tell any chat <code>aiwa-start</code> / <code>aiwa-close</code> with zero Python. Add <em>Layer 2 (the CLI: 5 daily commands — <code>demo</code>, <code>setup</code>, <code>start</code>, <code>close</code>, <code>handoff-log</code>)</em> for automatic history archival, searchable decisions, atomic task updates, and real file/commit <code>--evidence</code> checks.<br><strong>Two tracks:</strong> <strong>Track A (CLI/IDE agents — Claude Code, Codex, Cursor, OpenCode, Ollama)</strong> run <code>aiwa start</code> / <code>aiwa close</code> directly. <strong>Track B (Web chat apps — ChatGPT, Claude, Gemini Web)</strong> connect via a synced Drive/desktop folder, MCP bridge, or by pasting the <code>HANDOFF.md</code> block. <em>Fast 60s ROI preview without migrating folders:</em> <code>python3 modules/finops-registry/sub_manager.py demo</code>.</div>
+        <div class="layer-callout" style="margin-top:16px;"><strong>Two layers · Zero-install option:</strong> Start with <em>Layer 1 (plain Markdown only)</em> — copy <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>TASKS.md</code>, and <code>HANDOFF.md</code> and tell any chat <code>aiwa-start</code> / <code>aiwa-close</code> with zero Python. Add <em>Layer 2 (the CLI: 5 daily commands — <code>demo</code>, <code>setup</code>, <code>status</code>, <code>start</code>, <code>close</code> (plus <code>handoff-log</code> for history search))</em> for automatic history archival, searchable decisions, crash-safe task updates, and real file/commit <code>--evidence</code> checks.<br><strong>Two tracks:</strong> <strong>Track A (CLI/IDE agents — Claude Code, Codex, Cursor, OpenCode, Ollama)</strong> run <code>aiwa start</code> / <code>aiwa close</code> directly. <strong>Track B (Web chat apps — ChatGPT, Claude, Gemini Web)</strong> connect via a synced Drive/desktop folder, MCP bridge, or by pasting the <code>HANDOFF.md</code> block. <em>Fast 60s ROI preview without migrating folders:</em> <code>python3 modules/finops-registry/sub_manager.py demo</code>.</div>
 
         <div class="grid-4" style="margin-top:20px;">
           <article class="card">
@@ -904,7 +904,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
       <div class="wrap">
         <div class="founder-teaser">
           <div>
-            <div class="section-kicker">Modular DIY Stack · Arduino Model</div>
+            <div class="section-kicker">Modular Stack · 16 Optional Modules</div>
             <h2>16 optional modules available today — snap on only what you need.</h2>
             <p class="lead" style="margin-bottom:0; max-width:68ch;">Start with plain Markdown + Git Core, then combine local $0 Ollama routing, Second Brain Wiki, AI Subscription Manager, Vault &amp; Secrets Guard, Voice to Action, Chief of Staff, and AIWA Meta-Eval in the interactive Stack Builder.</p>
           </div>
@@ -957,7 +957,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="quickstart">
             <span class="demo-tab-num">02 · 0:45</span>
             <span class="demo-tab-title">Live CLI: Cross-Model Handoff</span>
-            <span class="demo-tab-sub">Recorded on aiwa 1.0.0 setup → close → start → check</span>
+            <span class="demo-tab-sub">Recorded on aiwa 1.0.0 (same core flow in 1.3.1) setup → close → start → check</span>
           </button>
           <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="router">
             <span class="demo-tab-num">03 · 0:52</span>
@@ -1027,7 +1027,7 @@ python3 aiworkspace.py start ~/AIWorkspace first-project</pre>
               </video>
             </div>
             <div class="video-meta">
-              <span><strong>02 · 60-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output from <code>aiwa 1.0.0</code>: initialize workspace, close a step in Model A, and resume cleanly in Model B.</span>
+              <span><strong>02 · 45-Second Quickstart &amp; Cross-Model Handoff</strong> — Verbatim output from <code>aiwa 1.0.0</code>: initialize workspace, close a step in Model A, and resume cleanly in Model B.</span>
               <div class="video-meta-actions">
                 <button class="cc-btn is-on" type="button" data-cc-toggle aria-pressed="true" title="Toggle English subtitles">CC: ON</button>
                 <select class="cc-lang-select" data-cc-lang aria-label="Subtitle language">

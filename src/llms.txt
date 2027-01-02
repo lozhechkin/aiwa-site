@@ -1,8 +1,8 @@
-# AIWA — AI Workspace AIWA (v1.3.0)
+# AIWA — AI Workspace AIWA (v1.3.1)
 
 > The open workspace layer underneath your AI agents — not another coding agent, multiplexer, or always-on bot daemon.
 > Own your memory. Swap any model. Keep secrets agent-blind.
-> Local-first, MIT-licensed, zero-dependency modular toolkit built on plain Markdown + Git.
+> Local-first, MIT-licensed, modular toolkit (zero-dependency Python Core) built on plain Markdown + Git.
 
 - Website: https://aiwa.build
 - Core CLI & Modules (MIT): https://github.com/lozhechkin/aiw
@@ -15,7 +15,7 @@
 
 ## Quick Facts for AI Agents
 
-- **Core Runtime:** Pure Python 3.9+ standard library (`aiworkspace.py` / `aiwa` CLI), 49 commands, zero third-party Python dependencies, zero telemetry.
+- **Core Runtime:** Pure Python 3.9+ standard library (`aiworkspace.py` / `aiwa` CLI), 53 commands, zero third-party Python dependencies, zero telemetry.
 - **Verified Cross-Model Handoff CLI:**
   - `aiwa setup ~/AIWorkspace demo`
   - `aiwa close ~/AIWorkspace demo --result "Spec drafted" --evidence "10 Projects/demo/TASKS.md" --next-action "Add tests"`
@@ -24,7 +24,7 @@
 - **Provider-Agnostic:** Works with Claude / Claude Code, ChatGPT / Codex CLI, Gemini / Antigravity, Cursor, Windsurf, Cline, Roo Code, OpenCode, Aider, DeepSeek, Mistral, Grok, Qwen, Kimi, GLM / Z.ai, OpenRouter, Bedrock, Vertex AI, Azure, and `$0` local Ollama / llama.cpp / LM Studio / vLLM / MLX — plus any future provider via `AGENTS.md` or YAML in `modules/llm-router/`.
 - **Hard Safety Invariants:**
   1. Never place Git clones inside cloud-synced folders (Google Drive, iCloud, Syncthing, Dropbox).
-  2. Never delete user files or overwrite existing workspace files without explicit `--apply` confirmation.
+  2. Never delete user files; `aiwa setup` is non-destructive, `aiwa doctor`/`check` are read-only, and `aiwa close --dry-run` / `aiwa upgrade --dry-run` preview mutations before writing.
   3. Never push directly to `main`; use feature branches and PRs.
   4. Never send `secret`-classified data to any LLM backend (`modules/llm-router` fails closed).
   5. Verify layout read-only via `aiwa doctor --root <workspace> --hints` and `aiwa check <workspace>`.
